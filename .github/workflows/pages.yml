@@ -1,0 +1,64 @@
+# Builds the Disaster Resilience Explorer (pattern/stacks/web) and publishes it to GitHub Pages.
+# origins.json, which tells the page where the map files and the API are, comes from the repository
+# variables DR_DATA, DR_STACKS and DR_API; pattern/deploy/deploy.sh site sets them from the Azure
+# deployment and starts this workflow. Without DR_API the workflow builds nothing.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - pattern/stacks/web/**
+      - pattern/web/src/**
+      - pattern/study/areas/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: vars.DR_API != ''
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pattern/stacks/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: pattern/stacks/web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      # No label cache: the page names IRIs with its labels query.
+      - run: npm run build
+        env:
+          LABEL_CACHE: ""
+      - run: |
+          jq -n --arg data "$DR_DATA" --arg stacks "$DR_STACKS" --arg api "$DR_API" \
+            '[{id: "azure", label: "Azure", data: $data, stacks: $stacks, api: $api}]' > dist/origins.json
+        env:
+          DR_DATA: ${{ vars.DR_DATA }}
+          DR_STACKS: ${{ vars.DR_STACKS }}
+          DR_API: ${{ vars.DR_API }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pattern/stacks/web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

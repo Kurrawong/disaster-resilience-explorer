@@ -4,13 +4,13 @@
 #   pattern/deploy/deploy.sh infra   resource group and main.bicep; writes .outputs.json here
 #   pattern/deploy/deploy.sh kg      kg-inputs.txt, the sqlib catalogue and the VM's files to kg-store/
 #   pattern/deploy/deploy.sh data    the map files to data/<release>/
-#   pattern/deploy/deploy.sh site    builds the app and deploys it to the Static Web App
+#   pattern/deploy/deploy.sh site    sets the GitHub repository's DR_* variables and runs its Pages workflow
 #   pattern/deploy/deploy.sh all     the four, in that order
 #   pattern/deploy/deploy.sh what-if what main.bicep would change, without changing it
 # Settings: DR_SUBSCRIPTION (default "Kurrawong Azure Subscription"), DR_RG (dr-explorer),
 # DR_LOCATION (australiaeast), DR_SSH_KEY (~/.ssh/id_ed25519.pub, else id_rsa.pub), DR_SSH_SOURCE (this machine's
 # public IP), RELEASE (~/pattern-data/release/ed4-pattern-1), STACKS (~/pattern-data/stacks/ed4-pattern-1),
-# SQLIB_VOLUME (kg-pattern_kg-sqlib, the Monstera catalogue).
+# SQLIB_VOLUME (kg-pattern_kg-sqlib, the Monstera catalogue), DR_REPO (Kurrawong/disaster-resilience-explorer).
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../.." && pwd)
@@ -20,6 +20,7 @@ LOC=${DR_LOCATION:-australiaeast}
 RELEASE=${RELEASE:-$HOME/pattern-data/release/ed4-pattern-1}
 STACKS=${STACKS:-$HOME/pattern-data/stacks/ed4-pattern-1}
 SQLIB_VOLUME=${SQLIB_VOLUME:-kg-pattern_kg-sqlib}
+REPO=${DR_REPO:-Kurrawong/disaster-resilience-explorer}
 OUT=$here/.outputs.json
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 
@@ -100,18 +101,15 @@ data() {
 }
 
 site() {
-  local web=$repo/pattern/stacks/web dist=$tmp/site token rel
+  # .github/workflows/pages.yml builds the app and writes origins.json from these variables.
+  local rel
   rel=$(basename "$RELEASE")
-  # Built apart from web/dist, which the Monstera demo serves. No label cache: the page names
-  # IRIs with its labels query.
-  (cd "$web" && LABEL_CACHE= npx vite build --outDir "$dist" --emptyOutDir --logLevel warn)
-  cp "$web/node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs" "$dist/"
-  jq -n --arg data "$(out dataBase)$rel/data/" --arg stacks "$(out dataBase)$rel/stacks/" --arg api "$(out apiBase)" \
-    '[{id: "azure", label: "Azure", data: $data, stacks: $stacks, api: $api}]' > "$dist/origins.json"
-  cp "$here/staticwebapp.config.json" "$dist/"
-  token=$(azs staticwebapp secrets list -g "$RG" -n "$(out siteName)" --query properties.apiKey -o tsv)
-  npx -y @azure/static-web-apps-cli@2 deploy "$dist" --deployment-token "$token" --env production
-  echo "site: https://$(out siteHost)/" >&2
+  gh variable set DR_DATA -R "$REPO" -b "$(out dataBase)$rel/data/"
+  gh variable set DR_STACKS -R "$REPO" -b "$(out dataBase)$rel/stacks/"
+  gh variable set DR_API -R "$REPO" -b "$(out apiBase)"
+  gh api "repos/$REPO/pages" >/dev/null 2>&1 || gh api -X POST "repos/$REPO/pages" -f build_type=workflow >/dev/null
+  gh workflow run pages.yml -R "$REPO" --ref main
+  echo "site: $(gh api "repos/$REPO/pages" --jq .html_url) once the Pages workflow finishes (gh run watch -R $REPO)" >&2
 }
 
 case ${1:-} in
@@ -121,5 +119,5 @@ case ${1:-} in
   data) data ;;
   site) site ;;
   all) infra; kg; data; site ;;
-  *) sed -n '2,13p' "$0" >&2; exit 1 ;;
+  *) sed -n '2,14p' "$0" >&2; exit 1 ;;
 esac

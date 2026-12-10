@@ -1,16 +1,13 @@
 // The Disaster Resilience Explorer on Azure, in one resource group (see README.md in this folder):
 //   - a storage account: container `data` (map files, anonymous read with CORS, for range requests)
 //     and container `kg-store` (private: the KG's N-Quads, KG snapshots, the sqlib catalogue, the VM's files)
-//   - a Static Web App (Free) for the app bundle
 //   - one VM (Standard_L2as_v4 by default: 2 vCPU, 16 GB, local NVMe) running Fuseki, read-only
 //     sqlib and Caddy, which restores or builds its KG at every start (vm/start.sh)
-// deploy.sh runs this template, then uploads the files and the bundle.
+// The app itself is on GitHub Pages (.github/workflows/pages.yml). deploy.sh runs this template, then
+// uploads the files.
 
 @description('Azure region of the storage account and the VM.')
 param location string = resourceGroup().location
-
-@description('Region of the Static Web App\'s control plane. Static Web Apps is offered in a few regions only; the files are served from its global edge whatever this is.')
-param staticSiteLocation string = 'eastasia'
 
 @description('Storage account name: 3 to 24 lower-case letters and digits, unique in Azure.')
 @minLength(3)
@@ -93,16 +90,6 @@ resource kgContainer 'Microsoft.Storage/storageAccounts/blobServices/containers@
   parent: blobService
   name: 'kg-store'
   properties: { publicAccess: 'None' }
-}
-
-// ---- App bundle -----------------------------------------------------------------------------
-
-resource site 'Microsoft.Web/staticSites@2023-12-01' = {
-  name: 'dr-explorer'
-  location: staticSiteLocation
-  tags: tags
-  sku: { name: 'Free', tier: 'Free' }
-  properties: {}
 }
 
 // ---- Network --------------------------------------------------------------------------------
@@ -256,7 +243,5 @@ output storageAccount string = storage.name
 output dataBase string = '${storage.properties.primaryEndpoints.blob}data/'
 output apiBase string = 'https://${apiHost}'
 output vmFqdn string = ip.properties.dnsSettings.fqdn
-output siteName string = site.name
-output siteHost string = site.properties.defaultHostname
 output vmName string = vm.name
 output sshTarget string = '${adminUser}@${ip.properties.dnsSettings.fqdn}'
