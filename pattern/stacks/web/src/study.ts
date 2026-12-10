@@ -298,6 +298,8 @@ export class StudyPanel {
       situation?: (m: SituationMap | null) => void;
       /** Let the next map click give a point, for a new centre; null cancels. */
       place?: (cb: ((at: [number, number]) => void) | null) => void;
+      /** After each render: the slot under the panel's header that holds the places inside the area. */
+      rendered?: (slot: HTMLElement) => void;
       /** A hazard study's travel files: the data and its base URL. */
       travel?: (stem: string) => { data: TravelData; base: string } | undefined;
       /** A hazard study's sitreps file under ./areas/, such as the demo's. */
@@ -1157,6 +1159,7 @@ export class StudyPanel {
         : s.key === "weights" && st?.state === "done" ? `<a href="${esc(`${REPO}/blob/main/${JOB}`)}" target="_blank" rel="noopener" title="sqlib etl job">${esc(s.title)}</a>` : esc(s.title);
       return `<li class="${st?.state ?? "todo"}"><i>${icon[st?.state ?? "todo"]}</i><span>${title}</span>${st?.ms != null ? `<span class="num">${Math.round(st.ms)} ms</span>` : ""}${st?.error ? `<div class="serr" title="${esc(st.error)}">${esc(st.error.slice(0, 120))}</div>` : ""}</li>`;
     }).join("")}</ol>`;
+    h += `<div id="placeslot"></div>`;
     const tabs = this.results.length ? STUDY_TABS : [];
     if (tabs.length) h += `<div class="stabs" role="tablist">${tabs.map((t) => `<button role="tab" data-s="tab" data-v="${t.k}" aria-selected="${this.tab === t.k}" title="${esc(t.tip)}">${t.label}</button>`).join("")}</div>`;
     if (this.priority.length && this.tab === "priority") {
@@ -1189,6 +1192,8 @@ export class StudyPanel {
     if (this.tab === "situation") h += this.sitHtml();
     h += `<div class="sec">${stepsHead}${showSteps ? stepsList : ""}</div>`;
     this.root.innerHTML = h;
+    const slot = this.root.querySelector<HTMLElement>("#placeslot");
+    if (slot) this.hooks.rendered?.(slot);
   }
 
   /** Run before the first run; after it, only when a step failed or the results came from this

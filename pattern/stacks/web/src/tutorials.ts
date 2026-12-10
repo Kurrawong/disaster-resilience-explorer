@@ -35,7 +35,7 @@ export const TUTORIALS: Tutorial[] = [
       { target: "#study .sclus", title: "Priority SA1s", side: "left", before: tab("priority"), text: ["Clusters of SA1s with many people aged 75+, needing assistance, or with English not well.", "Ranked by persons. The numbers match the map; click one to zoom to it."] },
       { target: "#study .stats", title: "Who lives here", side: "left", before: tab("demo"), text: "Census 2021 counts, apportioned to the area by Mesh Block. The range runs from Mesh Blocks wholly inside to every Mesh Block the area touches." },
       { target: leftSeg("Focus"), title: "Focus", side: "right", before: press("focus", "aged75"), text: "Shades each SA1 of the area by persons per km², here aged 75+." },
-      { target: "#placecard", title: "Inside the area", side: "top", text: "Aged care services and schools inside the area, as a list or CSV." },
+      { target: "#placecard", title: "Inside the area", side: "left", text: "Aged care services and schools inside the area, as a list or CSV." },
       { target: "#study .dlgrp", title: "Download", side: "left", text: "A one-page HTML brief, or the study graph as TriG with its PROV records." },
     ],
   },

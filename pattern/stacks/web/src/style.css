@@ -320,11 +320,7 @@ details.prov summary{cursor:pointer;font-size:12px;font-weight:600;letter-spacin
 .seg.vert button{border-right:0;border-bottom:1px solid var(--border-strong);text-align:left}
 .seg.vert button:last-child{border-bottom:0}
 .btn.back{padding-left:0}
-.placecard{position:absolute;z-index:9;left:56px;bottom:16px;width:300px;max-width:calc(100% - 72px);background:var(--surface);border:1px solid var(--border-strong);border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.12);padding:8px 10px;display:flex;flex-direction:column;gap:2px}
-.placecard .pchead{display:flex;align-items:center;gap:6px;padding-bottom:4px}
-.placecard .pchead .spacer{flex:1}
-.placecard .pchead button{border:1px solid var(--border-strong);background:none;border-radius:3px;padding:1px 7px;font-size:12px;cursor:pointer}
-.placecard .pchead button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.placecard{display:flex;flex-direction:column;gap:2px}
 .placecard .pcrow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:8px;align-items:center;border:0;background:none;text-align:left;padding:4px 6px;border-radius:3px;border-left:3px solid var(--bar);cursor:pointer}
 .placecard .pcrow:hover,.placecard .pcrow.on{background:var(--surface-hover)}
 .placecard .pcrow .num{font-weight:600;text-align:right}
@@ -341,7 +337,7 @@ details.prov summary{cursor:pointer;font-size:12px;font-weight:600;letter-spacin
 .iconbtn[aria-pressed="true"]{background:var(--surface-hover)}
 #devbtn,#themebtn{cursor:pointer}
 /* Targets of at least 24 by 24 px (WCAG 2.2 SC 2.5.8). */
-.x,.chip button,.tog button,.rows li.srowx .x,.placecard .pchead button,.adv .x,.inspect .ihead .x,.advpanel .ahead .x,.seg button,.btn{min-height:24px;min-width:24px}
+.x,.chip button,.tog button,.rows li.srowx .x,.adv .x,.inspect .ihead .x,.advpanel .ahead .x,.seg button,.btn{min-height:24px;min-width:24px}
 .rows li.srowx .x{opacity:.45}
 /* Priority clusters in the study panel: number, name with SA1s and measures, persons inside. */
 .sclus{display:grid;gap:2px}
@@ -412,8 +408,6 @@ details.prov summary{cursor:pointer;font-size:12px;font-weight:600;letter-spacin
 .tvl .fkey i.nodata{background:var(--land);border:1px dashed var(--border-strong)}
 .tvl .x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:14px;padding:0 0 0 6px}
 /* With a legend at the bottom left, the place card moves to the bottom right, clear of the study panel. */
-.mapwrap:has(#legend:not([hidden])) .placecard{left:auto;right:10px}
-.has-study .mapwrap:has(#legend:not([hidden])) .placecard{right:calc(var(--right-w,340px) + 10px)}
 
 /* "What is here": the detail panel sits above the study panel; closing it shows the study again. */
 #detail{z-index:10}
@@ -425,7 +419,6 @@ details.prov summary{cursor:pointer;font-size:12px;font-weight:600;letter-spacin
 .cmenu button{border:0;background:none;text-align:left;padding:5px 10px;border-radius:3px;font:inherit;font-size:13px;color:inherit;cursor:pointer}
 .cmenu button:hover,.cmenu button:focus-visible{background:var(--surface-hover)}
 /* The place card and the legend sit above the provenance panel (--provh, set from its height). */
-.placecard{bottom:calc(16px + var(--provh, 0px))}
 .ctl.bl{bottom:calc(10px + var(--provh, 0px))}
 .dlgrp{display:inline-flex}
 .dlgrp .btn{border-top-right-radius:0;border-bottom-right-radius:0}
@@ -557,7 +550,6 @@ ul.tour-text li+li{margin-top:4px}
 .provp.folded .phead{cursor:pointer}
 .provp.empty{opacity:.55}.provp.empty .phead{cursor:default}
 .provp.folded{padding:4px 10px}
-.has-study .placecard{bottom:56px}
 /* Details under a picked item of the study panel. */
 .sdet{margin:2px 0 8px;padding:8px 10px;border:1px solid var(--border);border-top:0;border-radius:0 0 4px 4px;background:var(--canvas);font-size:12.5px}
 .sdet table{width:100%;border-collapse:collapse}

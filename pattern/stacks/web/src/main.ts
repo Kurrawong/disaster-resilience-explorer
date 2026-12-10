@@ -211,8 +211,10 @@ const damageFiles = new Map<string, Promise<GeoJSON.FeatureCollection | null>>()
 let studies: SavedStudy[] = loadStudies();
 /** Place points per kind, fetched once (places-points). */
 const placePts = new Map<PlaceKind, Promise<PlacePoint[]>>();
-/** The counts card over the map: the kind whose list is open, folded, pinned (shown with no study open). */
-const card = { open: null as PlaceKind | null, folded: false, pinned: false, counts: new Map<PlaceKind, PlacePoint[]>(), names: new Map<string, string>() };
+/** The places inside the study area: their points by kind, the kind whose list is open, and whether the section is folded. */
+/** The study panel moves this element under its header at each render. */
+const placeCard = document.getElementById("placecard")!;
+const card = { open: null as PlaceKind | null, folded: false, counts: new Map<PlaceKind, PlacePoint[]>(), names: new Map<string, string>() };
 let namedHit: { layer: string; code: string; iri: string; label: string; detail: (FeatureDetail & { areaKm2?: number | null }) | null; mbs: IdSet | null } | null = null;
 
 // ------------------------------------------------------------------ boot
@@ -250,6 +252,7 @@ async function main() {
       void countPlaces();
       void drawDamage();
     },
+    rendered: (slot) => slot.replaceWith(placeCard),
     close: () => {
       prov.setActive(false);
       $("#open-right").hidden = !study.current;
@@ -1969,12 +1972,13 @@ async function countPlaces() {
   if (card.open) void renderCardList();
 }
 
+/** The places inside the study area, as a section of the study panel under its header. */
 function renderCard() {
-  const el = $("#placecard");
-  const show = !!study?.current && (study.isOpen || card.pinned) && card.counts.size > 0;
+  const el = placeCard;
+  const show = !!study?.current && study.isOpen && card.counts.size > 0;
   el.hidden = !show;
   if (!show) return;
-  let h = `<div class="pchead"><b>Inside the area</b><span class="spacer"></span><button data-a="card-pin" aria-pressed="${card.pinned}" title="Keep this card with the study closed">Pin</button><button data-a="card-fold" aria-label="${card.folded ? "Unfold" : "Fold"}" title="${card.folded ? "Unfold" : "Fold"}">${card.folded ? "+" : "–"}</button></div>`;
+  let h = `<h2><button class="stoggle" data-a="card-fold" aria-expanded="${!card.folded}">${card.folded ? "▸" : "▾"} Inside the area</button></h2>`;
   if (!card.folded) {
     h += PLACE_KINDS.map((x) => `<button class="pcrow${card.open === x.k ? " on" : ""}" data-a="card-open" data-v="${x.k}" style="--bar:var(${x.c})"><span class="num">${fmt(card.counts.get(x.k)?.length ?? 0)}</span><span>${x.plural}</span><span class="chev">›</span></button>`).join("");
     if (card.open) h += `<div class="pclist" id="pclist"></div><button class="btn" data-a="card-csv">CSV</button>`;
@@ -2587,7 +2591,6 @@ function wire() {
       if (card.open && !S.places.has(k)) { S.places.add(k); syncUrl(); void drawPlaces(); renderLeft(); }
       void renderCardList();
     } else if (a === "card-fold") { card.folded = !card.folded; renderCard(); }
-    else if (a === "card-pin") { card.pinned = !card.pinned; renderCard(); }
     else if (a === "card-csv" && card.open) {
       const pts = card.counts.get(card.open) ?? [];
       download(`${card.open}-${(study.current?.name ?? "area").replace(/[^\w-]+/g, "-").toLowerCase()}.csv`,
