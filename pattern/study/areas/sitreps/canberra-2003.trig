@@ -1,0 +1,64 @@
+# Two sitreps of the Canberra bushfires 2003 study area, for the demo. They are illustrative: the
+# centres, capacities, headcounts, registered count and closure are made up, and are not records of
+# 2003. The centres stand in Weston Creek, Kambah and Higgins, suburbs beside the burn area.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX situation: <https://example.org/asgs/situation/def#>
+BASE <https://example.org/asgs/study/area/8104ab127a8971f6a8f5c371857ed8d4/>
+
+<sitrep/20030118T0000Z> {
+  <sitrep/20030118T0000Z> a situation:Sitrep, prov:Entity ;
+    prov:generatedAtTime "2003-01-18T00:00:00.000Z"^^xsd:dateTime ;
+    situation:forStudy <https://example.org/asgs/study/area/8104ab127a8971f6a8f5c371857ed8d4> ;
+    rdfs:comment "Illustrative sitrep for the demo, not a record of 2003." .
+  <centre/higgins> a situation:Centre ;
+    dcterms:title "Higgins" ;
+    geo:hasGeometry <centre/higgins/geometry> ;
+    situation:capacity 250 ;
+    situation:headcount 40 .
+  <centre/higgins/geometry> a geo:Geometry ;
+    geo:asWKT "POINT(149.027000 -35.232000)"^^geo:wktLiteral .
+  <centre/weston-creek> a situation:Centre ;
+    dcterms:title "Weston Creek" ;
+    geo:hasGeometry <centre/weston-creek/geometry> ;
+    situation:capacity 350 ;
+    situation:headcount 90 .
+  <centre/weston-creek/geometry> a geo:Geometry ;
+    geo:asWKT "POINT(149.054500 -35.341700)"^^geo:wktLiteral .
+}
+
+<sitrep/20030118T0800Z> {
+  <sitrep/20030118T0800Z> a situation:Sitrep, prov:Entity ;
+    prov:generatedAtTime "2003-01-18T08:00:00.000Z"^^xsd:dateTime ;
+    situation:forStudy <https://example.org/asgs/study/area/8104ab127a8971f6a8f5c371857ed8d4> ;
+    situation:scenario <https://example.org/asgs/travel/canberra-2003/scenario/cotter-road> ;
+    rdfs:comment "Illustrative sitrep for the demo, not a record of 2003." .
+  <centre/higgins> a situation:Centre ;
+    dcterms:title "Higgins" ;
+    geo:hasGeometry <centre/higgins/geometry> ;
+    situation:capacity 250 ;
+    situation:headcount 150 .
+  <centre/higgins/geometry> a geo:Geometry ;
+    geo:asWKT "POINT(149.027000 -35.232000)"^^geo:wktLiteral .
+  <centre/weston-creek> a situation:Centre ;
+    dcterms:title "Weston Creek" ;
+    geo:hasGeometry <centre/weston-creek/geometry> ;
+    situation:capacity 350 ;
+    situation:headcount 410 .
+  <centre/weston-creek/geometry> a geo:Geometry ;
+    geo:asWKT "POINT(149.054500 -35.341700)"^^geo:wktLiteral .
+  <centre/kambah> a situation:Centre ;
+    dcterms:title "Kambah" ;
+    geo:hasGeometry <centre/kambah/geometry> ;
+    situation:capacity 300 ;
+    situation:headcount 160 .
+  <centre/kambah/geometry> a geo:Geometry ;
+    geo:asWKT "POINT(149.059000 -35.385500)"^^geo:wktLiteral .
+  <sitrep/20030118T0800Z/registration/weston-creek-assistance> a situation:Registration ;
+    situation:about <centre/weston-creek> ;
+    situation:measure <https://example.org/asgs/class/assistance/all> ;
+    situation:value 12 .
+}

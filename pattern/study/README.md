@@ -177,6 +177,20 @@ place of the estimate. The closures cut off 7 Mesh Blocks: the 6 that have a rou
 baseline, in SA1s 30603116109 (198 persons), 30603116121 (190) and 30603116122 (5), and one in SA1
 31501139703 (33) that has no route out in the baseline either.
 
+`areas/sitreps/canberra-2003.trig` holds two illustrative sitreps for the Canberra bushfires 2003
+burn area, made up for the demo and marked Illustrative the same way. Their centres stand in Weston
+Creek, Kambah and Higgins and are not the centres of 2003. Checked on 2026-12-10 on the same slice:
+
+| Sitrep | Centres (headcount / capacity) | SA1s per catchment | Isolated SA1s |
+| --- | --- | --- | --- |
+| 18 Jan 2003, 10:00 | Higgins 40 / 250, Weston Creek 90 / 350 | 5, 64 | none |
+| 18 Jan 2003, 18:00, Cotter Road closed | Higgins 150 / 250, Kambah 160 / 300, Weston Creek 410 / 350 | 5, 20, 44 | none |
+
+Weston Creek is over capacity in the later sitrep, and its need for assistance is the registered 12
+in place of the estimate of 8. Neither closure of the Canberra travel files cuts off anyone: the
+Tuggeranong Parkway closure cuts off Mesh Blocks in three SA1s, all with 0 persons, and the Cotter
+Road closure none.
+
 ## Hazard areas
 
 `areas/` holds hazard polygons that a study area starts from, each as `<stem>.geojson` and
