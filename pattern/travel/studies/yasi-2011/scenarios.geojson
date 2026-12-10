@@ -1,0 +1,20 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "id": "baseline", "label": "No closures", "form": null },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "bruce-murray-kennedy", "label": "Bruce Highway closed, Murray River to Kennedy", "form": "exclude_polygons" },
+      "geometry": { "type": "Polygon", "coordinates": [[[145.86, -18.05], [145.97, -18.05], [145.97, -18.20], [145.86, -18.20], [145.86, -18.05]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "tully-bridge", "label": "Bruce Highway bridge over the Tully River closed", "form": "exclude_locations" },
+      "geometry": { "type": "Point", "coordinates": [145.940082, -17.990989] }
+    }
+  ]
+}

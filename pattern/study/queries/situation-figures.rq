@@ -1,0 +1,22 @@
+# The figures of a sitrep as the rules adopted them (rule set situation): per centre or the isolated
+# SA1s and per measure, the registered count where one was recorded, else the estimate, with its
+# bounds, its decile for persons by SEIFA decile, and the step that made it.
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX situation: <https://example.org/asgs/situation/def#>
+SELECT ?figure ?about ?measure ?decile ?value ?low ?high ?registered ?step WHERE {
+  VALUES ?sitrep { UNDEF }
+  BIND (IRI(CONCAT(STR(?sitrep), "/inferred")) AS ?derived)
+  GRAPH ?derived { ?figure a situation:Adopted }
+  GRAPH ?g {
+    ?figure situation:about ?about ;
+      situation:measure ?measure ;
+      situation:value ?value .
+    OPTIONAL { ?figure situation:decile ?decile }
+    OPTIONAL { ?figure situation:low ?low }
+    OPTIONAL { ?figure situation:high ?high }
+    OPTIONAL { ?figure prov:wasGeneratedBy ?step }
+  }
+  FILTER (?g IN (?sitrep, ?derived))
+  BIND (EXISTS { GRAPH ?sitrep { ?figure a situation:Registration } } AS ?registered)
+}
+ORDER BY ?about ?measure ?decile

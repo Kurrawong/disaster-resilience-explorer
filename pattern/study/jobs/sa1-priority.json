@@ -1,0 +1,54 @@
+{
+  "sqlFile": "sa1-priority.sql",
+  "templateFile": "sa1-priority.rq",
+  "chunkSize": 20000,
+  "columns": [
+    {
+      "columnName": "sa1",
+      "termType": "uri"
+    },
+    {
+      "columnName": "ste",
+      "termType": "uri"
+    },
+    {
+      "columnName": "persons",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    {
+      "columnName": "share75",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    {
+      "columnName": "shareAssist",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    {
+      "columnName": "shareEnglish",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    {
+      "columnName": "p75",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    {
+      "columnName": "pAssist",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    {
+      "columnName": "pEnglish",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    {
+      "columnName": "adjacent",
+      "termType": "uri"
+    }
+  ]
+}

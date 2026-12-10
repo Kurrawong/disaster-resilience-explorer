@@ -1,0 +1,6 @@
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?sa1 WHERE {
+  VALUES ?sa2 { UNDEF }
+  ?sa1 skos:broader ?sa2 .
+}
+ORDER BY ?sa1

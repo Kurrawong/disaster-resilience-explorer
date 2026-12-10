@@ -1,0 +1,9 @@
+{
+  "sqlFile": "wiki-mentions.sql",
+  "templateFile": "wiki-mentions.rq",
+  "chunkSize": 10000,
+  "columns": [
+    { "columnName": "article", "termType": "uri" },
+    { "columnName": "mentioned", "termType": "uri" }
+  ]
+}

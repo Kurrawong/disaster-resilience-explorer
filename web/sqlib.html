@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ASGS Edition 4 via sqlib</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="./src/sparql.css">
+<link rel="stylesheet" href="./src/sqlib.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>ASGS Edition 4, through sqlib</h1>
+      <div class="sub">Every view on this page runs a saved sqlib query by its id. sqlib runs it on Jena Fuseki, which holds the RDF and a Lucene index of region names and codes.</div>
+    </div>
+  </header>
+
+  <form class="connect panel" id="connect">
+    <label for="api">sqlib API</label>
+    <input id="api" type="url" required placeholder="https://sqlib.example.org" spellcheck="false">
+    <button class="primary" type="submit">Connect</button>
+    <span id="health" class="sub num" aria-live="polite"></span>
+  </form>
+
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" id="tab-browse" data-tab="browse" aria-selected="true">Search and browse</button>
+    <button role="tab" id="tab-canvas" data-tab="canvas" aria-selected="false">Hierarchy canvas</button>
+    <button role="tab" id="tab-log" data-tab="log" aria-selected="false">Query log</button>
+  </nav>
+
+  <section id="browse" class="split">
+    <div class="panel searchpane">
+      <div class="hd">
+        <label for="q" class="sub">Find a region by name or code (Lucene)</label>
+        <input type="search" id="q" placeholder="perth, braidwood, 50503…" autocomplete="off" disabled>
+        <div class="sub num" id="qinfo"></div>
+      </div>
+      <div class="hits" id="hits"><div class="empty">Connect to sqlib to search.</div></div>
+    </div>
+    <aside class="panel" id="region"><div class="empty">Choose a region to see its triples, what it contains and where it came from.</div></aside>
+  </section>
+
+  <section id="canvas" class="stack" hidden>
+    <div class="sub" id="canvas-note">wrybill draws the AUS to SA2 scheme with its own queries, stored in sqlib under their wrybill names.</div>
+    <div class="panel canvas-host" id="canvas-host"><div class="empty">Connect to sqlib first.</div></div>
+  </section>
+
+  <section id="log" class="stack" hidden>
+    <div class="panel results"><table><thead><tr><th>Query</th><th>Arguments</th><th>Rows</th><th>Time</th><th>sqlib db</th></tr></thead><tbody id="logrows"></tbody></table></div>
+  </section>
+</div>
+<script type="module" src="./src/sqlib.ts"></script>
+</body>
+</html>

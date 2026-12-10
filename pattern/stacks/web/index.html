@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disaster Resilience Explorer</title>
+<link rel="icon" href="data:,">
+<script>try { navigator.serviceWorker?.controller?.postMessage({ type: "reset" }); } catch {}</script>
+<script>try { const t = localStorage.getItem("area-brief.theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}</script>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="top">
+    <div class="brand"><i></i><span>Disaster Resilience Explorer</span></div>
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg>
+      <input id="q" type="search" placeholder="Find a place or address" autocomplete="off" aria-label="Search names">
+      <button id="qscope" class="qscope" type="button" data-kind="view">Map view</button>
+      <div class="sugg" id="sugg" hidden></div>
+    </div>
+    <button class="btn ghost" id="advbtn" type="button" title="Search by conditions on fields">Advanced</button>
+    <div class="spacer"></div>
+    <span class="btn ghost" id="dsbtn" title="ASGS Edition 4 regions; Wikipedia articles; Victorian and Queensland Heritage Register places; AIDR disaster events; ABS and AIHW statistics">5 datasets</span>
+    <button class="btn ghost" id="srcback" type="button" hidden>‹ Back</button>
+    <button class="btn" id="srcbtn" type="button" aria-pressed="false">Data sources</button>
+    <div class="menuwrap tourwrap"><button class="btn" id="tourbtn" type="button" aria-haspopup="menu" aria-expanded="false">Tutorials</button><div class="menu" id="tourmenu" role="menu" hidden></div></div>
+    <button class="btn ghost iconbtn" id="themebtn" type="button"></button>
+    <button class="btn ghost iconbtn" id="devbtn" type="button" title="Developer controls" aria-label="Developer controls" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9 3 7 13"/></svg></button>
+  </div>
+
+  <aside class="left" id="left"></aside>
+
+  <div class="mapwrap" id="mapwrap">
+    <div id="map"></div>
+    <div class="resize l" id="resize-left" role="separator" aria-orientation="vertical" aria-label="Resize the left panel" title="Drag to resize"></div>
+    <button class="popen l" id="open-left" type="button" title="Show the left panel" aria-label="Show the left panel">›</button>
+    <button class="popen r" id="open-right" type="button" title="Show the study panel" aria-label="Show the study panel" hidden>‹</button>
+    <div class="resize r" id="resize-right" role="separator" aria-orientation="vertical" aria-label="Resize the study panel" title="Drag to resize"></div>
+    <div class="ctl tl">
+      <div class="stackv">
+        <button id="zin" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button>
+        <button id="zout" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></button>
+      </div>
+      <div class="stackv" id="tools">
+        <button data-t="box" title="Draw a box" aria-label="Draw a box" aria-pressed="false"><svg viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="9"/></svg></button>
+        <button data-t="radius" title="Draw a radius" aria-label="Draw a radius" aria-pressed="false"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r=".6"/></svg></button>
+        <button data-t="poly" title="Draw a polygon; double-click to finish" aria-label="Draw a polygon" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M3 12l1.5-8 7-1.5 2 6.5-5 4z"/></svg></button>
+        <button data-t="point" title="What is here: the address, Mesh Block, SA1, suburb and council at a point" aria-label="What is here" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M8 14s-4.5-4.3-4.5-7.5a4.5 4.5 0 0 1 9 0C12.5 9.7 8 14 8 14z"/><circle cx="8" cy="6.5" r="1.4"/></svg></button>
+      </div>
+    </div>
+    <div class="ctl tr">
+      <div class="count num" id="count" hidden></div>
+      <div class="seg" id="lvl" role="group" aria-label="Boundaries"></div>
+    </div>
+    <div class="ctl tc"><div class="statbar" id="statbar" hidden></div></div>
+    <div class="ctl bl"><div class="legend" id="legend" hidden></div></div>
+    <aside class="detail" id="detail" hidden></aside>
+    <aside class="detail study" id="study" hidden></aside>
+    <section class="provp" id="prov" hidden aria-label="Provenance"></section>
+    <div class="placecard" id="placecard" hidden></div>
+    <div class="start" id="start" hidden></div>
+    <aside class="inspect" id="inspect" hidden></aside>
+    <aside class="advpanel" id="advpanel" hidden></aside>
+    <div class="cmenu" id="cmenu" role="menu" hidden></div>
+    <div class="busy" id="busy" hidden></div>
+  </div>
+
+  <section class="sources" id="sources" hidden aria-label="Data sources"></section>
+  <div class="stack" id="stack"></div>
+  <div class="toast" id="toast" hidden></div>
+</div>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

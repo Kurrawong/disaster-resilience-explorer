@@ -1,0 +1,462 @@
+<title>ASGS Edition 4 RDF</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a hierarchy ladder across the top, then tabs; Browse is a search-and-tree
+   column beside a region sheet. Palette: survey-map paper, ink, a cartographic blue,
+   and one ochre for provenance. */
+:root {
+  --paper: #f3f5f4;
+  --sheet: #ffffff;
+  --ink: #16222a;
+  --muted: #5a6a72;
+  --rule: #d5dcdc;
+  --blue: #1d5a86;
+  --blue-soft: #e2edf5;
+  --ochre: #9a6212;
+  --ochre-soft: #f6ecd9;
+  --good: #2f7a4a;
+  --bad: #b03a2e;
+  --code-bg: #eef2f2;
+  --lv0: #0f3b5c; --lv1: #1d5a86; --lv2: #2f78a8; --lv3: #4b93bf; --lv4: #6eaacd; --lv5: #93c1dc; --lv6: #b9d7ea;
+  --font-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f171c; --sheet: #16212a; --ink: #e3ebee; --muted: #93a4ac; --rule: #2a3a44;
+    --blue: #7db6e0; --blue-soft: #1b3346; --ochre: #e0a957; --ochre-soft: #3a2c16;
+    --good: #6cc48c; --bad: #ef8a7e; --code-bg: #111b22;
+    --lv0: #cfe5f5; --lv1: #a9d0ec; --lv2: #86bbe1; --lv3: #66a6d4; --lv4: #4b8fc0; --lv5: #3a77a6; --lv6: #2c5f86;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f171c; --sheet: #16212a; --ink: #e3ebee; --muted: #93a4ac; --rule: #2a3a44;
+  --blue: #7db6e0; --blue-soft: #1b3346; --ochre: #e0a957; --ochre-soft: #3a2c16;
+  --good: #6cc48c; --bad: #ef8a7e; --code-bg: #111b22;
+  --lv0: #cfe5f5; --lv1: #a9d0ec; --lv2: #86bbe1; --lv3: #66a6d4; --lv4: #4b8fc0; --lv5: #3a77a6; --lv6: #2c5f86;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.2rem; font-weight: 650; }
+h3 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+a { color: var(--blue); }
+code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
+.num { font-variant-numeric: tabular-nums; }
+header.top { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; }
+.sub { color: var(--muted); font-size: 0.92rem; }
+
+/* The hierarchy ladder: one step per ASGS level, sized by nothing but order. */
+.ladder { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-block: 18px 14px; }
+.step { background: var(--sheet); border: 1px solid var(--rule); border-top: 4px solid var(--c); padding: 8px 10px; min-width: 0; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+.step:hover, .step:focus-visible { background: var(--blue-soft); outline: none; }
+.step b { display: block; font-size: 0.8rem; letter-spacing: 0.06em; }
+.step span { display: block; font-size: 1.15rem; font-weight: 600; }
+.step small { display: block; color: var(--muted); font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 760px) { .ladder { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+nav.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--rule); margin-bottom: 16px; overflow-x: auto; }
+nav.tabs button { font: inherit; font-weight: 600; background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 14px; color: var(--muted); cursor: pointer; white-space: nowrap; }
+nav.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--blue); }
+nav.tabs button:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+
+.browse { display: grid; grid-template-columns: minmax(260px, 360px) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 820px) { .browse { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--sheet); border: 1px solid var(--rule); min-width: 0; }
+.panel > .hd { padding: 12px 14px; border-bottom: 1px solid var(--rule); display: flex; gap: 8px; flex-direction: column; }
+input[type="search"] { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
+input[type="search"]:focus { outline: 2px solid var(--blue); outline-offset: -1px; }
+.list { max-height: 68vh; overflow: auto; padding: 4px 0; }
+.row { display: flex; gap: 8px; align-items: baseline; padding: 4px 14px; cursor: pointer; border: 0; background: none; width: 100%; text-align: left; font: inherit; color: inherit; }
+.row:hover, .row:focus-visible { background: var(--blue-soft); outline: none; }
+.row.sel { background: var(--blue-soft); box-shadow: inset 3px 0 0 var(--blue); }
+.row .tw { width: 1em; color: var(--muted); flex: none; }
+.row .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+.row .cd { color: var(--muted); font-family: var(--font-mono); font-size: 0.78rem; flex: none; }
+.lv { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; padding: 1px 6px; border-radius: 2px; background: var(--c); color: var(--sheet); flex: none; }
+.lv.light { color: var(--ink); }
+.hint { color: var(--muted); font-size: 0.85rem; padding: 6px 14px; }
+
+.sheet { padding: 18px 20px; display: flex; flex-direction: column; gap: 18px; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: 0.86rem; color: var(--muted); }
+.crumbs button { font: inherit; background: none; border: 0; padding: 0; color: var(--blue); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+dl.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; margin: 0; }
+dl.facts dt { color: var(--muted); font-size: 0.86rem; }
+dl.facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.kids { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 0.85rem; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); padding: 3px 8px; cursor: pointer; }
+.chip:hover, .chip:focus-visible { border-color: var(--blue); outline: none; }
+pre.ttl { margin: 0; background: var(--code-bg); border: 1px solid var(--rule); padding: 12px 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.55; }
+.ttl .k { color: var(--blue); } .ttl .s { color: var(--good); } .ttl .c { color: var(--muted); }
+.copy { align-self: flex-start; font: inherit; font-size: 0.8rem; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); padding: 3px 10px; cursor: pointer; }
+
+/* Provenance: the ochre band marks everything that says where data came from. */
+.provbox { border: 1px solid var(--rule); border-left: 4px solid var(--ochre); background: var(--ochre-soft); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+.flow .node { background: var(--sheet); border: 1px solid var(--rule); padding: 8px 10px; min-width: 0; flex: 1 1 180px; }
+.flow .node b { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ochre); }
+.flow .arr { align-self: center; color: var(--ochre); font-weight: 700; }
+.dec { border-top: 1px solid var(--rule); padding-top: 8px; }
+.dec summary { cursor: pointer; font-weight: 600; }
+.dec p { margin: 6px 0 0; color: var(--ink); max-width: 72ch; }
+.iri { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); overflow-wrap: anywhere; }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.tbl { overflow-x: auto; }
+.pill { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 1px 8px; border-radius: 10px; }
+.pill.ok { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good); }
+.pill.no { background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; }
+.section { display: flex; flex-direction: column; gap: 12px; }
+.card { background: var(--sheet); border: 1px solid var(--rule); padding: 16px 18px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.card p { margin: 0; max-width: 72ch; }
+.canvas-host { height: 72vh; min-height: 420px; position: relative; }
+.canvas-host wrybill-canvas { position: absolute; inset: 0; }
+footer { margin-top: 28px; color: var(--muted); font-size: 0.82rem; }
+@media (prefers-reduced-motion: no-preference) { .row, .chip, .step { transition: background-color 0.12s; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>ASGS Edition 4 as RDF</h1>
+      <div class="sub">Australian Statistical Geography Standard, main structure, July 2026 to June 2031. Converted with the sqlib CLI.</div>
+    </div>
+    <div class="sub num" id="meta"></div>
+  </header>
+
+  <div class="ladder" id="ladder"></div>
+
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" id="tab-browse" aria-controls="browse" data-tab="browse">Browse regions</button>
+    <button role="tab" id="tab-canvas" aria-controls="canvas" data-tab="canvas">Hierarchy canvas</button>
+    <button role="tab" id="tab-provenance" aria-controls="provenance" data-tab="provenance">ETL provenance</button>
+    <button role="tab" id="tab-decisions" aria-controls="decisions" data-tab="decisions">Project decisions</button>
+    <button role="tab" id="tab-checks" aria-controls="checks" data-tab="checks">Checks</button>
+  </nav>
+
+  <section id="browse" role="tabpanel" class="browse">
+    <div class="panel">
+      <div class="hd">
+        <label for="q" class="sub">Find a region by name or code</label>
+        <input type="search" id="q" placeholder="Perth, 50503, Braidwood…" autocomplete="off">
+      </div>
+      <div class="list" id="list"></div>
+    </div>
+    <div class="panel" id="detail"></div>
+  </section>
+
+  <section id="canvas" role="tabpanel" class="section" hidden>
+    <div class="sub" id="canvas-note">wrybill draws the SKOS scheme for AUS to SA2 from Turtle bundled in this page. Select a card to open the region.</div>
+    <div class="panel canvas-host" id="canvas-host"></div>
+  </section>
+  <section id="provenance" role="tabpanel" class="section" hidden></section>
+  <section id="decisions" role="tabpanel" class="section" hidden></section>
+  <section id="checks" role="tabpanel" class="section" hidden></section>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>/*CANVAS*/</script>
+<script>
+const ASGS_SKOS = /*SKOS*/null;
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = n => n.toLocaleString('en-AU');
+const DEF = 'https://example.org/asgs/def#';
+const P = {
+  type: 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', label: 'http://www.w3.org/2000/01/rdf-schema#label',
+  prov: 'http://www.w3.org/ns/prov#', asgs: DEF,
+};
+
+// Regions: [level, code, name (0 = same as code), parentIndex, area, changeFlag, changeLabelIndex]
+const R = D.R;
+const L = D.levels;
+const kids = R.map(() => []);
+R.forEach((r, i) => { if (r[3] >= 0) kids[r[3]].push(i); });
+const nameOf = i => R[i][2] === 0 ? R[i][1] : R[i][2];
+const iriOf = i => `${D.base}${L[R[i][0]].key}/${R[i][1]}`;
+const countBy = L.map((_, l) => R.filter(r => r[0] === l).length);
+const lvBadge = l => `<span class="lv${l >= 5 ? ' light' : ''}" style="--c: var(--lv${l})">${L[l].abbr}</span>`;
+
+// Activities in the provenance graph, one per ETL job.
+const prov = D.prov;
+const P_ = k => P.prov + k, A_ = k => DEF + k;
+const one = (s, p) => (prov[s]?.[p] || [])[0];
+const lit = (s, p) => one(s, p)?.l ?? null;
+const uri = (s, p) => one(s, p)?.u ?? null;
+const activities = Object.keys(prov).filter(s => (prov[s][P.type] || []).some(o => o.u === P_('Activity')));
+const activityOf = {};
+activities.forEach(a => { activityOf[lit(a, A_('job'))] = a; });
+const decisionTitle = iri => D.pm.decisions.find(d => d.iri === iri);
+
+let selected = 0;
+
+function ladder() {
+  $('ladder').innerHTML = L.map((lv, l) => `
+    <button class="step" style="--c: var(--lv${l})" data-level="${l}" title="${esc(lv.label)}">
+      <b>${lv.abbr}</b><span class="num">${fmt(countBy[l])}</span><small>${esc(lv.label)}</small>
+    </button>`).join('');
+  $('ladder').onclick = e => {
+    const b = e.target.closest('.step'); if (!b) return;
+    showTab('browse');
+    $('q').value = `level:${L[b.dataset.level].abbr}`;
+    renderList();
+  };
+}
+
+// Search: plain text matches name or code; "level:SA2" lists one level.
+function matches(q) {
+  const out = [];
+  const lv = q.match(/^level:(\w+)$/i);
+  if (lv) {
+    const l = L.findIndex(x => x.abbr.toLowerCase() === lv[1].toLowerCase());
+    for (let i = 0; i < R.length && out.length < 400; i++) if (R[i][0] === l) out.push(i);
+    return out;
+  }
+  const t = q.toLowerCase();
+  for (let i = 0; i < R.length && out.length < 200; i++) {
+    if (R[i][1].toLowerCase().startsWith(t) || (R[i][2] && R[i][2].toLowerCase().includes(t))) out.push(i);
+  }
+  return out;
+}
+
+const open = new Set([0]);
+function treeRows(i, depth, acc) {
+  acc.push([i, depth]);
+  if (open.has(i)) for (const k of kids[i]) {
+    if (acc.length > 1500) break;
+    treeRows(k, depth + 1, acc);
+  }
+  return acc;
+}
+
+function renderList() {
+  const q = $('q').value.trim();
+  const box = $('list');
+  if (q) {
+    const hits = matches(q);
+    box.innerHTML = (hits.length ? '' : '<div class="hint">No region matches. Try a name, a code, or level:SA3.</div>') +
+      hits.map(i => rowHtml(i, 0, false)).join('') +
+      (hits.length >= 200 ? '<div class="hint">Showing the first matches. Type more to narrow the list.</div>' : '');
+    return;
+  }
+  const roots = R.map((r, i) => i).filter(i => R[i][3] < 0);
+  const acc = []; roots.forEach(i => treeRows(i, 0, acc));
+  box.innerHTML = acc.map(([i, d]) => rowHtml(i, d, true)).join('');
+}
+function rowHtml(i, depth, tree) {
+  const has = kids[i].length > 0;
+  const tw = tree ? (has ? (open.has(i) ? '▾' : '▸') : '') : '';
+  return `<button class="row${i === selected ? ' sel' : ''}" data-i="${i}" style="padding-left:${14 + depth * 14}px">
+    <span class="tw" data-tw="${i}">${tw}</span>${lvBadge(R[i][0])}
+    <span class="nm">${esc(nameOf(i))}</span><span class="cd">${esc(R[i][1])}</span></button>`;
+}
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('.row'); if (!b) return;
+  const i = +b.dataset.i;
+  if (e.target.dataset.tw !== undefined || i === selected) { open.has(i) ? open.delete(i) : open.add(i); }
+  select(i, false);
+});
+$('q').addEventListener('input', renderList);
+
+function chain(i) { const c = []; for (let p = R[i][3]; p >= 0; p = R[p][3]) c.unshift(p); return c; }
+
+function turtle(i) {
+  const r = R[i];
+  const k = s => `<span class="k">${s}</span>`, s = v => `<span class="s">${esc(JSON.stringify(String(v)))}</span>`;
+  const lines = [
+    `<span class="c">@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .</span>`,
+    `<span class="c">@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .</span>`,
+    `<span class="c">@prefix geo: &lt;http://www.opengis.net/ont/geosparql#&gt; .</span>`,
+    `<span class="c">@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .</span>`,
+    `<span class="c">@prefix asgs: &lt;${DEF}&gt; .</span>`, '',
+    `&lt;${esc(iriOf(i))}&gt;`,
+    `    ${k('a')} geo:Feature, asgs:${L[r[0]].cls} ;`,
+    `    ${k('rdfs:label')} ${s(nameOf(i))} ;`,
+    `    ${k('dcterms:identifier')} ${s(r[1])} ;`,
+    `    ${k('asgs:edition')} asgs:Edition4 ;`,
+    `    ${k('asgs:changeFlag')} ${s(r[5])} ;`,
+    `    ${k('asgs:changeLabel')} ${s(D.changeLabels[r[6]])}` ,
+  ];
+  if (r[4]) lines[lines.length - 1] += ' ;', lines.push(`    ${k('asgs:areaAlbersSqKm')} ${s(r[4].toFixed(4))}^^xsd:decimal`);
+  if (r[3] >= 0) lines[lines.length - 1] += ' ;', lines.push(`    ${k('geo:sfWithin')} &lt;${esc(iriOf(r[3]))}&gt;`);
+  lines[lines.length - 1] += ' .';
+  return lines.join('\n');
+}
+
+function provBox(level) {
+  const job = L[level].key, a = activityOf[job];
+  if (!a) return '<div class="provbox">No provenance recorded for this level.</div>';
+  const src = uri(a, P_('used')), out = uri(a, P_('generated'));
+  const agents = (prov[a][P_('wasAssociatedWith')] || []).map(o => o.u);
+  const tool = agents.find(u => u.includes('github.com')), commit = tool ? tool.split('/').pop() : '';
+  const decs = (prov[a][P_('wasInfluencedBy')] || []).map(o => o.u);
+  const sha = s => (lit(s, A_('sha256')) || '').replace(/^sha256-/, '');
+  return `<div class="provbox">
+    <h3 style="color:var(--ochre)">Where this level came from</h3>
+    <div class="flow">
+      <div class="node"><b>Source</b><a href="${esc(uri(src, P_('atLocation')))}" target="_blank" rel="noopener">${esc(src.split('/').pop())}</a>
+        <div class="iri">sha256 ${esc(sha(src))}</div><div class="iri">${fmt(+lit(src, A_('bytes')))} bytes</div></div>
+      <span class="arr" aria-hidden="true">→</span>
+      <div class="node"><b>Activity</b><code>${esc(lit(a, P.label))}</code>
+        <div class="iri">${esc(lit(a, P_('startedAtTime')))}</div>
+        <div class="iri">${fmt(+lit(a, A_('rows')))} rows, ${lit(a, A_('chunks'))} chunk(s), ${lit(a, A_('durationMs'))} ms, status ${esc(lit(a, A_('status')))}</div>
+        <div class="iri">sqlib <a href="${esc(tool)}" target="_blank" rel="noopener">${esc(commit.slice(0, 10))}</a>, run by claude-code</div></div>
+      <span class="arr" aria-hidden="true">→</span>
+      <div class="node"><b>Output</b><code>${esc(out.split('/').pop())}</code>
+        <div class="iri">sha256 ${esc(sha(out))}</div><div class="iri">${fmt(+lit(out, A_('bytes')))} bytes</div></div>
+    </div>
+    <div class="iri">activity ${esc(a)} · plan ${esc(uri(a, A_('plan')))}</div>
+    <h3>Decisions that shaped it (pm)</h3>
+    ${decs.map(decHtml).join('')}
+  </div>`;
+}
+function decHtml(iri) {
+  const d = decisionTitle(iri) || { title: iri, rationale: '' };
+  return `<details class="dec"><summary>${esc(d.title)}</summary><p>${esc(d.rationale || '')}</p>
+    <div class="iri">${esc(iri)}${d.txn ? ` · pm transaction ${String(d.txn).padStart(4, '0')}` : ''}</div></details>`;
+}
+
+function select(i, scroll = true) {
+  selected = i;
+  chain(i).forEach(p => open.add(p));
+  renderList();
+  const r = R[i], c = chain(i);
+  const ks = kids[i];
+  $('detail').innerHTML = `<div class="sheet">
+    <div class="crumbs">${c.map(p => `<button data-go="${p}">${esc(nameOf(p))}</button><span aria-hidden="true">›</span>`).join('')}<span>${esc(nameOf(i))}</span></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${lvBadge(r[0])}<h2>${esc(nameOf(i))}</h2></div>
+    <dl class="facts num">
+      <dt>Level</dt><dd>${esc(L[r[0]].label)}</dd>
+      <dt>Code</dt><dd><code>${esc(r[1])}</code></dd>
+      <dt>IRI</dt><dd><code>${esc(iriOf(i))}</code></dd>
+      <dt>Area</dt><dd>${r[4] ? `${r[4].toLocaleString('en-AU', { maximumFractionDigits: 4 })} km² (Albers)` : 'not given'}</dd>
+      <dt>Since Edition 3</dt><dd>${esc(D.changeLabels[r[6]])} (flag ${r[5]})</dd>
+      <dt>Contains</dt><dd>${ks.length ? `${fmt(ks.length)} ${esc(L[R[ks[0]][0]].abbr)} regions` : 'nothing below this level in this dataset'}</dd>
+    </dl>
+    ${ks.length ? `<div class="section"><h3>Regions within</h3><div class="kids">${ks.slice(0, 120).map(k => `<button class="chip" data-go="${k}">${esc(nameOf(k))}</button>`).join('')}${ks.length > 120 ? `<span class="hint">and ${fmt(ks.length - 120)} more</span>` : ''}</div></div>` : ''}
+    <div class="section"><h3>Triples</h3><pre class="ttl" id="ttl">${turtle(i)}</pre><button class="copy" id="copy">Copy Turtle</button></div>
+    ${provBox(r[0])}
+  </div>`;
+  if (scroll) document.querySelector('.row.sel')?.scrollIntoView({ block: 'nearest' });
+}
+$('detail').addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) { $('q').value = ''; select(+g.dataset.go); return; }
+  if (e.target.id === 'copy') {
+    const text = $('ttl').innerText;
+    navigator.clipboard.writeText(text).then(() => { e.target.textContent = 'Copied'; },
+      () => { const s = getSelection(); s.selectAllChildren($('ttl')); e.target.textContent = 'Press Ctrl+C to copy'; });
+  }
+});
+
+function renderProvenance() {
+  const order = L.map(l => l.key).concat(['prov']);
+  const rows = order.filter(j => D.reports[j]).map(j => {
+    const rep = D.reports[j], s = rep.asgs.source;
+    return `<tr><td><code>${j}.json</code></td><td class="num">${fmt(rep.rows)}</td><td class="num">${rep.chunks}</td>
+      <td class="num">${rep.durationMs} ms</td><td>${s ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.file)}</a><div class="iri">${esc(s.sha256.slice(0, 16))}…</div>` : '<span class="sub">the run reports</span>'}</td>
+      <td><div class="iri">${esc(rep.output.sha256.replace('sha256-', '').slice(0, 16))}…</div><div class="iri">${fmt(rep.output.bytes)} bytes</div></td>
+      <td><span class="pill ${rep.status === 'ok' ? 'ok' : 'no'}">${esc(rep.status)}</span></td></tr>`;
+  }).join('');
+  const any = D.reports.sa2;
+  $('provenance').innerHTML = `
+    <div class="card"><h2>How the RDF was made</h2>
+      <p>Each level is one <code>sqlib etl run</code>. DuckDB reads the ABS allocation workbook with <code>read_xlsx</code>, and each chunk of rows fills the <code>VALUES</code> slot of one CONSTRUCT template. Every run writes a report with hashes, row counts and timings. The pipeline adds the source hash, the sqlib commit and the pm decisions to each report. A second sqlib job reads the reports with <code>read_json</code> and writes the PROV-O graph that this page reads.</p>
+      <pre class="mermaid">flowchart LR
+  ABS[ABS allocation XLSX] -->|read_xlsx| DUCK[DuckDB SQL per level]
+  DUCK -->|chunks fill VALUES| TPL[CONSTRUCT template]
+  TPL --> NT[Region triples]
+  DUCK -.-> REP[Run reports]
+  PM[pm decisions] -.-> REP
+  REP -->|read_json| PJ[Provenance job]
+  PJ --> PROV[PROV-O graph]
+  NT --> NQ[asgs-ed4.nq]
+  PROV --> NQ
+  NQ -->|sqlib query SELECT| VIEW[This page]</pre>
+    </div>
+    <div class="card"><h2>Runs</h2>
+      <div class="tbl"><table><thead><tr><th>Job</th><th>Rows</th><th>Chunks</th><th>Time</th><th>Source</th><th>Output SHA-256</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="iri">Run ${esc(any.asgs.runId)} · sqlib ${esc(any.asgs.tool.commit)} · Node ${esc(any.asgs.tool.node)} · DuckDB sandbox: filesystem only, memory ${esc(any.duckdb.limits.memoryLimit)}</div>
+    </div>
+    <div class="grid2">${L.map((l, i) => `<div class="card"><h3>${l.abbr} · ${esc(l.label)}</h3>${provBox(i)}</div>`).join('')}</div>`;
+}
+
+function renderDecisions() {
+  const pm = D.pm;
+  $('decisions').innerHTML = `
+    <div class="card"><h2>What the project decided, and why</h2>
+      <p>These are the decisions recorded in the pm project <code>${esc(pm.project)}</code> before the build. Each ETL activity in the provenance graph points at the decisions it follows with <code>prov:wasInfluencedBy</code>, so a triple can be traced to its run, and the run to the reasons behind it.</p>
+      <dl class="facts"><dt>Requirement</dt><dd class="iri">${esc(pm.requirement)}</dd><dt>Package</dt><dd class="iri">${esc(pm.package)}</dd><dt>Contract</dt><dd class="iri">${esc(pm.revision)}</dd></dl>
+    </div>
+    <div class="card"><h2>Decisions</h2>${pm.decisions.map(d => {
+      const used = activities.filter(a => (prov[a][P_('wasInfluencedBy')] || []).some(o => o.u === d.iri)).map(a => lit(a, A_('job')));
+      return `<details class="dec" open><summary>${esc(d.title)}</summary><p>${esc(d.rationale)}</p>
+        <div class="iri">${esc(d.iri)} · pm transaction ${String(d.txn).padStart(4, '0')} · followed by ${used.length ? used.map(j => `<code>${j}</code>`).join(', ') : 'the viewer build'}</div></details>`;
+    }).join('')}</div>
+    <div class="card"><h2>Open questions for the owner</h2>${pm.questions.map(q => `<div class="dec"><b>${esc(q.title)}</b><p>Default until answered: ${esc(q.default)}</p><div class="iri">${esc(q.iri)}</div></div>`).join('')}</div>`;
+}
+
+function renderChecks() {
+  const c = D.checks;
+  const byLevel = Object.fromEntries(c.counts);
+  const countRows = L.map(l => {
+    const rdf = byLevel[l.cls] || 0, src = c.sourceRows[l.key];
+    return `<tr><td>${l.abbr}</td><td class="num">${fmt(src)}</td><td class="num">${fmt(rdf)}</td><td><span class="pill ${rdf === src ? 'ok' : 'no'}">${rdf === src ? 'equal' : 'differs'}</span></td></tr>`;
+  }).join('');
+  const provOk = c.prov.length === L.length && c.prov.every(p => p[2] > 0);
+  $('checks').innerHTML = `<div class="grid2">
+    <div class="card"><h2>Regions in the RDF against rows in the source</h2>
+      <div class="tbl"><table><thead><tr><th>Level</th><th>Source rows</th><th>RDF regions</th><th></th></tr></thead><tbody>${countRows}</tbody></table></div>
+      <div class="sub">Source rows are counted with openpyxl, apart from DuckDB and sqlib. RDF counts come from <code>check-counts.rq</code>.</div></div>
+    <div class="card"><h2>Hierarchy</h2>
+      <p><span class="pill ${c.parents.length ? 'no' : 'ok'}">${c.parents.length ? fmt(c.parents.length) + ' problems' : 'pass'}</span> Every region except AUS has exactly one <code>geo:sfWithin</code> parent, and each parent is a region (<code>check-parents.rq</code>).</p>
+      <h2>Provenance</h2>
+      <p><span class="pill ${provOk ? 'ok' : 'no'}">${provOk ? 'pass' : 'fail'}</span> ${c.prov.length} ETL activities, each with a source SHA-256, an output SHA-256 and ${[...new Set(c.prov.map(p => p[2]))].join(' or ')} pm decisions (<code>check-prov.rq</code>).</p>
+      <h2>Predicates in the data graph</h2>
+      <div class="tbl"><table><tbody>${c.predicates.map(([p, n]) => `<tr><td class="iri">${esc(p)}</td><td class="num">${fmt(n)}</td></tr>`).join('')}</tbody></table></div></div>
+  </div>`;
+}
+
+const TABS = ['browse', 'canvas', 'provenance', 'decisions', 'checks'];
+let canvasMounted = false;
+function showTab(t) {
+  if (!TABS.includes(t)) t = 'browse';
+  if (t === 'canvas' && !canvasMounted) mountCanvas();
+  TABS.forEach(x => { $(x).hidden = x !== t; $('tab-' + x).setAttribute('aria-selected', String(x === t)); });
+}
+// The wrybill canvas is built on first view, from the SKOS Turtle in the page (dec-skos-to-sa2).
+function mountCanvas() {
+  canvasMounted = true;
+  const iriIndex = new Map(R.map((r, i) => [iriOf(i), i]));
+  const m = window.AsgsCanvas.mount($('canvas-host'), ASGS_SKOS, iri => {
+    const i = iriIndex.get(iri);
+    if (i !== undefined) { showTab('browse'); $('q').value = ''; select(i); }
+  });
+  $('canvas-note').textContent += ` Parsed ${fmt(3093)} concepts and built the tree in ${Math.round(m.ms)} ms.`;
+}
+$('tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) { showTab(b.dataset.tab); try { history.replaceState(null, '', '#' + b.dataset.tab); } catch (_) {} } };
+
+$('meta').innerHTML = `${fmt(R.length)} regions · ${fmt(c_triples())} triples · built ${esc(D.builtAt.slice(0, 16).replace('T', ' '))} UTC`;
+function c_triples() { return D.checks.predicates.reduce((s, [, n]) => s + n, 0); }
+$('foot').innerHTML = `Source: Australian Bureau of Statistics, ASGS Edition 4 allocation files (CC BY 4.0). IRIs use the placeholder base <code>${esc(D.base)}</code>. Data, provenance and vocabulary are graphs of <code>asgs-ed4.nq</code>.`;
+
+ladder();
+renderProvenance();
+renderDecisions();
+renderChecks();
+const start = R.findIndex(r => r[0] === 1 && r[1] === '5');
+select(start >= 0 ? start : 0, false);
+showTab(location.hash.slice(1));
+</script>

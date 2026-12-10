@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-22T14:54:57+00:00",
+  "input": "/home/user/work/kg/data/test-pattern-mb.nq.gz",
+  "inputBytes": 398205907,
+  "quads": 10667527,
+  "tdbloaderSeconds": 196.9,
+  "indexerSeconds": 456.8,
+  "tdb2Bytes": 5214016803,
+  "luceneBytes": 805015755,
+  "taxonomyBytes": 7692283
+}

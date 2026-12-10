@@ -1,0 +1,23 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX hazard: <https://example.org/asgs/hazard/def#>
+
+CONSTRUCT {
+  ?block a hazard:PropertyDamage, prov:Entity ;
+    hazard:damageStatus ?status ;
+    hazard:event ?hazard ;
+    hazard:addresses ?addresses ;
+    hazard:address ?address ;
+    dcterms:spatial ?mb ;
+    geo:hasGeometry ?geom ;
+    prov:wasDerivedFrom ?source ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+  ?geom geo:asWKT ?wkt .
+}
+WHERE {
+  VALUES (?block ?hazard ?source ?status ?addresses ?geom ?wkt ?mb ?address) {
+    (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF)
+  }
+}

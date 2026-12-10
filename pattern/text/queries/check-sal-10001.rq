@@ -1,0 +1,8 @@
+PREFIX asgs: <https://example.org/asgs/def#>
+SELECT ?sa2 ?meshBlocks ?fraction WHERE {
+  <https://example.org/asgs/ed4/sal/10001> asgs:overlaps ?sa2 .
+  FILTER(STRSTARTS(STR(?sa2), "https://example.org/asgs/ed4/sa2/"))
+  ?o asgs:overlapOf <https://example.org/asgs/ed4/sal/10001> ; asgs:overlapWith ?sa2 ;
+     asgs:meshBlockCount ?meshBlocks .
+  OPTIONAL { ?o asgs:areaFraction ?fraction }
+}

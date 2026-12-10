@@ -1,0 +1,11 @@
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX schema: <http://schema.org/>
+SELECT ?item ?code ?article ?title ?coord ?locatedIn WHERE {
+  ?item wdt:P10112 ?code .
+  FILTER(STRSTARTS(?code, "SAL") || STRSTARTS(?code, "LGA") || STRSTARTS(?code, "UCL"))
+  ?article schema:about ?item ;
+    schema:isPartOf <https://en.wikipedia.org/> ;
+    schema:name ?title .
+  OPTIONAL { ?item wdt:P625 ?coord }
+  OPTIONAL { ?item wdt:P131 ?locatedIn }
+}

@@ -1,0 +1,17 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX pat: <https://example.org/pattern#>
+PREFIX addr: <https://example.org/asgs/gnaf/def#>
+
+CONSTRUCT {
+  ?address a addr:Address ;
+    rdfs:label ?label ;
+    pat:fid ?fid ;
+    dcterms:spatial ?mb ;
+    geo:hasDefaultGeometry ?point .
+  ?point geo:asWKT ?wkt .
+}
+WHERE {
+  VALUES (?address ?label ?fid ?mb ?point ?wkt) { (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF) }
+}

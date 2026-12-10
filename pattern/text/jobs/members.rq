@@ -1,0 +1,4 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+
+CONSTRUCT { ?mb geo:sfWithin ?region . }
+WHERE { VALUES (?mb ?region) { (UNDEF UNDEF) } }

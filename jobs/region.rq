@@ -1,0 +1,27 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX asgs: <https://example.org/asgs/def#>
+
+CONSTRUCT {
+  ?region a geo:Feature, ?class ;
+    rdfs:label ?name ;
+    dcterms:identifier ?code ;
+    asgs:edition asgs:Edition4 ;
+    asgs:changeFlag ?changeFlag ;
+    asgs:changeLabel ?changeLabel ;
+    asgs:areaAlbersSqKm ?area ;
+    geo:sfWithin ?parent .
+  # SKOS for AUS to SA2 only, so wrybill can draw the hierarchy (dec-skos-to-sa2).
+  ?region a ?concept ;
+    skos:inScheme ?scheme ;
+    skos:notation ?notation ;
+    skos:broader ?broader .
+}
+WHERE {
+  VALUES (?region ?class ?code ?name ?parent ?changeFlag ?changeLabel ?area ?concept ?scheme ?notation ?broader) {
+    (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF)
+  }
+}

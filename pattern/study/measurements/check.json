@@ -1,0 +1,84 @@
+{
+  "at": "2026-12-07T07:23:08.693Z",
+  "areas": [
+    {
+      "area": "brisbane-circle",
+      "sa1s": 2684,
+      "persons": {
+        "estimate": 1144048,
+        "low": 1131149.653955,
+        "high": 1156707.268866
+      },
+      "withinBounds": true,
+      "jobMs": 555,
+      "queryMs": 586
+    },
+    {
+      "area": "coast-corridor",
+      "sa1s": 212,
+      "persons": {
+        "estimate": 68007,
+        "low": 63832.723791,
+        "high": 73174.281548
+      },
+      "withinBounds": true,
+      "jobMs": 404,
+      "queryMs": 51
+    },
+    {
+      "area": "sa2-318021474",
+      "sa1s": 17,
+      "persons": {
+        "estimate": 7871,
+        "low": 7871,
+        "high": 7871
+      },
+      "withinBounds": true,
+      "jobMs": 409,
+      "queryMs": 10,
+      "sa2": {
+        "code": "318021474",
+        "sa1s": 17,
+        "sa1Sum": 7871,
+        "cell": 7868,
+        "limit": 24.7,
+        "vsSa1Sum": 0,
+        "vsCell": 3
+      }
+    },
+    {
+      "area": "sa2-801011001",
+      "sa1s": 6,
+      "persons": {
+        "estimate": 2600,
+        "low": 2600,
+        "high": 2600
+      },
+      "withinBounds": true,
+      "jobMs": 374,
+      "queryMs": 7,
+      "sa2": {
+        "code": "801011001",
+        "sa1s": 6,
+        "sa1Sum": 2600,
+        "cell": 2605,
+        "limit": 14.7,
+        "vsSa1Sum": 0,
+        "vsCell": -5
+      }
+    },
+    {
+      "area": "townsville-circle",
+      "sa1s": 499,
+      "persons": {
+        "estimate": 189220,
+        "low": 188730.33615,
+        "high": 189861.597789
+      },
+      "withinBounds": true,
+      "jobMs": 418,
+      "queryMs": 90
+    }
+  ],
+  "failed": 0
+}

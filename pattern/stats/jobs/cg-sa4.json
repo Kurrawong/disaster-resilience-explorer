@@ -1,0 +1,56 @@
+{
+  "sqlFile": "cg-sa4.sql",
+  "templateFile": "crosswalk.rq",
+  "chunkSize": 10000,
+  "columns": [
+    {
+      "columnName": "from",
+      "termType": "uri"
+    },
+    {
+      "columnName": "class",
+      "termType": "uri"
+    },
+    {
+      "columnName": "fromName",
+      "termType": "literal"
+    },
+    {
+      "columnName": "fromCode",
+      "termType": "literal"
+    },
+    {
+      "columnName": "mapsTo",
+      "termType": "uri"
+    },
+    {
+      "columnName": "row",
+      "termType": "uri"
+    },
+    {
+      "columnName": "to",
+      "termType": "uri"
+    },
+    {
+      "columnName": "ratio",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    {
+      "columnName": "individualQuality",
+      "termType": "literal"
+    },
+    {
+      "columnName": "overallQuality",
+      "termType": "literal"
+    },
+    {
+      "columnName": "bmosNull",
+      "termType": "literal"
+    },
+    {
+      "columnName": "source",
+      "termType": "uri"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+# The Area Brief page of the spatial KG pattern: MapLibre over the release's SOP files, with the
+# ArcGIS SDK as a second engine (decision lock-maplibre-sop). From the
+# repository root, after the pattern release, index and services exist (just pattern::all):
+#
+#   just pattern::stacks::all      image, files, page, then the page at http://127.0.0.1:3070
+#   just pattern::stacks           the list of recipes
+#
+# Every step runs in Docker. Settings (environment or the root .env) as in pattern/justfile:
+#   PATTERN_DATA     sources, work files and release (default ~/pattern-data)
+#   PATTERN_RELEASE  release name (default ed4-pattern-1)
+# The map files (cell tiles, stacks.json, G-NAF points) go to $PATTERN_DATA/stacks/$PATTERN_RELEASE.
+
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+repo := clean(join(source_directory(), "../.."))
+here := source_directory()
+data := env("PATTERN_DATA", join(home_directory(), "pattern-data"))
+release_name := env("PATTERN_RELEASE", "ed4-pattern-1")
+rel := join(data, "release", release_name)
+out := join(data, "stacks", release_name)
+img := "asgs-stacks-tools:local"
+stats_data := env("STATS_DATA", join(home_directory(), "stats-data"))
+# The G-NAF slice that weights study areas: ACT and Queensland (package dr-demo-hazard-area).
+gnaf_slice := env("GNAF_SLICE", join(home_directory(), "gnaf-qld", "release", "ed4-gnaf-1-act-qld"))
+base_img := "asgs-pattern-tools:local"
+playwright := "1.63.0"
+
+export DOCKER_DEFAULT_PLATFORM := env("DOCKER_DEFAULT_PLATFORM", `case $(uname -m) in x86_64|amd64) echo linux/amd64;; aarch64|arm64) echo linux/arm64;; *) echo linux/$(uname -m);; esac`)
+
+uid := `id -u`
+gid := `id -g`
+run := "docker run --rm --init --user " + uid + ":" + gid + " -v " + repo + ":/repo -v " + data + ":/data"
+kgnet := "--network kg-pattern_default"
+proxy := if env("HTTPS_PROXY", "") == "" { "" } else { "--network host -e HTTPS_PROXY -e NODE_USE_ENV_PROXY=1 -e SSL_CERT_FILE=/tmp/proxy-ca.crt -e NODE_EXTRA_CA_CERTS=/tmp/proxy-ca.crt -e npm_config_cafile=/tmp/proxy-ca.crt -v " + env("PROXY_CA", "/root/.ccr/ca-bundle.crt") + ":/tmp/proxy-ca.crt:ro" }
+
+default:
+    @just --justfile {{source_file()}} --list
+
+# Image, stack files and page, then serve the page (Ctrl-C stops it).
+all: image build web demo
+
+# The stacks tool image: tippecanoe 2.78.0 on the pattern tool image.
+image:
+    docker image inspect {{base_img}} >/dev/null 2>&1 || { echo "no {{base_img}}; run just pattern::setup"; exit 1; }
+    cd {{here}}/.. && docker/build-image.sh stacks/docker/stacks-tools.Dockerfile {{img}} stacks
+
+# The map files from the release, or only the steps named (tilesin tiles manifest).
+build *steps:
+    test -f {{rel}}/READY || { echo "no finished release in {{rel}}; run just pattern::build"; exit 1; }
+    mkdir -p {{out}}
+    {{run}} -w /repo/pattern/stacks -e REL=/data/release/{{release_name}} -e OUT=/data/stacks/{{release_name}} \
+      {{ if steps == "" { "" } else { "-e STEPS='" + steps + "'" } }} {{img}} build/build.sh
+
+# Install and build the page (pattern/stacks/web/dist), MapLibre only. arcgis=1 adds the ArcGIS
+# engine and its 88 MB of assets, from pattern/web's @arcgis/core (just pattern::setup-web installs it).
+web arcgis="0":
+    {{run}} {{proxy}} -e ARCGIS={{arcgis}} -w /repo/pattern/stacks/web {{img}} bash -c 'npm ci --no-audit --no-fund && npm run build'
+
+# The page at http://127.0.0.1:<port>, with the release, the stack files and sqlib behind one server; blob adds that origin.
+# Study areas are weighted by pattern/study/study.sh, with release ed4-stats-1 ($STATS_DATA) and the
+# G-NAF slice in GNAF_SLICE (default ACT and Queensland, ~/gnaf-qld/release/ed4-gnaf-1-act-qld).
+demo port="3070" blob="" label="Blob storage":
+    test -f {{here}}/web/dist/index.html || just --justfile {{source_file()}} web
+    test -f {{out}}/stacks.json || { echo "no stack files in {{out}}; run just pattern::stacks::build"; exit 1; }
+    @echo "open http://127.0.0.1:{{port}}/   (emulated link: pick it under Data from)"
+    {{run}} {{kgnet}} -p 127.0.0.1:{{port}}:{{port}} -w /repo/pattern/stacks \
+      -v {{stats_data}}:/stats -v {{gnaf_slice}}:/gnaf-slice:ro -e STATS=/stats -e STUDY_HOME=/stats/home -e SQLIB=/opt/sqlib \
+      -e PATTERN_REL=/data/release/{{release_name}} -e GNAF=/gnaf-slice \
+      -e PIPELINE_COMMIT=$(git -C {{repo}} rev-parse HEAD) {{img}} \
+      node serve/server.mjs --site web/dist --data /data/release/{{release_name}} --stacks /data/stacks/{{release_name}} \
+        --api http://front --port {{port}} --host 0.0.0.0 --study /repo/pattern/study/study.sh \
+        {{ if blob == "" { "" } else { "--blob '" + blob + "' --blob-label '" + label + "'" } }}
+
+# Timings per engine into pattern/stacks/measure (headless Chromium on SwiftShader, in Docker).
+measure runs="3" stacks="":
+    pwimg=mcr.microsoft.com/playwright:v{{playwright}}-noble; \
+    {{run}} {{proxy}} -e HOME=/tmp $pwimg bash -c \
+      'test -d /data/tools/playwright-docker/node_modules/playwright || npm i --prefix /data/tools/playwright-docker --no-audit --no-fund playwright@{{playwright}}'; \
+    {{run}} {{kgnet}} -e HOME=/tmp -e PLAYWRIGHT_FROM=/data/tools/playwright-docker/node_modules/playwright \
+      -w /repo/pattern/stacks $pwimg node measure/measure.mjs --data /data/release/{{release_name}} \
+        --stacks-dir /data/stacks/{{release_name}} --api http://front --runs {{runs}} {{ if stacks == "" { "" } else { "--only " + stacks } }}
+    {{run}} -w /repo/pattern/stacks {{img}} node measure/render.mjs
+
+# Timings on the host's Chromium along a path file (measure/paths), e.g. for a slice of some states:
+# path=measure/paths/act-tas.json. Needs Node 22 and Playwright on the host (PLAYWRIGHT_FROM, or npm i).
+bench path="measure/paths/act-tas.json" file="measure/results-bench.json" runs="3" stacks="maplibre/sop" origin="link":
+    cd {{here}} && node measure/measure.mjs --data {{rel}} --stacks-dir {{out}} --api http://127.0.0.1:3080 \
+      --runs {{runs}} --only {{stacks}} --origin {{origin}} --path {{path}} --out {{file}}
+
+# Fail when the bench results are slower or heavier than the baseline allows (measure/ratchet.mjs).
+# flags: --update tightens the baseline where this run did better; --reset rewrites it.
+ratchet results="measure/results-bench.json" baseline="measure/baselines/act-tas-link-swiftshader-4cpu.json" flags="":
+    cd {{here}} && node measure/ratchet.mjs steps {{results}} {{baseline}} --ignore-errors '^statistics:' {{flags}}
+
+# Fail when the code the page loads before the map draws grew by more than 2 % (gzip).
+ratchet-bundle flags="":
+    test -f {{here}}/web/dist/index.html || just --justfile {{source_file()}} web
+    cd {{here}} && node measure/ratchet.mjs bundle web/dist measure/baselines/bundle.json {{flags}}
+
+# ---- Azure: blob storage for the release and stack files, optionally behind Front Door.
+# The page and the KG stay on this machine. Needs az (or Docker) and `az login`. azure/README.md.
+azrg := env("STACKS_AZURE_RG", "asgs-stacks-demo")
+azloc := env("STACKS_AZURE_LOCATION", "australiaeast")
+
+# Create or update the resource group, storage account and container; "true" adds Front Door.
+azure-deploy frontdoor="false":
+    {{here}}/azure/az.sh group create --name {{azrg}} --location {{azloc}} --tags project=spatial-kg-pattern --output none
+    {{here}}/azure/az.sh deployment group create --resource-group {{azrg}} --name stacks \
+      --template-file {{here}}/azure/main.bicep --parameters frontDoor={{frontdoor}} \
+      --query properties.outputs --output jsonc
+
+# A container SAS (raw, derived or stacks), as .env lines: `just pattern::stacks::azure-sas raw 90 >> .env`.
+azure-sas container days="90":
+    acct=$({{here}}/azure/az.sh deployment group show -g {{azrg}} -n stacks --query properties.outputs.storageAccount.value -o tsv); \
+    {{here}}/azure/sas.sh "$acct" {{container}} {{days}}
+
+# Upload the release and map files the page reads ("stats" for the statistics display files only).
+azure-upload only="all":
+    acct=${ASGS_BLOB_ACCOUNT:-$({{here}}/azure/az.sh deployment group show -g {{azrg}} -n stacks --query properties.outputs.storageAccount.value -o tsv)}; \
+    {{here}}/azure/upload.sh "$acct" stacks {{rel}} {{out}} {{only}}
+
+# The base URLs the demo and measure take as --blob (blob, and Front Door when deployed).
+azure-urls:
+    {{here}}/azure/az.sh deployment group show -g {{azrg}} -n stacks --query "properties.outputs.{blob:blobBase.value, frontDoor:frontDoorBase.value}" -o jsonc
+
+# Delete the resource group and everything in it.
+azure-down:
+    {{here}}/azure/az.sh group delete --name {{azrg}} --yes
+
+# GPU timings in this machine's browser (needs a display); blob is a base URL from azure-urls.
+measure-gpu blob="" label="Blob storage" stacks="maplibre/sop" runs="3" file="":
+    test -d $HOME/pw/node_modules/playwright || { npm i --prefix $HOME/pw --no-audit --no-fund playwright@{{playwright}} && npx --prefix $HOME/pw playwright install chromium; }
+    cd {{here}} && PLAYWRIGHT_FROM=$HOME/pw/node_modules/playwright node measure/measure.mjs --gpu \
+      --data {{rel}} --stacks-dir {{out}} --api http://127.0.0.1:3080 --runs {{runs}} --only {{stacks}} \
+      {{ if blob == "" { "" } else { "--blob '" + blob + "' --blob-label '" + label + "'" } }} \
+      {{ if file == "" { "" } else { "--out '" + file + "'" } }}
+
+# What exists so far.
+status:
+    @for i in {{base_img}} {{img}}; do docker image inspect $i >/dev/null 2>&1 && echo "ok       image $i" || echo "missing  image $i"; done
+    @for f in {{rel}}/READY {{out}}/stacks.json {{here}}/web/dist/index.html; do [[ -e $f ]] && echo "ok       $f" || echo "missing  $f"; done

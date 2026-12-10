@@ -1,0 +1,25 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix asgs: <https://example.org/asgs/def#> .
+@prefix pat: <https://example.org/pattern#> .
+
+# Additions for the spatial KG pattern (package asgs-pattern-build, dec-pattern-vocab-file).
+
+asgs:MeshBlock a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "Mesh Block (MB)" ; asgs:levelOrder 7 .
+
+pat:fid a owl:DatatypeProperty ; rdfs:label "feature id" ; rdfs:range xsd:integer ;
+  rdfs:comment "0-based rank in the layer by the Hilbert value of the bbox centre; valid within one release." .
+pat:layer a owl:DatatypeProperty ; rdfs:label "layer" ; rdfs:comment "The layer name in the release files, such as sa2." .
+pat:cell a owl:DatatypeProperty ; rdfs:label "rHEALPix cell, resolution 10" ;
+  rdfs:comment "rhealpixdggs WGS84_003 cell of the representative point (ST_PointOnSurface)." .
+pat:cell5 a owl:DatatypeProperty ; rdfs:label "rHEALPix cell, resolution 5" .
+pat:cell6 a owl:DatatypeProperty ; rdfs:label "rHEALPix cell, resolution 6" .
+pat:cell7 a owl:DatatypeProperty ; rdfs:label "rHEALPix cell, resolution 7" .
+pat:cell8 a owl:DatatypeProperty ; rdfs:label "rHEALPix cell, resolution 8" .
+pat:minLon a owl:DatatypeProperty ; rdfs:label "bbox minimum longitude" ; rdfs:range xsd:decimal ;
+  rdfs:comment "Degrees, GDA2020, four decimals, rounded outward so the box holds the feature." .
+pat:minLat a owl:DatatypeProperty ; rdfs:label "bbox minimum latitude" ; rdfs:range xsd:decimal .
+pat:maxLon a owl:DatatypeProperty ; rdfs:label "bbox maximum longitude" ; rdfs:range xsd:decimal .
+pat:maxLat a owl:DatatypeProperty ; rdfs:label "bbox maximum latitude" ; rdfs:range xsd:decimal .

@@ -1,0 +1,36 @@
+{
+  "sqlFile": "gcp-totals.sql",
+  "templateFile": "total.rq",
+  "chunkSize": 20000,
+  "columns": [
+    {
+      "columnName": "obs",
+      "termType": "uri"
+    },
+    {
+      "columnName": "type",
+      "termType": "uri"
+    },
+    {
+      "columnName": "dataset",
+      "termType": "uri"
+    },
+    {
+      "columnName": "region",
+      "termType": "uri"
+    },
+    {
+      "columnName": "measure",
+      "termType": "uri"
+    },
+    {
+      "columnName": "period",
+      "termType": "literal"
+    },
+    {
+      "columnName": "value",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal"
+    }
+  ]
+}

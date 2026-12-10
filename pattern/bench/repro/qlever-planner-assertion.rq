@@ -1,0 +1,26 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX schema: <http://schema.org/>
+PREFIX asgs: <https://example.org/asgs/def#>
+PREFIX pat: <https://example.org/pattern#>
+PREFIX txt: <https://example.org/asgs/text/def#>
+PREFIX plc: <https://example.org/asgs/places/def#>
+PREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>
+PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
+SELECT (COUNT(DISTINCT ?s) AS ?total) WHERE {
+    VALUES (?c1p ?c1v) { (pat:layer "sa2") }
+    ?s ?c1p ?c1v .
+    VALUES (?c2p ?c2v) { (skos:broaderTransitive <https://example.org/asgs/ed4/gccsa/1GSYD>) }
+    ?s ?c2p ?c2v .
+    VALUES (?bx0 ?by0 ?bx1 ?by1 ?box) { (150.0 -35.0 152.0 -33.0 "POLYGON((150 -35, 152 -35, 152 -33, 150 -33, 150 -35))"^^geo:wktLiteral) }
+    ?s pat:minLon ?_x0 ; pat:minLat ?_y0 ; pat:maxLon ?_x1 ; pat:maxLat ?_y1 ; geo:hasDefaultGeometry/geo:asWKT ?_w .
+    FILTER(?_x1 >= ?bx0 && ?_x0 <= ?bx1 && ?_y1 >= ?by0 && ?_y0 <= ?by1)
+    FILTER(geof:sfIntersects(?_w, ?box))
+    ?s pat:layer ?_sl .
+}
+

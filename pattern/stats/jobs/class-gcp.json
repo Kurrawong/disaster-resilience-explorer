@@ -1,0 +1,38 @@
+{
+  "sqlFile": "class-gcp.sql",
+  "templateFile": "class-item.rq",
+  "chunkSize": 20000,
+  "columns": [
+    {
+      "columnName": "item",
+      "termType": "uri"
+    },
+    {
+      "columnName": "scheme",
+      "termType": "uri"
+    },
+    {
+      "columnName": "code",
+      "termType": "literal"
+    },
+    {
+      "columnName": "title",
+      "termType": "literal",
+      "lang": "en"
+    },
+    {
+      "columnName": "description",
+      "termType": "literal",
+      "lang": "en"
+    },
+    {
+      "columnName": "body",
+      "termType": "literal",
+      "lang": "en"
+    },
+    {
+      "columnName": "source",
+      "termType": "uri"
+    }
+  ]
+}

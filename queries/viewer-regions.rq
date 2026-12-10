@@ -1,0 +1,18 @@
+# Every region with the properties the viewer shows. The viewer rebuilds each
+# region's triples from these rows; check-predicates.rq confirms there are no others.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX asgs: <https://example.org/asgs/def#>
+SELECT ?region ?class ?code ?name ?parent ?area ?changeFlag ?changeLabel
+WHERE {
+  GRAPH <https://example.org/asgs/ed4/graph/data> {
+    ?region a geo:Feature, ?class ; dcterms:identifier ?code .
+    FILTER (STRSTARTS(STR(?class), "https://example.org/asgs/def#"))
+    OPTIONAL { ?region rdfs:label ?name }
+    OPTIONAL { ?region geo:sfWithin ?parent }
+    OPTIONAL { ?region asgs:areaAlbersSqKm ?area }
+    OPTIONAL { ?region asgs:changeFlag ?changeFlag }
+    OPTIONAL { ?region asgs:changeLabel ?changeLabel }
+  }
+}

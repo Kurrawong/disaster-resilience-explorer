@@ -1,0 +1,2033 @@
+{
+ "repeat": 5,
+ "cold": 3,
+ "terms": {
+  "rare": [
+   "humanitarian",
+   "rochedale",
+   "harassed",
+   "hasluck",
+   "cubicles",
+   "mahoney",
+   "tuition",
+   "bergin"
+  ],
+  "medium": [
+   "rubble",
+   "wreck",
+   "essential",
+   "weekends",
+   "cave",
+   "interiors",
+   "signed",
+   "maintain"
+  ],
+  "common": [
+   "highway",
+   "runs",
+   "major",
+   "hill",
+   "association",
+   "neighbouring",
+   "includes",
+   "areas"
+  ]
+ },
+ "warmup": {
+  "K1": {
+   "text-braid": {
+    "words": [
+     "braid*"
+    ]
+   }
+  },
+  "K2": {
+   "all": {}
+  },
+  "K3": {
+   "mb-aus-1000": {
+    "layer": [
+     "mb"
+    ],
+    "bbox": [
+     112,
+     -44,
+     154,
+     -10
+    ],
+    "budget": 1000
+   }
+  },
+  "K4": {
+   "all-mb-cell6": {
+    "layer": [
+     "mb"
+    ],
+    "count": "cell6"
+   }
+  },
+  "K5": {
+   "all-mb-ancSa4": {
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa4"
+   }
+  },
+  "K6": {
+   "facets-sa4": {}
+  },
+  "K7": {
+   "ste-6": {
+    "layer": "ste",
+    "fid": 6
+   }
+  },
+  "K8": {
+   "gccsa-6": {
+    "iri": "https://example.org/asgs/ed4/gccsa/1GSYD"
+   }
+  },
+  "W1": {
+   "rare-humanitarian": {
+    "words": [
+     "humanitarian"
+    ]
+   }
+  },
+  "W2": {
+   "rare-humanitarian": {
+    "words": [
+     "humanitarian"
+    ]
+   }
+  },
+  "W3": {
+   "medium-rubble-ste-1": {
+    "words": [
+     "rubble"
+    ],
+    "area": [
+     "ste",
+     "https://example.org/asgs/ed4/ste/1"
+    ]
+   }
+  },
+  "W5": {
+   "and-highway-rubble": {
+    "words": [
+     "highway",
+     "rubble"
+    ],
+    "op": "and"
+   }
+  },
+  "W4": {
+   "Q2740519": {
+    "item": "https://example.org/asgs/text/wikipedia/Q2740519"
+   }
+  }
+ },
+ "tasks": {
+  "K1": {
+   "text-braid": {
+    "words": [
+     "braid*"
+    ]
+   },
+   "text-wagga": {
+    "words": [
+     "wagga*"
+    ]
+   },
+   "text-north": {
+    "words": [
+     "north*"
+    ]
+   },
+   "text-sydney": {
+    "words": [
+     "sydney*"
+    ]
+   },
+   "text-mel": {
+    "words": [
+     "mel*"
+    ]
+   },
+   "text-st-kilda": {
+    "words": [
+     "st*",
+     "kilda*"
+    ]
+   },
+   "text-port-mac": {
+    "words": [
+     "port*",
+     "mac*"
+    ]
+   },
+   "text-code-prefix": {
+    "words": [
+     "1*"
+    ]
+   },
+   "text-code-10102": {
+    "words": [
+     "10102*"
+    ]
+   },
+   "text-and-layer": {
+    "words": [
+     "north*"
+    ],
+    "layer": [
+     "sa2"
+    ]
+   },
+   "text-and-state": {
+    "words": [
+     "east*"
+    ],
+    "ancestor": [
+     "https://example.org/asgs/ed4/ste/2"
+    ]
+   },
+   "layer-sa2": {
+    "layer": [
+     "sa2"
+    ]
+   },
+   "layer-sa3-sa4": {
+    "layer": [
+     "sa3",
+     "sa4"
+    ]
+   },
+   "layer-mb": {
+    "layer": [
+     "mb"
+    ]
+   },
+   "anc-nsw": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/ste/1"
+    ]
+   },
+   "anc-gsyd": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/gccsa/1GSYD"
+    ]
+   },
+   "anc-sa4-101": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/sa4/101"
+    ]
+   },
+   "anc-sa3-10102": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/sa3/10102"
+    ]
+   },
+   "anc-two-states": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/ste/3",
+     "https://example.org/asgs/ed4/ste/5"
+    ]
+   },
+   "change-new": {
+    "changeLabel": [
+     "New"
+    ]
+   },
+   "area-small": {
+    "areaMax": 1
+   },
+   "area-large": {
+    "areaMin": 10000
+   },
+   "area-mid-sa2": {
+    "areaMin": 10,
+    "areaMax": 100,
+    "layer": [
+     "sa2"
+    ]
+   },
+   "type-sa2": {
+    "entityType": [
+     "https://example.org/asgs/def#StatisticalArea2"
+    ]
+   },
+   "bbox-aus": {
+    "bbox": [
+     112,
+     -44,
+     154,
+     -10
+    ]
+   },
+   "bbox-sydney": {
+    "bbox": [
+     150.6,
+     -34.2,
+     151.4,
+     -33.5
+    ]
+   },
+   "bbox-melbourne": {
+    "bbox": [
+     144.6,
+     -38.1,
+     145.3,
+     -37.6
+    ]
+   },
+   "bbox-brisbane-sa1": {
+    "bbox": [
+     152.8,
+     -27.7,
+     153.3,
+     -27.2
+    ],
+    "layer": [
+     "sa1"
+    ]
+   },
+   "bbox-canberra-small": {
+    "bbox": [
+     149.1,
+     -35.32,
+     149.16,
+     -35.26
+    ]
+   },
+   "bbox-outback": {
+    "bbox": [
+     130,
+     -27,
+     135,
+     -22
+    ]
+   },
+   "bbox-text": {
+    "bbox": [
+     150,
+     -35,
+     152,
+     -33
+    ],
+    "words": [
+     "north*"
+    ]
+   },
+   "bbox-layer-anc": {
+    "bbox": [
+     150,
+     -35,
+     152,
+     -33
+    ],
+    "layer": [
+     "sa2"
+    ],
+    "ancestor": [
+     "https://example.org/asgs/ed4/gccsa/1GSYD"
+    ]
+   },
+   "combo-all": {
+    "words": [
+     "north*"
+    ],
+    "layer": [
+     "sa2",
+     "sa3"
+    ],
+    "changeLabel": [
+     "No change"
+    ],
+    "areaMin": 1,
+    "bbox": [
+     140,
+     -40,
+     155,
+     -25
+    ]
+   }
+  },
+  "K2": {
+   "all": {},
+   "text-braid": {
+    "words": [
+     "braid*"
+    ]
+   },
+   "text-wagga": {
+    "words": [
+     "wagga*"
+    ]
+   },
+   "text-north": {
+    "words": [
+     "north*"
+    ]
+   },
+   "text-sydney": {
+    "words": [
+     "sydney*"
+    ]
+   },
+   "text-mel": {
+    "words": [
+     "mel*"
+    ]
+   },
+   "text-st-kilda": {
+    "words": [
+     "st*",
+     "kilda*"
+    ]
+   },
+   "text-port-mac": {
+    "words": [
+     "port*",
+     "mac*"
+    ]
+   },
+   "text-code-prefix": {
+    "words": [
+     "1*"
+    ]
+   },
+   "text-code-10102": {
+    "words": [
+     "10102*"
+    ]
+   },
+   "text-and-layer": {
+    "words": [
+     "north*"
+    ],
+    "layer": [
+     "sa2"
+    ]
+   },
+   "text-and-state": {
+    "words": [
+     "east*"
+    ],
+    "ancestor": [
+     "https://example.org/asgs/ed4/ste/2"
+    ]
+   },
+   "layer-sa2": {
+    "layer": [
+     "sa2"
+    ]
+   },
+   "layer-sa3-sa4": {
+    "layer": [
+     "sa3",
+     "sa4"
+    ]
+   },
+   "layer-mb": {
+    "layer": [
+     "mb"
+    ]
+   },
+   "anc-nsw": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/ste/1"
+    ]
+   },
+   "anc-gsyd": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/gccsa/1GSYD"
+    ]
+   },
+   "anc-sa4-101": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/sa4/101"
+    ]
+   },
+   "anc-sa3-10102": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/sa3/10102"
+    ]
+   },
+   "anc-two-states": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/ste/3",
+     "https://example.org/asgs/ed4/ste/5"
+    ]
+   },
+   "change-new": {
+    "changeLabel": [
+     "New"
+    ]
+   },
+   "area-small": {
+    "areaMax": 1
+   },
+   "area-large": {
+    "areaMin": 10000
+   },
+   "area-mid-sa2": {
+    "areaMin": 10,
+    "areaMax": 100,
+    "layer": [
+     "sa2"
+    ]
+   },
+   "type-sa2": {
+    "entityType": [
+     "https://example.org/asgs/def#StatisticalArea2"
+    ]
+   },
+   "bbox-aus": {
+    "bbox": [
+     112,
+     -44,
+     154,
+     -10
+    ]
+   },
+   "bbox-sydney": {
+    "bbox": [
+     150.6,
+     -34.2,
+     151.4,
+     -33.5
+    ]
+   },
+   "bbox-melbourne": {
+    "bbox": [
+     144.6,
+     -38.1,
+     145.3,
+     -37.6
+    ]
+   },
+   "bbox-brisbane-sa1": {
+    "bbox": [
+     152.8,
+     -27.7,
+     153.3,
+     -27.2
+    ],
+    "layer": [
+     "sa1"
+    ]
+   },
+   "bbox-canberra-small": {
+    "bbox": [
+     149.1,
+     -35.32,
+     149.16,
+     -35.26
+    ]
+   },
+   "bbox-outback": {
+    "bbox": [
+     130,
+     -27,
+     135,
+     -22
+    ]
+   },
+   "bbox-text": {
+    "bbox": [
+     150,
+     -35,
+     152,
+     -33
+    ],
+    "words": [
+     "north*"
+    ]
+   },
+   "bbox-layer-anc": {
+    "bbox": [
+     150,
+     -35,
+     152,
+     -33
+    ],
+    "layer": [
+     "sa2"
+    ],
+    "ancestor": [
+     "https://example.org/asgs/ed4/gccsa/1GSYD"
+    ]
+   },
+   "combo-all": {
+    "words": [
+     "north*"
+    ],
+    "layer": [
+     "sa2",
+     "sa3"
+    ],
+    "changeLabel": [
+     "No change"
+    ],
+    "areaMin": 1,
+    "bbox": [
+     140,
+     -40,
+     155,
+     -25
+    ]
+   }
+  },
+  "K3": {
+   "mb-aus-1000": {
+    "layer": [
+     "mb"
+    ],
+    "bbox": [
+     112,
+     -44,
+     154,
+     -10
+    ],
+    "budget": 1000
+   },
+   "mb-aus-10000": {
+    "layer": [
+     "mb"
+    ],
+    "bbox": [
+     112,
+     -44,
+     154,
+     -10
+    ],
+    "budget": 10000
+   },
+   "mb-aus-100000": {
+    "layer": [
+     "mb"
+    ],
+    "bbox": [
+     112,
+     -44,
+     154,
+     -10
+    ],
+    "budget": 100000
+   },
+   "mb-nsw-1000": {
+    "layer": [
+     "mb"
+    ],
+    "bbox": [
+     141,
+     -37.5,
+     153.7,
+     -28.2
+    ],
+    "budget": 1000
+   },
+   "mb-nsw-10000": {
+    "layer": [
+     "mb"
+    ],
+    "bbox": [
+     141,
+     -37.5,
+     153.7,
+     -28.2
+    ],
+    "budget": 10000
+   },
+   "mb-nsw-100000": {
+    "layer": [
+     "mb"
+    ],
+    "bbox": [
+     141,
+     -37.5,
+     153.7,
+     -28.2
+    ],
+    "budget": 100000
+   },
+   "mb-sydney-1000": {
+    "layer": [
+     "mb"
+    ],
+    "bbox": [
+     150.6,
+     -34.2,
+     151.4,
+     -33.5
+    ],
+    "budget": 1000
+   },
+   "mb-sydney-10000": {
+    "layer": [
+     "mb"
+    ],
+    "bbox": [
+     150.6,
+     -34.2,
+     151.4,
+     -33.5
+    ],
+    "budget": 10000
+   },
+   "mb-sydney-100000": {
+    "layer": [
+     "mb"
+    ],
+    "bbox": [
+     150.6,
+     -34.2,
+     151.4,
+     -33.5
+    ],
+    "budget": 100000
+   },
+   "mb-canberra-10km-1000": {
+    "layer": [
+     "mb"
+    ],
+    "bbox": [
+     149.08,
+     -35.33,
+     149.18,
+     -35.25
+    ],
+    "budget": 1000
+   },
+   "mb-canberra-10km-10000": {
+    "layer": [
+     "mb"
+    ],
+    "bbox": [
+     149.08,
+     -35.33,
+     149.18,
+     -35.25
+    ],
+    "budget": 10000
+   },
+   "mb-canberra-10km-100000": {
+    "layer": [
+     "mb"
+    ],
+    "bbox": [
+     149.08,
+     -35.33,
+     149.18,
+     -35.25
+    ],
+    "budget": 100000
+   },
+   "sa1-aus-10000": {
+    "layer": [
+     "sa1"
+    ],
+    "bbox": [
+     112,
+     -44,
+     154,
+     -10
+    ],
+    "budget": 10000
+   },
+   "sa1-nsw-10000": {
+    "layer": [
+     "sa1"
+    ],
+    "bbox": [
+     141,
+     -37.5,
+     153.7,
+     -28.2
+    ],
+    "budget": 10000
+   },
+   "sa1-sydney-10000": {
+    "layer": [
+     "sa1"
+    ],
+    "bbox": [
+     150.6,
+     -34.2,
+     151.4,
+     -33.5
+    ],
+    "budget": 10000
+   },
+   "sa1-canberra-10km-10000": {
+    "layer": [
+     "sa1"
+    ],
+    "bbox": [
+     149.08,
+     -35.33,
+     149.18,
+     -35.25
+    ],
+    "budget": 10000
+   },
+   "sa2-aus-10000": {
+    "layer": [
+     "sa2"
+    ],
+    "bbox": [
+     112,
+     -44,
+     154,
+     -10
+    ],
+    "budget": 10000
+   },
+   "sa2-nsw-10000": {
+    "layer": [
+     "sa2"
+    ],
+    "bbox": [
+     141,
+     -37.5,
+     153.7,
+     -28.2
+    ],
+    "budget": 10000
+   },
+   "sa2-sydney-10000": {
+    "layer": [
+     "sa2"
+    ],
+    "bbox": [
+     150.6,
+     -34.2,
+     151.4,
+     -33.5
+    ],
+    "budget": 10000
+   },
+   "sa2-canberra-10km-10000": {
+    "layer": [
+     "sa2"
+    ],
+    "bbox": [
+     149.08,
+     -35.33,
+     149.18,
+     -35.25
+    ],
+    "budget": 10000
+   }
+  },
+  "K4": {
+   "all-mb-cell6": {
+    "layer": [
+     "mb"
+    ],
+    "count": "cell6"
+   },
+   "all-mb-cell7": {
+    "layer": [
+     "mb"
+    ],
+    "count": "cell7"
+   },
+   "all-mb-cell8": {
+    "layer": [
+     "mb"
+    ],
+    "count": "cell8"
+   },
+   "anc-nsw-mb-cell6": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/ste/1"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "cell6"
+   },
+   "anc-nsw-mb-cell7": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/ste/1"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "cell7"
+   },
+   "anc-nsw-mb-cell8": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/ste/1"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "cell8"
+   },
+   "anc-gsyd-mb-cell6": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/gccsa/1GSYD"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "cell6"
+   },
+   "anc-gsyd-mb-cell7": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/gccsa/1GSYD"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "cell7"
+   },
+   "anc-gsyd-mb-cell8": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/gccsa/1GSYD"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "cell8"
+   },
+   "anc-sa4-101-mb-cell6": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/sa4/101"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "cell6"
+   },
+   "anc-sa4-101-mb-cell7": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/sa4/101"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "cell7"
+   },
+   "anc-sa4-101-mb-cell8": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/sa4/101"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "cell8"
+   },
+   "change-new-mb-cell6": {
+    "changeLabel": [
+     "New"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "cell6"
+   },
+   "change-new-mb-cell7": {
+    "changeLabel": [
+     "New"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "cell7"
+   },
+   "change-new-mb-cell8": {
+    "changeLabel": [
+     "New"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "cell8"
+   },
+   "area-small-mb-cell6": {
+    "areaMax": 1,
+    "layer": [
+     "mb"
+    ],
+    "count": "cell6"
+   },
+   "area-small-mb-cell7": {
+    "areaMax": 1,
+    "layer": [
+     "mb"
+    ],
+    "count": "cell7"
+   },
+   "area-small-mb-cell8": {
+    "areaMax": 1,
+    "layer": [
+     "mb"
+    ],
+    "count": "cell8"
+   },
+   "bbox-sydney-mb-cell6": {
+    "bbox": [
+     150.6,
+     -34.2,
+     151.4,
+     -33.5
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "cell6"
+   },
+   "bbox-sydney-mb-cell7": {
+    "bbox": [
+     150.6,
+     -34.2,
+     151.4,
+     -33.5
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "cell7"
+   },
+   "bbox-sydney-mb-cell8": {
+    "bbox": [
+     150.6,
+     -34.2,
+     151.4,
+     -33.5
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "cell8"
+   },
+   "bbox-melbourne-mb-cell6": {
+    "bbox": [
+     144.6,
+     -38.1,
+     145.3,
+     -37.6
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "cell6"
+   },
+   "bbox-melbourne-mb-cell7": {
+    "bbox": [
+     144.6,
+     -38.1,
+     145.3,
+     -37.6
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "cell7"
+   },
+   "bbox-melbourne-mb-cell8": {
+    "bbox": [
+     144.6,
+     -38.1,
+     145.3,
+     -37.6
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "cell8"
+   },
+   "text-north-mb-cell6": {
+    "words": [
+     "north*"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "cell6"
+   },
+   "text-north-mb-cell7": {
+    "words": [
+     "north*"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "cell7"
+   },
+   "text-north-mb-cell8": {
+    "words": [
+     "north*"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "cell8"
+   }
+  },
+  "K5": {
+   "all-mb-ancSa4": {
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa4"
+   },
+   "all-mb-ancSa3": {
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa3"
+   },
+   "all-mb-ancSa2": {
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa2"
+   },
+   "anc-nsw-mb-ancSa4": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/ste/1"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa4"
+   },
+   "anc-nsw-mb-ancSa3": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/ste/1"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa3"
+   },
+   "anc-nsw-mb-ancSa2": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/ste/1"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa2"
+   },
+   "anc-gsyd-mb-ancSa4": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/gccsa/1GSYD"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa4"
+   },
+   "anc-gsyd-mb-ancSa3": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/gccsa/1GSYD"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa3"
+   },
+   "anc-gsyd-mb-ancSa2": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/gccsa/1GSYD"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa2"
+   },
+   "anc-sa4-101-mb-ancSa4": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/sa4/101"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa4"
+   },
+   "anc-sa4-101-mb-ancSa3": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/sa4/101"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa3"
+   },
+   "anc-sa4-101-mb-ancSa2": {
+    "ancestor": [
+     "https://example.org/asgs/ed4/sa4/101"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa2"
+   },
+   "change-new-mb-ancSa4": {
+    "changeLabel": [
+     "New"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa4"
+   },
+   "change-new-mb-ancSa3": {
+    "changeLabel": [
+     "New"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa3"
+   },
+   "change-new-mb-ancSa2": {
+    "changeLabel": [
+     "New"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa2"
+   },
+   "area-small-mb-ancSa4": {
+    "areaMax": 1,
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa4"
+   },
+   "area-small-mb-ancSa3": {
+    "areaMax": 1,
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa3"
+   },
+   "area-small-mb-ancSa2": {
+    "areaMax": 1,
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa2"
+   },
+   "bbox-sydney-mb-ancSa4": {
+    "bbox": [
+     150.6,
+     -34.2,
+     151.4,
+     -33.5
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa4"
+   },
+   "bbox-sydney-mb-ancSa3": {
+    "bbox": [
+     150.6,
+     -34.2,
+     151.4,
+     -33.5
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa3"
+   },
+   "bbox-sydney-mb-ancSa2": {
+    "bbox": [
+     150.6,
+     -34.2,
+     151.4,
+     -33.5
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa2"
+   },
+   "bbox-melbourne-mb-ancSa4": {
+    "bbox": [
+     144.6,
+     -38.1,
+     145.3,
+     -37.6
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa4"
+   },
+   "bbox-melbourne-mb-ancSa3": {
+    "bbox": [
+     144.6,
+     -38.1,
+     145.3,
+     -37.6
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa3"
+   },
+   "bbox-melbourne-mb-ancSa2": {
+    "bbox": [
+     144.6,
+     -38.1,
+     145.3,
+     -37.6
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa2"
+   },
+   "text-north-mb-ancSa4": {
+    "words": [
+     "north*"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa4"
+   },
+   "text-north-mb-ancSa3": {
+    "words": [
+     "north*"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa3"
+   },
+   "text-north-mb-ancSa2": {
+    "words": [
+     "north*"
+    ],
+    "layer": [
+     "mb"
+    ],
+    "count": "ancSa2"
+   }
+  },
+  "K6": {
+   "facets-sa4": {},
+   "facets-ste": {
+    "facets": [
+     "layer",
+     "entityType",
+     "changeLabel",
+     "ancSte"
+    ]
+   },
+   "facets-sa2": {
+    "facets": [
+     "layer",
+     "entityType",
+     "changeLabel",
+     "ancSa2"
+    ]
+   }
+  },
+  "K7": {
+   "ste-6": {
+    "layer": "ste",
+    "fid": 6
+   },
+   "ste-9": {
+    "layer": "ste",
+    "fid": 9
+   },
+   "gccsa-6": {
+    "layer": "gccsa",
+    "fid": 6
+   },
+   "gccsa-19": {
+    "layer": "gccsa",
+    "fid": 19
+   },
+   "sa4-70": {
+    "layer": "sa4",
+    "fid": 70
+   },
+   "sa4-78": {
+    "layer": "sa4",
+    "fid": 78
+   },
+   "sa3-336": {
+    "layer": "sa3",
+    "fid": 336
+   },
+   "sa3-298": {
+    "layer": "sa3",
+    "fid": 298
+   },
+   "sa3-346": {
+    "layer": "sa3",
+    "fid": 346
+   },
+   "sa2-1754": {
+    "layer": "sa2",
+    "fid": 1754
+   },
+   "sa2-2414": {
+    "layer": "sa2",
+    "fid": 2414
+   },
+   "sa2-649": {
+    "layer": "sa2",
+    "fid": 649
+   },
+   "sa2-370": {
+    "layer": "sa2",
+    "fid": 370
+   },
+   "sa1-59416": {
+    "layer": "sa1",
+    "fid": 59416
+   },
+   "sa1-41453": {
+    "layer": "sa1",
+    "fid": 41453
+   },
+   "sa1-61287": {
+    "layer": "sa1",
+    "fid": 61287
+   },
+   "sa1-37538": {
+    "layer": "sa1",
+    "fid": 37538
+   },
+   "mb-78946": {
+    "layer": "mb",
+    "fid": 78946
+   },
+   "mb-223756": {
+    "layer": "mb",
+    "fid": 223756
+   },
+   "mb-32421": {
+    "layer": "mb",
+    "fid": 32421
+   },
+   "mb-220709": {
+    "layer": "mb",
+    "fid": 220709
+   },
+   "mb-164541": {
+    "layer": "mb",
+    "fid": 164541
+   }
+  },
+  "K8": {
+   "gccsa-6": {
+    "iri": "https://example.org/asgs/ed4/gccsa/1GSYD"
+   },
+   "gccsa-19": {
+    "iri": "https://example.org/asgs/ed4/gccsa/29799"
+   },
+   "sa4-70": {
+    "iri": "https://example.org/asgs/ed4/sa4/208"
+   },
+   "sa4-78": {
+    "iri": "https://example.org/asgs/ed4/sa4/212"
+   },
+   "sa3-336": {
+    "iri": "https://example.org/asgs/ed4/sa3/60202"
+   },
+   "sa3-298": {
+    "iri": "https://example.org/asgs/ed4/sa3/20605"
+   },
+   "sa3-346": {
+    "iri": "https://example.org/asgs/ed4/sa3/60104"
+   },
+   "sa2-1754": {
+    "iri": "https://example.org/asgs/ed4/sa2/901031003"
+   },
+   "sa2-2414": {
+    "iri": "https://example.org/asgs/ed4/sa2/216011408"
+   },
+   "sa2-649": {
+    "iri": "https://example.org/asgs/ed4/sa2/119031373"
+   },
+   "sa2-370": {
+    "iri": "https://example.org/asgs/ed4/sa2/315031408"
+   },
+   "sa1-59416": {
+    "iri": "https://example.org/asgs/ed4/sa1/20503108721"
+   },
+   "sa1-41453": {
+    "iri": "https://example.org/asgs/ed4/sa1/12401145039"
+   },
+   "sa1-61287": {
+    "iri": "https://example.org/asgs/ed4/sa1/21602141105"
+   },
+   "sa1-37538": {
+    "iri": "https://example.org/asgs/ed4/sa1/40304108316"
+   },
+   "mb-78946": {
+    "iri": "https://example.org/asgs/ed4/mb/10724620000"
+   },
+   "mb-223756": {
+    "iri": "https://example.org/asgs/ed4/mb/40022120000"
+   },
+   "mb-32421": {
+    "iri": "https://example.org/asgs/ed4/mb/50384660000"
+   },
+   "mb-220709": {
+    "iri": "https://example.org/asgs/ed4/mb/40188230000"
+   },
+   "mb-164541": {
+    "iri": "https://example.org/asgs/ed4/mb/30088350000"
+   }
+  },
+  "W1": {
+   "rare-humanitarian": {
+    "words": [
+     "humanitarian"
+    ]
+   },
+   "rare-rochedale": {
+    "words": [
+     "rochedale"
+    ]
+   },
+   "rare-harassed": {
+    "words": [
+     "harassed"
+    ]
+   },
+   "rare-hasluck": {
+    "words": [
+     "hasluck"
+    ]
+   },
+   "rare-cubicles": {
+    "words": [
+     "cubicles"
+    ]
+   },
+   "rare-mahoney": {
+    "words": [
+     "mahoney"
+    ]
+   },
+   "medium-rubble": {
+    "words": [
+     "rubble"
+    ]
+   },
+   "medium-wreck": {
+    "words": [
+     "wreck"
+    ]
+   },
+   "medium-essential": {
+    "words": [
+     "essential"
+    ]
+   },
+   "medium-weekends": {
+    "words": [
+     "weekends"
+    ]
+   },
+   "medium-cave": {
+    "words": [
+     "cave"
+    ]
+   },
+   "medium-interiors": {
+    "words": [
+     "interiors"
+    ]
+   },
+   "common-highway": {
+    "words": [
+     "highway"
+    ]
+   },
+   "common-runs": {
+    "words": [
+     "runs"
+    ]
+   },
+   "common-major": {
+    "words": [
+     "major"
+    ]
+   },
+   "common-hill": {
+    "words": [
+     "hill"
+    ]
+   },
+   "common-association": {
+    "words": [
+     "association"
+    ]
+   },
+   "common-neighbouring": {
+    "words": [
+     "neighbouring"
+    ]
+   }
+  },
+  "W2": {
+   "rare-humanitarian": {
+    "words": [
+     "humanitarian"
+    ]
+   },
+   "rare-rochedale": {
+    "words": [
+     "rochedale"
+    ]
+   },
+   "rare-harassed": {
+    "words": [
+     "harassed"
+    ]
+   },
+   "rare-hasluck": {
+    "words": [
+     "hasluck"
+    ]
+   },
+   "medium-rubble": {
+    "words": [
+     "rubble"
+    ]
+   },
+   "medium-wreck": {
+    "words": [
+     "wreck"
+    ]
+   },
+   "medium-essential": {
+    "words": [
+     "essential"
+    ]
+   },
+   "medium-weekends": {
+    "words": [
+     "weekends"
+    ]
+   },
+   "common-highway": {
+    "words": [
+     "highway"
+    ]
+   },
+   "common-runs": {
+    "words": [
+     "runs"
+    ]
+   },
+   "common-major": {
+    "words": [
+     "major"
+    ]
+   },
+   "common-hill": {
+    "words": [
+     "hill"
+    ]
+   }
+  },
+  "W3": {
+   "medium-rubble-ste-1": {
+    "words": [
+     "rubble"
+    ],
+    "area": [
+     "ste",
+     "https://example.org/asgs/ed4/ste/1"
+    ]
+   },
+   "medium-rubble-ste-2": {
+    "words": [
+     "rubble"
+    ],
+    "area": [
+     "ste",
+     "https://example.org/asgs/ed4/ste/2"
+    ]
+   },
+   "medium-rubble-sa4-101": {
+    "words": [
+     "rubble"
+    ],
+    "area": [
+     "sa4",
+     "https://example.org/asgs/ed4/sa4/101"
+    ]
+   },
+   "medium-rubble-sa4-206": {
+    "words": [
+     "rubble"
+    ],
+    "area": [
+     "sa4",
+     "https://example.org/asgs/ed4/sa4/206"
+    ]
+   },
+   "medium-rubble-sa2-101021007": {
+    "words": [
+     "rubble"
+    ],
+    "area": [
+     "sa2",
+     "https://example.org/asgs/ed4/sa2/101021007"
+    ]
+   },
+   "medium-wreck-ste-1": {
+    "words": [
+     "wreck"
+    ],
+    "area": [
+     "ste",
+     "https://example.org/asgs/ed4/ste/1"
+    ]
+   },
+   "medium-wreck-ste-2": {
+    "words": [
+     "wreck"
+    ],
+    "area": [
+     "ste",
+     "https://example.org/asgs/ed4/ste/2"
+    ]
+   },
+   "medium-wreck-sa4-101": {
+    "words": [
+     "wreck"
+    ],
+    "area": [
+     "sa4",
+     "https://example.org/asgs/ed4/sa4/101"
+    ]
+   },
+   "medium-wreck-sa4-206": {
+    "words": [
+     "wreck"
+    ],
+    "area": [
+     "sa4",
+     "https://example.org/asgs/ed4/sa4/206"
+    ]
+   },
+   "medium-wreck-sa2-101021007": {
+    "words": [
+     "wreck"
+    ],
+    "area": [
+     "sa2",
+     "https://example.org/asgs/ed4/sa2/101021007"
+    ]
+   },
+   "common-highway-ste-1": {
+    "words": [
+     "highway"
+    ],
+    "area": [
+     "ste",
+     "https://example.org/asgs/ed4/ste/1"
+    ]
+   },
+   "common-highway-ste-2": {
+    "words": [
+     "highway"
+    ],
+    "area": [
+     "ste",
+     "https://example.org/asgs/ed4/ste/2"
+    ]
+   },
+   "common-highway-sa4-101": {
+    "words": [
+     "highway"
+    ],
+    "area": [
+     "sa4",
+     "https://example.org/asgs/ed4/sa4/101"
+    ]
+   },
+   "common-highway-sa4-206": {
+    "words": [
+     "highway"
+    ],
+    "area": [
+     "sa4",
+     "https://example.org/asgs/ed4/sa4/206"
+    ]
+   },
+   "common-highway-sa2-101021007": {
+    "words": [
+     "highway"
+    ],
+    "area": [
+     "sa2",
+     "https://example.org/asgs/ed4/sa2/101021007"
+    ]
+   },
+   "common-runs-ste-1": {
+    "words": [
+     "runs"
+    ],
+    "area": [
+     "ste",
+     "https://example.org/asgs/ed4/ste/1"
+    ]
+   },
+   "common-runs-ste-2": {
+    "words": [
+     "runs"
+    ],
+    "area": [
+     "ste",
+     "https://example.org/asgs/ed4/ste/2"
+    ]
+   },
+   "common-runs-sa4-101": {
+    "words": [
+     "runs"
+    ],
+    "area": [
+     "sa4",
+     "https://example.org/asgs/ed4/sa4/101"
+    ]
+   },
+   "common-runs-sa4-206": {
+    "words": [
+     "runs"
+    ],
+    "area": [
+     "sa4",
+     "https://example.org/asgs/ed4/sa4/206"
+    ]
+   },
+   "common-runs-sa2-101021007": {
+    "words": [
+     "runs"
+    ],
+    "area": [
+     "sa2",
+     "https://example.org/asgs/ed4/sa2/101021007"
+    ]
+   }
+  },
+  "W5": {
+   "and-highway-rubble": {
+    "words": [
+     "highway",
+     "rubble"
+    ],
+    "op": "and"
+   },
+   "and-highway-runs": {
+    "words": [
+     "highway",
+     "runs"
+    ],
+    "op": "and"
+   },
+   "and-runs-wreck": {
+    "words": [
+     "runs",
+     "wreck"
+    ],
+    "op": "and"
+   },
+   "and-runs-major": {
+    "words": [
+     "runs",
+     "major"
+    ],
+    "op": "and"
+   },
+   "and-major-essential": {
+    "words": [
+     "major",
+     "essential"
+    ],
+    "op": "and"
+   },
+   "and-major-hill": {
+    "words": [
+     "major",
+     "hill"
+    ],
+    "op": "and"
+   },
+   "and-hill-weekends": {
+    "words": [
+     "hill",
+     "weekends"
+    ],
+    "op": "and"
+   },
+   "and-hill-association": {
+    "words": [
+     "hill",
+     "association"
+    ],
+    "op": "and"
+   },
+   "and-association-cave": {
+    "words": [
+     "association",
+     "cave"
+    ],
+    "op": "and"
+   },
+   "and-association-neighbouring": {
+    "words": [
+     "association",
+     "neighbouring"
+    ],
+    "op": "and"
+   },
+   "or-rubble-wreck": {
+    "words": [
+     "rubble",
+     "wreck"
+    ],
+    "op": "or"
+   },
+   "or-wreck-essential": {
+    "words": [
+     "wreck",
+     "essential"
+    ],
+    "op": "or"
+   },
+   "or-essential-weekends": {
+    "words": [
+     "essential",
+     "weekends"
+    ],
+    "op": "or"
+   },
+   "or-weekends-cave": {
+    "words": [
+     "weekends",
+     "cave"
+    ],
+    "op": "or"
+   },
+   "or-cave-interiors": {
+    "words": [
+     "cave",
+     "interiors"
+    ],
+    "op": "or"
+   },
+   "phrase-gold-rush": {
+    "words": [
+     "gold",
+     "rush"
+    ],
+    "op": "phrase"
+   },
+   "phrase-railway-station": {
+    "words": [
+     "railway",
+     "station"
+    ],
+    "op": "phrase"
+   },
+   "phrase-local-government": {
+    "words": [
+     "local",
+     "government"
+    ],
+    "op": "phrase"
+   },
+   "phrase-heritage-listed": {
+    "words": [
+     "heritage",
+     "listed"
+    ],
+    "op": "phrase"
+   },
+   "phrase-south-australia": {
+    "words": [
+     "south",
+     "australia"
+    ],
+    "op": "phrase"
+   },
+   "prefix-gold": {
+    "words": [
+     "gold*"
+    ],
+    "op": "and"
+   },
+   "prefix-rail": {
+    "words": [
+     "rail*"
+    ],
+    "op": "and"
+   },
+   "prefix-past": {
+    "words": [
+     "past*"
+    ],
+    "op": "and"
+   },
+   "prefix-mine": {
+    "words": [
+     "mine*"
+    ],
+    "op": "and"
+   },
+   "prefix-coast": {
+    "words": [
+     "coast*"
+    ],
+    "op": "and"
+   }
+  },
+  "W4": {
+   "Q2740519": {
+    "item": "https://example.org/asgs/text/wikipedia/Q2740519"
+   },
+   "Q55224579": {
+    "item": "https://example.org/asgs/text/wikipedia/Q55224579"
+   },
+   "Q4837165": {
+    "item": "https://example.org/asgs/text/wikipedia/Q4837165"
+   },
+   "Q28184066": {
+    "item": "https://example.org/asgs/text/wikipedia/Q28184066"
+   },
+   "Q21959243": {
+    "item": "https://example.org/asgs/text/wikipedia/Q21959243"
+   },
+   "Q22525629": {
+    "item": "https://example.org/asgs/text/wikipedia/Q22525629"
+   },
+   "Q30697047": {
+    "item": "https://example.org/asgs/text/wikipedia/Q30697047"
+   },
+   "Q6990824": {
+    "item": "https://example.org/asgs/text/wikipedia/Q6990824"
+   },
+   "Q4851495": {
+    "item": "https://example.org/asgs/text/wikipedia/Q4851495"
+   },
+   "Q55447064": {
+    "item": "https://example.org/asgs/text/wikipedia/Q55447064"
+   }
+  }
+ }
+}

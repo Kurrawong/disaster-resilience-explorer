@@ -1,0 +1,29 @@
+# Overlay on pattern/kg/compose.yaml for the Azure VM; start.sh sets
+# COMPOSE_FILE=compose.yaml:compose.azure.yaml and writes .env (images, SITE_ADDRESS).
+# - restart on-failure: Docker does not start these at boot. start.sh starts them once the
+#   NVMe that holds the KG is mounted.
+# - sqlib is read-only: its catalogue comes from the kg-store container at each start.
+# - Caddy answers on 80 and 443 for SITE_ADDRESS, and keeps its certificate on the OS disk.
+services:
+  fuseki:
+    restart: "on-failure"
+
+  sqlib:
+    restart: "on-failure"
+    environment:
+      SQLIB_READ_ONLY: "true"
+
+  front:
+    restart: "on-failure"
+    environment:
+      SITE_ADDRESS: "${SITE_ADDRESS}"
+    ports:
+      - "443:443"
+    volumes:
+      - "caddy-data:/data"
+
+volumes:
+  kg-sqlib:
+    driver: local
+    driver_opts: { type: none, o: bind, device: /srv/sqlib }
+  caddy-data: {}

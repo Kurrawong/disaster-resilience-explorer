@@ -1,0 +1,28 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX schema: <http://schema.org/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX plc: <https://example.org/asgs/places/def#>
+
+CONSTRUCT {
+  ?place a plc:HeritagePlace, schema:Place ;
+    dcterms:title ?title ;
+    rdfs:label ?title ;
+    dcterms:description ?description ;
+    plc:historicalNotes ?historicalNotes ;
+    plc:vhrNumber ?vhrNumber ;
+    schema:address ?address ;
+    plc:status ?status ;
+    plc:registeredOn ?registeredOn ;
+    schema:url ?url ;
+    dcterms:source ?apiUrl ;
+    geo:hasGeometry ?point ;
+    dcterms:spatial ?region ;
+    plc:linkedBy ?linkedBy .
+  ?point a geo:Geometry ; geo:asWKT ?wkt .
+}
+WHERE {
+  VALUES (?place ?title ?description ?historicalNotes ?vhrNumber ?address ?status ?registeredOn ?url ?apiUrl ?point ?wkt ?region ?linkedBy) {
+    (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF)
+  }
+}

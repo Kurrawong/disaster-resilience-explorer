@@ -1,0 +1,19 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX asgs: <https://example.org/asgs/def#>
+
+CONSTRUCT {
+  ?region a geo:Feature, ?class ;
+    rdfs:label ?name ;
+    dcterms:identifier ?code ;
+    asgs:edition asgs:Edition4 ;
+    asgs:meshBlockCount ?meshBlocks ;
+    asgs:areaAlbersSqKm ?area ;
+    geo:sfWithin ?state .
+}
+WHERE {
+  VALUES (?region ?class ?code ?name ?meshBlocks ?area ?state) {
+    (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF)
+  }
+}

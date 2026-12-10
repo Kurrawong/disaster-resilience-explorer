@@ -1,0 +1,21 @@
+{
+  "sqlFile": "gnaf-mb-counts.sql",
+  "templateFile": "gnaf-mb-counts.rq",
+  "chunkSize": 20000,
+  "columns": [
+    {
+      "columnName": "mb",
+      "termType": "uri"
+    },
+    {
+      "columnName": "addresses",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#integer"
+    },
+    {
+      "columnName": "principals",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#integer"
+    }
+  ]
+}

@@ -1,0 +1,808 @@
+{
+  "started": "2026-11-22T14:55:05.621Z",
+  "finished": "2026-11-22T14:58:44.613Z",
+  "front": "http://127.0.0.1:3080",
+  "reps": 5,
+  "scale": {
+    "features": 441269,
+    "layers": {
+      "aus": 1,
+      "gccsa": 16,
+      "mb": 374803,
+      "sa1": 63451,
+      "sa2": 2552,
+      "sa3": 348,
+      "sa4": 89,
+      "ste": 9
+    },
+    "note": "The design targets 15 million features; this index holds the count above."
+  },
+  "load": {
+    "at": "2026-11-22T14:54:57+00:00",
+    "input": "/home/user/work/kg/data/test-pattern-mb.nq.gz",
+    "inputBytes": 398205907,
+    "quads": 10667527,
+    "tdbloaderSeconds": 196.9,
+    "indexerSeconds": 456.8,
+    "tdb2Bytes": 5214016803,
+    "luceneBytes": 805015755,
+    "taxonomyBytes": 7692283
+  },
+  "luceneStats": {
+    "sizeInBytes": 805002037,
+    "segmentCount": 12,
+    "deletedDocumentCount": 0,
+    "documentCount": 441495,
+    "entityCount": 441495
+  },
+  "s3": {
+    "pair": {
+      "n": 175,
+      "p50": 73.9,
+      "p95": 366.2,
+      "max": 796.1
+    },
+    "search": {
+      "n": 175,
+      "p50": 55.9,
+      "p95": 305.9,
+      "max": 548.3
+    },
+    "facets": {
+      "n": 175,
+      "p50": 66,
+      "p95": 280.8,
+      "max": 795.6
+    },
+    "filters": 35,
+    "perFilter": {
+      "all": [
+        208.4,
+        237.8,
+        119,
+        151.2,
+        244.2
+      ],
+      "text-braid": [
+        73.7,
+        31.6,
+        37,
+        31.4,
+        24.7
+      ],
+      "text-wagga": [
+        53.1,
+        24.2,
+        25.3,
+        26.7,
+        24
+      ],
+      "text-north": [
+        60.2,
+        52.9,
+        42.1,
+        83.5,
+        69.6
+      ],
+      "text-sydney": [
+        52.6,
+        33.6,
+        27.6,
+        46.3,
+        30.9
+      ],
+      "text-mel": [
+        39.3,
+        56.6,
+        108.6,
+        24.7,
+        25
+      ],
+      "text-phrase": [
+        31.3,
+        56.6,
+        55.6,
+        22.6,
+        81.2
+      ],
+      "text-two-words": [
+        32.1,
+        64.3,
+        37.9,
+        23.9,
+        66.1
+      ],
+      "text-code-prefix": [
+        548.5,
+        503.3,
+        366.2,
+        255,
+        179.5
+      ],
+      "text-code-10102": [
+        48.8,
+        150,
+        44.9,
+        34.8,
+        41.9
+      ],
+      "text-and-layer": [
+        35.9,
+        37.8,
+        37.7,
+        31.5,
+        68.1
+      ],
+      "text-and-state": [
+        57.7,
+        84.9,
+        36,
+        39.5,
+        23.4
+      ],
+      "layer-sa2": [
+        311,
+        156.6,
+        109.7,
+        105.8,
+        151.8
+      ],
+      "layer-sa3-sa4": [
+        104.9,
+        157.7,
+        161.7,
+        203.9,
+        157.9
+      ],
+      "layer-mb": [
+        241.4,
+        287.7,
+        187.5,
+        233.1,
+        234
+      ],
+      "anc-nsw": [
+        96.5,
+        73.9,
+        81.2,
+        66.9,
+        131.1
+      ],
+      "anc-gsyd": [
+        66.4,
+        50.4,
+        72,
+        72.5,
+        88.7
+      ],
+      "anc-sa4-101": [
+        32.6,
+        49.7,
+        34.1,
+        67.9,
+        44.2
+      ],
+      "anc-sa3-10102": [
+        52.8,
+        46.2,
+        58.3,
+        74,
+        80.2
+      ],
+      "anc-two-states": [
+        119.9,
+        79.9,
+        88.9,
+        64.7,
+        72.4
+      ],
+      "change-new": [
+        99.5,
+        155.7,
+        133.8,
+        134.5,
+        179.3
+      ],
+      "area-small": [
+        125,
+        187.8,
+        212.1,
+        145.7,
+        184.5
+      ],
+      "area-large": [
+        63.3,
+        43.8,
+        61,
+        53.4,
+        68.4
+      ],
+      "area-mid-sa2": [
+        58.5,
+        60.7,
+        95.5,
+        52.4,
+        108.1
+      ],
+      "type-sa2": [
+        281.2,
+        121.3,
+        373,
+        102.6,
+        127
+      ],
+      "bbox-aus": [
+        496.3,
+        796.1,
+        630.8,
+        306.1,
+        368.1
+      ],
+      "bbox-sydney": [
+        96.8,
+        142.8,
+        175.8,
+        158.3,
+        86.5
+      ],
+      "bbox-melbourne": [
+        194.2,
+        93.8,
+        217.1,
+        228.7,
+        137.8
+      ],
+      "bbox-brisbane-sa1": [
+        167.9,
+        84.8,
+        171.7,
+        86.7,
+        47.5
+      ],
+      "bbox-canberra-small": [
+        139.1,
+        62.2,
+        76.8,
+        78.8,
+        47.5
+      ],
+      "bbox-outback": [
+        119.2,
+        68.9,
+        47.4,
+        41.1,
+        34.3
+      ],
+      "bbox-text": [
+        134.7,
+        56.7,
+        41.9,
+        50.2,
+        33.7
+      ],
+      "bbox-layer-anc": [
+        91.8,
+        51.7,
+        54.6,
+        60.9,
+        49.3
+      ],
+      "cell-prefix": [
+        108.2,
+        88.9,
+        63.9,
+        48.2,
+        34.7
+      ],
+      "combo-all": [
+        124.3,
+        380.7,
+        63.7,
+        74.7,
+        148.7
+      ]
+    }
+  },
+  "s13": {
+    "all": {
+      "n": 735,
+      "p50": 17.1,
+      "p95": 403.5,
+      "max": 1652.7
+    },
+    "cell": {
+      "5": {
+        "n": 105,
+        "p50": 17.8,
+        "p95": 138.2,
+        "max": 403.5
+      },
+      "6": {
+        "n": 105,
+        "p50": 17.3,
+        "p95": 238.6,
+        "max": 308.9
+      },
+      "7": {
+        "n": 105,
+        "p50": 22.9,
+        "p95": 456,
+        "max": 759.5
+      },
+      "8": {
+        "n": 105,
+        "p50": 25.9,
+        "p95": 959.6,
+        "max": 1652.7
+      }
+    },
+    "area": {
+      "sa4": {
+        "n": 105,
+        "p50": 14.3,
+        "p95": 108.2,
+        "max": 259.3
+      },
+      "sa2": {
+        "n": 105,
+        "p50": 13.9,
+        "p95": 128.6,
+        "max": 211
+      },
+      "sa1": {
+        "n": 105,
+        "p50": 13.6,
+        "p95": 956.2,
+        "max": 1195
+      }
+    }
+  },
+  "s4": {
+    "layer": "mb",
+    "layerTotal": 374803,
+    "targets": [
+      {
+        "target": 1000,
+        "bbox": "151.01848,-33.87521,151.08152,-33.82479",
+        "hits": 1010,
+        "note": null,
+        "ms": {
+          "n": 5,
+          "p50": 22.1,
+          "p95": 23.1,
+          "max": 23.1
+        },
+        "wireBytes": 2248,
+        "rawBytes": 7075,
+        "rows": 1010,
+        "encoding": "gzip",
+        "serverTiming": [
+          "db;dur=15.54, app;dur=3.15",
+          "db;dur=12.01, app;dur=3.20",
+          "db;dur=15.53, app;dur=3.63",
+          "db;dur=12.67, app;dur=3.60",
+          "db;dur=12.20, app;dur=7.16"
+        ]
+      },
+      {
+        "target": 10000,
+        "bbox": "150.96111,-33.92111,151.13889,-33.77889",
+        "hits": 10150,
+        "note": null,
+        "ms": {
+          "n": 5,
+          "p50": 89.4,
+          "p95": 95.4,
+          "max": 95.4
+        },
+        "wireBytes": 23778,
+        "rawBytes": 71055,
+        "rows": 10150,
+        "encoding": "gzip",
+        "serverTiming": [
+          "db;dur=80.65, app;dur=4.32",
+          "db;dur=80.67, app;dur=3.28",
+          "db;dur=86.03, app;dur=3.45",
+          "db;dur=51.03, app;dur=6.22",
+          "db;dur=81.11, app;dur=2.87"
+        ]
+      },
+      {
+        "target": 100000,
+        "bbox": "147.92408,-36.35074,154.17592,-31.34926",
+        "hits": 100716,
+        "note": null,
+        "ms": {
+          "n": 5,
+          "p50": 576.3,
+          "p95": 756.9,
+          "max": 756.9
+        },
+        "wireBytes": 223971,
+        "rawBytes": 676139,
+        "rows": 100716,
+        "encoding": "gzip",
+        "serverTiming": [
+          "db;dur=420.27, app;dur=3.11",
+          "db;dur=497.63, app;dur=4.42",
+          "db;dur=554.70, app;dur=4.10",
+          "db;dur=569.30, app;dur=4.98",
+          "db;dur=729.49, app;dur=4.52"
+        ]
+      }
+    ]
+  },
+  "feature": {
+    "n": 9,
+    "p50": 59.2,
+    "p95": 1768.3,
+    "max": 1768.3
+  },
+  "correctness": [
+    {
+      "filter": "all",
+      "params": {},
+      "set": "luc:query hit set, grouped in TDB2",
+      "totalKg": 441495,
+      "totalReference": 441495,
+      "comparisons": {
+        "facet layer": [],
+        "facet changeLabel": [],
+        "facet ancestor sa4": [],
+        "area counts sa4": [],
+        "area counts sa2": [],
+        "cell counts res 6": [],
+        "cell counts res 8": []
+      },
+      "keysCompared": {
+        "layer": 8,
+        "changeLabel": 4,
+        "ancSa4": 89,
+        "ancSa2": 2552,
+        "cell6": 11496,
+        "cell8": 67029
+      },
+      "ok": true
+    },
+    {
+      "filter": "text-north",
+      "params": {
+        "q": "north*"
+      },
+      "set": "luc:query hit set, grouped in TDB2",
+      "totalKg": 234,
+      "totalReference": 234,
+      "comparisons": {
+        "facet layer": [],
+        "facet changeLabel": [],
+        "facet ancestor sa4": [],
+        "area counts sa4": [],
+        "area counts sa2": [],
+        "cell counts res 6": [],
+        "cell counts res 8": []
+      },
+      "keysCompared": {
+        "layer": 4,
+        "changeLabel": 3,
+        "ancSa4": 71,
+        "ancSa2": 0,
+        "cell6": 138,
+        "cell8": 231
+      },
+      "ok": true
+    },
+    {
+      "filter": "layer-sa2",
+      "params": {
+        "layer": "sa2"
+      },
+      "set": "TDB2 only",
+      "totalKg": 2552,
+      "totalReference": 2552,
+      "comparisons": {
+        "facet changeLabel": [],
+        "facet ancestor sa4": [],
+        "area counts sa4": [],
+        "area counts sa2": [],
+        "cell counts res 6": [],
+        "cell counts res 8": []
+      },
+      "keysCompared": {
+        "layer": 1,
+        "changeLabel": 4,
+        "ancSa4": 89,
+        "ancSa2": 0,
+        "cell6": 937,
+        "cell8": 2506
+      },
+      "ok": true
+    },
+    {
+      "filter": "anc-nsw",
+      "params": {
+        "ancestor": "https://example.org/asgs/ed4/ste/1"
+      },
+      "set": "TDB2 only",
+      "totalKg": 135243,
+      "totalReference": 135243,
+      "comparisons": {
+        "facet layer": [],
+        "facet changeLabel": [],
+        "facet ancestor sa4": [],
+        "area counts sa4": [],
+        "area counts sa2": [],
+        "cell counts res 6": [],
+        "cell counts res 8": []
+      },
+      "keysCompared": {
+        "layer": 6,
+        "changeLabel": 4,
+        "ancSa4": 28,
+        "ancSa2": 667,
+        "cell6": 3012,
+        "cell8": 19280
+      },
+      "ok": true
+    },
+    {
+      "filter": "anc-sa4-101",
+      "params": {
+        "ancestor": "https://example.org/asgs/ed4/sa4/101"
+      },
+      "set": "TDB2 only",
+      "totalKg": 6056,
+      "totalReference": 6056,
+      "comparisons": {
+        "facet layer": [],
+        "facet changeLabel": [],
+        "facet ancestor sa4": [],
+        "area counts sa4": [],
+        "area counts sa2": [],
+        "cell counts res 6": [],
+        "cell counts res 8": []
+      },
+      "keysCompared": {
+        "layer": 4,
+        "changeLabel": 3,
+        "ancSa4": 1,
+        "ancSa2": 29,
+        "cell6": 349,
+        "cell8": 2336
+      },
+      "ok": true
+    },
+    {
+      "filter": "anc-two-states",
+      "params": {
+        "ancestor": "https://example.org/asgs/ed4/ste/3,https://example.org/asgs/ed4/ste/5"
+      },
+      "set": "TDB2 only",
+      "totalKg": 137566,
+      "totalReference": 137566,
+      "comparisons": {
+        "facet layer": [],
+        "facet changeLabel": [],
+        "facet ancestor sa4": [],
+        "area counts sa4": [],
+        "area counts sa2": [],
+        "cell counts res 6": [],
+        "cell counts res 8": []
+      },
+      "keysCompared": {
+        "layer": 6,
+        "changeLabel": 4,
+        "ancSa4": 29,
+        "ancSa2": 837,
+        "cell6": 4991,
+        "cell8": 23525
+      },
+      "ok": true
+    },
+    {
+      "filter": "change-new",
+      "params": {
+        "changeLabel": "New"
+      },
+      "set": "TDB2 only",
+      "totalKg": 11511,
+      "totalReference": 11511,
+      "comparisons": {
+        "facet layer": [],
+        "facet ancestor sa4": [],
+        "area counts sa4": [],
+        "area counts sa2": [],
+        "cell counts res 6": [],
+        "cell counts res 8": []
+      },
+      "keysCompared": {
+        "layer": 4,
+        "changeLabel": 1,
+        "ancSa4": 81,
+        "ancSa2": 429,
+        "cell6": 310,
+        "cell8": 1943
+      },
+      "ok": true
+    },
+    {
+      "filter": "area-mid-sa2",
+      "params": {
+        "areaMin": 10,
+        "areaMax": 100,
+        "layer": "sa2"
+      },
+      "set": "TDB2 only",
+      "totalKg": 722,
+      "totalReference": 722,
+      "comparisons": {
+        "facet changeLabel": [],
+        "facet ancestor sa4": [],
+        "area counts sa4": [],
+        "area counts sa2": [],
+        "cell counts res 6": [],
+        "cell counts res 8": []
+      },
+      "keysCompared": {
+        "layer": 1,
+        "changeLabel": 4,
+        "ancSa4": 82,
+        "ancSa2": 0,
+        "cell6": 364,
+        "cell8": 722
+      },
+      "ok": true
+    },
+    {
+      "filter": "bbox-sydney",
+      "params": {
+        "bbox": "150.6,-34.2,151.4,-33.5"
+      },
+      "set": "luc:query hit set, grouped in TDB2",
+      "totalKg": 67773,
+      "totalReference": 67773,
+      "comparisons": {
+        "facet layer": [],
+        "facet changeLabel": [],
+        "facet ancestor sa4": [],
+        "area counts sa4": [],
+        "area counts sa2": [],
+        "cell counts res 6": [],
+        "cell counts res 8": []
+      },
+      "keysCompared": {
+        "layer": 8,
+        "changeLabel": 4,
+        "ancSa4": 16,
+        "ancSa2": 366,
+        "cell6": 58,
+        "cell8": 1934
+      },
+      "ok": true
+    },
+    {
+      "filter": "bbox-text",
+      "params": {
+        "bbox": "150,-35,152,-33",
+        "q": "north*"
+      },
+      "set": "luc:query hit set, grouped in TDB2",
+      "totalKg": 48,
+      "totalReference": 48,
+      "comparisons": {
+        "facet layer": [],
+        "facet changeLabel": [],
+        "facet ancestor sa4": [],
+        "area counts sa4": [],
+        "area counts sa2": [],
+        "cell counts res 6": [],
+        "cell counts res 8": []
+      },
+      "keysCompared": {
+        "layer": 3,
+        "changeLabel": 2,
+        "ancSa4": 14,
+        "ancSa2": 0,
+        "cell6": 17,
+        "cell8": 48
+      },
+      "ok": true
+    }
+  ],
+  "matches": [
+    {
+      "kind": "bbox",
+      "params": {
+        "ancestor": "https://example.org/asgs/ed4/ste/8",
+        "bbox": "149.10,-35.32,149.16,-35.26"
+      },
+      "kg": 865,
+      "reference": 865,
+      "referenceBy": "geof:sfIntersects over TDB2 (Jena GeoSPARQL), same ancestor"
+    },
+    {
+      "kind": "bbox",
+      "params": {
+        "ancestor": "https://example.org/asgs/ed4/sa3/10102",
+        "bbox": "149.2,-35.6,149.8,-35.2"
+      },
+      "kg": 1019,
+      "reference": 1019,
+      "referenceBy": "geof:sfIntersects over TDB2 (Jena GeoSPARQL), same ancestor"
+    },
+    {
+      "kind": "bbox",
+      "params": {
+        "ancestor": "https://example.org/asgs/ed4/sa4/101",
+        "bbox": "149.5,-36.5,150.0,-36.0"
+      },
+      "kg": 146,
+      "reference": 146,
+      "referenceBy": "geof:sfIntersects over TDB2 (Jena GeoSPARQL), same ancestor"
+    },
+    {
+      "kind": "bbox",
+      "params": {
+        "ancestor": "https://example.org/asgs/ed4/gccsa/8ACTE",
+        "bbox": "149.0,-35.5,149.05,-35.4"
+      },
+      "kg": 11,
+      "reference": 11,
+      "referenceBy": "geof:sfIntersects over TDB2 (Jena GeoSPARQL), same ancestor"
+    },
+    {
+      "kind": "text",
+      "params": {
+        "q": "braid*"
+      },
+      "kg": 1,
+      "reference": 1,
+      "referenceBy": "REGEX on a word start of rdfs:label, or code prefix, over TDB2"
+    },
+    {
+      "kind": "text",
+      "params": {
+        "q": "wagga*"
+      },
+      "kg": 7,
+      "reference": 7,
+      "referenceBy": "REGEX on a word start of rdfs:label, or code prefix, over TDB2"
+    },
+    {
+      "kind": "text",
+      "params": {
+        "q": "north*"
+      },
+      "kg": 234,
+      "reference": 234,
+      "referenceBy": "REGEX on a word start of rdfs:label, or code prefix, over TDB2"
+    },
+    {
+      "kind": "text",
+      "params": {
+        "q": "mel*"
+      },
+      "kg": 32,
+      "reference": 32,
+      "referenceBy": "REGEX on a word start of rdfs:label, or code prefix, over TDB2"
+    },
+    {
+      "kind": "text",
+      "params": {
+        "q": "port*"
+      },
+      "kg": 31,
+      "reference": 31,
+      "referenceBy": "REGEX on a word start of rdfs:label, or code prefix, over TDB2"
+    }
+  ],
+  "s9": {
+    "responses": 1109,
+    "bytes": 418256607,
+    "withWkt": [],
+    "control": {
+      "url": "http://127.0.0.1:3080/tools/asgs-pattern/pattern-export-rdf?iris=https%3A%2F%2Fexample.org%2Fasgs%2Fed4%2Fsa2%2F101021007",
+      "status": 200,
+      "wktFound": true
+    }
+  }
+}

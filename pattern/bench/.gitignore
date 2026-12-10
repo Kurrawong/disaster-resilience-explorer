@@ -1,0 +1,5 @@
+__pycache__/
+results/answers-*.json
+!results/answers-*.json.gz
+results/first-pass/
+results/argument-sets.json

@@ -1,0 +1,7 @@
+PREFIX asgs: <https://example.org/asgs/def#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+SELECT ?class (COUNT(DISTINCT ?region) AS ?regions) (SUM(?n) AS ?meshBlocks) WHERE {
+  VALUES ?class { asgs:SuburbAndLocality asgs:LocalGovernmentArea }
+  ?region a ?class ; asgs:edition asgs:Edition4 ; asgs:meshBlockCount ?n .
+}
+GROUP BY ?class

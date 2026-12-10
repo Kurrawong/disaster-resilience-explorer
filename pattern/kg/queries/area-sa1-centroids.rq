@@ -1,0 +1,13 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX asgs: <https://example.org/asgs/def#>
+PREFIX pat: <https://example.org/pattern#>
+SELECT ?sa1 ?ed4 ?fid ?centroid WHERE {
+  VALUES ?sa1 { UNDEF }
+  ?sa1 asgs:mapsTo ?ed4 .
+  ?ed4 a asgs:StatisticalArea1 ;
+    pat:fid ?fid ;
+    geo:hasGeometry/geo:asWKT ?wkt .
+  BIND (geof:centroid(?wkt) AS ?centroid)
+}
+ORDER BY ?sa1

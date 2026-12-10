@@ -1,0 +1,29 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX schema: <http://schema.org/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX plc: <https://example.org/asgs/places/def#>
+
+CONSTRUCT {
+  ?school a plc:School, schema:School ;
+    dcterms:title ?title ;
+    rdfs:label ?title ;
+    dcterms:identifier ?centreCode ;
+    plc:schoolType ?schoolType ;
+    plc:sector ?sector ;
+    plc:lowYear ?lowYear ;
+    plc:highYear ?highYear ;
+    plc:students ?students ;
+    schema:address ?address ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:source <https://www.data.qld.gov.au/dataset/state-and-non-state-school-details> ;
+    geo:hasGeometry ?point ;
+    dcterms:spatial ?region ;
+    plc:linkedBy ?linkedBy .
+  ?point a geo:Geometry ; geo:asWKT ?wkt .
+}
+WHERE {
+  VALUES (?school ?title ?centreCode ?schoolType ?sector ?lowYear ?highYear ?students ?address ?point ?wkt ?region ?linkedBy) {
+    (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF)
+  }
+}

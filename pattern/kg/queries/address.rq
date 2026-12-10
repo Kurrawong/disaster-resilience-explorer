@@ -1,0 +1,16 @@
+PREFIX pat: <https://example.org/pattern#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+SELECT ?address ?label ?fid ?wkt ?mb ?area ?within WHERE {
+  VALUES ?address { UNDEF }
+  ?address rdfs:label ?label ; pat:fid ?fid .
+  OPTIONAL { ?address geo:hasDefaultGeometry/geo:asWKT ?wkt }
+  OPTIONAL {
+    ?address dcterms:spatial ?mb .
+    { ?mb skos:broaderTransitive ?area BIND (skos:broaderTransitive AS ?within) }
+    UNION
+    { ?mb ?w ?area FILTER (?w = geo:sfWithin && (CONTAINS(STR(?area), "/ed4/sal/") || CONTAINS(STR(?area), "/ed4/lga/"))) BIND (geo:sfWithin AS ?within) }
+  }
+}

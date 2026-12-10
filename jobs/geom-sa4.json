@@ -1,0 +1,20 @@
+{
+  "sqlFile": "geom-sa4.sql",
+  "templateFile": "geometry.rq",
+  "chunkSize": 20,
+  "columns": [
+    {
+      "columnName": "region",
+      "termType": "uri"
+    },
+    {
+      "columnName": "geometry",
+      "termType": "uri"
+    },
+    {
+      "columnName": "wkt",
+      "termType": "literal",
+      "datatypeIri": "http://www.opengis.net/ont/geosparql#wktLiteral"
+    }
+  ]
+}

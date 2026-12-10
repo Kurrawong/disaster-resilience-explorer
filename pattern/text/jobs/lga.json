@@ -1,0 +1,14 @@
+{
+  "sqlFile": "lga.sql",
+  "templateFile": "region.rq",
+  "chunkSize": 5000,
+  "columns": [
+    { "columnName": "region", "termType": "uri" },
+    { "columnName": "class", "termType": "uri" },
+    { "columnName": "code", "termType": "literal" },
+    { "columnName": "name", "termType": "literal" },
+    { "columnName": "meshBlocks", "termType": "literal", "datatypeIri": "http://www.w3.org/2001/XMLSchema#integer" },
+    { "columnName": "area", "termType": "literal", "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal" },
+    { "columnName": "state", "termType": "uri" }
+  ]
+}

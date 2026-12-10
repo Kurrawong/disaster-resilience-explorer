@@ -1,0 +1,11 @@
+# Regions per level.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX text: <http://jena.apache.org/text#>
+PREFIX asgs: <https://example.org/asgs/def#>
+SELECT ?class (COUNT(?region) AS ?regions) WHERE {
+  ?region a geo:Feature, ?class .
+  FILTER (STRSTARTS(STR(?class), STR(asgs:)))
+} GROUP BY ?class ORDER BY ?regions

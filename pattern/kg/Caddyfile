@@ -1,0 +1,46 @@
+# The public front door of sqlib: compression by the client's Accept-Encoding,
+# and only the routes the Area Brief and an agent need. sqlib runs with auth
+# off, so every other route stays on the loopback port (3035): no query text,
+# no writes to the catalogue, no SPARQL proxy (decision
+# demo-hybrid-reads-server-writes-browser).
+# SITE_ADDRESS is the host name on the Azure VM, where Caddy gets and renews the HTTPS
+# certificate itself; unset, it answers plain HTTP on :80.
+{$SITE_ADDRESS::80} {
+	encode zstd gzip {
+		minimum_length 256
+		match {
+			header Content-Type text/*
+			header Content-Type application/*json*
+			header Content-Type application/sparql-results*
+			header Content-Type application/n-triples*
+			header Content-Type application/n-quads*
+			header Content-Type text/turtle*
+		}
+	}
+
+	# The published tools, over HTTP and MCP: the asgs-pattern queries and the asgs-study rule set.
+	@tools path /tools/asgs-pattern /tools/asgs-pattern/* /mcp/asgs-pattern /mcp/asgs-pattern/* /tools/asgs-study /tools/asgs-study/* /mcp/asgs-study /mcp/asgs-study/*
+	# Stored queries and rule sets run by id; the request names a target, never text.
+	@run {
+		method POST
+		path /execute /rule-sets/*/execute
+	}
+	# What the page reads to link a figure to its version and to load the study library.
+	@read {
+		method GET HEAD
+		path /health /queries/* /rule-sets /rule-sets/* /libraries/*/export-bundle /environments /environments/*
+	}
+
+	handle @tools {
+		reverse_proxy sqlib:3000
+	}
+	handle @run {
+		reverse_proxy sqlib:3000
+	}
+	handle @read {
+		reverse_proxy sqlib:3000
+	}
+	handle {
+		respond 403
+	}
+}

@@ -1,0 +1,403 @@
+# The data sources of the Area Brief: one dcat:Dataset per source the demo loads, grouped by
+# dcat:theme. Each distribution is the KG's PROV entity for that download
+# (https://example.org/asgs/ed4/source/...), with the byte size the KG records for it
+# (asgs:bytes). Files the KG has no record of were measured on monstera on 2026-12-10.
+# cat:inDemo counts what the KG and the travel files hold, read on 2026-12-10.
+# Publishers and licences were checked against each landing page on 2026-12-10.
+PREFIX cat:     <https://example.org/asgs/catalog/def#>
+PREFIX dcat:    <http://www.w3.org/ns/dcat#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX src:     <https://example.org/asgs/ed4/source/>
+PREFIX ds:      <https://example.org/asgs/catalog/dataset/>
+PREFIX th:      <https://example.org/asgs/catalog/theme/>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+<https://example.org/asgs/catalog> a dcat:Catalog ;
+  dcterms:title "Area Brief data sources" ;
+  dcat:themeTaxonomy th: ;
+  dcat:dataset ds:asgs-ed4, ds:asgs-correspondences, ds:gnaf, ds:census-2021, ds:census-mb-counts,
+    ds:seifa-2021, ds:erp-2025, ds:cabee-2025, ds:building-approvals, ds:aihw-mort, ds:abs-classifications,
+    ds:aged-care, ds:qld-schools, ds:osm-hospitals, ds:vhr, ds:qhr, ds:wikipedia, ds:aidr-events,
+    ds:drfa, ds:bom-cyclones, ds:act-bushfire-2003, ds:osm-roads .
+
+# ---- vocabulary
+
+cat:inDemo a rdf:Property ; rdfs:label "in the demo" .
+cat:usedFor a rdf:Property ; rdfs:label "used for" .
+dcat:byteSize rdfs:label "size in bytes" .
+dcat:downloadURL rdfs:label "download URL" .
+dcat:landingPage rdfs:label "landing page" .
+dcat:distribution rdfs:label "download" .
+dcat:theme rdfs:label "theme" .
+dcterms:temporal rdfs:label "period" .
+dcat:Dataset rdfs:label "Dataset" .
+dcterms:title rdfs:label "title" .
+dcterms:description rdfs:label "description" .
+dcterms:publisher rdfs:label "publisher" .
+dcterms:license rdfs:label "licence" .
+dcterms:spatial rdfs:label "coverage" .
+
+# ---- themes, in the order the screen draws them
+
+th: a skos:ConceptScheme ; skos:prefLabel "Data sources" ;
+  skos:hasTopConcept th:boundaries, th:addresses, th:population, th:places, th:history, th:hazards, th:roads .
+th:boundaries a skos:Concept ; skos:prefLabel "Boundaries" ; skos:notation "1" ; skos:topConceptOf th: .
+th:addresses a skos:Concept ; skos:prefLabel "Addresses" ; skos:notation "2" ; skos:topConceptOf th: .
+th:population a skos:Concept ; skos:prefLabel "Population and economy" ; skos:notation "3" ; skos:topConceptOf th: .
+th:places a skos:Concept ; skos:prefLabel "Facilities and places" ; skos:notation "4" ; skos:topConceptOf th: .
+th:history a skos:Concept ; skos:prefLabel "Disaster history" ; skos:notation "5" ; skos:topConceptOf th: .
+th:hazards a skos:Concept ; skos:prefLabel "Hazard areas" ; skos:notation "6" ; skos:topConceptOf th: .
+th:roads a skos:Concept ; skos:prefLabel "Roads and travel" ; skos:notation "7" ; skos:topConceptOf th: .
+
+# ---- publishers and licences
+
+<https://www.abs.gov.au/> rdfs:label "Australian Bureau of Statistics" .
+<https://www.aihw.gov.au/> rdfs:label "Australian Institute of Health and Welfare" .
+<https://geoscape.com.au/> rdfs:label "Geoscape Australia" .
+<https://www.gen-agedcaredata.gov.au/> rdfs:label "AIHW GEN Aged Care Data" .
+<https://qed.qld.gov.au/> rdfs:label "Queensland Department of Education" .
+<https://www.heritagecouncil.vic.gov.au/> rdfs:label "Heritage Council Victoria" .
+<https://www.qld.gov.au/environment/land/heritage> rdfs:label "Queensland Government (heritage)" .
+<https://www.wikimedia.org/> rdfs:label "Wikimedia Foundation" .
+<https://www.aidr.org.au/> rdfs:label "Australian Institute for Disaster Resilience" .
+<https://www.nema.gov.au/> rdfs:label "National Emergency Management Agency" .
+<http://www.bom.gov.au/> rdfs:label "Bureau of Meteorology" .
+<https://www.act.gov.au/> rdfs:label "ACT Government" .
+<https://www.openstreetmap.org/> rdfs:label "OpenStreetMap contributors" .
+
+<https://creativecommons.org/licenses/by/4.0/> rdfs:label "CC BY 4.0" .
+<https://creativecommons.org/licenses/by/2.5/au/> rdfs:label "CC BY 2.5 AU" .
+<https://creativecommons.org/licenses/by-sa/4.0/> rdfs:label "CC BY-SA 4.0" .
+<https://opendatacommons.org/licenses/odbl/1-0/> rdfs:label "ODbL 1.0" .
+<https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf/resource/09f74802-08b1-4214-a6ea-3591b2753d30>
+  rdfs:label "Open G-NAF EULA" .
+
+# ---- Boundaries
+
+ds:asgs-ed4 a dcat:Dataset ; dcat:theme th:boundaries ;
+  dcterms:title "ASGS Edition 4" ;
+  dcterms:description "Mesh Blocks and the statistical areas built from them, July 2026 to June 2031, with suburbs (SAL) and councils (LGA)." ;
+  dcterms:publisher <https://www.abs.gov.au/> ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcat:landingPage <https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031> ;
+  dcterms:temporal "2026 to 2031" ; dcterms:spatial "Australia" ;
+  dcat:distribution src:ASGS_Ed4_2026_Main_Structure_GDA2020.gpkg, src:MB_2026_AUST.xlsx, src:SA1_2026_AUST.xlsx,
+    src:SAL_2026_AUST.xlsx, src:LGA_2026_AUST.xlsx ;
+  cat:inDemo "374,917 Mesh Blocks, 63,485 SA1s, 2,571 SA2s, 15,377 suburbs, 567 councils" ;
+  cat:usedFor "Map layers, search, study-area weights" .
+
+ds:asgs-correspondences a dcat:Dataset ; dcat:theme th:boundaries ;
+  dcterms:title "ASGS Edition 3 to 4 correspondences" ;
+  dcterms:description "The share of each 2021 region in each 2026 region, used to move 2021 Census figures onto Edition 4." ;
+  dcterms:publisher <https://www.abs.gov.au/> ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcat:landingPage <https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/access-and-downloads/correspondences> ;
+  dcterms:temporal "2021 to 2026" ; dcterms:spatial "Australia" ;
+  dcat:distribution src:CG_MB_2021_MB_2026.csv, src:CG_SA1_2021_SA1_2026.csv, src:CG_SA2_2021_SA2_2026.csv,
+    src:CG_SAL_2021_SAL_2026.csv, src:CG_LGA_2021_LGA_2026.csv ;
+  cat:inDemo "441,758 region-to-region shares" ;
+  cat:usedFor "Census figures on Edition 4 regions" .
+
+# ---- Addresses
+
+ds:gnaf a dcat:Dataset ; dcat:theme th:addresses ;
+  dcterms:title "G-NAF, November 2026" ;
+  dcterms:description "Every physical address in Australia with its geocode." ;
+  dcterms:publisher <https://geoscape.com.au/> ;
+  dcterms:license <https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf/resource/09f74802-08b1-4214-a6ea-3591b2753d30> ;
+  dcat:landingPage <https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf> ;
+  dcterms:temporal "November 2026" ; dcterms:spatial "Australia; ACT and Queensland loaded" ;
+  dcat:distribution src:g-naf_nov26_allstates_gda2020_psv_121.zip ;
+  cat:inDemo "3,354,648 addresses (ACT and Queensland) of 15.1 million" ;
+  cat:usedFor "Address search, what is here, property damage today" .
+
+# ---- Population and economy
+
+ds:census-2021 a dcat:Dataset ; dcat:theme th:population ;
+  dcterms:title "Census 2021 General Community Profile" ;
+  dcterms:description "Tables G01, G04, G08, G13, G18, G19, G54 and G60: persons, age, ancestry, language, need for assistance, long-term health conditions, industry and occupation." ;
+  dcterms:publisher <https://www.abs.gov.au/> ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcat:landingPage <https://www.abs.gov.au/census/find-census-data/datapacks> ;
+  dcterms:temporal "August 2021" ; dcterms:spatial "Australia, by SA1, SA2 and LGA" ;
+  dcat:distribution src:2021_GCP_SA1_for_AUS_short-header.zip, src:2021_GCP_SA2_for_AUS_short-header.zip,
+    src:2021_GCP_LGA_for_AUS_short-header.zip ;
+  cat:inDemo "5,601,854 observations in 9 datasets" ;
+  cat:usedFor "Persons, older people, need for assistance, English, long-term health conditions, statistics layers" .
+
+ds:census-mb-counts a dcat:Dataset ; dcat:theme th:population ;
+  dcterms:title "Census 2021 Mesh Block counts" ;
+  dcterms:description "Usual resident persons and dwellings per Mesh Block." ;
+  dcterms:publisher <https://www.abs.gov.au/> ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcat:landingPage <https://www.abs.gov.au/census/guide-census-data/mesh-block-counts/latest-release> ;
+  dcterms:temporal "August 2021" ; dcterms:spatial "Australia, by Mesh Block" ;
+  dcat:distribution src:mb-counts-2021.xlsx ;
+  cat:inDemo "554,956 observations" ;
+  cat:usedFor "Study-area weights, travel time per person" .
+
+ds:seifa-2021 a dcat:Dataset ; dcat:theme th:population ;
+  dcterms:title "SEIFA 2021" ;
+  dcterms:description "Socio-Economic Indexes for Areas: relative disadvantage and advantage, by decile." ;
+  dcterms:publisher <https://www.abs.gov.au/> ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcat:landingPage <https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia/2021> ;
+  dcterms:temporal "2021" ; dcterms:spatial "Australia, by SA2 and LGA" ;
+  dcat:distribution src:seifa-sa2-2021.xlsx ;
+  cat:inDemo "23,228 observations" ;
+  cat:usedFor "Persons by IRSD decile, priority SA1s" .
+
+ds:erp-2025 a dcat:Dataset ; dcat:theme th:population ;
+  dcterms:title "Regional population 2024-25" ;
+  dcterms:description "Estimated resident population at 30 June 2025." ;
+  dcterms:publisher <https://www.abs.gov.au/> ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcat:landingPage <https://www.abs.gov.au/statistics/people/population/regional-population/2024-25> ;
+  dcterms:temporal "30 June 2025" ; dcterms:spatial "Australia, by SA2" ;
+  dcat:distribution src:32180DS0001_2024-25.xlsx ;
+  cat:inDemo "17,150 observations" ;
+  cat:usedFor "Statistics layers" .
+
+ds:cabee-2025 a dcat:Dataset ; dcat:theme th:population ;
+  dcterms:title "Counts of Australian Businesses, June 2025" ;
+  dcterms:description "Businesses by industry and employment size." ;
+  dcterms:publisher <https://www.abs.gov.au/> ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcat:landingPage <https://www.abs.gov.au/statistics/economy/business-indicators/counts-australian-businesses-including-entries-and-exits/jul2021-jun2025> ;
+  dcterms:temporal "June 2025" ; dcterms:spatial "Australia, by SA2" ;
+  dcat:distribution src:8165DC08.xlsx ;
+  cat:inDemo "152,555 observations" ;
+  cat:usedFor "Statistics layers" .
+
+ds:building-approvals a dcat:Dataset ; dcat:theme th:population ;
+  dcterms:title "Building approvals 2025-26" ;
+  dcterms:description "Dwelling units and values approved." ;
+  dcterms:publisher <https://www.abs.gov.au/> ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcat:landingPage <https://www.abs.gov.au/statistics/industry/building-and-construction/building-approvals-australia> ;
+  dcterms:temporal "2025-26" ; dcterms:spatial "Australia, by SA2" ;
+  dcat:distribution src:ba-sa2-2025-26.zip ;
+  cat:inDemo "37,125 observations" ;
+  cat:usedFor "Statistics layers" .
+
+ds:aihw-mort a dcat:Dataset ; dcat:theme th:population ;
+  dcterms:title "AIHW MORT books 2020-2024" ;
+  dcterms:description "Deaths and leading causes of death." ;
+  dcterms:publisher <https://www.aihw.gov.au/> ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcat:landingPage <https://www.aihw.gov.au/reports/life-expectancy-deaths/mort-books/contents/about> ;
+  dcterms:temporal "2020 to 2024" ; dcterms:spatial "Australia, by SA3 and LGA" ;
+  dcat:distribution src:mort-sa3-2020-2024.xlsx ;
+  cat:inDemo "76,860 observations" ;
+  cat:usedFor "Statistics layers" .
+
+ds:abs-classifications a dcat:Dataset ; dcat:theme th:population ;
+  dcterms:title "OSCA and ANZSIC classifications" ;
+  dcterms:description "Names and definitions of the occupation and industry categories the Census tables use." ;
+  dcterms:publisher <https://www.abs.gov.au/> ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcat:landingPage <https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0> ;
+  dcterms:temporal "2024 (OSCA), 2006 (ANZSIC)" ;
+  dcat:distribution src:osca-descriptions.xlsx, src:anzsic-divisions.jsonl ;
+  cat:inDemo "256 categories" ;
+  cat:usedFor "Names of statistics categories" .
+
+# ---- Facilities and places
+
+ds:aged-care a dcat:Dataset ; dcat:theme th:places ;
+  dcterms:title "Aged care service list, 30 June 2025" ;
+  dcterms:description "Residential, home care and other aged care services with their locations and places." ;
+  dcterms:publisher <https://www.gen-agedcaredata.gov.au/> ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcat:landingPage <https://www.gen-agedcaredata.gov.au/resources/access-data/2025/october/aged-care-service-list-30-june-2025> ;
+  dcterms:temporal "30 June 2025" ; dcterms:spatial "Australia" ;
+  dcat:distribution src:aged-care.xlsx ;
+  cat:inDemo "5,282 services" ;
+  cat:usedFor "Facilities on the map and in a study area" .
+
+ds:qld-schools a dcat:Dataset ; dcat:theme th:places ;
+  dcterms:title "Queensland state school centre details" ;
+  dcterms:description "State schools with their locations." ;
+  dcterms:publisher <https://qed.qld.gov.au/> ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcat:landingPage <https://www.data.qld.gov.au/dataset/0d7eee4a-2990-4195-9d3b-89f4af818e32> ;
+  dcterms:temporal "May 2020" ; dcterms:spatial "Queensland" ;
+  dcat:distribution src:qld-schools.csv ;
+  cat:inDemo "1,772 schools" ;
+  cat:usedFor "Facilities on the map and in a study area" .
+
+ds:osm-hospitals a dcat:Dataset ; dcat:theme th:places ;
+  dcterms:title "Hospitals from OpenStreetMap" ;
+  dcterms:description "Features tagged amenity=hospital in the Australia extract." ;
+  dcterms:publisher <https://www.openstreetmap.org/> ;
+  dcterms:license <https://opendatacommons.org/licenses/odbl/1-0/> ;
+  dcat:landingPage <https://wiki.openstreetmap.org/wiki/Tag:amenity%3Dhospital> ;
+  dcterms:temporal "8 December 2026" ; dcterms:spatial "Australia" ;
+  dcat:distribution src:australia-latest.osm.pbf ;
+  cat:inDemo "267 hospitals" ;
+  cat:usedFor "Travel time to the nearest hospital" .
+
+ds:vhr a dcat:Dataset ; dcat:theme th:places ;
+  dcterms:title "Victorian Heritage Register" ;
+  dcterms:description "Registered heritage places with their statements of significance." ;
+  dcterms:publisher <https://www.heritagecouncil.vic.gov.au/> ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcat:landingPage <https://discover.data.vic.gov.au/dataset/victorian-heritage-database-api> ;
+  dcterms:spatial "Victoria" ;
+  dcat:distribution src:vhd-vhr-details.jsonl ;
+  cat:inDemo "2,429 places" ;
+  cat:usedFor "Places search and map" .
+
+ds:qhr a dcat:Dataset ; dcat:theme th:places ;
+  dcterms:title "Queensland Heritage Register" ;
+  dcterms:description "Registered heritage places with their descriptions." ;
+  dcterms:publisher <https://www.qld.gov.au/environment/land/heritage> ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcat:landingPage <https://www.data.qld.gov.au/dataset/the-queensland-heritage-register> ;
+  dcterms:spatial "Queensland" ;
+  dcat:distribution src:qhr.jsonl ;
+  cat:inDemo "1,797 places" ;
+  cat:usedFor "Places search and map" .
+
+ds:wikipedia a dcat:Dataset ; dcat:theme th:places ;
+  dcterms:title "Wikipedia articles about places" ;
+  dcterms:description "English Wikipedia articles linked to an ASGS region through Wikidata." ;
+  dcterms:publisher <https://www.wikimedia.org/> ;
+  dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+  dcat:landingPage <https://huggingface.co/datasets/wikimedia/structured-wikipedia> ;
+  dcterms:spatial "Australia" ;
+  dcat:distribution src:articles.parquet ;
+  cat:inDemo "12,400 articles, 52,878 sections" ;
+  cat:usedFor "Text search, region panels" .
+
+# ---- Disaster history
+
+ds:aidr-events a dcat:Dataset ; dcat:theme th:history ;
+  dcterms:title "AIDR Knowledge Hub disaster events" ;
+  dcterms:description "Past disasters with their dates, places and reported impacts." ;
+  dcterms:publisher <https://www.aidr.org.au/> ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcat:landingPage <https://data.gov.au/data/dataset/26e2ebff-6cd5-4631-9653-18b56526e354> ;
+  dcterms:temporal "to 2014" ; dcterms:spatial "Australia" ;
+  dcat:distribution src:aidr.csv ;
+  cat:inDemo "673 events, 1,430 impact counts" ;
+  cat:usedFor "Past events in an area" .
+
+ds:drfa a dcat:Dataset ; dcat:theme th:history ;
+  dcterms:title "DRFA activation history" ;
+  dcterms:description "Disaster Recovery Funding Arrangements activated per event and council." ;
+  dcterms:publisher <https://www.nema.gov.au/> ;
+  dcterms:license <https://creativecommons.org/licenses/by/2.5/au/> ;
+  dcat:landingPage <https://data.gov.au/data/dataset/10ba7303-e3af-41b4-98b5-e04db77caea8> ;
+  dcterms:temporal "to 11 August 2026" ; dcterms:spatial "Australia, by LGA and suburb" ;
+  dcat:distribution src:drfa.csv ;
+  cat:inDemo "2,475 activations for 378 events" ;
+  cat:usedFor "Past funding activations in an area" .
+
+# ---- Hazard areas
+
+ds:bom-cyclones a dcat:Dataset ; dcat:theme th:hazards ;
+  dcterms:title "BoM Tropical Cyclone Database" ;
+  dcterms:description "Six-hourly fixes of every tropical cyclone in the Australian region since 1907." ;
+  dcterms:publisher <http://www.bom.gov.au/> ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcat:landingPage <https://www.bom.gov.au/cyclone/tropical-cyclone-knowledge-centre/databases/> ;
+  dcterms:temporal "1907 onwards" ; dcterms:spatial "Australian region" ;
+  dcat:distribution src:IDCKMSTM0S.csv ;
+  cat:inDemo "Cyclone Yasi 2011: 14 fixes, buffered by 100 km" ;
+  cat:usedFor "The Yasi 2011 study area" .
+
+ds:act-bushfire-2003 a dcat:Dataset ; dcat:theme th:hazards ;
+  dcterms:title "ACT 2003 bushfire data" ;
+  dcterms:description "The burn area of the 18 January 2003 Canberra fires and the blocks they damaged." ;
+  dcterms:publisher <https://www.act.gov.au/> ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcat:landingPage <https://www.data.act.gov.au/d/sksx-b49e> ;
+  dcterms:temporal "18 January 2003" ; dcterms:spatial "ACT" ;
+  dcat:distribution src:total-burn-area.geojson, src:damage.geojson ;
+  cat:inDemo "1 burn area of 1,797 km², 571 damaged blocks" ;
+  cat:usedFor "The Canberra 2003 study area, property damage" .
+
+# ---- Roads and travel
+
+ds:osm-roads a dcat:Dataset ; dcat:theme th:roads ;
+  dcterms:title "OpenStreetMap Australia extract" ;
+  dcterms:description "The road network, cut to each study and routed with Valhalla." ;
+  dcterms:publisher <https://www.openstreetmap.org/> ;
+  dcterms:license <https://opendatacommons.org/licenses/odbl/1-0/> ;
+  dcat:landingPage <https://download.geofabrik.de/australia-oceania/australia.html> ;
+  dcterms:temporal "8 December 2026" ; dcterms:spatial "Australia" ;
+  dcat:distribution src:australia-latest.osm.pbf ;
+  cat:inDemo "Travel times for 2 studies" ;
+  cat:usedFor "Travel time, time to get out, rings" .
+
+# ---- downloads
+
+src:ASGS_Ed4_2026_Main_Structure_GDA2020.gpkg dcterms:title "ASGS_2026_MAIN_STRUCTURE_GPKG_GDA2020.zip" ; dcat:byteSize 912003072 ;
+  dcat:downloadURL <https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/access-and-downloads/digital-boundary-files/ASGS_2026_MAIN_STRUCTURE_GPKG_GDA2020.zip> .
+src:MB_2026_AUST.xlsx dcterms:title "MB_2026_AUST.xlsx" ; dcat:byteSize 29759042 ;
+  dcat:downloadURL <https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/access-and-downloads/allocation-files/MB_2026_AUST.xlsx> .
+src:SA1_2026_AUST.xlsx dcterms:title "SA1_2026_AUST.xlsx" ; dcat:byteSize 4377101 ;
+  dcat:downloadURL <https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/access-and-downloads/allocation-files/SA1_2026_AUST.xlsx> .
+src:SAL_2026_AUST.xlsx dcterms:title "SAL_2026_AUST.xlsx" ; dcat:byteSize 15643353 ;
+  dcat:downloadURL <https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/access-and-downloads/allocation-files/SAL_2026_AUST.xlsx> .
+src:LGA_2026_AUST.xlsx dcterms:title "LGA_2026_AUST.xlsx" ; dcat:byteSize 14797499 ;
+  dcat:downloadURL <https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/access-and-downloads/allocation-files/LGA_2026_AUST.xlsx> .
+src:CG_MB_2021_MB_2026.csv dcterms:title "CG_MB_2021_MB_2026.csv" ; dcat:byteSize 14691591 ;
+  dcat:downloadURL <https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/access-and-downloads/correspondences/CG_MB_2021_MB_2026.csv> .
+src:CG_SA1_2021_SA1_2026.csv dcterms:title "CG_SA1_2021_SA1_2026.csv" ; dcat:byteSize 2496827 ;
+  dcat:downloadURL <https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/access-and-downloads/correspondences/CG_SA1_2021_SA1_2026.csv> .
+src:CG_SA2_2021_SA2_2026.csv dcterms:title "CG_SA2_2021_SA2_2026.csv" ; dcat:byteSize 177724 ;
+  dcat:downloadURL <https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/access-and-downloads/correspondences/CG_SA2_2021_SA2_2026.csv> .
+src:CG_SAL_2021_SAL_2026.csv dcterms:title "CG_SAL_2021_SAL_2026.csv" ; dcat:byteSize 784978 ;
+  dcat:downloadURL <https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/access-and-downloads/correspondences/CG_SAL_2021_SAL_2026.csv> .
+src:CG_LGA_2021_LGA_2026.csv dcterms:title "CG_LGA_2021_LGA_2026.csv" ; dcat:byteSize 29233 ;
+  dcat:downloadURL <https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/access-and-downloads/correspondences/CG_LGA_2021_LGA_2026.csv> .
+src:g-naf_nov26_allstates_gda2020_psv_121.zip dcterms:title "g-naf_nov26_allstates_gda2020_psv_121.zip" ; dcat:byteSize 1729231216 ;
+  dcat:downloadURL <https://data.gov.au/data/dataset/19432f89-dc3a-4ef3-b943-5326ef1dbecc/resource/f489b44e-2ed5-4937-81e2-7d6808f9ac80/download/g-naf_nov26_allstates_gda2020_psv_121.zip> .
+src:2021_GCP_SA1_for_AUS_short-header.zip dcterms:title "2021_GCP_SA1_for_AUS_short-header.zip" ; dcat:byteSize 382276358 ;
+  dcat:downloadURL <https://www.abs.gov.au/census/find-census-data/datapacks/download/2021_GCP_SA1_for_AUS_short-header.zip> .
+src:2021_GCP_SA2_for_AUS_short-header.zip dcterms:title "2021_GCP_SA2_for_AUS_short-header.zip" ; dcat:byteSize 42290679 ;
+  dcat:downloadURL <https://www.abs.gov.au/census/find-census-data/datapacks/download/2021_GCP_SA2_for_AUS_short-header.zip> .
+src:2021_GCP_LGA_for_AUS_short-header.zip dcterms:title "2021_GCP_LGA_for_AUS_short-header.zip" ; dcat:byteSize 13827380 ;
+  dcat:downloadURL <https://www.abs.gov.au/census/find-census-data/datapacks/download/2021_GCP_LGA_for_AUS_short-header.zip> .
+src:mb-counts-2021.xlsx dcterms:title "Mesh Block Counts, 2021.xlsx" ; dcat:byteSize 15147466 ;
+  dcat:downloadURL <https://www.abs.gov.au/census/guide-census-data/mesh-block-counts/2021/Mesh%20Block%20Counts%2C%202021.xlsx> .
+src:seifa-sa2-2021.xlsx dcterms:title "Statistical Area Level 2, Indexes, SEIFA 2021.xlsx" ; dcat:byteSize 1316059 ;
+  dcat:downloadURL <https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia/2021/Statistical%20Area%20Level%202%2C%20Indexes%2C%20SEIFA%202021.xlsx> .
+src:32180DS0001_2024-25.xlsx dcterms:title "32180DS0001_2024-25.xlsx" ; dcat:byteSize 763897 ;
+  dcat:downloadURL <https://www.abs.gov.au/statistics/people/population/regional-population/2024-25/32180DS0001_2024-25.xlsx> .
+src:8165DC08.xlsx dcterms:title "8165DC08.xlsx" ; dcat:byteSize 8064548 ;
+  dcat:downloadURL <https://www.abs.gov.au/statistics/economy/business-indicators/counts-australian-businesses-including-entries-and-exits/jul2021-jun2025/8165DC08.xlsx> .
+src:ba-sa2-2025-26.zip dcterms:title "Statistical Area 2_Australia_2025-26.zip" ; dcat:byteSize 8569195 ;
+  dcat:downloadURL <https://www.abs.gov.au/statistics/industry/building-and-construction/building-approvals-australia/sep-2026/Statistical%20Area%202_Australia_2025-26.zip> .
+src:mort-sa3-2020-2024.xlsx dcterms:title "AIHW-PHE-229-MORT_SA3_2020_2024.xlsx" ; dcat:byteSize 2512559 ;
+  dcat:downloadURL <https://www.aihw.gov.au/getmedia/97ee0593-c7b6-4ba0-ac5b-9fc6a09025bd/AIHW-PHE-229-MORT_SA3_2020_2024.xlsx> .
+src:osca-descriptions.xlsx dcterms:title "OSCA Category Descriptions.xlsx" ; dcat:byteSize 493401 ;
+  dcat:downloadURL <https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/data-downloads/OSCA%20Category%20Descriptions.xlsx> .
+src:anzsic-divisions.jsonl dcterms:title "ANZSIC 2006 division definitions" ; dcat:byteSize 22228 .
+src:aged-care.xlsx dcterms:title "service-list-2025-australia_300126.xlsx" ; dcat:byteSize 990814 ;
+  dcat:downloadURL <https://www.gen-agedcaredata.gov.au/getContentAsset/2599a590-3c5f-4227-aac3-f0a3a8aa84e4/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/service-list-2025-australia_300126.xlsx?language=en-AU> .
+src:qld-schools.csv dcterms:title "centredetails_may_2020.csv" ; dcat:byteSize 649133 ;
+  dcat:downloadURL <https://www.data.qld.gov.au/dataset/0d7eee4a-2990-4195-9d3b-89f4af818e32/resource/5b39065c-df32-415c-994c-5ff12f8de997/download/centredetails_may_2020.csv> .
+src:vhd-vhr-details.jsonl dcterms:title "Victorian Heritage Database API, places" ; dcat:byteSize 43367746 ;
+  dcat:downloadURL <https://api.heritagecouncil.vic.gov.au/v1/places/> .
+src:qhr.jsonl dcterms:title "heritage-register-2025.xml" ; dcat:byteSize 28262977 ;
+  dcat:downloadURL <https://data.des.qld.gov.au/__data/assets/xml_file/0024/404970/heritage-register-2025.xml> .
+src:articles.parquet dcterms:title "structured-wikipedia enwiki, articles about Australian places" ; dcat:byteSize 25200772 ;
+  dcat:downloadURL <https://huggingface.co/datasets/wikimedia/structured-wikipedia/tree/417c267bb457fa645c22eb3b5c77764963194c70/enwiki/data> .
+src:aidr.csv dcterms:title "aemkhdisastereventextractreportforopendatasharing1.csv" ; dcat:byteSize 631949 ;
+  dcat:downloadURL <https://data.gov.au/data/dataset/26e2ebff-6cd5-4631-9653-18b56526e354/resource/ad5c6594-571e-4874-994c-a9f964d789df/download/aemkhdisastereventextractreportforopendatasharing1.csv> .
+src:drfa.csv dcterms:title "drfa_activation_history_by_location_2026_august_11.csv" ; dcat:byteSize 367919 ;
+  dcat:downloadURL <https://data.gov.au/data/dataset/10ba7303-e3af-41b4-98b5-e04db77caea8/resource/ada7908b-afe6-48f3-966b-789aa26c1391/download/drfa_activation_history_by_location_2026_august_11.csv> .
+src:IDCKMSTM0S.csv dcterms:title "IDCKMSTM0S.csv" ; dcat:byteSize 7950557 ;
+  dcat:downloadURL <http://www.bom.gov.au/clim_data/IDCKMSTM0S.csv> .
+src:total-burn-area.geojson dcterms:title "2003_Bushfire_Data, total burn area" ; dcat:byteSize 110656 ;
+  dcat:downloadURL <https://www.data.act.gov.au/resource/sksx-b49e.geojson?POLY_DESC=total%20burn%20area> .
+src:damage.geojson dcterms:title "2003_Bushfire_Data, damaged blocks" ; dcat:byteSize 640910 ;
+  dcat:downloadURL <https://www.data.act.gov.au/resource/sksx-b49e.geojson?$limit=5000&$where=POLY_DESC!=%27total%20burn%20area%27> .
+src:australia-latest.osm.pbf dcterms:title "australia-latest.osm.pbf" ; dcat:byteSize 980910538 ;
+  dcat:downloadURL <https://download.geofabrik.de/australia-oceania/australia-latest.osm.pbf> .

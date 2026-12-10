@@ -1,0 +1,70 @@
+{
+  "sqlFile": "wiki-articles.sql",
+  "templateFile": "wiki-articles.rq",
+  "chunkSize": 200,
+  "columns": [
+    {
+      "columnName": "article",
+      "termType": "uri"
+    },
+    {
+      "columnName": "entity",
+      "termType": "uri"
+    },
+    {
+      "columnName": "title",
+      "termType": "literal",
+      "lang": "en"
+    },
+    {
+      "columnName": "page",
+      "termType": "uri"
+    },
+    {
+      "columnName": "abstract",
+      "termType": "literal",
+      "lang": "en"
+    },
+    {
+      "columnName": "body",
+      "termType": "literal",
+      "lang": "en"
+    },
+    {
+      "columnName": "revision",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#integer"
+    },
+    {
+      "columnName": "revisionPage",
+      "termType": "uri"
+    },
+    {
+      "columnName": "modified",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    {
+      "columnName": "created",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    {
+      "columnName": "licence",
+      "termType": "uri"
+    },
+    {
+      "columnName": "characters",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#integer"
+    },
+    {
+      "columnName": "matchedBy",
+      "termType": "literal"
+    },
+    {
+      "columnName": "shard",
+      "termType": "uri"
+    }
+  ]
+}

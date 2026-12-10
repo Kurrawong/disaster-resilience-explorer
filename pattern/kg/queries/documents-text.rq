@@ -1,0 +1,11 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX schema: <http://schema.org/>
+PREFIX plc: <https://example.org/asgs/places/def#>
+SELECT ?text WHERE {
+  VALUES ?item { UNDEF }
+  OPTIONAL { ?item schema:articleBody ?b1 }
+  OPTIONAL { ?item plc:historicalNotes ?b2 }
+  OPTIONAL { ?item dcterms:description ?b3 }
+  BIND (COALESCE(?b1, ?b2, ?b3) AS ?text)
+  FILTER (BOUND(?text))
+}

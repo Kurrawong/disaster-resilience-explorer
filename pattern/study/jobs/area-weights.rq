@@ -1,0 +1,22 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX study: <https://example.org/asgs/study/def#>
+
+CONSTRUCT {
+  ?area a study:StudyArea ;
+    dcterms:title ?name ;
+    geo:hasGeometry ?geom .
+  ?geom geo:asWKT ?wkt .
+  ?row a study:RegionShare ;
+    study:area ?area ;
+    study:region ?sa1 ;
+    study:share ?share ;
+    study:shareLow ?shareLow ;
+    study:shareHigh ?shareHigh ;
+    study:meshBlockPersons ?persons .
+}
+WHERE {
+  VALUES (?area ?name ?wkt ?geom ?row ?sa1 ?share ?shareLow ?shareHigh ?persons) {
+    (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF)
+  }
+}

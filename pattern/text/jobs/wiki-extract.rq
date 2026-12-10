@@ -1,0 +1,12 @@
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX txt: <https://example.org/asgs/text/def#>
+
+CONSTRUCT {
+  ?extract a prov:Entity ;
+    prov:wasDerivedFrom ?shard .
+  ?shard a prov:Entity ;
+    txt:selectedArticles ?articles .
+}
+WHERE {
+  VALUES (?extract ?shard ?articles) { (UNDEF UNDEF UNDEF) }
+}

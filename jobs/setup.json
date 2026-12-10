@@ -1,0 +1,10 @@
+{
+  "sql": "INSTALL excel; INSTALL spatial; SELECT 1 AS x WHERE false",
+  "template": "CONSTRUCT { <urn:x> <urn:x> ?x } WHERE { VALUES (?x) { (UNDEF) } }",
+  "columns": [
+    {
+      "columnName": "x",
+      "termType": "literal"
+    }
+  ]
+}

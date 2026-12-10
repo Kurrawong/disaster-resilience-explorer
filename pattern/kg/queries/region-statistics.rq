@@ -1,0 +1,22 @@
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX asgs: <https://example.org/asgs/def#>
+PREFIX stat: <https://example.org/asgs/stat/def#>
+SELECT ?dataset ?item ?measure ?period ?value ?source ?ratio WHERE {
+  VALUES ?region { UNDEF }
+  {
+    ?obs stat:region ?region
+    BIND (?region AS ?source)
+    BIND (1.0 AS ?ratio)
+  } UNION {
+    ?row asgs:correspondenceTo ?region ;
+      asgs:correspondenceFrom ?source ;
+      asgs:ratioFromTo ?ratio .
+    ?obs stat:region ?source
+  }
+  ?obs qb:dataSet ?dataset ;
+    stat:measure ?measure ;
+    stat:period ?period ;
+    stat:value ?value .
+  OPTIONAL { ?obs stat:item ?item }
+}
+ORDER BY ?dataset ?item ?measure ?source

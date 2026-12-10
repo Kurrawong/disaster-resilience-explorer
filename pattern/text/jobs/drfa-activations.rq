@@ -1,0 +1,37 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX plc: <https://example.org/asgs/places/def#>
+
+CONSTRUCT {
+  ?event a plc:DrfaEvent, schema:Event ;
+    dcterms:title ?eventTitle ;
+    rdfs:label ?eventTitle ;
+    dcterms:identifier ?agrn ;
+    plc:hazard ?hazard ;
+    schema:startDate ?startDate ;
+    dcterms:license <https://creativecommons.org/licenses/by/2.5/au/> ;
+    dcterms:source <https://data.gov.au/data/dataset/drfa-activation-history-by-lga> .
+  ?activation a plc:DrfaActivation ;
+    plc:event ?event ;
+    dcterms:title ?title ;
+    rdfs:label ?title ;
+    plc:placeName ?placeName ;
+    plc:placeCode ?placeCode ;
+    plc:categoryA ?categoryA ;
+    plc:categoryB ?categoryB ;
+    plc:categoryC ?categoryC ;
+    plc:categoryD ?categoryD ;
+    plc:highestCategory ?highestCategory ;
+    plc:agdrp ?agdrp ;
+    plc:dra ?dra ;
+    dcterms:license <https://creativecommons.org/licenses/by/2.5/au/> ;
+    dcterms:source <https://data.gov.au/data/dataset/drfa-activation-history-by-lga> ;
+    dcterms:spatial ?region ;
+    plc:linkedBy ?linkedBy .
+}
+WHERE {
+  VALUES (?activation ?event ?eventTitle ?agrn ?hazard ?startDate ?title ?placeName ?placeCode ?categoryA ?categoryB ?categoryC ?categoryD ?highestCategory ?agdrp ?dra ?region ?linkedBy) {
+    (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF)
+  }
+}

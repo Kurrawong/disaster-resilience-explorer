@@ -1,0 +1,17 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX stat: <https://example.org/asgs/stat/def#>
+SELECT ?kind ?iri ?level ?complete ?measureKind ?unit ?source WHERE {
+  {
+    ?iri a qb:DataSet .
+    BIND ("dataset" AS ?kind)
+    OPTIONAL { ?iri stat:complete ?complete }
+    OPTIONAL { ?iri dcterms:source ?source }
+    OPTIONAL { ?iri stat:level ?level }
+  } UNION {
+    ?iri a stat:Measure ; stat:kind ?measureKind .
+    BIND ("measure" AS ?kind)
+    OPTIONAL { ?iri stat:unit ?unit }
+  }
+}
+ORDER BY ?kind ?iri ?level

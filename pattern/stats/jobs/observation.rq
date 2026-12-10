@@ -1,0 +1,17 @@
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX stat: <https://example.org/asgs/stat/def#>
+
+CONSTRUCT {
+  ?obs a qb:Observation ;
+    qb:dataSet ?dataset ;
+    stat:region ?region ;
+    stat:item ?item ;
+    stat:measure ?measure ;
+    stat:period ?period ;
+    stat:value ?value .
+}
+WHERE {
+  VALUES (?obs ?dataset ?region ?item ?measure ?period ?value) {
+    (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF)
+  }
+}

@@ -1,0 +1,11 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX luc: <urn:jena:lucene:index#>
+SELECT ?field ?value ?low ?high ?count WHERE {
+  VALUES (?fields ?query ?facets ?filter ?maxValues) { (UNDEF UNDEF UNDEF UNDEF UNDEF) }
+  BIND (COALESCE(STR(?fields), "default") AS ?f)
+  BIND (IF(BOUND(?query) && STR(?query) != "", STR(?query), "*") AS ?q)
+  BIND (COALESCE(STR(?facets), '["urn:jena:lucene:field#layer"]') AS ?fc)
+  BIND (COALESCE(STR(?filter), "") AS ?c)
+  BIND (COALESCE(xsd:integer(?maxValues), 0) AS ?mx)
+  (?field ?value ?low ?high ?count) luc:facet ("features" ?f ?q ?fc ?c ?mx 1) .
+}

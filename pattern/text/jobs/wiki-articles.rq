@@ -1,0 +1,28 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX schema: <http://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX txt: <https://example.org/asgs/text/def#>
+
+CONSTRUCT {
+  ?article a schema:Article, txt:WikipediaArticle ;
+    dcterms:title ?title ;
+    rdfs:label ?title ;
+    schema:about ?entity ;
+    schema:url ?page ;
+    dcterms:abstract ?abstract ;
+    schema:articleBody ?body ;
+    schema:version ?revision ;
+    schema:dateModified ?modified ;
+    schema:dateCreated ?created ;
+    dcterms:license ?licence ;
+    txt:characters ?characters ;
+    prov:wasDerivedFrom ?revisionPage ;
+    txt:matchedBy ?matchedBy ;
+    dcterms:source ?shard .
+}
+WHERE {
+  VALUES (?article ?entity ?title ?page ?abstract ?body ?revision ?revisionPage ?modified ?created ?licence ?characters ?matchedBy ?shard) {
+    (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF)
+  }
+}

@@ -1,0 +1,3 @@
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+CONSTRUCT { ?child skos:broader ?broader ; skos:broaderTransitive ?ancestor . }
+WHERE { VALUES (?child ?broader ?ancestor) { (UNDEF UNDEF UNDEF) } }

@@ -1,0 +1,27 @@
+# Flags and adopted figures of one sitrep (packages dr-sitrep-graph-rules and dr-isolated-sa1s,
+# decision dr-sitrep-derivation-graph). Input: the sitrep graph (centres, headcounts, registered
+# counts, NoRoute facts) and the estimates the Area Brief wrote to <sitrep>/inferred. The page runs it
+# once per sitrep and keeps the final graph in <sitrep>/inferred.
+PREFIX situation: <https://example.org/asgs/situation/def#>
+
+# A registered count is the figure for its centre and measure; an estimate is the figure only where
+# no count of the same centre and measure was registered.
+RULE situation:rule-adopt-registered { ?r a situation:Adopted } WHERE { ?r a situation:Registration }
+RULE situation:rule-adopt-estimate { ?e a situation:Adopted } WHERE {
+  ?e a situation:Estimate ; situation:about ?c ; situation:measure ?m .
+  NOT { ?r a situation:Registration ; situation:about ?c ; situation:measure ?m }
+}
+
+# A centre is over capacity when its headcount is above its capacity.
+RULE situation:rule-over-capacity { ?c a situation:OverCapacity } WHERE {
+  ?c a situation:Centre ; situation:capacity ?cap ; situation:headcount ?h .
+  FILTER (?h > ?cap)
+}
+
+# An SA1 with Mesh Blocks cut off from every hospital and road out is isolated; it needs resupply
+# where persons live in those Mesh Blocks.
+RULE situation:rule-isolated { ?s a situation:IsolatedSA1 } WHERE { ?f a situation:NoRoute ; situation:region ?s }
+RULE situation:rule-resupply { ?s a situation:ResupplyNeed } WHERE {
+  ?f a situation:NoRoute ; situation:region ?s ; situation:persons ?p .
+  FILTER (?p > 0)
+}

@@ -1,0 +1,12 @@
+# Each ETL activity with its source and output hashes and its decision count.
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX asgs: <https://example.org/asgs/def#>
+SELECT ?activity ?job ?rows ?sourceSha ?outputSha (COUNT(DISTINCT ?decision) AS ?decisions)
+WHERE {
+  GRAPH <https://example.org/asgs/ed4/graph/prov> {
+    ?activity a prov:Activity ; asgs:job ?job ; asgs:rows ?rows ;
+      prov:used/asgs:sha256 ?sourceSha ; prov:generated/asgs:sha256 ?outputSha .
+    OPTIONAL { ?activity prov:wasInfluencedBy ?decision }
+  }
+}
+GROUP BY ?activity ?job ?rows ?sourceSha ?outputSha ORDER BY ?rows

@@ -1,0 +1,63 @@
+# Two sitreps of the Cyclone Yasi 2011 study area, for the demo. They are illustrative: the centres,
+# capacities, headcounts and the registered count are made up, and are not records of 2011.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX situation: <https://example.org/asgs/situation/def#>
+BASE <https://example.org/asgs/study/area/ace34cfca969abf2371cf0af09897ab7/>
+
+<sitrep/20110201T2200Z> {
+  <sitrep/20110201T2200Z> a situation:Sitrep, prov:Entity ;
+    prov:generatedAtTime "2011-02-01T22:00:00.000Z"^^xsd:dateTime ;
+    situation:forStudy <https://example.org/asgs/study/area/ace34cfca969abf2371cf0af09897ab7> ;
+    rdfs:comment "Illustrative sitrep for the demo, not a record of 2011." .
+  <centre/innisfail> a situation:Centre ;
+    dcterms:title "Innisfail" ;
+    geo:hasGeometry <centre/innisfail/geometry> ;
+    situation:capacity 600 ;
+    situation:headcount 420 .
+  <centre/innisfail/geometry> a geo:Geometry ;
+    geo:asWKT "POINT(146.031000 -17.524000)"^^geo:wktLiteral .
+  <centre/tully> a situation:Centre ;
+    dcterms:title "Tully" ;
+    geo:hasGeometry <centre/tully/geometry> ;
+    situation:capacity 400 ;
+    situation:headcount 310 .
+  <centre/tully/geometry> a geo:Geometry ;
+    geo:asWKT "POINT(145.924000 -17.933000)"^^geo:wktLiteral .
+}
+
+<sitrep/20110202T2200Z> {
+  <sitrep/20110202T2200Z> a situation:Sitrep, prov:Entity ;
+    prov:generatedAtTime "2011-02-02T22:00:00.000Z"^^xsd:dateTime ;
+    situation:forStudy <https://example.org/asgs/study/area/ace34cfca969abf2371cf0af09897ab7> ;
+    situation:scenario <https://example.org/asgs/travel/yasi-2011/scenario/bruce-murray-kennedy> ;
+    rdfs:comment "Illustrative sitrep for the demo, not a record of 2011." .
+  <centre/innisfail> a situation:Centre ;
+    dcterms:title "Innisfail" ;
+    geo:hasGeometry <centre/innisfail/geometry> ;
+    situation:capacity 600 ;
+    situation:headcount 540 .
+  <centre/innisfail/geometry> a geo:Geometry ;
+    geo:asWKT "POINT(146.031000 -17.524000)"^^geo:wktLiteral .
+  <centre/tully> a situation:Centre ;
+    dcterms:title "Tully" ;
+    geo:hasGeometry <centre/tully/geometry> ;
+    situation:capacity 400 ;
+    situation:headcount 465 .
+  <centre/tully/geometry> a geo:Geometry ;
+    geo:asWKT "POINT(145.924000 -17.933000)"^^geo:wktLiteral .
+  <centre/cardwell> a situation:Centre ;
+    dcterms:title "Cardwell" ;
+    geo:hasGeometry <centre/cardwell/geometry> ;
+    situation:capacity 250 ;
+    situation:headcount 180 .
+  <centre/cardwell/geometry> a geo:Geometry ;
+    geo:asWKT "POINT(146.026000 -18.264000)"^^geo:wktLiteral .
+  <sitrep/20110202T2200Z/registration/innisfail-assistance> a situation:Registration ;
+    situation:about <centre/innisfail> ;
+    situation:measure <https://example.org/asgs/class/assistance/all> ;
+    situation:value 61 .
+}

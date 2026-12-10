@@ -1,0 +1,3848 @@
+{
+ "fuseki:qlever": {
+  "K1/text-braid": {
+   "agree": true,
+   "totals": [
+    1,
+    1
+   ]
+  },
+  "K1/text-wagga": {
+   "agree": true,
+   "totals": [
+    7,
+    7
+   ]
+  },
+  "K1/text-north": {
+   "agree": true,
+   "totals": [
+    234,
+    234
+   ]
+  },
+  "K1/text-sydney": {
+   "agree": true,
+   "totals": [
+    22,
+    22
+   ]
+  },
+  "K1/text-mel": {
+   "agree": true,
+   "totals": [
+    32,
+    32
+   ]
+  },
+  "K1/text-st-kilda": {
+   "agree": true,
+   "totals": [
+    3,
+    3
+   ]
+  },
+  "K1/text-port-mac": {
+   "agree": true,
+   "totals": [
+    5,
+    5
+   ]
+  },
+  "K1/text-code-prefix": {
+   "agree": true,
+   "totals": [
+    135265,
+    135265
+   ]
+  },
+  "K1/text-code-10102": {
+   "agree": true,
+   "totals": [
+    281,
+    281
+   ]
+  },
+  "K1/text-and-layer": {
+   "agree": true,
+   "totals": [
+    192,
+    192
+   ]
+  },
+  "K1/text-and-state": {
+   "agree": true,
+   "totals": [
+    74,
+    74
+   ]
+  },
+  "K1/layer-sa2": {
+   "agree": true,
+   "totals": [
+    2571,
+    2571
+   ]
+  },
+  "K1/layer-sa3-sa4": {
+   "agree": true,
+   "totals": [
+    475,
+    475
+   ]
+  },
+  "K1/layer-mb": {
+   "agree": true,
+   "totals": [
+    374917,
+    374917
+   ]
+  },
+  "K1/anc-nsw": {
+   "agree": true,
+   "totals": [
+    135264,
+    135264
+   ]
+  },
+  "K1/anc-gsyd": {
+   "agree": true,
+   "totals": [
+    74912,
+    74912
+   ]
+  },
+  "K1/anc-sa4-101": {
+   "agree": true,
+   "totals": [
+    6056,
+    6056
+   ]
+  },
+  "K1/anc-sa3-10102": {
+   "agree": true,
+   "totals": [
+    1241,
+    1241
+   ]
+  },
+  "K1/anc-two-states": {
+   "agree": true,
+   "totals": [
+    137639,
+    137639
+   ]
+  },
+  "K1/change-new": {
+   "agree": true,
+   "totals": [
+    11511,
+    11511
+   ]
+  },
+  "K1/area-small": {
+   "agree": true,
+   "totals": [
+    386525,
+    386525
+   ]
+  },
+  "K1/area-large": {
+   "agree": true,
+   "totals": [
+    468,
+    468
+   ]
+  },
+  "K1/area-mid-sa2": {
+   "agree": true,
+   "totals": [
+    722,
+    722
+   ]
+  },
+  "K1/type-sa2": {
+   "agree": true,
+   "totals": [
+    2571,
+    2571
+   ]
+  },
+  "K1/bbox-aus": {
+   "agree": true,
+   "totals": [
+    441027,
+    441027
+   ]
+  },
+  "K1/bbox-sydney": {
+   "agree": true,
+   "totals": [
+    67773,
+    67773
+   ]
+  },
+  "K1/bbox-melbourne": {
+   "agree": true,
+   "totals": [
+    56478,
+    56478
+   ]
+  },
+  "K1/bbox-brisbane-sa1": {
+   "agree": true,
+   "totals": [
+    4822,
+    4822
+   ]
+  },
+  "K1/bbox-canberra-small": {
+   "agree": true,
+   "totals": [
+    867,
+    867
+   ]
+  },
+  "K1/bbox-outback": {
+   "agree": true,
+   "totals": [
+    644,
+    644
+   ]
+  },
+  "K1/bbox-text": {
+   "agree": true,
+   "totals": [
+    48,
+    48
+   ]
+  },
+  "K1/bbox-layer-anc": {
+   "agree": true,
+   "totals": [
+    396,
+    396
+   ]
+  },
+  "K1/combo-all": {
+   "agree": true,
+   "totals": [
+    125,
+    125
+   ]
+  },
+  "K2/all": {
+   "agree": true,
+   "values": [
+    130,
+    130
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-braid": {
+   "agree": true,
+   "values": [
+    6,
+    6
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-wagga": {
+   "agree": true,
+   "values": [
+    9,
+    9
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-north": {
+   "agree": true,
+   "values": [
+    84,
+    84
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-sydney": {
+   "agree": true,
+   "values": [
+    15,
+    15
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-mel": {
+   "agree": true,
+   "values": [
+    21,
+    21
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-st-kilda": {
+   "agree": true,
+   "values": [
+    6,
+    6
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-port-mac": {
+   "agree": true,
+   "values": [
+    8,
+    8
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-code-prefix": {
+   "agree": true,
+   "values": [
+    50,
+    50
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-code-10102": {
+   "agree": true,
+   "values": [
+    14,
+    14
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-and-layer": {
+   "agree": true,
+   "values": [
+    78,
+    78
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-and-state": {
+   "agree": true,
+   "values": [
+    25,
+    25
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/layer-sa2": {
+   "agree": true,
+   "values": [
+    123,
+    123
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/layer-sa3-sa4": {
+   "agree": true,
+   "values": [
+    123,
+    123
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/layer-mb": {
+   "agree": true,
+   "values": [
+    120,
+    120
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/anc-nsw": {
+   "agree": true,
+   "values": [
+    48,
+    48
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/anc-gsyd": {
+   "agree": true,
+   "values": [
+    31,
+    31
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/anc-sa4-101": {
+   "agree": true,
+   "values": [
+    14,
+    14
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/anc-sa3-10102": {
+   "agree": true,
+   "values": [
+    11,
+    11
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/anc-two-states": {
+   "agree": true,
+   "values": [
+    51,
+    51
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/change-new": {
+   "agree": true,
+   "values": [
+    95,
+    95
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/area-small": {
+   "agree": true,
+   "values": [
+    100,
+    100
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/area-large": {
+   "agree": true,
+   "values": [
+    50,
+    50
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/area-mid-sa2": {
+   "agree": true,
+   "values": [
+    94,
+    94
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/type-sa2": {
+   "agree": true,
+   "values": [
+    123,
+    123
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/bbox-aus": {
+   "agree": true,
+   "values": [
+    111,
+    111
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/bbox-sydney": {
+   "agree": true,
+   "values": [
+    38,
+    38
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/bbox-melbourne": {
+   "agree": true,
+   "values": [
+    31,
+    31
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/bbox-brisbane-sa1": {
+   "agree": true,
+   "values": [
+    23,
+    23
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/bbox-canberra-small": {
+   "agree": true,
+   "values": [
+    21,
+    21
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/bbox-outback": {
+   "agree": true,
+   "values": [
+    22,
+    22
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/bbox-text": {
+   "agree": true,
+   "values": [
+    24,
+    24
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/bbox-layer-anc": {
+   "agree": true,
+   "values": [
+    26,
+    26
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/combo-all": {
+   "agree": true,
+   "values": [
+    59,
+    59
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K3/mb-aus-1000": {
+   "agree": true,
+   "rows": [
+    1000,
+    1000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-aus-10000": {
+   "agree": true,
+   "rows": [
+    10000,
+    10000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-aus-100000": {
+   "agree": true,
+   "rows": [
+    100000,
+    100000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-nsw-1000": {
+   "agree": true,
+   "rows": [
+    1000,
+    1000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-nsw-10000": {
+   "agree": true,
+   "rows": [
+    10000,
+    10000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-nsw-100000": {
+   "agree": true,
+   "rows": [
+    100000,
+    100000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-sydney-1000": {
+   "agree": true,
+   "rows": [
+    1000,
+    1000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-sydney-10000": {
+   "agree": true,
+   "rows": [
+    10000,
+    10000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-sydney-100000": {
+   "agree": true,
+   "rows": [
+    55753,
+    55753
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-canberra-10km-1000": {
+   "agree": true,
+   "rows": [
+    1000,
+    1000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-canberra-10km-10000": {
+   "agree": true,
+   "rows": [
+    1196,
+    1196
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-canberra-10km-100000": {
+   "agree": true,
+   "rows": [
+    1196,
+    1196
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/sa1-aus-10000": {
+   "agree": true,
+   "rows": [
+    10000,
+    10000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/sa1-nsw-10000": {
+   "agree": true,
+   "rows": [
+    10000,
+    10000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/sa1-sydney-10000": {
+   "agree": true,
+   "rows": [
+    10000,
+    10000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/sa1-canberra-10km-10000": {
+   "agree": true,
+   "rows": [
+    208,
+    208
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/sa2-aus-10000": {
+   "agree": true,
+   "rows": [
+    2548,
+    2548
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/sa2-nsw-10000": {
+   "agree": true,
+   "rows": [
+    919,
+    919
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/sa2-sydney-10000": {
+   "agree": true,
+   "rows": [
+    366,
+    366
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/sa2-canberra-10km-10000": {
+   "agree": true,
+   "rows": [
+    34,
+    34
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K4/all-mb-cell6": {
+   "agree": true,
+   "values": [
+    11114,
+    11114
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/all-mb-cell7": {
+   "agree": true,
+   "values": [
+    31878,
+    31878
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/all-mb-cell8": {
+   "agree": true,
+   "values": [
+    62621,
+    62621
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/anc-nsw-mb-cell6": {
+   "agree": true,
+   "values": [
+    2948,
+    2948
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/anc-nsw-mb-cell7": {
+   "agree": true,
+   "values": [
+    9256,
+    9256
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/anc-nsw-mb-cell8": {
+   "agree": true,
+   "values": [
+    17932,
+    17932
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/anc-gsyd-mb-cell6": {
+   "agree": true,
+   "values": [
+    89,
+    89
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/anc-gsyd-mb-cell7": {
+   "agree": true,
+   "values": [
+    529,
+    529
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/anc-gsyd-mb-cell8": {
+   "agree": true,
+   "values": [
+    2610,
+    2610
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/anc-sa4-101-mb-cell6": {
+   "agree": true,
+   "values": [
+    349,
+    349
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/anc-sa4-101-mb-cell7": {
+   "agree": true,
+   "values": [
+    1308,
+    1308
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/anc-sa4-101-mb-cell8": {
+   "agree": true,
+   "values": [
+    2162,
+    2162
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/change-new-mb-cell6": {
+   "agree": true,
+   "values": [
+    279,
+    279
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/change-new-mb-cell7": {
+   "agree": true,
+   "values": [
+    673,
+    673
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/change-new-mb-cell8": {
+   "agree": true,
+   "values": [
+    1662,
+    1662
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/area-small-mb-cell6": {
+   "agree": true,
+   "values": [
+    4638,
+    4638
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/area-small-mb-cell7": {
+   "agree": true,
+   "values": [
+    10728,
+    10728
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/area-small-mb-cell8": {
+   "agree": true,
+   "values": [
+    27350,
+    27350
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/bbox-sydney-mb-cell6": {
+   "agree": true,
+   "values": [
+    46,
+    46
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/bbox-sydney-mb-cell7": {
+   "agree": true,
+   "values": [
+    302,
+    302
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/bbox-sydney-mb-cell8": {
+   "agree": true,
+   "values": [
+    1851,
+    1851
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/bbox-melbourne-mb-cell6": {
+   "agree": true,
+   "values": [
+    26,
+    26
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/bbox-melbourne-mb-cell7": {
+   "agree": true,
+   "values": [
+    176,
+    176
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/bbox-melbourne-mb-cell8": {
+   "agree": true,
+   "values": [
+    1237,
+    1237
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/text-north-mb-cell6": {
+   "agree": true,
+   "values": [
+    0,
+    0
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/text-north-mb-cell7": {
+   "agree": true,
+   "values": [
+    0,
+    0
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/text-north-mb-cell8": {
+   "agree": true,
+   "values": [
+    0,
+    0
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/all-mb-ancSa4": {
+   "agree": true,
+   "values": [
+    108,
+    108
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/all-mb-ancSa3": {
+   "agree": true,
+   "values": [
+    367,
+    367
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/all-mb-ancSa2": {
+   "agree": true,
+   "values": [
+    2571,
+    2571
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/anc-nsw-mb-ancSa4": {
+   "agree": true,
+   "values": [
+    30,
+    30
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/anc-nsw-mb-ancSa3": {
+   "agree": true,
+   "values": [
+    94,
+    94
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/anc-nsw-mb-ancSa2": {
+   "agree": true,
+   "values": [
+    669,
+    669
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/anc-gsyd-mb-ancSa4": {
+   "agree": true,
+   "values": [
+    15,
+    15
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/anc-gsyd-mb-ancSa3": {
+   "agree": true,
+   "values": [
+    47,
+    47
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/anc-gsyd-mb-ancSa2": {
+   "agree": true,
+   "values": [
+    396,
+    396
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/anc-sa4-101-mb-ancSa4": {
+   "agree": true,
+   "values": [
+    1,
+    1
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/anc-sa4-101-mb-ancSa3": {
+   "agree": true,
+   "values": [
+    5,
+    5
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/anc-sa4-101-mb-ancSa2": {
+   "agree": true,
+   "values": [
+    29,
+    29
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/change-new-mb-ancSa4": {
+   "agree": true,
+   "values": [
+    78,
+    78
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/change-new-mb-ancSa3": {
+   "agree": true,
+   "values": [
+    186,
+    186
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/change-new-mb-ancSa2": {
+   "agree": true,
+   "values": [
+    417,
+    417
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/area-small-mb-ancSa4": {
+   "agree": true,
+   "values": [
+    89,
+    89
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/area-small-mb-ancSa3": {
+   "agree": true,
+   "values": [
+    348,
+    348
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/area-small-mb-ancSa2": {
+   "agree": true,
+   "values": [
+    2516,
+    2516
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/bbox-sydney-mb-ancSa4": {
+   "agree": true,
+   "values": [
+    16,
+    16
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/bbox-sydney-mb-ancSa3": {
+   "agree": true,
+   "values": [
+    47,
+    47
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/bbox-sydney-mb-ancSa2": {
+   "agree": true,
+   "values": [
+    366,
+    366
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/bbox-melbourne-mb-ancSa4": {
+   "agree": true,
+   "values": [
+    9,
+    9
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/bbox-melbourne-mb-ancSa3": {
+   "agree": true,
+   "values": [
+    41,
+    41
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/bbox-melbourne-mb-ancSa2": {
+   "agree": true,
+   "values": [
+    324,
+    324
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/text-north-mb-ancSa4": {
+   "agree": true,
+   "values": [
+    0,
+    0
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/text-north-mb-ancSa3": {
+   "agree": true,
+   "values": [
+    0,
+    0
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/text-north-mb-ancSa2": {
+   "agree": true,
+   "values": [
+    0,
+    0
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K6/facets-sa4": {
+   "agree": true,
+   "values": [
+    130,
+    130
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K6/facets-ste": {
+   "agree": true,
+   "values": [
+    32,
+    32
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K6/facets-sa2": {
+   "agree": true,
+   "values": [
+    2593,
+    2593
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K7/ste-6": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K7/ste-9": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K7/gccsa-6": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K7/gccsa-19": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K7/sa4-70": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K7/sa4-78": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K7/sa3-336": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K7/sa3-298": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K7/sa3-346": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K7/sa2-1754": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K7/sa2-2414": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K7/sa2-649": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K7/sa2-370": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K7/sa1-59416": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K7/sa1-41453": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K7/sa1-61287": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K7/sa1-37538": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K7/mb-78946": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K7/mb-223756": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K7/mb-32421": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K7/mb-220709": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K7/mb-164541": {
+   "agree": true,
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K8/gccsa-6": {
+   "agree": false,
+   "triples": [
+    30,
+    30
+   ],
+   "wkt": [
+    1,
+    1
+   ],
+   "onlyA": [
+    "<https://example.org/asgs/ed4/gccsa/1GSYD> <https://example.org/pattern#fid> \"6\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+   ],
+   "onlyB": [
+    "<https://example.org/asgs/ed4/gccsa/1GSYD> <https://example.org/pattern#fid> \"6\"^^<http://www.w3.org/2001/XMLSchema#int> ."
+   ],
+   "cause": "datatype: QLever writes pat:fid as xsd:int, the data and Fuseki as xsd:integer (same value); the geo:asWKT literal differs by the CRS84 rewrite of qlever/wkt.py and is counted, not compared"
+  },
+  "K8/gccsa-19": {
+   "agree": false,
+   "triples": [
+    16,
+    16
+   ],
+   "wkt": [
+    0,
+    0
+   ],
+   "onlyA": [
+    "<https://example.org/asgs/ed4/gccsa/29799> <https://example.org/pattern#fid> \"19\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+   ],
+   "onlyB": [
+    "<https://example.org/asgs/ed4/gccsa/29799> <https://example.org/pattern#fid> \"19\"^^<http://www.w3.org/2001/XMLSchema#int> ."
+   ],
+   "cause": "datatype: QLever writes pat:fid as xsd:int, the data and Fuseki as xsd:integer (same value); the geo:asWKT literal differs by the CRS84 rewrite of qlever/wkt.py and is counted, not compared"
+  },
+  "K8/sa4-70": {
+   "agree": false,
+   "triples": [
+    31,
+    31
+   ],
+   "wkt": [
+    1,
+    1
+   ],
+   "onlyA": [
+    "<https://example.org/asgs/ed4/sa4/208> <https://example.org/pattern#fid> \"70\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+   ],
+   "onlyB": [
+    "<https://example.org/asgs/ed4/sa4/208> <https://example.org/pattern#fid> \"70\"^^<http://www.w3.org/2001/XMLSchema#int> ."
+   ],
+   "cause": "datatype: QLever writes pat:fid as xsd:int, the data and Fuseki as xsd:integer (same value); the geo:asWKT literal differs by the CRS84 rewrite of qlever/wkt.py and is counted, not compared"
+  },
+  "K8/sa4-78": {
+   "agree": false,
+   "triples": [
+    31,
+    31
+   ],
+   "wkt": [
+    1,
+    1
+   ],
+   "onlyA": [
+    "<https://example.org/asgs/ed4/sa4/212> <https://example.org/pattern#fid> \"78\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+   ],
+   "onlyB": [
+    "<https://example.org/asgs/ed4/sa4/212> <https://example.org/pattern#fid> \"78\"^^<http://www.w3.org/2001/XMLSchema#int> ."
+   ],
+   "cause": "datatype: QLever writes pat:fid as xsd:int, the data and Fuseki as xsd:integer (same value); the geo:asWKT literal differs by the CRS84 rewrite of qlever/wkt.py and is counted, not compared"
+  },
+  "K8/sa3-336": {
+   "agree": false,
+   "triples": [
+    32,
+    32
+   ],
+   "wkt": [
+    1,
+    1
+   ],
+   "onlyA": [
+    "<https://example.org/asgs/ed4/sa3/60202> <https://example.org/pattern#fid> \"336\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+   ],
+   "onlyB": [
+    "<https://example.org/asgs/ed4/sa3/60202> <https://example.org/pattern#fid> \"336\"^^<http://www.w3.org/2001/XMLSchema#int> ."
+   ],
+   "cause": "datatype: QLever writes pat:fid as xsd:int, the data and Fuseki as xsd:integer (same value); the geo:asWKT literal differs by the CRS84 rewrite of qlever/wkt.py and is counted, not compared"
+  },
+  "K8/sa3-298": {
+   "agree": false,
+   "triples": [
+    32,
+    32
+   ],
+   "wkt": [
+    1,
+    1
+   ],
+   "onlyA": [
+    "<https://example.org/asgs/ed4/sa3/20605> <https://example.org/pattern#fid> \"298\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+   ],
+   "onlyB": [
+    "<https://example.org/asgs/ed4/sa3/20605> <https://example.org/pattern#fid> \"298\"^^<http://www.w3.org/2001/XMLSchema#int> ."
+   ],
+   "cause": "datatype: QLever writes pat:fid as xsd:int, the data and Fuseki as xsd:integer (same value); the geo:asWKT literal differs by the CRS84 rewrite of qlever/wkt.py and is counted, not compared"
+  },
+  "K8/sa3-346": {
+   "agree": false,
+   "triples": [
+    32,
+    32
+   ],
+   "wkt": [
+    1,
+    1
+   ],
+   "onlyA": [
+    "<https://example.org/asgs/ed4/sa3/60104> <https://example.org/pattern#fid> \"346\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+   ],
+   "onlyB": [
+    "<https://example.org/asgs/ed4/sa3/60104> <https://example.org/pattern#fid> \"346\"^^<http://www.w3.org/2001/XMLSchema#int> ."
+   ],
+   "cause": "datatype: QLever writes pat:fid as xsd:int, the data and Fuseki as xsd:integer (same value); the geo:asWKT literal differs by the CRS84 rewrite of qlever/wkt.py and is counted, not compared"
+  },
+  "K8/sa2-1754": {
+   "agree": false,
+   "triples": [
+    33,
+    33
+   ],
+   "wkt": [
+    1,
+    1
+   ],
+   "onlyA": [
+    "<https://example.org/asgs/ed4/sa2/901031003> <https://example.org/pattern#fid> \"1754\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+   ],
+   "onlyB": [
+    "<https://example.org/asgs/ed4/sa2/901031003> <https://example.org/pattern#fid> \"1754\"^^<http://www.w3.org/2001/XMLSchema#int> ."
+   ],
+   "cause": "datatype: QLever writes pat:fid as xsd:int, the data and Fuseki as xsd:integer (same value); the geo:asWKT literal differs by the CRS84 rewrite of qlever/wkt.py and is counted, not compared"
+  },
+  "K8/sa2-2414": {
+   "agree": false,
+   "triples": [
+    33,
+    33
+   ],
+   "wkt": [
+    1,
+    1
+   ],
+   "onlyA": [
+    "<https://example.org/asgs/ed4/sa2/216011408> <https://example.org/pattern#fid> \"2414\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+   ],
+   "onlyB": [
+    "<https://example.org/asgs/ed4/sa2/216011408> <https://example.org/pattern#fid> \"2414\"^^<http://www.w3.org/2001/XMLSchema#int> ."
+   ],
+   "cause": "datatype: QLever writes pat:fid as xsd:int, the data and Fuseki as xsd:integer (same value); the geo:asWKT literal differs by the CRS84 rewrite of qlever/wkt.py and is counted, not compared"
+  },
+  "K8/sa2-649": {
+   "agree": false,
+   "triples": [
+    33,
+    33
+   ],
+   "wkt": [
+    1,
+    1
+   ],
+   "onlyA": [
+    "<https://example.org/asgs/ed4/sa2/119031373> <https://example.org/pattern#fid> \"649\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+   ],
+   "onlyB": [
+    "<https://example.org/asgs/ed4/sa2/119031373> <https://example.org/pattern#fid> \"649\"^^<http://www.w3.org/2001/XMLSchema#int> ."
+   ],
+   "cause": "datatype: QLever writes pat:fid as xsd:int, the data and Fuseki as xsd:integer (same value); the geo:asWKT literal differs by the CRS84 rewrite of qlever/wkt.py and is counted, not compared"
+  },
+  "K8/sa2-370": {
+   "agree": false,
+   "triples": [
+    33,
+    33
+   ],
+   "wkt": [
+    1,
+    1
+   ],
+   "onlyA": [
+    "<https://example.org/asgs/ed4/sa2/315031408> <https://example.org/pattern#fid> \"370\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+   ],
+   "onlyB": [
+    "<https://example.org/asgs/ed4/sa2/315031408> <https://example.org/pattern#fid> \"370\"^^<http://www.w3.org/2001/XMLSchema#int> ."
+   ],
+   "cause": "datatype: QLever writes pat:fid as xsd:int, the data and Fuseki as xsd:integer (same value); the geo:asWKT literal differs by the CRS84 rewrite of qlever/wkt.py and is counted, not compared"
+  },
+  "K8/sa1-59416": {
+   "agree": false,
+   "triples": [
+    30,
+    30
+   ],
+   "wkt": [
+    1,
+    1
+   ],
+   "onlyA": [
+    "<https://example.org/asgs/ed4/sa1/20503108721> <https://example.org/pattern#fid> \"59416\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+   ],
+   "onlyB": [
+    "<https://example.org/asgs/ed4/sa1/20503108721> <https://example.org/pattern#fid> \"59416\"^^<http://www.w3.org/2001/XMLSchema#int> ."
+   ],
+   "cause": "datatype: QLever writes pat:fid as xsd:int, the data and Fuseki as xsd:integer (same value); the geo:asWKT literal differs by the CRS84 rewrite of qlever/wkt.py and is counted, not compared"
+  },
+  "K8/sa1-41453": {
+   "agree": false,
+   "triples": [
+    30,
+    30
+   ],
+   "wkt": [
+    1,
+    1
+   ],
+   "onlyA": [
+    "<https://example.org/asgs/ed4/sa1/12401145039> <https://example.org/pattern#fid> \"41453\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+   ],
+   "onlyB": [
+    "<https://example.org/asgs/ed4/sa1/12401145039> <https://example.org/pattern#fid> \"41453\"^^<http://www.w3.org/2001/XMLSchema#int> ."
+   ],
+   "cause": "datatype: QLever writes pat:fid as xsd:int, the data and Fuseki as xsd:integer (same value); the geo:asWKT literal differs by the CRS84 rewrite of qlever/wkt.py and is counted, not compared"
+  },
+  "K8/sa1-61287": {
+   "agree": false,
+   "triples": [
+    30,
+    30
+   ],
+   "wkt": [
+    1,
+    1
+   ],
+   "onlyA": [
+    "<https://example.org/asgs/ed4/sa1/21602141105> <https://example.org/pattern#fid> \"61287\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+   ],
+   "onlyB": [
+    "<https://example.org/asgs/ed4/sa1/21602141105> <https://example.org/pattern#fid> \"61287\"^^<http://www.w3.org/2001/XMLSchema#int> ."
+   ],
+   "cause": "datatype: QLever writes pat:fid as xsd:int, the data and Fuseki as xsd:integer (same value); the geo:asWKT literal differs by the CRS84 rewrite of qlever/wkt.py and is counted, not compared"
+  },
+  "K8/sa1-37538": {
+   "agree": false,
+   "triples": [
+    30,
+    30
+   ],
+   "wkt": [
+    1,
+    1
+   ],
+   "onlyA": [
+    "<https://example.org/asgs/ed4/sa1/40304108316> <https://example.org/pattern#fid> \"37538\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+   ],
+   "onlyB": [
+    "<https://example.org/asgs/ed4/sa1/40304108316> <https://example.org/pattern#fid> \"37538\"^^<http://www.w3.org/2001/XMLSchema#int> ."
+   ],
+   "cause": "datatype: QLever writes pat:fid as xsd:int, the data and Fuseki as xsd:integer (same value); the geo:asWKT literal differs by the CRS84 rewrite of qlever/wkt.py and is counted, not compared"
+  },
+  "K8/mb-78946": {
+   "agree": false,
+   "triples": [
+    33,
+    33
+   ],
+   "wkt": [
+    1,
+    1
+   ],
+   "onlyA": [
+    "<https://example.org/asgs/ed4/mb/10724620000> <https://example.org/pattern#fid> \"78946\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+   ],
+   "onlyB": [
+    "<https://example.org/asgs/ed4/mb/10724620000> <https://example.org/pattern#fid> \"78946\"^^<http://www.w3.org/2001/XMLSchema#int> ."
+   ],
+   "cause": "datatype: QLever writes pat:fid as xsd:int, the data and Fuseki as xsd:integer (same value); the geo:asWKT literal differs by the CRS84 rewrite of qlever/wkt.py and is counted, not compared"
+  },
+  "K8/mb-223756": {
+   "agree": false,
+   "triples": [
+    33,
+    33
+   ],
+   "wkt": [
+    1,
+    1
+   ],
+   "onlyA": [
+    "<https://example.org/asgs/ed4/mb/40022120000> <https://example.org/pattern#fid> \"223756\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+   ],
+   "onlyB": [
+    "<https://example.org/asgs/ed4/mb/40022120000> <https://example.org/pattern#fid> \"223756\"^^<http://www.w3.org/2001/XMLSchema#int> ."
+   ],
+   "cause": "datatype: QLever writes pat:fid as xsd:int, the data and Fuseki as xsd:integer (same value); the geo:asWKT literal differs by the CRS84 rewrite of qlever/wkt.py and is counted, not compared"
+  },
+  "K8/mb-32421": {
+   "agree": false,
+   "triples": [
+    33,
+    33
+   ],
+   "wkt": [
+    1,
+    1
+   ],
+   "onlyA": [
+    "<https://example.org/asgs/ed4/mb/50384660000> <https://example.org/pattern#fid> \"32421\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+   ],
+   "onlyB": [
+    "<https://example.org/asgs/ed4/mb/50384660000> <https://example.org/pattern#fid> \"32421\"^^<http://www.w3.org/2001/XMLSchema#int> ."
+   ],
+   "cause": "datatype: QLever writes pat:fid as xsd:int, the data and Fuseki as xsd:integer (same value); the geo:asWKT literal differs by the CRS84 rewrite of qlever/wkt.py and is counted, not compared"
+  },
+  "K8/mb-220709": {
+   "agree": false,
+   "triples": [
+    33,
+    33
+   ],
+   "wkt": [
+    1,
+    1
+   ],
+   "onlyA": [
+    "<https://example.org/asgs/ed4/mb/40188230000> <https://example.org/pattern#fid> \"220709\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+   ],
+   "onlyB": [
+    "<https://example.org/asgs/ed4/mb/40188230000> <https://example.org/pattern#fid> \"220709\"^^<http://www.w3.org/2001/XMLSchema#int> ."
+   ],
+   "cause": "datatype: QLever writes pat:fid as xsd:int, the data and Fuseki as xsd:integer (same value); the geo:asWKT literal differs by the CRS84 rewrite of qlever/wkt.py and is counted, not compared"
+  },
+  "K8/mb-164541": {
+   "agree": false,
+   "triples": [
+    33,
+    33
+   ],
+   "wkt": [
+    1,
+    1
+   ],
+   "onlyA": [
+    "<https://example.org/asgs/ed4/mb/30088350000> <https://example.org/pattern#fid> \"164541\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+   ],
+   "onlyB": [
+    "<https://example.org/asgs/ed4/mb/30088350000> <https://example.org/pattern#fid> \"164541\"^^<http://www.w3.org/2001/XMLSchema#int> ."
+   ],
+   "cause": "datatype: QLever writes pat:fid as xsd:int, the data and Fuseki as xsd:integer (same value); the geo:asWKT literal differs by the CRS84 rewrite of qlever/wkt.py and is counted, not compared"
+  },
+  "W1/rare-humanitarian": {
+   "agree": true,
+   "totals": [
+    12,
+    12
+   ],
+   "top10Overlap": 10,
+   "kendallTau": 0.689,
+   "sameOrder": false
+  },
+  "W1/rare-rochedale": {
+   "agree": false,
+   "totals": [
+    18,
+    18
+   ],
+   "top10Overlap": 9,
+   "kendallTau": 0.833,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W1/rare-harassed": {
+   "agree": true,
+   "totals": [
+    5,
+    5
+   ],
+   "top10Overlap": 5,
+   "kendallTau": 0.8,
+   "sameOrder": false
+  },
+  "W1/rare-hasluck": {
+   "agree": true,
+   "totals": [
+    6,
+    6
+   ],
+   "top10Overlap": 6,
+   "kendallTau": 1.0,
+   "sameOrder": true
+  },
+  "W1/rare-cubicles": {
+   "agree": true,
+   "totals": [
+    10,
+    10
+   ],
+   "top10Overlap": 10,
+   "kendallTau": 0.378,
+   "sameOrder": false
+  },
+  "W1/rare-mahoney": {
+   "agree": false,
+   "totals": [
+    11,
+    12
+   ],
+   "top10Overlap": 8,
+   "kendallTau": 0.143,
+   "sameOrder": false,
+   "cause": "tokenising: Lucene's StandardTokenizer keeps a word joined by an apostrophe or a full stop whole (\"Association's\", \"Mahoney\u2019s\", \"Highway.The\"), QLever's tokenizer splits it, so QLever matches those items too (13 items checked for W1: every one has only such an occurrence); scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W1/medium-rubble": {
+   "agree": false,
+   "totals": [
+    103,
+    103
+   ],
+   "top10Overlap": 0,
+   "kendallTau": null,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W1/medium-wreck": {
+   "agree": false,
+   "totals": [
+    109,
+    109
+   ],
+   "top10Overlap": 5,
+   "kendallTau": 0.0,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W1/medium-essential": {
+   "agree": false,
+   "totals": [
+    227,
+    227
+   ],
+   "top10Overlap": 2,
+   "kendallTau": -1.0,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W1/medium-weekends": {
+   "agree": false,
+   "totals": [
+    116,
+    116
+   ],
+   "top10Overlap": 7,
+   "kendallTau": 0.905,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W1/medium-cave": {
+   "agree": false,
+   "totals": [
+    123,
+    123
+   ],
+   "top10Overlap": 6,
+   "kendallTau": 0.333,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W1/medium-interiors": {
+   "agree": false,
+   "totals": [
+    162,
+    162
+   ],
+   "top10Overlap": 2,
+   "kendallTau": 1.0,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W1/common-highway": {
+   "agree": false,
+   "totals": [
+    3431,
+    3432
+   ],
+   "top10Overlap": 4,
+   "kendallTau": 0.667,
+   "sameOrder": false,
+   "cause": "tokenising: Lucene's StandardTokenizer keeps a word joined by an apostrophe or a full stop whole (\"Association's\", \"Mahoney\u2019s\", \"Highway.The\"), QLever's tokenizer splits it, so QLever matches those items too (13 items checked for W1: every one has only such an occurrence); scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W1/common-runs": {
+   "agree": false,
+   "totals": [
+    2045,
+    2045
+   ],
+   "top10Overlap": 2,
+   "kendallTau": -1.0,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W1/common-major": {
+   "agree": false,
+   "totals": [
+    2702,
+    2706
+   ],
+   "top10Overlap": 3,
+   "kendallTau": 0.333,
+   "sameOrder": false,
+   "cause": "tokenising: Lucene's StandardTokenizer keeps a word joined by an apostrophe or a full stop whole (\"Association's\", \"Mahoney\u2019s\", \"Highway.The\"), QLever's tokenizer splits it, so QLever matches those items too (13 items checked for W1: every one has only such an occurrence); scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W1/common-hill": {
+   "agree": false,
+   "totals": [
+    2360,
+    2365
+   ],
+   "top10Overlap": 1,
+   "kendallTau": null,
+   "sameOrder": false,
+   "cause": "tokenising: Lucene's StandardTokenizer keeps a word joined by an apostrophe or a full stop whole (\"Association's\", \"Mahoney\u2019s\", \"Highway.The\"), QLever's tokenizer splits it, so QLever matches those items too (13 items checked for W1: every one has only such an occurrence); scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W1/common-association": {
+   "agree": false,
+   "totals": [
+    2257,
+    2259
+   ],
+   "top10Overlap": 2,
+   "kendallTau": 1.0,
+   "sameOrder": false,
+   "cause": "tokenising: Lucene's StandardTokenizer keeps a word joined by an apostrophe or a full stop whole (\"Association's\", \"Mahoney\u2019s\", \"Highway.The\"), QLever's tokenizer splits it, so QLever matches those items too (13 items checked for W1: every one has only such an occurrence); scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W1/common-neighbouring": {
+   "agree": false,
+   "totals": [
+    2857,
+    2857
+   ],
+   "top10Overlap": 3,
+   "kendallTau": -0.333,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W2/rare-humanitarian": {
+   "agree": true,
+   "values": [
+    19,
+    19
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "W2/rare-rochedale": {
+   "agree": true,
+   "values": [
+    12,
+    12
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "W2/rare-harassed": {
+   "agree": true,
+   "values": [
+    12,
+    12
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "W2/rare-hasluck": {
+   "agree": true,
+   "values": [
+    7,
+    7
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "W2/medium-rubble": {
+   "agree": true,
+   "values": [
+    41,
+    41
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "W2/medium-wreck": {
+   "agree": true,
+   "values": [
+    52,
+    52
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "W2/medium-essential": {
+   "agree": true,
+   "values": [
+    63,
+    63
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "W2/medium-weekends": {
+   "agree": true,
+   "values": [
+    68,
+    68
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "W2/common-highway": {
+   "agree": false,
+   "values": [
+    102,
+    102
+   ],
+   "differing": 4,
+   "examples": {
+    "ancSa4|https://example.org/asgs/ed4/sa4/312": [
+     60,
+     61
+    ],
+    "ancSte|https://example.org/asgs/ed4/ste/3": [
+     989,
+     990
+    ],
+    "entityType|http://schema.org/Article": [
+     3322,
+     3323
+    ],
+    "entityType|https://example.org/asgs/text/def#WikipediaArticle": [
+     3322,
+     3323
+    ]
+   },
+   "cause": "tokenising: Lucene's StandardTokenizer keeps a word joined by an apostrophe or a full stop whole (\"Association's\", \"Mahoney\u2019s\", \"Highway.The\"), QLever's tokenizer splits it, so QLever matches those items too (13 items checked for W1: every one has only such an occurrence)"
+  },
+  "W2/common-runs": {
+   "agree": true,
+   "values": [
+    100,
+    100
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "W2/common-major": {
+   "agree": false,
+   "values": [
+    104,
+    104
+   ],
+   "differing": 9,
+   "examples": {
+    "ancSa4|https://example.org/asgs/ed4/sa4/101": [
+     50,
+     51
+    ],
+    "ancSa4|https://example.org/asgs/ed4/sa4/117": [
+     28,
+     29
+    ],
+    "ancSa4|https://example.org/asgs/ed4/sa4/206": [
+     278,
+     280
+    ],
+    "ancSte|https://example.org/asgs/ed4/ste/1": [
+     610,
+     612
+    ],
+    "ancSte|https://example.org/asgs/ed4/ste/2": [
+     1106,
+     1108
+    ],
+    "entityType|http://schema.org/Article": [
+     1926,
+     1928
+    ]
+   },
+   "cause": "tokenising: Lucene's StandardTokenizer keeps a word joined by an apostrophe or a full stop whole (\"Association's\", \"Mahoney\u2019s\", \"Highway.The\"), QLever's tokenizer splits it, so QLever matches those items too (13 items checked for W1: every one has only such an occurrence)"
+  },
+  "W2/common-hill": {
+   "agree": false,
+   "values": [
+    104,
+    104
+   ],
+   "differing": 13,
+   "examples": {
+    "ancSa4|https://example.org/asgs/ed4/sa4/104": [
+     10,
+     11
+    ],
+    "ancSa4|https://example.org/asgs/ed4/sa4/207": [
+     43,
+     44
+    ],
+    "ancSa4|https://example.org/asgs/ed4/sa4/208": [
+     12,
+     13
+    ],
+    "ancSa4|https://example.org/asgs/ed4/sa4/307": [
+     45,
+     46
+    ],
+    "ancSa4|https://example.org/asgs/ed4/sa4/403": [
+     37,
+     38
+    ],
+    "ancSa4|https://example.org/asgs/ed4/sa4/509": [
+     41,
+     42
+    ]
+   },
+   "cause": "tokenising: Lucene's StandardTokenizer keeps a word joined by an apostrophe or a full stop whole (\"Association's\", \"Mahoney\u2019s\", \"Highway.The\"), QLever's tokenizer splits it, so QLever matches those items too (13 items checked for W1: every one has only such an occurrence)"
+  },
+  "W3/medium-rubble-ste-1": {
+   "agree": true,
+   "totals": [
+    7,
+    7
+   ],
+   "top10Overlap": 7,
+   "kendallTau": 0.905,
+   "sameOrder": false
+  },
+  "W3/medium-rubble-ste-2": {
+   "agree": false,
+   "totals": [
+    85,
+    85
+   ],
+   "top10Overlap": 1,
+   "kendallTau": null,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W3/medium-rubble-sa4-101": {
+   "agree": true,
+   "totals": [
+    1,
+    1
+   ],
+   "top10Overlap": 1,
+   "kendallTau": null,
+   "sameOrder": true
+  },
+  "W3/medium-rubble-sa4-206": {
+   "agree": false,
+   "totals": [
+    14,
+    14
+   ],
+   "top10Overlap": 8,
+   "kendallTau": 0.786,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W3/medium-rubble-sa2-101021007": {
+   "agree": true,
+   "totals": [
+    0,
+    0
+   ],
+   "top10Overlap": 0,
+   "kendallTau": null,
+   "sameOrder": true
+  },
+  "W3/medium-wreck-ste-1": {
+   "agree": true,
+   "totals": [
+    31,
+    31
+   ],
+   "top10Overlap": 10,
+   "kendallTau": 0.556,
+   "sameOrder": false
+  },
+  "W3/medium-wreck-ste-2": {
+   "agree": false,
+   "totals": [
+    25,
+    25
+   ],
+   "top10Overlap": 9,
+   "kendallTau": 0.444,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W3/medium-wreck-sa4-101": {
+   "agree": true,
+   "totals": [
+    4,
+    4
+   ],
+   "top10Overlap": 4,
+   "kendallTau": 1.0,
+   "sameOrder": true
+  },
+  "W3/medium-wreck-sa4-206": {
+   "agree": true,
+   "totals": [
+    0,
+    0
+   ],
+   "top10Overlap": 0,
+   "kendallTau": null,
+   "sameOrder": true
+  },
+  "W3/medium-wreck-sa2-101021007": {
+   "agree": true,
+   "totals": [
+    0,
+    0
+   ],
+   "top10Overlap": 0,
+   "kendallTau": null,
+   "sameOrder": true
+  },
+  "W3/common-highway-ste-1": {
+   "agree": false,
+   "totals": [
+    767,
+    767
+   ],
+   "top10Overlap": 4,
+   "kendallTau": 0.333,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W3/common-highway-ste-2": {
+   "agree": false,
+   "totals": [
+    512,
+    512
+   ],
+   "top10Overlap": 2,
+   "kendallTau": 1.0,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W3/common-highway-sa4-101": {
+   "agree": false,
+   "totals": [
+    107,
+    107
+   ],
+   "top10Overlap": 4,
+   "kendallTau": 0.333,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W3/common-highway-sa4-206": {
+   "agree": true,
+   "totals": [
+    13,
+    13
+   ],
+   "top10Overlap": 10,
+   "kendallTau": 0.911,
+   "sameOrder": false
+  },
+  "W3/common-highway-sa2-101021007": {
+   "agree": true,
+   "totals": [
+    7,
+    7
+   ],
+   "top10Overlap": 7,
+   "kendallTau": 0.619,
+   "sameOrder": false
+  },
+  "W3/common-runs-ste-1": {
+   "agree": false,
+   "totals": [
+    338,
+    338
+   ],
+   "top10Overlap": 6,
+   "kendallTau": 0.6,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W3/common-runs-ste-2": {
+   "agree": false,
+   "totals": [
+    374,
+    374
+   ],
+   "top10Overlap": 8,
+   "kendallTau": 0.143,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W3/common-runs-sa4-101": {
+   "agree": false,
+   "totals": [
+    27,
+    27
+   ],
+   "top10Overlap": 8,
+   "kendallTau": 0.571,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W3/common-runs-sa4-206": {
+   "agree": false,
+   "totals": [
+    45,
+    45
+   ],
+   "top10Overlap": 7,
+   "kendallTau": 0.714,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W3/common-runs-sa2-101021007": {
+   "agree": true,
+   "totals": [
+    3,
+    3
+   ],
+   "top10Overlap": 3,
+   "kendallTau": 1.0,
+   "sameOrder": true
+  },
+  "W5/and-highway-rubble": {
+   "agree": false,
+   "totals": [
+    9,
+    9
+   ],
+   "top10Overlap": 8,
+   "kendallTau": 0.714,
+   "sameOrder": false,
+   "cause": "Fuseki fork bug: luc:query rows leave out items whose AND-ed words are in different fields, while ?total counts them (\"association AND neighbouring\": 349 rows, total 366; vhr/H2339 has one word in its description, the other in its historical notes); scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W5/and-highway-runs": {
+   "agree": false,
+   "totals": [
+    836,
+    836
+   ],
+   "top10Overlap": 6,
+   "kendallTau": 0.6,
+   "sameOrder": false,
+   "cause": "Fuseki fork bug: luc:query rows leave out items whose AND-ed words are in different fields, while ?total counts them (\"association AND neighbouring\": 349 rows, total 366; vhr/H2339 has one word in its description, the other in its historical notes); scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W5/and-runs-wreck": {
+   "agree": true,
+   "totals": [
+    19,
+    19
+   ],
+   "top10Overlap": 10,
+   "kendallTau": 0.556,
+   "sameOrder": false
+  },
+  "W5/and-runs-major": {
+   "agree": false,
+   "totals": [
+    521,
+    521
+   ],
+   "top10Overlap": 4,
+   "kendallTau": 0.333,
+   "sameOrder": false,
+   "cause": "Fuseki fork bug: luc:query rows leave out items whose AND-ed words are in different fields, while ?total counts them (\"association AND neighbouring\": 349 rows, total 366; vhr/H2339 has one word in its description, the other in its historical notes); scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W5/and-major-essential": {
+   "agree": false,
+   "totals": [
+    98,
+    98
+   ],
+   "top10Overlap": 6,
+   "kendallTau": 0.067,
+   "sameOrder": false,
+   "cause": "Fuseki fork bug: luc:query rows leave out items whose AND-ed words are in different fields, while ?total counts them (\"association AND neighbouring\": 349 rows, total 366; vhr/H2339 has one word in its description, the other in its historical notes); scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W5/and-major-hill": {
+   "agree": false,
+   "totals": [
+    794,
+    796
+   ],
+   "top10Overlap": 6,
+   "kendallTau": -0.067,
+   "sameOrder": false,
+   "cause": "tokenising: Lucene's StandardTokenizer keeps a word joined by an apostrophe or a full stop whole (\"Association's\", \"Mahoney\u2019s\", \"Highway.The\"), QLever's tokenizer splits it, so QLever matches those items too (13 items checked for W1: every one has only such an occurrence); Fuseki fork bug: luc:query rows leave out items whose AND-ed words are in different fields, while ?total counts them (\"association AND neighbouring\": 349 rows, total 366; vhr/H2339 has one word in its description, the other in its historical notes); scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W5/and-hill-weekends": {
+   "agree": false,
+   "totals": [
+    37,
+    37
+   ],
+   "top10Overlap": 8,
+   "kendallTau": 0.429,
+   "sameOrder": false,
+   "cause": "Fuseki fork bug: luc:query rows leave out items whose AND-ed words are in different fields, while ?total counts them (\"association AND neighbouring\": 349 rows, total 366; vhr/H2339 has one word in its description, the other in its historical notes); scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W5/and-hill-association": {
+   "agree": false,
+   "totals": [
+    527,
+    529
+   ],
+   "top10Overlap": 1,
+   "kendallTau": null,
+   "sameOrder": false,
+   "cause": "tokenising: Lucene's StandardTokenizer keeps a word joined by an apostrophe or a full stop whole (\"Association's\", \"Mahoney\u2019s\", \"Highway.The\"), QLever's tokenizer splits it, so QLever matches those items too (13 items checked for W1: every one has only such an occurrence); Fuseki fork bug: luc:query rows leave out items whose AND-ed words are in different fields, while ?total counts them (\"association AND neighbouring\": 349 rows, total 366; vhr/H2339 has one word in its description, the other in its historical notes); scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W5/and-association-cave": {
+   "agree": false,
+   "totals": [
+    27,
+    27
+   ],
+   "top10Overlap": 9,
+   "kendallTau": 0.278,
+   "sameOrder": false,
+   "cause": "Fuseki fork bug: luc:query rows leave out items whose AND-ed words are in different fields, while ?total counts them (\"association AND neighbouring\": 349 rows, total 366; vhr/H2339 has one word in its description, the other in its historical notes); scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W5/and-association-neighbouring": {
+   "agree": false,
+   "totals": [
+    366,
+    367
+   ],
+   "top10Overlap": 5,
+   "kendallTau": 0.6,
+   "sameOrder": false,
+   "cause": "tokenising: Lucene's StandardTokenizer keeps a word joined by an apostrophe or a full stop whole (\"Association's\", \"Mahoney\u2019s\", \"Highway.The\"), QLever's tokenizer splits it, so QLever matches those items too (13 items checked for W1: every one has only such an occurrence); Fuseki fork bug: luc:query rows leave out items whose AND-ed words are in different fields, while ?total counts them (\"association AND neighbouring\": 349 rows, total 366; vhr/H2339 has one word in its description, the other in its historical notes); scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W5/or-rubble-wreck": {
+   "agree": false,
+   "totals": [
+    211,
+    211
+   ],
+   "top10Overlap": 1,
+   "kendallTau": null,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W5/or-wreck-essential": {
+   "agree": false,
+   "totals": [
+    332,
+    332
+   ],
+   "top10Overlap": 1,
+   "kendallTau": null,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W5/or-essential-weekends": {
+   "agree": false,
+   "totals": [
+    338,
+    338
+   ],
+   "top10Overlap": 2,
+   "kendallTau": -1.0,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W5/or-weekends-cave": {
+   "agree": false,
+   "totals": [
+    237,
+    237
+   ],
+   "top10Overlap": 6,
+   "kendallTau": 0.333,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W5/or-cave-interiors": {
+   "agree": false,
+   "totals": [
+    283,
+    283
+   ],
+   "top10Overlap": 5,
+   "kendallTau": 0.0,
+   "sameOrder": false,
+   "cause": "scoring: Lucene sums BM25 over three fields (title, abstract or description, body), each with its own length norm; QLever scores one text record of the three concatenated, so the order differs"
+  },
+  "W5/phrase-gold-rush": {
+   "agree": false,
+   "kind": "not available",
+   "cause": "not available: QLever's text index keeps no word positions, so it has no phrase search"
+  },
+  "W5/phrase-railway-station": {
+   "agree": false,
+   "kind": "not available",
+   "cause": "not available: QLever's text index keeps no word positions, so it has no phrase search"
+  },
+  "W5/phrase-local-government": {
+   "agree": false,
+   "kind": "not available",
+   "cause": "not available: QLever's text index keeps no word positions, so it has no phrase search"
+  },
+  "W5/phrase-heritage-listed": {
+   "agree": false,
+   "kind": "not available",
+   "cause": "not available: QLever's text index keeps no word positions, so it has no phrase search"
+  },
+  "W5/phrase-south-australia": {
+   "agree": false,
+   "kind": "not available",
+   "cause": "not available: QLever's text index keeps no word positions, so it has no phrase search"
+  },
+  "W5/prefix-gold": {
+   "agree": false,
+   "totals": [
+    2275,
+    2275
+   ],
+   "top10Overlap": 0,
+   "kendallTau": null,
+   "sameOrder": false,
+   "cause": "scoring: Lucene gives a prefix query a constant score (3.0 for every hit, 1 per field), so its page is in index order; QLever ranks prefix hits by BM25; totals equal"
+  },
+  "W5/prefix-rail": {
+   "agree": false,
+   "totals": [
+    5039,
+    5039
+   ],
+   "top10Overlap": 3,
+   "kendallTau": -0.333,
+   "sameOrder": false,
+   "cause": "scoring: Lucene gives a prefix query a constant score (3.0 for every hit, 1 per field), so its page is in index order; QLever ranks prefix hits by BM25; totals equal"
+  },
+  "W5/prefix-past": {
+   "agree": false,
+   "totals": [
+    2141,
+    2141
+   ],
+   "top10Overlap": 1,
+   "kendallTau": null,
+   "sameOrder": false,
+   "cause": "scoring: Lucene gives a prefix query a constant score (3.0 for every hit, 1 per field), so its page is in index order; QLever ranks prefix hits by BM25; totals equal"
+  },
+  "W5/prefix-mine": {
+   "agree": false,
+   "totals": [
+    1466,
+    1466
+   ],
+   "top10Overlap": 1,
+   "kendallTau": null,
+   "sameOrder": false,
+   "cause": "scoring: Lucene gives a prefix query a constant score (3.0 for every hit, 1 per field), so its page is in index order; QLever ranks prefix hits by BM25; totals equal"
+  },
+  "W5/prefix-coast": {
+   "agree": false,
+   "totals": [
+    2991,
+    2991
+   ],
+   "top10Overlap": 1,
+   "kendallTau": null,
+   "sameOrder": false,
+   "cause": "scoring: Lucene gives a prefix query a constant score (3.0 for every hit, 1 per field), so its page is in index order; QLever ranks prefix hits by BM25; totals equal"
+  },
+  "W4/Q2740519": {
+   "agree": true,
+   "rows": [
+    5,
+    5
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "W4/Q55224579": {
+   "agree": true,
+   "rows": [
+    2,
+    2
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "W4/Q4837165": {
+   "agree": true,
+   "rows": [
+    1,
+    1
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "W4/Q28184066": {
+   "agree": true,
+   "rows": [
+    2,
+    2
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "W4/Q21959243": {
+   "agree": true,
+   "rows": [
+    2,
+    2
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "W4/Q22525629": {
+   "agree": true,
+   "rows": [
+    53,
+    53
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "W4/Q30697047": {
+   "agree": true,
+   "rows": [
+    7,
+    7
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "W4/Q6990824": {
+   "agree": true,
+   "rows": [
+    3,
+    3
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "W4/Q4851495": {
+   "agree": true,
+   "rows": [
+    4,
+    4
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "W4/Q55447064": {
+   "agree": true,
+   "rows": [
+    1,
+    1
+   ],
+   "onlyA": [],
+   "onlyB": []
+  }
+ },
+ "qlever:qlever-plain": {
+  "K1/text-braid": {
+   "agree": true,
+   "totals": [
+    1,
+    1
+   ]
+  },
+  "K1/text-wagga": {
+   "agree": true,
+   "totals": [
+    7,
+    7
+   ]
+  },
+  "K1/text-north": {
+   "agree": true,
+   "totals": [
+    234,
+    234
+   ]
+  },
+  "K1/text-sydney": {
+   "agree": true,
+   "totals": [
+    22,
+    22
+   ]
+  },
+  "K1/text-mel": {
+   "agree": true,
+   "totals": [
+    32,
+    32
+   ]
+  },
+  "K1/text-st-kilda": {
+   "agree": true,
+   "totals": [
+    3,
+    3
+   ]
+  },
+  "K1/text-port-mac": {
+   "agree": true,
+   "totals": [
+    5,
+    5
+   ]
+  },
+  "K1/text-code-prefix": {
+   "agree": true,
+   "totals": [
+    135265,
+    135265
+   ]
+  },
+  "K1/text-code-10102": {
+   "agree": true,
+   "totals": [
+    281,
+    281
+   ]
+  },
+  "K1/text-and-layer": {
+   "agree": true,
+   "totals": [
+    192,
+    192
+   ]
+  },
+  "K1/text-and-state": {
+   "agree": true,
+   "totals": [
+    74,
+    74
+   ]
+  },
+  "K1/layer-sa2": {
+   "agree": true,
+   "totals": [
+    2571,
+    2571
+   ]
+  },
+  "K1/layer-sa3-sa4": {
+   "agree": true,
+   "totals": [
+    475,
+    475
+   ]
+  },
+  "K1/layer-mb": {
+   "agree": true,
+   "totals": [
+    374917,
+    374917
+   ]
+  },
+  "K1/anc-nsw": {
+   "agree": true,
+   "totals": [
+    135264,
+    135264
+   ]
+  },
+  "K1/anc-gsyd": {
+   "agree": true,
+   "totals": [
+    74912,
+    74912
+   ]
+  },
+  "K1/anc-sa4-101": {
+   "agree": true,
+   "totals": [
+    6056,
+    6056
+   ]
+  },
+  "K1/anc-sa3-10102": {
+   "agree": true,
+   "totals": [
+    1241,
+    1241
+   ]
+  },
+  "K1/anc-two-states": {
+   "agree": true,
+   "totals": [
+    137639,
+    137639
+   ]
+  },
+  "K1/change-new": {
+   "agree": true,
+   "totals": [
+    11511,
+    11511
+   ]
+  },
+  "K1/area-small": {
+   "agree": true,
+   "totals": [
+    386525,
+    386525
+   ]
+  },
+  "K1/area-large": {
+   "agree": true,
+   "totals": [
+    468,
+    468
+   ]
+  },
+  "K1/area-mid-sa2": {
+   "agree": true,
+   "totals": [
+    722,
+    722
+   ]
+  },
+  "K1/type-sa2": {
+   "agree": true,
+   "totals": [
+    2571,
+    2571
+   ]
+  },
+  "K1/bbox-aus": {
+   "agree": true,
+   "totals": [
+    441027,
+    441027
+   ]
+  },
+  "K1/bbox-sydney": {
+   "agree": true,
+   "totals": [
+    67773,
+    67773
+   ]
+  },
+  "K1/bbox-melbourne": {
+   "agree": true,
+   "totals": [
+    56478,
+    56478
+   ]
+  },
+  "K1/bbox-brisbane-sa1": {
+   "agree": true,
+   "totals": [
+    4822,
+    4822
+   ]
+  },
+  "K1/bbox-canberra-small": {
+   "agree": true,
+   "totals": [
+    867,
+    867
+   ]
+  },
+  "K1/bbox-outback": {
+   "agree": true,
+   "totals": [
+    644,
+    644
+   ]
+  },
+  "K1/bbox-text": {
+   "agree": true,
+   "totals": [
+    48,
+    48
+   ]
+  },
+  "K1/bbox-layer-anc": {
+   "agree": false,
+   "kind": "error",
+   "a": null,
+   "b": "POST /execute: 502 {\"error\":\"Failed to connect to backend urn:sqlib:backend:1698f23d6fdb44509cb887b49a6da1db: HTTP SPARQL query failed with status 500: {\\n    \\\"exception\\\": \\\"Assertion `!newPlans.empty()` failed. Please report this to the developers. In file \\\\\\\"/qlever/src/engine/QueryPlanner.cpp\\\\\\\" at line 1802\\\",\\n    \\\"query\\\": \\\"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>",
+   "cause": "QLever bug: the planner fails with \"Assertion `!newPlans.empty()` failed\" (QueryPlanner.cpp:1802) for two predicate-variable clauses with the box join; repro/qlever-planner-assertion.rq"
+  },
+  "K1/combo-all": {
+   "agree": false,
+   "kind": "error",
+   "a": null,
+   "b": "POST /execute: 502 {\"error\":\"Failed to connect to backend urn:sqlib:backend:1698f23d6fdb44509cb887b49a6da1db: HTTP SPARQL query failed with status 500: {\\n    \\\"exception\\\": \\\"Assertion `!newPlans.empty()` failed. Please report this to the developers. In file \\\\\\\"/qlever/src/engine/QueryPlanner.cpp\\\\\\\" at line 1802\\\",\\n    \\\"query\\\": \\\"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>",
+   "cause": "QLever bug: the planner fails with \"Assertion `!newPlans.empty()` failed\" (QueryPlanner.cpp:1802) for two predicate-variable clauses with the box join; repro/qlever-planner-assertion.rq"
+  },
+  "K2/all": {
+   "agree": true,
+   "values": [
+    130,
+    130
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-braid": {
+   "agree": true,
+   "values": [
+    6,
+    6
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-wagga": {
+   "agree": true,
+   "values": [
+    9,
+    9
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-north": {
+   "agree": true,
+   "values": [
+    84,
+    84
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-sydney": {
+   "agree": true,
+   "values": [
+    15,
+    15
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-mel": {
+   "agree": true,
+   "values": [
+    21,
+    21
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-st-kilda": {
+   "agree": true,
+   "values": [
+    6,
+    6
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-port-mac": {
+   "agree": true,
+   "values": [
+    8,
+    8
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-code-prefix": {
+   "agree": true,
+   "values": [
+    50,
+    50
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-code-10102": {
+   "agree": true,
+   "values": [
+    14,
+    14
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-and-layer": {
+   "agree": true,
+   "values": [
+    78,
+    78
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/text-and-state": {
+   "agree": true,
+   "values": [
+    25,
+    25
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/layer-sa2": {
+   "agree": true,
+   "values": [
+    123,
+    123
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/layer-sa3-sa4": {
+   "agree": true,
+   "values": [
+    123,
+    123
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/layer-mb": {
+   "agree": true,
+   "values": [
+    120,
+    120
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/anc-nsw": {
+   "agree": true,
+   "values": [
+    48,
+    48
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/anc-gsyd": {
+   "agree": true,
+   "values": [
+    31,
+    31
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/anc-sa4-101": {
+   "agree": true,
+   "values": [
+    14,
+    14
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/anc-sa3-10102": {
+   "agree": true,
+   "values": [
+    11,
+    11
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/anc-two-states": {
+   "agree": true,
+   "values": [
+    51,
+    51
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/change-new": {
+   "agree": true,
+   "values": [
+    95,
+    95
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/area-small": {
+   "agree": true,
+   "values": [
+    100,
+    100
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/area-large": {
+   "agree": true,
+   "values": [
+    50,
+    50
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/area-mid-sa2": {
+   "agree": true,
+   "values": [
+    94,
+    94
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/type-sa2": {
+   "agree": true,
+   "values": [
+    123,
+    123
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/bbox-aus": {
+   "agree": true,
+   "values": [
+    111,
+    111
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/bbox-sydney": {
+   "agree": true,
+   "values": [
+    38,
+    38
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/bbox-melbourne": {
+   "agree": true,
+   "values": [
+    31,
+    31
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/bbox-brisbane-sa1": {
+   "agree": true,
+   "values": [
+    23,
+    23
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/bbox-canberra-small": {
+   "agree": true,
+   "values": [
+    21,
+    21
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/bbox-outback": {
+   "agree": true,
+   "values": [
+    22,
+    22
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/bbox-text": {
+   "agree": true,
+   "values": [
+    24,
+    24
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K2/bbox-layer-anc": {
+   "agree": false,
+   "kind": "error",
+   "a": null,
+   "b": "POST /execute: 502 {\"error\":\"Failed to connect to backend urn:sqlib:backend:1698f23d6fdb44509cb887b49a6da1db: HTTP SPARQL query failed with status 500: {\\n    \\\"exception\\\": \\\"Assertion `!newPlans.empty()` failed. Please report this to the developers. In file \\\\\\\"/qlever/src/engine/QueryPlanner.cpp\\\\\\\" at line 1802\\\",\\n    \\\"query\\\": \\\"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>",
+   "cause": "QLever bug: the planner fails with \"Assertion `!newPlans.empty()` failed\" (QueryPlanner.cpp:1802) for two predicate-variable clauses with the box join; repro/qlever-planner-assertion.rq"
+  },
+  "K2/combo-all": {
+   "agree": false,
+   "kind": "error",
+   "a": null,
+   "b": "POST /execute: 502 {\"error\":\"Failed to connect to backend urn:sqlib:backend:1698f23d6fdb44509cb887b49a6da1db: HTTP SPARQL query failed with status 500: {\\n    \\\"exception\\\": \\\"Assertion `!newPlans.empty()` failed. Please report this to the developers. In file \\\\\\\"/qlever/src/engine/QueryPlanner.cpp\\\\\\\" at line 1802\\\",\\n    \\\"query\\\": \\\"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>",
+   "cause": "QLever bug: the planner fails with \"Assertion `!newPlans.empty()` failed\" (QueryPlanner.cpp:1802) for two predicate-variable clauses with the box join; repro/qlever-planner-assertion.rq"
+  },
+  "K3/mb-aus-1000": {
+   "agree": true,
+   "rows": [
+    1000,
+    1000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-aus-10000": {
+   "agree": true,
+   "rows": [
+    10000,
+    10000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-aus-100000": {
+   "agree": true,
+   "rows": [
+    100000,
+    100000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-nsw-1000": {
+   "agree": true,
+   "rows": [
+    1000,
+    1000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-nsw-10000": {
+   "agree": true,
+   "rows": [
+    10000,
+    10000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-nsw-100000": {
+   "agree": true,
+   "rows": [
+    100000,
+    100000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-sydney-1000": {
+   "agree": true,
+   "rows": [
+    1000,
+    1000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-sydney-10000": {
+   "agree": true,
+   "rows": [
+    10000,
+    10000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-sydney-100000": {
+   "agree": true,
+   "rows": [
+    55753,
+    55753
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-canberra-10km-1000": {
+   "agree": true,
+   "rows": [
+    1000,
+    1000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-canberra-10km-10000": {
+   "agree": true,
+   "rows": [
+    1196,
+    1196
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/mb-canberra-10km-100000": {
+   "agree": true,
+   "rows": [
+    1196,
+    1196
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/sa1-aus-10000": {
+   "agree": true,
+   "rows": [
+    10000,
+    10000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/sa1-nsw-10000": {
+   "agree": true,
+   "rows": [
+    10000,
+    10000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/sa1-sydney-10000": {
+   "agree": true,
+   "rows": [
+    10000,
+    10000
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/sa1-canberra-10km-10000": {
+   "agree": true,
+   "rows": [
+    208,
+    208
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/sa2-aus-10000": {
+   "agree": true,
+   "rows": [
+    2548,
+    2548
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/sa2-nsw-10000": {
+   "agree": true,
+   "rows": [
+    919,
+    919
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/sa2-sydney-10000": {
+   "agree": true,
+   "rows": [
+    366,
+    366
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K3/sa2-canberra-10km-10000": {
+   "agree": true,
+   "rows": [
+    34,
+    34
+   ],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "K4/all-mb-cell6": {
+   "agree": true,
+   "values": [
+    11114,
+    11114
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/all-mb-cell7": {
+   "agree": true,
+   "values": [
+    31878,
+    31878
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/all-mb-cell8": {
+   "agree": true,
+   "values": [
+    62621,
+    62621
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/anc-nsw-mb-cell6": {
+   "agree": true,
+   "values": [
+    2948,
+    2948
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/anc-nsw-mb-cell7": {
+   "agree": true,
+   "values": [
+    9256,
+    9256
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/anc-nsw-mb-cell8": {
+   "agree": true,
+   "values": [
+    17932,
+    17932
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/anc-gsyd-mb-cell6": {
+   "agree": true,
+   "values": [
+    89,
+    89
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/anc-gsyd-mb-cell7": {
+   "agree": true,
+   "values": [
+    529,
+    529
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/anc-gsyd-mb-cell8": {
+   "agree": true,
+   "values": [
+    2610,
+    2610
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/anc-sa4-101-mb-cell6": {
+   "agree": true,
+   "values": [
+    349,
+    349
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/anc-sa4-101-mb-cell7": {
+   "agree": true,
+   "values": [
+    1308,
+    1308
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/anc-sa4-101-mb-cell8": {
+   "agree": true,
+   "values": [
+    2162,
+    2162
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/change-new-mb-cell6": {
+   "agree": true,
+   "values": [
+    279,
+    279
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/change-new-mb-cell7": {
+   "agree": true,
+   "values": [
+    673,
+    673
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/change-new-mb-cell8": {
+   "agree": true,
+   "values": [
+    1662,
+    1662
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/area-small-mb-cell6": {
+   "agree": true,
+   "values": [
+    4638,
+    4638
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/area-small-mb-cell7": {
+   "agree": true,
+   "values": [
+    10728,
+    10728
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/area-small-mb-cell8": {
+   "agree": true,
+   "values": [
+    27350,
+    27350
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/bbox-sydney-mb-cell6": {
+   "agree": true,
+   "values": [
+    46,
+    46
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/bbox-sydney-mb-cell7": {
+   "agree": true,
+   "values": [
+    302,
+    302
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/bbox-sydney-mb-cell8": {
+   "agree": true,
+   "values": [
+    1851,
+    1851
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/bbox-melbourne-mb-cell6": {
+   "agree": true,
+   "values": [
+    26,
+    26
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/bbox-melbourne-mb-cell7": {
+   "agree": true,
+   "values": [
+    176,
+    176
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/bbox-melbourne-mb-cell8": {
+   "agree": true,
+   "values": [
+    1237,
+    1237
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/text-north-mb-cell6": {
+   "agree": true,
+   "values": [
+    0,
+    0
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/text-north-mb-cell7": {
+   "agree": true,
+   "values": [
+    0,
+    0
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K4/text-north-mb-cell8": {
+   "agree": true,
+   "values": [
+    0,
+    0
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/all-mb-ancSa4": {
+   "agree": true,
+   "values": [
+    108,
+    108
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/all-mb-ancSa3": {
+   "agree": true,
+   "values": [
+    367,
+    367
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/all-mb-ancSa2": {
+   "agree": true,
+   "values": [
+    2571,
+    2571
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/anc-nsw-mb-ancSa4": {
+   "agree": true,
+   "values": [
+    30,
+    30
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/anc-nsw-mb-ancSa3": {
+   "agree": true,
+   "values": [
+    94,
+    94
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/anc-nsw-mb-ancSa2": {
+   "agree": true,
+   "values": [
+    669,
+    669
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/anc-gsyd-mb-ancSa4": {
+   "agree": true,
+   "values": [
+    15,
+    15
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/anc-gsyd-mb-ancSa3": {
+   "agree": true,
+   "values": [
+    47,
+    47
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/anc-gsyd-mb-ancSa2": {
+   "agree": true,
+   "values": [
+    396,
+    396
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/anc-sa4-101-mb-ancSa4": {
+   "agree": true,
+   "values": [
+    1,
+    1
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/anc-sa4-101-mb-ancSa3": {
+   "agree": true,
+   "values": [
+    5,
+    5
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/anc-sa4-101-mb-ancSa2": {
+   "agree": true,
+   "values": [
+    29,
+    29
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/change-new-mb-ancSa4": {
+   "agree": true,
+   "values": [
+    78,
+    78
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/change-new-mb-ancSa3": {
+   "agree": true,
+   "values": [
+    186,
+    186
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/change-new-mb-ancSa2": {
+   "agree": true,
+   "values": [
+    417,
+    417
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/area-small-mb-ancSa4": {
+   "agree": true,
+   "values": [
+    89,
+    89
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/area-small-mb-ancSa3": {
+   "agree": true,
+   "values": [
+    348,
+    348
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/area-small-mb-ancSa2": {
+   "agree": true,
+   "values": [
+    2516,
+    2516
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/bbox-sydney-mb-ancSa4": {
+   "agree": true,
+   "values": [
+    16,
+    16
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/bbox-sydney-mb-ancSa3": {
+   "agree": true,
+   "values": [
+    47,
+    47
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/bbox-sydney-mb-ancSa2": {
+   "agree": true,
+   "values": [
+    366,
+    366
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/bbox-melbourne-mb-ancSa4": {
+   "agree": true,
+   "values": [
+    9,
+    9
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/bbox-melbourne-mb-ancSa3": {
+   "agree": true,
+   "values": [
+    41,
+    41
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/bbox-melbourne-mb-ancSa2": {
+   "agree": true,
+   "values": [
+    324,
+    324
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/text-north-mb-ancSa4": {
+   "agree": true,
+   "values": [
+    0,
+    0
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/text-north-mb-ancSa3": {
+   "agree": true,
+   "values": [
+    0,
+    0
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K5/text-north-mb-ancSa2": {
+   "agree": true,
+   "values": [
+    0,
+    0
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K6/facets-sa4": {
+   "agree": true,
+   "values": [
+    130,
+    130
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K6/facets-ste": {
+   "agree": true,
+   "values": [
+    32,
+    32
+   ],
+   "differing": 0,
+   "examples": {}
+  },
+  "K6/facets-sa2": {
+   "agree": true,
+   "values": [
+    2593,
+    2593
+   ],
+   "differing": 0,
+   "examples": {}
+  }
+ }
+}

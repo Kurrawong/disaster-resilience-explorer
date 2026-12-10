@@ -1,0 +1,12 @@
+{
+  "mimeTypes": {
+    ".mjs": "text/javascript",
+    ".geojson": "application/geo+json",
+    ".nt": "application/n-triples",
+    ".json": "application/json"
+  },
+  "routes": [
+    { "route": "/origins.json", "headers": { "cache-control": "no-store" } },
+    { "route": "/sw.js", "headers": { "cache-control": "no-cache" } }
+  ]
+}

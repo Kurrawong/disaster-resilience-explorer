@@ -1,0 +1,10 @@
+# DRFA activations (package dr-facilities-history-data): activations, events, and the activations
+# linked to an Ed4 LGA or SAL by code or by the Ed3 correspondence.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX plc: <https://example.org/asgs/places/def#>
+SELECT (COUNT(DISTINCT ?a) AS ?activations) (COUNT(DISTINCT ?e) AS ?events)
+       (COUNT(DISTINCT ?byCode) AS ?byCode) (COUNT(DISTINCT ?byCorr) AS ?byCorrespondence) WHERE {
+  ?a a plc:DrfaActivation ; plc:event ?e .
+  OPTIONAL { ?a plc:linkedBy "ed4Code" BIND (?a AS ?byCode) }
+  OPTIONAL { ?a plc:linkedBy "ed3Correspondence" BIND (?a AS ?byCorr) }
+}

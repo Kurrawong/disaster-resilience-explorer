@@ -1,0 +1,18 @@
+# Per item class: items, items with a point, items linked to a Mesh Block, items linked to a state,
+# items with a title and items with a description.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX plc: <https://example.org/asgs/places/def#>
+SELECT ?class (COUNT(DISTINCT ?item) AS ?items) (COUNT(DISTINCT ?pt) AS ?withPoint)
+       (COUNT(DISTINCT ?mb) AS ?toMeshBlock) (COUNT(DISTINCT ?st) AS ?toState)
+       (COUNT(DISTINCT ?ti) AS ?withTitle) (COUNT(DISTINCT ?de) AS ?withDescription)
+WHERE {
+  VALUES ?class { plc:HeritagePlace plc:DisasterEvent plc:AgedCareService plc:School }
+  ?item a ?class .
+  OPTIONAL { ?item geo:hasGeometry/geo:asWKT ?w BIND (?item AS ?pt) }
+  OPTIONAL { ?item dcterms:spatial ?r FILTER (CONTAINS(STR(?r), "/ed4/mb/")) BIND (?item AS ?mb) }
+  OPTIONAL { ?item dcterms:spatial ?s FILTER (CONTAINS(STR(?s), "/ed4/ste/")) BIND (?item AS ?st) }
+  OPTIONAL { ?item dcterms:title ?t BIND (?item AS ?ti) }
+  OPTIONAL { ?item dcterms:description ?d BIND (?item AS ?de) }
+}
+GROUP BY ?class

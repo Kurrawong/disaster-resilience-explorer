@@ -1,0 +1,15 @@
+{
+  "sqlFile": "gnaf-aliases.sql",
+  "templateFile": "gnaf-aliases.rq",
+  "chunkSize": 20000,
+  "columns": [
+    {
+      "columnName": "address",
+      "termType": "uri"
+    },
+    {
+      "columnName": "altLabel",
+      "termType": "literal"
+    }
+  ]
+}

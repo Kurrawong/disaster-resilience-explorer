@@ -1,0 +1,5 @@
+# Regions per level in the data graph.
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+SELECT ?class (COUNT(?region) AS ?regions)
+WHERE { GRAPH <https://example.org/asgs/ed4/graph/data> { ?region a geo:Feature, ?class . FILTER (STRSTARTS(STR(?class), "https://example.org/asgs/def#")) } }
+GROUP BY ?class ORDER BY ?class

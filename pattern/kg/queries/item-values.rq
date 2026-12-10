@@ -1,0 +1,46 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX pat: <https://example.org/pattern#>
+PREFIX asgs: <https://example.org/asgs/def#>
+PREFIX stat: <https://example.org/asgs/stat/def#>
+PREFIX luc: <urn:jena:lucene:index#>
+SELECT ?fid ?region ?estimate ?denominator ?rows ?quality WHERE {
+  {
+    SELECT ?fid ?region (SAMPLE(?k) AS ?kind) (SUM(?part) AS ?sum) (MAX(?main) AS ?mapped) (SUM(?dpart) AS ?den)
+      (COUNT(?row) AS ?rows) (MAX(?qn) AS ?qmax) WHERE {
+      VALUES (?dataset ?item ?measure ?fields ?query ?filter ?limit) { (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF) }
+      BIND (COALESCE(STR(?fields), "default") AS ?f)
+      BIND (IF(BOUND(?query) && STR(?query) != "", STR(?query), "*") AS ?q)
+      BIND (COALESCE(STR(?filter), "") AS ?c)
+      BIND (COALESCE(xsd:integer(?limit), 20000) AS ?n)
+      (?hit ?region) luc:query ("features" ?f ?q ?c "" ?n 0) .
+      ?region pat:fid ?fid .
+      ?measure stat:kind ?k .
+      ?row asgs:correspondenceTo ?region ;
+        asgs:correspondenceFrom ?src ;
+        asgs:ratioFromTo ?ratio ;
+        asgs:individualQuality ?ql .
+      OPTIONAL {
+        ?obs stat:region ?src ;
+          stat:item ?item ;
+          stat:measure ?measure ;
+          qb:dataSet ?dataset ;
+          stat:value ?v .
+      }
+      OPTIONAL {
+        ?tot a stat:TableTotal ;
+          stat:region ?src ;
+          qb:dataSet ?dataset ;
+          stat:value ?dv .
+      }
+      BIND (COALESCE(?v, 0) * ?ratio AS ?part)
+      BIND (?dv * ?ratio AS ?dpart)
+      BIND (IF(EXISTS { ?src asgs:mapsTo ?region }, ?v, ?none) AS ?main)
+      BIND (IF(?ql = "Poor", 3, IF(?ql = "Acceptable", 2, 1)) AS ?qn)
+    } GROUP BY ?fid ?region
+  }
+  BIND (IF(?kind = "count", ?sum, ?mapped) AS ?estimate)
+  BIND (IF(?den > 0, ?den, ?none) AS ?denominator)
+  BIND (IF(?qmax = 3, "Poor", IF(?qmax = 2, "Acceptable", "Good")) AS ?quality)
+}
+ORDER BY ?fid

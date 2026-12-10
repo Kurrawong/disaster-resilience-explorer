@@ -1,0 +1,13 @@
+# The regions directly within one region. Parameters: ?region; LIMIT 0001, OFFSET 0002.
+# geo:sfWithin as a variable predicate: see asgs-ancestors.rq.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX asgs: <https://example.org/asgs/def#>
+SELECT ?child ?label ?code ?class WHERE {
+  VALUES ?region { UNDEF }
+  ?child ?within ?region . FILTER (?within = geo:sfWithin)
+  ?child rdfs:label ?label ; dcterms:identifier ?code ; a ?class .
+  FILTER (STRSTARTS(STR(?class), STR(asgs:)))
+} ORDER BY ?code LIMIT 0001 OFFSET 0002

@@ -1,0 +1,13 @@
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX stat: <https://example.org/asgs/stat/def#>
+
+CONSTRUCT {
+  ?file a dcat:Distribution ;
+    dcterms:isPartOf ?dataset ;
+    stat:displayLevel ?level ;
+    dcat:mediaType "application/vnd.apache.parquet" .
+}
+WHERE {
+  VALUES (?file ?dataset ?level) { (UNDEF UNDEF UNDEF) }
+}

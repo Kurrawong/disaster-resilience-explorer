@@ -1,0 +1,817 @@
+{
+  "at": "2026-12-07T06:33:36.204Z",
+  "perRootN": 6,
+  "sa2s": [
+    {
+      "sa2": "101021007",
+      "sa1s": 10,
+      "rows": 109,
+      "exactMismatches": [],
+      "compared": 108,
+      "limit": 19,
+      "maxAbs": 15,
+      "outside": [],
+      "worst": [
+        {
+          "key": "dataset/census2021-assistance class/assistance/all measure/persons",
+          "total": false,
+          "got": 246,
+          "want": 231,
+          "abs": 15
+        },
+        {
+          "key": "dataset/census2021-industry class/anzsic/N measure/persons",
+          "total": false,
+          "got": 64,
+          "want": 50,
+          "abs": 14
+        },
+        {
+          "key": "dataset/census2021-age class/age/005_009 measure/persons",
+          "total": false,
+          "got": 266,
+          "want": 254,
+          "abs": 12
+        }
+      ],
+      "persons": {
+        "sa1Sum": 4349,
+        "published": 4343
+      },
+      "bands": {
+        "65+": 1120,
+        "75+": 484,
+        "85+": 94
+      },
+      "seifaIrsd": {
+        "deciles": [
+          6
+        ],
+        "persons": 4349,
+        "ok": true
+      },
+      "ms": {
+        "counts": 50,
+        "bands": 14,
+        "seifa": 14
+      }
+    },
+    {
+      "sa2": "119021659",
+      "sa1s": 29,
+      "rows": 143,
+      "exactMismatches": [],
+      "compared": 143,
+      "limit": 32.3,
+      "maxAbs": 30,
+      "outside": [],
+      "worst": [
+        {
+          "key": "dataset/census2021-language class/language/Vietnamese measure/persons",
+          "total": false,
+          "got": 354,
+          "want": 384,
+          "abs": 30
+        },
+        {
+          "key": "dataset/census2021-ancestry class/ancestry/Filipino measure/responses",
+          "total": false,
+          "got": 400,
+          "want": 373,
+          "abs": 27
+        },
+        {
+          "key": "dataset/census2021-age class/age/045_049 measure/persons",
+          "total": false,
+          "got": 830,
+          "want": 852,
+          "abs": 22
+        }
+      ],
+      "persons": {
+        "sa1Sum": 11891,
+        "published": 11905
+      },
+      "bands": {
+        "65+": 1774,
+        "75+": 787,
+        "85+": 267
+      },
+      "seifaIrsd": {
+        "deciles": [
+          1
+        ],
+        "persons": 11891,
+        "ok": true
+      },
+      "ms": {
+        "counts": 90,
+        "bands": 18,
+        "seifa": 25
+      }
+    },
+    {
+      "sa2": "209041224",
+      "sa1s": 53,
+      "rows": 147,
+      "exactMismatches": [],
+      "compared": 147,
+      "limit": 43.7,
+      "maxAbs": 42,
+      "outside": [],
+      "worst": [
+        {
+          "key": "dataset/census2021-industry class/anzsic/L measure/persons",
+          "total": false,
+          "got": 91,
+          "want": 133,
+          "abs": 42
+        },
+        {
+          "key": "dataset/census2021-assistance class/assistance/000_004 measure/persons",
+          "total": false,
+          "got": 3,
+          "want": 38,
+          "abs": 35
+        },
+        {
+          "key": "dataset/census2021-assistance class/assistance/065_074 measure/persons",
+          "total": false,
+          "got": 131,
+          "want": 163,
+          "abs": 32
+        }
+      ],
+      "persons": {
+        "sa1Sum": 22620,
+        "published": 22627
+      },
+      "bands": {
+        "65+": 2064,
+        "75+": 580,
+        "85+": 91
+      },
+      "seifaIrsd": {
+        "deciles": [
+          6
+        ],
+        "persons": 22620,
+        "ok": true
+      },
+      "ms": {
+        "counts": 131,
+        "bands": 22,
+        "seifa": 39
+      }
+    },
+    {
+      "sa2": "213051589",
+      "sa1s": 23,
+      "rows": 146,
+      "exactMismatches": [],
+      "compared": 146,
+      "limit": 28.8,
+      "maxAbs": 21,
+      "outside": [],
+      "worst": [
+        {
+          "key": "dataset/census2021-industry class/anzsic/C measure/persons",
+          "total": false,
+          "got": 250,
+          "want": 271,
+          "abs": 21
+        },
+        {
+          "key": "dataset/census2021-ancestry class/ancestry/Sri_Lankan measure/responses",
+          "total": false,
+          "got": 60,
+          "want": 80,
+          "abs": 20
+        },
+        {
+          "key": "dataset/census2021-age class/age/065_069 measure/persons",
+          "total": false,
+          "got": 126,
+          "want": 144,
+          "abs": 18
+        }
+      ],
+      "persons": {
+        "sa1Sum": 9034,
+        "published": 9032
+      },
+      "bands": {
+        "65+": 311,
+        "75+": 67,
+        "85+": 9
+      },
+      "seifaIrsd": {
+        "deciles": [
+          4
+        ],
+        "persons": 9034,
+        "ok": true
+      },
+      "ms": {
+        "counts": 58,
+        "bands": 12,
+        "seifa": 19
+      }
+    },
+    {
+      "sa2": "305011105",
+      "sa1s": 31,
+      "rows": 145,
+      "exactMismatches": [],
+      "compared": 145,
+      "limit": 33.4,
+      "maxAbs": 23,
+      "outside": [],
+      "worst": [
+        {
+          "key": "dataset/census2021-ancestry class/ancestry/German measure/responses",
+          "total": false,
+          "got": 511,
+          "want": 534,
+          "abs": 23
+        },
+        {
+          "key": "dataset/census2021-language class/language/French measure/persons",
+          "total": false,
+          "got": 56,
+          "want": 79,
+          "abs": 23
+        },
+        {
+          "key": "dataset/census2021-language class/language/Korean measure/persons",
+          "total": false,
+          "got": 509,
+          "want": 489,
+          "abs": 20
+        }
+      ],
+      "persons": {
+        "sa1Sum": 13320,
+        "published": 13310
+      },
+      "bands": {
+        "65+": 1083,
+        "75+": 353,
+        "85+": 41
+      },
+      "seifaIrsd": {
+        "deciles": [
+          6
+        ],
+        "persons": 13320,
+        "ok": true
+      },
+      "ms": {
+        "counts": 75,
+        "bands": 18,
+        "seifa": 25
+      }
+    },
+    {
+      "sa2": "309071552",
+      "sa1s": 24,
+      "rows": 134,
+      "exactMismatches": [],
+      "compared": 133,
+      "limit": 29.4,
+      "maxAbs": 24,
+      "outside": [],
+      "worst": [
+        {
+          "key": "dataset/census2021-ancestry class/ancestry/French measure/responses",
+          "total": false,
+          "got": 35,
+          "want": 59,
+          "abs": 24
+        },
+        {
+          "key": "dataset/census2021-age class/age/000_004 measure/persons",
+          "total": false,
+          "got": 873,
+          "want": 855,
+          "abs": 18
+        },
+        {
+          "key": "dataset/census2021-ancestry class/ancestry/English measure/responses",
+          "total": false,
+          "got": 4433,
+          "want": 4415,
+          "abs": 18
+        }
+      ],
+      "persons": {
+        "sa1Sum": 10667,
+        "published": 10681
+      },
+      "bands": {
+        "65+": 1066,
+        "75+": 443,
+        "85+": 90
+      },
+      "seifaIrsd": {
+        "deciles": [
+          6
+        ],
+        "persons": 10667,
+        "ok": true
+      },
+      "ms": {
+        "counts": 64,
+        "bands": 14,
+        "seifa": 21
+      }
+    },
+    {
+      "sa2": "318021474",
+      "sa1s": 17,
+      "rows": 133,
+      "exactMismatches": [],
+      "compared": 133,
+      "limit": 24.7,
+      "maxAbs": 19,
+      "outside": [],
+      "worst": [
+        {
+          "key": "dataset/census2021-industry class/anzsic/L measure/persons",
+          "total": false,
+          "got": 19,
+          "want": 38,
+          "abs": 19
+        },
+        {
+          "key": "dataset/census2021-ancestry class/ancestry/Irish measure/responses",
+          "total": false,
+          "got": 806,
+          "want": 790,
+          "abs": 16
+        },
+        {
+          "key": "dataset/census2021-ancestry class/ancestry/Scottish measure/responses",
+          "total": false,
+          "got": 758,
+          "want": 743,
+          "abs": 15
+        }
+      ],
+      "persons": {
+        "sa1Sum": 7871,
+        "published": 7868
+      },
+      "bands": {
+        "65+": 696,
+        "75+": 261,
+        "85+": 94
+      },
+      "seifaIrsd": {
+        "deciles": [
+          8
+        ],
+        "persons": 7871,
+        "ok": true
+      },
+      "ms": {
+        "counts": 44,
+        "bands": 10,
+        "seifa": 15
+      }
+    },
+    {
+      "sa2": "401011001",
+      "sa1s": 48,
+      "rows": 150,
+      "exactMismatches": [],
+      "compared": 149,
+      "limit": 41.6,
+      "maxAbs": 30,
+      "outside": [],
+      "worst": [
+        {
+          "key": "dataset/census2021-language class/language/Spanish measure/persons",
+          "total": false,
+          "got": 167,
+          "want": 197,
+          "abs": 30
+        },
+        {
+          "key": "dataset/census2021-ancestry class/ancestry/Scottish measure/responses",
+          "total": false,
+          "got": 1209,
+          "want": 1180,
+          "abs": 29
+        },
+        {
+          "key": "dataset/census2021-industry class/anzsic/J measure/persons",
+          "total": false,
+          "got": 167,
+          "want": 191,
+          "abs": 24
+        }
+      ],
+      "persons": {
+        "sa1Sum": 18193,
+        "published": 18202
+      },
+      "bands": {
+        "65+": 2091,
+        "75+": 716,
+        "85+": 141
+      },
+      "seifaIrsd": {
+        "deciles": [
+          4
+        ],
+        "persons": 18193,
+        "ok": true
+      },
+      "ms": {
+        "counts": 100,
+        "bands": 24,
+        "seifa": 35
+      }
+    },
+    {
+      "sa2": "403031067",
+      "sa1s": 25,
+      "rows": 132,
+      "exactMismatches": [],
+      "compared": 131,
+      "limit": 30,
+      "maxAbs": 25,
+      "outside": [],
+      "worst": [
+        {
+          "key": "dataset/census2021-age class/age/060_064 measure/persons",
+          "total": false,
+          "got": 771,
+          "want": 796,
+          "abs": 25
+        },
+        {
+          "key": "dataset/census2021-ancestry class/ancestry/Dutch measure/responses",
+          "total": false,
+          "got": 341,
+          "want": 316,
+          "abs": 25
+        },
+        {
+          "key": "dataset/census2021-age class/age/090_094 measure/persons",
+          "total": false,
+          "got": 52,
+          "want": 75,
+          "abs": 23
+        }
+      ],
+      "persons": {
+        "sa1Sum": 12968,
+        "published": 12963
+      },
+      "bands": {
+        "65+": 2647,
+        "75+": 1167,
+        "85+": 223
+      },
+      "seifaIrsd": {
+        "deciles": [
+          10
+        ],
+        "persons": 12968,
+        "ok": true
+      },
+      "ms": {
+        "counts": 66,
+        "bands": 15,
+        "seifa": 19
+      }
+    },
+    {
+      "sa2": "509011232",
+      "sa1s": 14,
+      "rows": 91,
+      "exactMismatches": [],
+      "compared": 91,
+      "limit": 22.4,
+      "maxAbs": 13,
+      "outside": [],
+      "worst": [
+        {
+          "key": "dataset/census2021-industry class/anzsic/H measure/persons",
+          "total": false,
+          "got": 120,
+          "want": 107,
+          "abs": 13
+        },
+        {
+          "key": "dataset/census2021-age class/age/040_044 measure/persons",
+          "total": false,
+          "got": 234,
+          "want": 222,
+          "abs": 12
+        },
+        {
+          "key": "dataset/census2021-age class/age/010_014 measure/persons",
+          "total": false,
+          "got": 210,
+          "want": 222,
+          "abs": 12
+        }
+      ],
+      "persons": {
+        "sa1Sum": 3677,
+        "published": 3679
+      },
+      "bands": {
+        "65+": 877,
+        "75+": 293,
+        "85+": 46
+      },
+      "seifaIrsd": {
+        "deciles": [
+          6
+        ],
+        "persons": 3677,
+        "ok": true
+      },
+      "ms": {
+        "counts": 27,
+        "bands": 7,
+        "seifa": 11
+      }
+    },
+    {
+      "sa2": "601031016",
+      "sa1s": 12,
+      "rows": 122,
+      "exactMismatches": [],
+      "compared": 121,
+      "limit": 20.8,
+      "maxAbs": 19,
+      "outside": [],
+      "worst": [
+        {
+          "key": "dataset/census2021-industry class/anzsic/G measure/persons",
+          "total": false,
+          "got": 204,
+          "want": 223,
+          "abs": 19
+        },
+        {
+          "key": "dataset/census2021-ancestry class/ancestry/Indian measure/responses",
+          "total": false,
+          "got": 182,
+          "want": 198,
+          "abs": 16
+        },
+        {
+          "key": "dataset/census2021-industry class/anzsic/P measure/persons",
+          "total": false,
+          "got": 162,
+          "want": 177,
+          "abs": 15
+        }
+      ],
+      "persons": {
+        "sa1Sum": 4716,
+        "published": 4709
+      },
+      "bands": {
+        "65+": 748,
+        "75+": 318,
+        "85+": 84
+      },
+      "seifaIrsd": {
+        "deciles": [
+          2
+        ],
+        "persons": 4716,
+        "ok": true
+      },
+      "ms": {
+        "counts": 32,
+        "bands": 8,
+        "seifa": 11
+      }
+    },
+    {
+      "sa2": "602011052",
+      "sa1s": 11,
+      "rows": 108,
+      "exactMismatches": [],
+      "compared": 108,
+      "limit": 19.9,
+      "maxAbs": 14,
+      "outside": [],
+      "worst": [
+        {
+          "key": "dataset/census2021-assistance class/assistance/035_044 measure/persons",
+          "total": false,
+          "got": 3,
+          "want": 17,
+          "abs": 14
+        },
+        {
+          "key": "dataset/census2021-ancestry class/ancestry/Aust measure/responses",
+          "total": false,
+          "got": 2287,
+          "want": 2274,
+          "abs": 13
+        },
+        {
+          "key": "dataset/census2021-ancestry class/ancestry/Aust_Abor measure/responses",
+          "total": false,
+          "got": 176,
+          "want": 163,
+          "abs": 13
+        }
+      ],
+      "persons": {
+        "sa1Sum": 4925,
+        "published": 4921
+      },
+      "bands": {
+        "65+": 1173,
+        "75+": 592,
+        "85+": 164
+      },
+      "seifaIrsd": {
+        "deciles": [
+          5
+        ],
+        "persons": 4925,
+        "ok": true
+      },
+      "ms": {
+        "counts": 28,
+        "bands": 8,
+        "seifa": 10
+      }
+    },
+    {
+      "sa2": "701031032",
+      "sa1s": 21,
+      "rows": 115,
+      "exactMismatches": [],
+      "compared": 115,
+      "limit": 27.5,
+      "maxAbs": 26,
+      "outside": [],
+      "worst": [
+        {
+          "key": "dataset/census2021-industry class/anzsic/I measure/persons",
+          "total": false,
+          "got": 211,
+          "want": 237,
+          "abs": 26
+        },
+        {
+          "key": "dataset/census2021-age class/age/050_054 measure/persons",
+          "total": false,
+          "got": 808,
+          "want": 783,
+          "abs": 25
+        },
+        {
+          "key": "dataset/census2021-ancestry class/ancestry/Welsh measure/responses",
+          "total": false,
+          "got": 29,
+          "want": 50,
+          "abs": 21
+        }
+      ],
+      "persons": {
+        "sa1Sum": 8389,
+        "published": 8387
+      },
+      "bands": {
+        "65+": 935,
+        "75+": 255,
+        "85+": 28
+      },
+      "seifaIrsd": {
+        "deciles": [
+          7
+        ],
+        "persons": 8389,
+        "ok": true
+      },
+      "ms": {
+        "counts": 47,
+        "bands": 10,
+        "seifa": 16
+      }
+    },
+    {
+      "sa2": "801011001",
+      "sa1s": 6,
+      "rows": 116,
+      "exactMismatches": [],
+      "compared": 116,
+      "limit": 14.7,
+      "maxAbs": 14,
+      "outside": [],
+      "worst": [
+        {
+          "key": "dataset/census2021-ancestry class/ancestry/Aust_Abor measure/responses",
+          "total": false,
+          "got": 46,
+          "want": 32,
+          "abs": 14
+        },
+        {
+          "key": "dataset/census2021-industry class/anzsic/E measure/persons",
+          "total": false,
+          "got": 79,
+          "want": 66,
+          "abs": 13
+        },
+        {
+          "key": "dataset/census2021-industry class/anzsic/H measure/persons",
+          "total": false,
+          "got": 54,
+          "want": 67,
+          "abs": 13
+        }
+      ],
+      "persons": {
+        "sa1Sum": 2600,
+        "published": 2605
+      },
+      "bands": {
+        "65+": 492,
+        "75+": 259,
+        "85+": 55
+      },
+      "seifaIrsd": {
+        "deciles": [
+          10
+        ],
+        "persons": 2600,
+        "ok": true
+      },
+      "ms": {
+        "counts": 20,
+        "bands": 6,
+        "seifa": 7
+      }
+    },
+    {
+      "sa2": "801061131",
+      "sa1s": 16,
+      "rows": 136,
+      "exactMismatches": [],
+      "compared": 136,
+      "limit": 24,
+      "maxAbs": 16,
+      "outside": [],
+      "worst": [
+        {
+          "key": "dataset/census2021-industry class/anzsic/E measure/persons",
+          "total": false,
+          "got": 107,
+          "want": 123,
+          "abs": 16
+        },
+        {
+          "key": "dataset/census2021-age class/age/060_064 measure/persons",
+          "total": false,
+          "got": 325,
+          "want": 310,
+          "abs": 15
+        },
+        {
+          "key": "dataset/census2021-industry class/anzsic/H measure/persons",
+          "total": false,
+          "got": 157,
+          "want": 142,
+          "abs": 15
+        }
+      ],
+      "persons": {
+        "sa1Sum": 6586,
+        "published": 6579
+      },
+      "bands": {
+        "65+": 752,
+        "75+": 251,
+        "85+": 48
+      },
+      "seifaIrsd": {
+        "deciles": [
+          10
+        ],
+        "persons": 6586,
+        "ok": true
+      },
+      "ms": {
+        "counts": 43,
+        "bands": 9,
+        "seifa": 14
+      }
+    }
+  ],
+  "failed": 0
+}

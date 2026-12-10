@@ -1,0 +1,80 @@
+# The KG plane of the spatial KG pattern on one machine, as on the demo VM:
+# Fuseki (Kurrawong fork, Lucene) holds the triples and the index; sqlib holds
+# the stored queries and runs them on Fuseki; Caddy is the front door, which
+# adds gzip/zstd (sqlib sends no compressed responses) and passes only the
+# public routes (Caddyfile): tools, MCP, runs by id and reads.
+#   ./build-sqlib-image.sh        # sqlib-local:kg from ../sqlib beside this repository
+#   ./load.sh <release.nq.gz>     # TDB2 + Lucene index, offline, timed
+#   docker compose up -d
+#   node bootstrap.mjs && docker compose restart sqlib   # publish the tools
+name: kg-pattern
+services:
+  fuseki:
+    image: "${FUSEKI_IMAGE:-ghcr.io/kurrawong/fuseki-lucene-shacl:sha-ff15690}"
+    restart: "unless-stopped"
+    environment:
+      JAVA_TOOL_OPTIONS: "${FUSEKI_JAVA_OPTS:--Xmx6g}"
+    volumes:
+      - "kg-fuseki:/data"
+      - "./config.ttl:/config.ttl:ro"
+    ports:
+      # For loading, checks and measurements; clients go through sqlib.
+      - "127.0.0.1:${FUSEKI_PORT:-3330}:3030"
+
+  # The sqlib image runs as uid 1000; a new named volume is owned by root.
+  sqlib-store-owner:
+    image: "alpine:3.22"
+    command: ["chown", "-R", "1000:1000", "/store"]
+    volumes:
+      - "kg-sqlib:/store"
+
+  sqlib:
+    image: "${SQLIB_IMAGE:-sqlib-local:kg}"
+    restart: "unless-stopped"
+    depends_on:
+      fuseki: { condition: service_started }
+      sqlib-store-owner: { condition: service_completed_successfully }
+    environment:
+      # dual-http: the REST API, the published tools at /tools/<slug>/<name>, and MCP at /mcp and
+      # /mcp/<slug> (one tool per published query) on one port.
+      APP_MODE: "dual-http"
+      HTTP_PORT: "3000"
+      HTTP_HOST: "0.0.0.0"
+      OTEL_ENABLED: "false"
+      # Read-only queries on public data. Put sqlib behind auth before it
+      # holds anything else.
+      SQLIB_AUTH_MODE: "disabled"
+      FEATURE_QUERIES: "true"
+      FEATURE_BACKENDS: "true"
+      # SQLite on a volume, so the catalogue and its published tools survive
+      # the restart that publishes them.
+      INTERNAL_BACKEND_TYPE: "sqlite"
+      LIBRARY_STORAGE_DIR: "/store"
+      SQLIB_CORS_ORIGINS: "${SQLIB_CORS_ORIGINS:-*}"
+      # The environment that tools, MCP and /execute resolve stored queries in. Empty: each
+      # query's current version. The demo VM sets SQLIB_ENVIRONMENT=prod, and the page is built
+      # with SQLIB_ENV=prod, so both run the versions promoted to prod.
+      SQLIB_DEFAULT_ENVIRONMENT: "${SQLIB_ENVIRONMENT:-}"
+    volumes:
+      - "kg-sqlib:/store"
+    ports:
+      - "127.0.0.1:${SQLIB_PORT:-3035}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: "2s"
+      timeout: "2s"
+      retries: 30
+
+  front:
+    image: "caddy:2.10.2-alpine"
+    restart: "unless-stopped"
+    depends_on: [sqlib]
+    volumes:
+      - "./Caddyfile:/etc/caddy/Caddyfile:ro"
+    ports:
+      - "${FRONT_BIND:-127.0.0.1}:${FRONT_PORT:-3080}:80"
+
+volumes:
+  kg-fuseki:
+    external: true
+  kg-sqlib: {}

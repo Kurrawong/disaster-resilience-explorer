@@ -1,0 +1,77 @@
+{
+  "sqlFile": "qhr-places.sql",
+  "templateFile": "qhr-places.rq",
+  "chunkSize": 5000,
+  "columns": [
+    {
+      "columnName": "place",
+      "termType": "uri"
+    },
+    {
+      "columnName": "title",
+      "termType": "literal",
+      "lang": "en"
+    },
+    {
+      "columnName": "alternative",
+      "termType": "literal",
+      "lang": "en"
+    },
+    {
+      "columnName": "ref",
+      "termType": "literal"
+    },
+    {
+      "columnName": "significance",
+      "termType": "literal",
+      "lang": "en"
+    },
+    {
+      "columnName": "physical",
+      "termType": "literal",
+      "lang": "en"
+    },
+    {
+      "columnName": "history",
+      "termType": "literal",
+      "lang": "en"
+    },
+    {
+      "columnName": "address",
+      "termType": "literal"
+    },
+    {
+      "columnName": "suburb",
+      "termType": "literal"
+    },
+    {
+      "columnName": "lga",
+      "termType": "literal"
+    },
+    {
+      "columnName": "registeredOn",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#date"
+    },
+    {
+      "columnName": "url",
+      "termType": "uri"
+    },
+    {
+      "columnName": "source",
+      "termType": "uri"
+    },
+    {
+      "columnName": "license",
+      "termType": "uri"
+    },
+    {
+      "columnName": "region",
+      "termType": "uri"
+    },
+    {
+      "columnName": "linkedBy",
+      "termType": "literal"
+    }
+  ]
+}

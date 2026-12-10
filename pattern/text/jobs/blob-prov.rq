@@ -1,0 +1,16 @@
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX txt: <https://example.org/asgs/text/def#>
+
+CONSTRUCT {
+  ?source txt:rawCopy ?raw .
+  ?output txt:derivedCopy ?derived .
+  ?extract prov:wasGeneratedBy ?extractRun ;
+    owl:sameAs ?extractFile ;
+    txt:rawCopy ?extractRaw .
+}
+WHERE {
+  VALUES (?source ?raw ?output ?derived ?extract ?extractRun ?extractFile ?extractRaw) {
+    (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF)
+  }
+}

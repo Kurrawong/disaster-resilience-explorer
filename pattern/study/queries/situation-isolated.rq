@@ -1,0 +1,17 @@
+# The SA1s a sitrep's rules flagged isolated (rule set situation), with whether they need resupply,
+# and from the NoRoute facts of its derived graph the Mesh Blocks cut off, their persons and share.
+PREFIX situation: <https://example.org/asgs/situation/def#>
+SELECT ?sa1 ?resupply ?meshBlocks ?persons ?share ?fact WHERE {
+  VALUES ?sitrep { UNDEF }
+  BIND (IRI(CONCAT(STR(?sitrep), "/inferred")) AS ?derived)
+  GRAPH ?derived { ?sa1 a situation:IsolatedSA1 }
+  BIND (EXISTS { GRAPH ?derived { ?sa1 a situation:ResupplyNeed } } AS ?resupply)
+  GRAPH ?derived {
+    ?fact a situation:NoRoute ;
+      situation:region ?sa1 .
+    OPTIONAL { ?fact situation:meshBlocks ?meshBlocks }
+    OPTIONAL { ?fact situation:persons ?persons }
+    OPTIONAL { ?fact situation:share ?share }
+  }
+}
+ORDER BY DESC(?persons) ?sa1

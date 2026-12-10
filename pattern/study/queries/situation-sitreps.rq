@@ -1,0 +1,15 @@
+# The sitreps of a study area in time order, with the travel scenario each names and its note.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX situation: <https://example.org/asgs/situation/def#>
+SELECT ?sitrep ?at ?scenario ?note WHERE {
+  VALUES ?area { UNDEF }
+  GRAPH ?sitrep {
+    ?sitrep a situation:Sitrep ;
+      situation:forStudy ?area ;
+      prov:generatedAtTime ?at .
+    OPTIONAL { ?sitrep situation:scenario ?scenario }
+    OPTIONAL { ?sitrep rdfs:comment ?note }
+  }
+}
+ORDER BY ?at

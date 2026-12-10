@@ -1,0 +1,102 @@
+{
+  "command": "etl run",
+  "status": "ok",
+  "startedAt": "2026-10-25T13:12:56.170Z",
+  "finishedAt": "2026-10-25T13:12:56.492Z",
+  "durationMs": 322,
+  "stagesMs": {
+    "duckdbInit": 105.5,
+    "extract": 42.2,
+    "construct": 16.7,
+    "write": 0.4
+  },
+  "job": {
+    "file": "jobs/gccsa.json",
+    "textHash": "sha256-898f4841f54d1d66e2f3616c01c3cba4a04f7eed9bd574e5907290fc60b12112",
+    "sqlHash": "sha256-573c08bfbdaf324f7f48c87354e1871185d77f59f7ba619e41e602ef0463c76c"
+  },
+  "duckdb": {
+    "capabilities": {
+      "filesystem": true,
+      "http": false,
+      "extensionInstall": false,
+      "unrestricted": false
+    },
+    "limits": {
+      "interactiveTimeoutMs": 30000,
+      "queryTimeoutMs": 300000,
+      "memoryLimit": "1GB"
+    }
+  },
+  "chunkSize": 5000,
+  "rows": 35,
+  "chunks": 1,
+  "output": {
+    "path": "out/gccsa.nt",
+    "format": "application/n-triples",
+    "bytes": 53192,
+    "sha256": "sha256-6014ca9945a242abffec379ed113cd14cc6f44feb1dd53ccfdb724c1c593741a"
+  },
+  "asgs": {
+    "runId": "20261025T131253Z",
+    "job": "gccsa",
+    "source": {
+      "file": "GCCSA_2026_AUST.xlsx",
+      "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/access-and-downloads/allocation-files/GCCSA_2026_AUST.xlsx",
+      "sha256": "64e08144cc8b7b9a5164ac2ec823816ad444682d9ab0df026cdfefcadba70eae",
+      "bytes": 12211,
+      "retrievedAt": "2026-10-25T06:31:00Z"
+    },
+    "tool": {
+      "name": "sqlib cli",
+      "repository": "https://github.com/recalcitrantsupplant/sqlib",
+      "commit": "6f65c10a2a19d737cdd67836653b511bd812d081",
+      "node": "v22.22.0"
+    },
+    "pipeline": {
+      "repository": "https://github.com/recalcitrantsupplant/asgs-rdf",
+      "commit": "1440edff42787ae9c4620a599343ec6ef3690509"
+    },
+    "agent": "claude-code",
+    "package": "urn:pm:asgs-rdf:wp-asgs-ed4-build",
+    "revision": "urn:pm:asgs-rdf:wp-asgs-ed4-build-r1",
+    "decisions": [
+      {
+        "iri": "urn:pm:asgs-rdf:dec-source-edition-4",
+        "txn": 14,
+        "title": "Use ASGS Edition 4 (July 2026 to June 2031) allocation files as the source",
+        "rationale": "David asked for the latest edition, newer than Edition 3. ABS publishes Edition 4 with one XLSX allocation file per level at abs.gov.au. The allocation files hold codes, names, parents, change flags and areas, which is all the main structure needs. Boundary geometry is out of scope for r1."
+      },
+      {
+        "iri": "urn:pm:asgs-rdf:dec-scope-aus-to-sa1",
+        "txn": 15,
+        "title": "Convert the main structure from AUS down to SA1; leave Mesh Blocks and non-ABS structures out",
+        "rationale": "AUS, STE, GCCSA, SA4, SA3, SA2 and SA1 make about 64,000 regions, small enough for one self-contained HTML viewer. Mesh Blocks add about 370,000 rows and would make the viewer too large. Indigenous and non-ABS structures (LGA, POA, SAL) can be added later as more ETL jobs of the same shape."
+      },
+      {
+        "iri": "urn:pm:asgs-rdf:dec-etl-sqlib-xlsx",
+        "txn": 16,
+        "title": "Transform with sqlib etl run, one job per level, DuckDB reading the XLSX directly",
+        "rationale": "The sqlib CLI runs DuckDB SQL and fills a CONSTRUCT template per chunk. DuckDB's excel extension reads the ABS XLSX files with read_xlsx, so no hand conversion to CSV sits between source and RDF. A setup step installs the extension once; the level jobs only LOAD it under the default sandbox profile. One job per level keeps each SQL and template small and gives one run report per level."
+      },
+      {
+        "iri": "urn:pm:asgs-rdf:dec-model-geosparql-skos",
+        "txn": 17,
+        "title": "Model each region as a geo:Feature of a level class, with rdfs:label, dcterms:identifier and geo:sfWithin its direct parent",
+        "rationale": "GeoSPARQL is the common vocabulary for spatial features and gives sfWithin for containment. One class per level (asgs:StatisticalArea2 and so on) in a small local vocabulary keeps queries simple. Only the direct parent is stated; a SPARQL property path gives the full chain. Area is xsd:decimal square kilometres (Albers). The ABS change flag and label are kept as literals."
+      },
+      {
+        "iri": "urn:pm:asgs-rdf:dec-placeholder-base-iri",
+        "txn": 18,
+        "title": "Mint region IRIs as https://example.org/asgs/ed4/{level}/{code} until David names a real base",
+        "rationale": "This is a test project, and the ABS linked data namespace is not ours to mint in. The edition sits in the path, so a later edition gets new IRIs and both can coexist. Changing the base is one constant in the job files."
+      },
+      {
+        "iri": "urn:pm:asgs-rdf:dec-skos-to-sa2",
+        "txn": 30,
+        "title": "Also type AUS to SA2 regions as skos:Concept with skos:broader, skos:notation and skos:inScheme, so wrybill can draw them",
+        "rationale": "wrybill draws one SKOS concept scheme as nested cards. The ASGS levels are a strict hierarchy, so skos:broader mirrors geo:sfWithin. The scheme stops at SA2 (about 3,100 concepts): 63,485 SA1 cards is too many for one canvas, and leaving SA1 out of SKOS keeps the RDF smaller. SA1s stay geo:Features, shown under their SA2 in the region details. rdfs:label stays the label; wrybill reads it when there is no skos:prefLabel."
+      }
+    ]
+  }
+}

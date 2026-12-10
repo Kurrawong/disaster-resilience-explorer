@@ -1,0 +1,84 @@
+{
+ "about": "Performance ratchet baseline; measure/ratchet.mjs writes it.",
+ "mode": "steps",
+ "recorded": "2026-12-06T15:12:55.688Z",
+ "limits": {
+  "msTolerance": 0.35,
+  "msSlack": 60,
+  "bytesTolerance": 0.05,
+  "requestSlack": 2,
+  "bundleTolerance": 0.02
+ },
+ "values": {
+  "maplibre/sop | first paint, Australia": {
+   "ms": 2135,
+   "bytes": 2133995,
+   "requests": 19
+  },
+  "maplibre/sop | canberra-region": {
+   "ms": 1374,
+   "bytes": 1482459,
+   "requests": 12
+  },
+  "maplibre/sop | canberra-pan-east": {
+   "ms": 15,
+   "bytes": 82,
+   "requests": 1
+  },
+  "maplibre/sop | belconnen-mb": {
+   "ms": 1926,
+   "bytes": 3293898,
+   "requests": 13
+  },
+  "maplibre/sop | belconnen-pan": {
+   "ms": 7,
+   "bytes": 0,
+   "requests": 0
+  },
+  "maplibre/sop | hobart-sa1": {
+   "ms": 545,
+   "bytes": 0,
+   "requests": 0
+  },
+  "maplibre/sop | launceston-jump": {
+   "ms": 803,
+   "bytes": 1075521,
+   "requests": 4
+  },
+  "maplibre/sop | hits: text-north, both states": {
+   "ms": 117,
+   "bytes": 82,
+   "requests": 1
+  },
+  "maplibre/sop | hits: mb, Belconnen": {
+   "ms": 167,
+   "bytes": 82,
+   "requests": 1
+  },
+  "maplibre/sop | hits: mb, Canberra region": {
+   "ms": 162,
+   "bytes": 524370,
+   "requests": 2
+  },
+  "maplibre/sop | addresses: civic-z15": {
+   "ms": 4031,
+   "bytes": 3204088,
+   "requests": 5
+  },
+  "maplibre/sop | addresses: civic-pan": {
+   "ms": 607,
+   "bytes": 0,
+   "requests": 0
+  },
+  "maplibre/sop | addresses: inner-north-z14": {
+   "ms": 2481,
+   "bytes": 0,
+   "requests": 0
+  },
+  "maplibre/sop | addresses: inner-north-pan": {
+   "ms": 672,
+   "bytes": 0,
+   "requests": 0
+  }
+ }
+}

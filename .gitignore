@@ -1,0 +1,12 @@
+data/*.xlsx
+out/
+node_modules/
+web/dist-canvas/
+web/dist-sparql/
+web/public-sparql/data/
+web/dist-sqlib/
+data/boundaries/
+dist/release/
+.env
+__pycache__/
+pattern/deploy/.outputs.json

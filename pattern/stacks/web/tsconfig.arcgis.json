@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": { "@arcgis/core/*": ["../../web/node_modules/@arcgis/core/*"], "arcgis-engine": ["./src/arcgis/adapter.ts"] }
+  },
+  "include": ["src", "../../web/src"],
+  "exclude": ["src/arcgis-engine.d.ts"]
+}

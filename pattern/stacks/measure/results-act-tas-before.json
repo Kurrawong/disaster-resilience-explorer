@@ -1,0 +1,3984 @@
+{
+ "measured": "2026-12-06T14:49:10.775Z",
+ "origin": "link",
+ "rttMs": 50,
+ "mbps": 20,
+ "runs": 3,
+ "cpus": 4,
+ "release": "ed4-pattern-1",
+ "stacks": [
+  {
+   "stack": "maplibre/mvt",
+   "runs": [
+    {
+     "stack": "maplibre/mvt",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1471,
+       "bytes": 71580,
+       "requests": 7,
+       "codeBytes": 171601,
+       "detail": {
+        "zoom": 5.30692548971207
+       }
+      },
+      {
+       "id": "canberra-region",
+       "ms": 575,
+       "bytes": 215331,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "canberra-pan-east",
+       "ms": 11,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "belconnen-mb",
+       "ms": 549,
+       "bytes": 78596,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.46824186029473,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "belconnen-pan",
+       "ms": 16,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.468241860295866,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "hobart-sa1",
+       "ms": 213,
+       "bytes": 160297,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.990421626877575,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "launceston-jump",
+       "ms": 459,
+       "bytes": 126306,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 10.607297894634906,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, both states",
+       "ms": 97,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 4
+       },
+       "regime": "features",
+       "inView": 4,
+       "kgMs": 1458,
+       "kgCalls": 13
+      },
+      {
+       "id": "hits: mb, Belconnen",
+       "ms": 112,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 508
+       },
+       "regime": "features",
+       "inView": 508,
+       "kgMs": 948,
+       "kgCalls": 10
+      },
+      {
+       "id": "hits: mb, Canberra region",
+       "ms": 199,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "areas",
+        "styled": 134
+       },
+       "regime": "cells",
+       "inView": 6815,
+       "kgMs": 1717,
+       "kgCalls": 12
+      },
+      {
+       "id": "addresses: civic-z15",
+       "ms": 4507,
+       "bytes": 27260,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4507,
+       "drawMs": 571,
+       "pointDraws": 1,
+       "points": {
+        "read": 11602,
+        "drawn": 11602,
+        "ms": 3117,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: civic-pan",
+       "ms": 3713,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 3713,
+       "drawMs": 3,
+       "pointDraws": 1,
+       "points": {
+        "read": 11805,
+        "drawn": 11805,
+        "ms": 2958,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: inner-north-z14",
+       "ms": 6181,
+       "bytes": 20788,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6181,
+       "drawMs": 351,
+       "pointDraws": 1,
+       "points": {
+        "read": 16527,
+        "drawn": 16527,
+        "ms": 5131,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      },
+      {
+       "id": "addresses: inner-north-pan",
+       "ms": 5942,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 5942,
+       "drawMs": 3,
+       "pointDraws": 1,
+       "points": {
+        "read": 15159,
+        "drawn": 15159,
+        "ms": 5121,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      }
+     ],
+     "errors": [
+      "statistics: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 47.4
+    },
+    {
+     "stack": "maplibre/mvt",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1340,
+       "bytes": 71580,
+       "requests": 7,
+       "codeBytes": 171601,
+       "detail": {
+        "zoom": 5.30692548971207
+       }
+      },
+      {
+       "id": "canberra-region",
+       "ms": 582,
+       "bytes": 215331,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "canberra-pan-east",
+       "ms": 14,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "belconnen-mb",
+       "ms": 846,
+       "bytes": 78678,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.46824186029473,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "belconnen-pan",
+       "ms": 17,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.468241860295866,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "hobart-sa1",
+       "ms": 224,
+       "bytes": 160215,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.990421626877575,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "launceston-jump",
+       "ms": 473,
+       "bytes": 126306,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 10.607297894634906,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, both states",
+       "ms": 89,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 4
+       },
+       "regime": "features",
+       "inView": 4,
+       "kgMs": 975,
+       "kgCalls": 10
+      },
+      {
+       "id": "hits: mb, Belconnen",
+       "ms": 373,
+       "bytes": 809,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 508
+       },
+       "regime": "features",
+       "inView": 508,
+       "kgMs": 992,
+       "kgCalls": 8
+      },
+      {
+       "id": "hits: mb, Canberra region",
+       "ms": 213,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "areas",
+        "styled": 134
+       },
+       "regime": "cells",
+       "inView": 6815,
+       "kgMs": 4028,
+       "kgCalls": 16
+      },
+      {
+       "id": "addresses: civic-z15",
+       "ms": 4476,
+       "bytes": 27260,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4476,
+       "drawMs": 500,
+       "pointDraws": 1,
+       "points": {
+        "read": 11602,
+        "drawn": 11602,
+        "ms": 3120,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: civic-pan",
+       "ms": 3732,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 3732,
+       "drawMs": 3,
+       "pointDraws": 1,
+       "points": {
+        "read": 11805,
+        "drawn": 11805,
+        "ms": 2968,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: inner-north-z14",
+       "ms": 6489,
+       "bytes": 20788,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6489,
+       "drawMs": 335,
+       "pointDraws": 1,
+       "points": {
+        "read": 16527,
+        "drawn": 16527,
+        "ms": 5200,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      },
+      {
+       "id": "addresses: inner-north-pan",
+       "ms": 5880,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 5880,
+       "drawMs": 4,
+       "pointDraws": 1,
+       "points": {
+        "read": 15159,
+        "drawn": 15159,
+        "ms": 5094,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      }
+     ],
+     "errors": [
+      "statistics: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 56.8
+    },
+    {
+     "stack": "maplibre/mvt",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1471,
+       "bytes": 71580,
+       "requests": 7,
+       "codeBytes": 171601,
+       "detail": {
+        "zoom": 5.30692548971207
+       }
+      },
+      {
+       "id": "canberra-region",
+       "ms": 655,
+       "bytes": 215331,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "canberra-pan-east",
+       "ms": 5,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "belconnen-mb",
+       "ms": 854,
+       "bytes": 78678,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.46824186029473,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "belconnen-pan",
+       "ms": 5,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.468241860295866,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "hobart-sa1",
+       "ms": 283,
+       "bytes": 160297,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.990421626877575,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "launceston-jump",
+       "ms": 555,
+       "bytes": 126306,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 10.607297894634906,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, both states",
+       "ms": 127,
+       "bytes": 504,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 4
+       },
+       "regime": "features",
+       "inView": 4,
+       "kgMs": 1058,
+       "kgCalls": 8
+      },
+      {
+       "id": "hits: mb, Belconnen",
+       "ms": 166,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 508
+       },
+       "regime": "features",
+       "inView": 508,
+       "kgMs": 1411,
+       "kgCalls": 11
+      },
+      {
+       "id": "hits: mb, Canberra region",
+       "ms": 192,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "areas",
+        "styled": 134
+       },
+       "regime": "cells",
+       "inView": 6815,
+       "kgMs": 1732,
+       "kgCalls": 11
+      },
+      {
+       "id": "addresses: civic-z15",
+       "ms": 4403,
+       "bytes": 27260,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4403,
+       "drawMs": 501,
+       "pointDraws": 1,
+       "points": {
+        "read": 11602,
+        "drawn": 11602,
+        "ms": 3115,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: civic-pan",
+       "ms": 3725,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 3725,
+       "drawMs": 3,
+       "pointDraws": 1,
+       "points": {
+        "read": 11805,
+        "drawn": 11805,
+        "ms": 2993,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: inner-north-z14",
+       "ms": 6193,
+       "bytes": 20788,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6193,
+       "drawMs": 299,
+       "pointDraws": 1,
+       "points": {
+        "read": 16527,
+        "drawn": 16527,
+        "ms": 5085,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      },
+      {
+       "id": "addresses: inner-north-pan",
+       "ms": 5913,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 5913,
+       "drawMs": 3,
+       "pointDraws": 1,
+       "points": {
+        "read": 15159,
+        "drawn": 15159,
+        "ms": 5121,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      }
+     ],
+     "errors": [
+      "statistics: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 56.8
+    }
+   ]
+  },
+  {
+   "stack": "maplibre/mlt",
+   "runs": [
+    {
+     "stack": "maplibre/mlt",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1317,
+       "bytes": 68004,
+       "requests": 7,
+       "codeBytes": 171601,
+       "detail": {
+        "zoom": 5.30692548971207
+       }
+      },
+      {
+       "id": "canberra-region",
+       "ms": 487,
+       "bytes": 155465,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "canberra-pan-east",
+       "ms": 7,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "belconnen-mb",
+       "ms": 717,
+       "bytes": 67154,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.46824186029473,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "belconnen-pan",
+       "ms": 7,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.468241860295866,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "hobart-sa1",
+       "ms": 257,
+       "bytes": 126247,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.990421626877575,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "launceston-jump",
+       "ms": 472,
+       "bytes": 107744,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 10.607297894634906,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, both states",
+       "ms": 83,
+       "bytes": 504,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 4
+       },
+       "regime": "features",
+       "inView": 4,
+       "kgMs": 924,
+       "kgCalls": 8
+      },
+      {
+       "id": "hits: mb, Belconnen",
+       "ms": 161,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 508
+       },
+       "regime": "features",
+       "inView": 508,
+       "kgMs": 1313,
+       "kgCalls": 11
+      },
+      {
+       "id": "hits: mb, Canberra region",
+       "ms": 192,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "areas",
+        "styled": 134
+       },
+       "regime": "cells",
+       "inView": 6815,
+       "kgMs": 1665,
+       "kgCalls": 11
+      },
+      {
+       "id": "addresses: civic-z15",
+       "ms": 4385,
+       "bytes": 24874,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4385,
+       "drawMs": 520,
+       "pointDraws": 1,
+       "points": {
+        "read": 11602,
+        "drawn": 11602,
+        "ms": 3111,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: civic-pan",
+       "ms": 3602,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 3602,
+       "drawMs": 3,
+       "pointDraws": 1,
+       "points": {
+        "read": 11805,
+        "drawn": 11805,
+        "ms": 2970,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: inner-north-z14",
+       "ms": 6336,
+       "bytes": 15662,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6336,
+       "drawMs": 313,
+       "pointDraws": 1,
+       "points": {
+        "read": 16527,
+        "drawn": 16527,
+        "ms": 5112,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      },
+      {
+       "id": "addresses: inner-north-pan",
+       "ms": 5829,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 5829,
+       "drawMs": 3,
+       "pointDraws": 1,
+       "points": {
+        "read": 15159,
+        "drawn": 15159,
+        "ms": 5119,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      }
+     ],
+     "errors": [
+      "statistics: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 72.2
+    },
+    {
+     "stack": "maplibre/mlt",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1352,
+       "bytes": 68004,
+       "requests": 7,
+       "codeBytes": 171601,
+       "detail": {
+        "zoom": 5.30692548971207
+       }
+      },
+      {
+       "id": "canberra-region",
+       "ms": 501,
+       "bytes": 155465,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "canberra-pan-east",
+       "ms": 4,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "belconnen-mb",
+       "ms": 660,
+       "bytes": 67072,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.46824186029473,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "belconnen-pan",
+       "ms": 12,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.468241860295866,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "hobart-sa1",
+       "ms": 232,
+       "bytes": 126329,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.990421626877575,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "launceston-jump",
+       "ms": 529,
+       "bytes": 107744,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 10.607297894634906,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, both states",
+       "ms": 116,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 4
+       },
+       "regime": "features",
+       "inView": 4,
+       "kgMs": 1081,
+       "kgCalls": 12
+      },
+      {
+       "id": "hits: mb, Belconnen",
+       "ms": 185,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 508
+       },
+       "regime": "features",
+       "inView": 508,
+       "kgMs": 1052,
+       "kgCalls": 11
+      },
+      {
+       "id": "hits: mb, Canberra region",
+       "ms": 179,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "areas",
+        "styled": 134
+       },
+       "regime": "cells",
+       "inView": 6815,
+       "kgMs": 1857,
+       "kgCalls": 12
+      },
+      {
+       "id": "addresses: civic-z15",
+       "ms": 4379,
+       "bytes": 24874,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4379,
+       "drawMs": 437,
+       "pointDraws": 1,
+       "points": {
+        "read": 11602,
+        "drawn": 11602,
+        "ms": 3104,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: civic-pan",
+       "ms": 3642,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 3642,
+       "drawMs": 4,
+       "pointDraws": 1,
+       "points": {
+        "read": 11805,
+        "drawn": 11805,
+        "ms": 2958,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: inner-north-z14",
+       "ms": 6214,
+       "bytes": 15662,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6214,
+       "drawMs": 332,
+       "pointDraws": 1,
+       "points": {
+        "read": 16527,
+        "drawn": 16527,
+        "ms": 5103,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      },
+      {
+       "id": "addresses: inner-north-pan",
+       "ms": 5941,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 5941,
+       "drawMs": 3,
+       "pointDraws": 1,
+       "points": {
+        "read": 15159,
+        "drawn": 15159,
+        "ms": 5111,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      }
+     ],
+     "errors": [
+      "statistics: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 68
+    },
+    {
+     "stack": "maplibre/mlt",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1369,
+       "bytes": 68004,
+       "requests": 7,
+       "codeBytes": 171601,
+       "detail": {
+        "zoom": 5.30692548971207
+       }
+      },
+      {
+       "id": "canberra-region",
+       "ms": 601,
+       "bytes": 155465,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "canberra-pan-east",
+       "ms": 8,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "belconnen-mb",
+       "ms": 896,
+       "bytes": 67154,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.46824186029473,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "belconnen-pan",
+       "ms": 3,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.468241860295866,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "hobart-sa1",
+       "ms": 255,
+       "bytes": 126247,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.990421626877575,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "launceston-jump",
+       "ms": 512,
+       "bytes": 107744,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 10.607297894634906,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, both states",
+       "ms": 241,
+       "bytes": 715,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 4
+       },
+       "regime": "features",
+       "inView": 4,
+       "kgMs": 1229,
+       "kgCalls": 11
+      },
+      {
+       "id": "hits: mb, Belconnen",
+       "ms": 391,
+       "bytes": 2946,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 508
+       },
+       "regime": "features",
+       "inView": 508,
+       "kgMs": 1360,
+       "kgCalls": 8
+      },
+      {
+       "id": "hits: mb, Canberra region",
+       "ms": 236,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "areas",
+        "styled": 134
+       },
+       "regime": "cells",
+       "inView": 6815,
+       "kgMs": 2748,
+       "kgCalls": 12
+      },
+      {
+       "id": "addresses: civic-z15",
+       "ms": 4408,
+       "bytes": 24874,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4408,
+       "drawMs": 505,
+       "pointDraws": 1,
+       "points": {
+        "read": 11602,
+        "drawn": 11602,
+        "ms": 3100,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: civic-pan",
+       "ms": 3605,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 3605,
+       "drawMs": 10,
+       "pointDraws": 1,
+       "points": {
+        "read": 11805,
+        "drawn": 11805,
+        "ms": 2962,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: inner-north-z14",
+       "ms": 6250,
+       "bytes": 15662,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6250,
+       "drawMs": 298,
+       "pointDraws": 1,
+       "points": {
+        "read": 16527,
+        "drawn": 16527,
+        "ms": 5135,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      },
+      {
+       "id": "addresses: inner-north-pan",
+       "ms": 5862,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 5862,
+       "drawMs": 3,
+       "pointDraws": 1,
+       "points": {
+        "read": 15159,
+        "drawn": 15159,
+        "ms": 5129,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      }
+     ],
+     "errors": [
+      "statistics: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 64
+    }
+   ]
+  },
+  {
+   "stack": "maplibre/sop",
+   "runs": [
+    {
+     "stack": "maplibre/sop",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 2045,
+       "bytes": 2134206,
+       "requests": 21,
+       "codeBytes": 171601,
+       "detail": {
+        "zoom": 5.30692548971207
+       }
+      },
+      {
+       "id": "canberra-region",
+       "ms": 1309,
+       "bytes": 1482459,
+       "requests": 12,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "canberra-pan-east",
+       "ms": 902,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "belconnen-mb",
+       "ms": 1867,
+       "bytes": 3293898,
+       "requests": 13,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.46824186029473,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "belconnen-pan",
+       "ms": 451,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.468241860295866,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "hobart-sa1",
+       "ms": 467,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.990421626877575,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "launceston-jump",
+       "ms": 1198,
+       "bytes": 1075603,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 10.607297894634906,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, both states",
+       "ms": 155,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 4
+       },
+       "regime": "features",
+       "inView": 4,
+       "kgMs": 765,
+       "kgCalls": 8
+      },
+      {
+       "id": "hits: mb, Belconnen",
+       "ms": 126,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 508
+       },
+       "regime": "features",
+       "inView": 508,
+       "kgMs": 1142,
+       "kgCalls": 10
+      },
+      {
+       "id": "hits: mb, Canberra region",
+       "ms": 292,
+       "bytes": 524288,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "areas",
+        "styled": 134
+       },
+       "regime": "cells",
+       "inView": 6815,
+       "kgMs": 3524,
+       "kgCalls": 11
+      },
+      {
+       "id": "addresses: civic-z15",
+       "ms": 5695,
+       "bytes": 3204088,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 5695,
+       "drawMs": 1790,
+       "pointDraws": 1,
+       "points": {
+        "read": 11602,
+        "drawn": 11602,
+        "ms": 3101,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: civic-pan",
+       "ms": 4100,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4100,
+       "drawMs": 425,
+       "pointDraws": 1,
+       "points": {
+        "read": 11805,
+        "drawn": 11805,
+        "ms": 2959,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: inner-north-z14",
+       "ms": 6272,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6272,
+       "drawMs": 300,
+       "pointDraws": 1,
+       "points": {
+        "read": 16527,
+        "drawn": 16527,
+        "ms": 5107,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      },
+      {
+       "id": "addresses: inner-north-pan",
+       "ms": 6554,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6554,
+       "drawMs": 451,
+       "pointDraws": 1,
+       "points": {
+        "read": 15159,
+        "drawn": 15159,
+        "ms": 5120,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      }
+     ],
+     "errors": [
+      "statistics: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 76.6
+    },
+    {
+     "stack": "maplibre/sop",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 2058,
+       "bytes": 2133995,
+       "requests": 19,
+       "codeBytes": 171601,
+       "detail": {
+        "zoom": 5.30692548971207
+       }
+      },
+      {
+       "id": "canberra-region",
+       "ms": 1284,
+       "bytes": 1482377,
+       "requests": 11,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "canberra-pan-east",
+       "ms": 929,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "belconnen-mb",
+       "ms": 1835,
+       "bytes": 3293898,
+       "requests": 13,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.46824186029473,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "belconnen-pan",
+       "ms": 396,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.468241860295866,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "hobart-sa1",
+       "ms": 668,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.990421626877575,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "launceston-jump",
+       "ms": 1358,
+       "bytes": 1075603,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 10.607297894634906,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, both states",
+       "ms": 124,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 4
+       },
+       "regime": "features",
+       "inView": 4,
+       "kgMs": 1065,
+       "kgCalls": 12
+      },
+      {
+       "id": "hits: mb, Belconnen",
+       "ms": 158,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 508
+       },
+       "regime": "features",
+       "inView": 508,
+       "kgMs": 1232,
+       "kgCalls": 10
+      },
+      {
+       "id": "hits: mb, Canberra region",
+       "ms": 316,
+       "bytes": 524288,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "areas",
+        "styled": 134
+       },
+       "regime": "cells",
+       "inView": 6815,
+       "kgMs": 6010,
+       "kgCalls": 16
+      },
+      {
+       "id": "addresses: civic-z15",
+       "ms": 5656,
+       "bytes": 3204088,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 5656,
+       "drawMs": 1752,
+       "pointDraws": 1,
+       "points": {
+        "read": 11602,
+        "drawn": 11602,
+        "ms": 3112,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: civic-pan",
+       "ms": 4189,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4189,
+       "drawMs": 491,
+       "pointDraws": 1,
+       "points": {
+        "read": 11805,
+        "drawn": 11805,
+        "ms": 2964,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: inner-north-z14",
+       "ms": 6234,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6234,
+       "drawMs": 348,
+       "pointDraws": 1,
+       "points": {
+        "read": 16527,
+        "drawn": 16527,
+        "ms": 5089,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      },
+      {
+       "id": "addresses: inner-north-pan",
+       "ms": 6389,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6389,
+       "drawMs": 469,
+       "pointDraws": 1,
+       "points": {
+        "read": 15159,
+        "drawn": 15159,
+        "ms": 5102,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      }
+     ],
+     "errors": [
+      "statistics: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 72.2
+    },
+    {
+     "stack": "maplibre/sop",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1958,
+       "bytes": 2134206,
+       "requests": 21,
+       "codeBytes": 171601,
+       "detail": {
+        "zoom": 5.30692548971207
+       }
+      },
+      {
+       "id": "canberra-region",
+       "ms": 1279,
+       "bytes": 1482459,
+       "requests": 12,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "canberra-pan-east",
+       "ms": 346,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "belconnen-mb",
+       "ms": 1868,
+       "bytes": 3293898,
+       "requests": 13,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.46824186029473,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "belconnen-pan",
+       "ms": 345,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.468241860295866,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "hobart-sa1",
+       "ms": 572,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.990421626877575,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "launceston-jump",
+       "ms": 1263,
+       "bytes": 1075603,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 10.607297894634906,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, both states",
+       "ms": 113,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 4
+       },
+       "regime": "features",
+       "inView": 4,
+       "kgMs": 1033,
+       "kgCalls": 12
+      },
+      {
+       "id": "hits: mb, Belconnen",
+       "ms": 140,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 508
+       },
+       "regime": "features",
+       "inView": 508,
+       "kgMs": 1169,
+       "kgCalls": 10
+      },
+      {
+       "id": "hits: mb, Canberra region",
+       "ms": 346,
+       "bytes": 524288,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "areas",
+        "styled": 134
+       },
+       "regime": "cells",
+       "inView": 6815,
+       "kgMs": 4883,
+       "kgCalls": 15
+      },
+      {
+       "id": "addresses: civic-z15",
+       "ms": 5735,
+       "bytes": 3204088,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 5735,
+       "drawMs": 1765,
+       "pointDraws": 1,
+       "points": {
+        "read": 11602,
+        "drawn": 11602,
+        "ms": 3086,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: civic-pan",
+       "ms": 4054,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4054,
+       "drawMs": 439,
+       "pointDraws": 1,
+       "points": {
+        "read": 11805,
+        "drawn": 11805,
+        "ms": 2947,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: inner-north-z14",
+       "ms": 6328,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6328,
+       "drawMs": 300,
+       "pointDraws": 1,
+       "points": {
+        "read": 16527,
+        "drawn": 16527,
+        "ms": 5129,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      },
+      {
+       "id": "addresses: inner-north-pan",
+       "ms": 6173,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6173,
+       "drawMs": 376,
+       "pointDraws": 1,
+       "points": {
+        "read": 15159,
+        "drawn": 15159,
+        "ms": 5098,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      }
+     ],
+     "errors": [
+      "statistics: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 72.2
+    }
+   ]
+  },
+  {
+   "stack": "maplibre/parquet/hilbert",
+   "runs": [
+    {
+     "stack": "maplibre/parquet/hilbert",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1714,
+       "bytes": 536385,
+       "requests": 13,
+       "codeBytes": 171601,
+       "detail": {
+        "zoom": 5.30692548971207
+       }
+      },
+      {
+       "id": "canberra-region",
+       "ms": 1609,
+       "bytes": 1701454,
+       "requests": 11,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "canberra-pan-east",
+       "ms": 708,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "belconnen-mb",
+       "ms": 2375,
+       "bytes": 2757172,
+       "requests": 10,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.46824186029473,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "belconnen-pan",
+       "ms": 749,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.468241860295866,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "hobart-sa1",
+       "ms": 1871,
+       "bytes": 3214653,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.990421626877575,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "launceston-jump",
+       "ms": 1027,
+       "bytes": 742835,
+       "requests": 3,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 10.607297894634906,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, both states",
+       "ms": 112,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 4
+       },
+       "regime": "features",
+       "inView": 4,
+       "kgMs": 2015,
+       "kgCalls": 16
+      },
+      {
+       "id": "hits: mb, Belconnen",
+       "ms": 153,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 508
+       },
+       "regime": "features",
+       "inView": 508,
+       "kgMs": 1227,
+       "kgCalls": 11
+      },
+      {
+       "id": "hits: mb, Canberra region",
+       "ms": 232,
+       "bytes": 65536,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "areas",
+        "styled": 134
+       },
+       "regime": "cells",
+       "inView": 6815,
+       "kgMs": 2513,
+       "kgCalls": 12
+      },
+      {
+       "id": "addresses: civic-z15",
+       "ms": 4351,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4351,
+       "drawMs": 459,
+       "pointDraws": 1,
+       "points": {
+        "read": 11602,
+        "drawn": 11602,
+        "ms": 3093,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: civic-pan",
+       "ms": 4035,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4035,
+       "drawMs": 431,
+       "pointDraws": 1,
+       "points": {
+        "read": 11805,
+        "drawn": 11805,
+        "ms": 2930,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: inner-north-z14",
+       "ms": 6478,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6478,
+       "drawMs": 507,
+       "pointDraws": 1,
+       "points": {
+        "read": 16527,
+        "drawn": 16527,
+        "ms": 5095,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      },
+      {
+       "id": "addresses: inner-north-pan",
+       "ms": 6307,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6307,
+       "drawMs": 505,
+       "pointDraws": 1,
+       "points": {
+        "read": 15159,
+        "drawn": 15159,
+        "ms": 5082,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      }
+     ],
+     "errors": [
+      "statistics: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 148
+    },
+    {
+     "stack": "maplibre/parquet/hilbert",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1662,
+       "bytes": 536385,
+       "requests": 13,
+       "codeBytes": 171601,
+       "detail": {
+        "zoom": 5.30692548971207
+       }
+      },
+      {
+       "id": "canberra-region",
+       "ms": 1563,
+       "bytes": 1701454,
+       "requests": 11,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "canberra-pan-east",
+       "ms": 319,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "belconnen-mb",
+       "ms": 2353,
+       "bytes": 2757172,
+       "requests": 10,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.46824186029473,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "belconnen-pan",
+       "ms": 619,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.468241860295866,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "hobart-sa1",
+       "ms": 1845,
+       "bytes": 3214653,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.990421626877575,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "launceston-jump",
+       "ms": 887,
+       "bytes": 742835,
+       "requests": 3,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 10.607297894634906,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, both states",
+       "ms": 119,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 4
+       },
+       "regime": "features",
+       "inView": 4,
+       "kgMs": 1229,
+       "kgCalls": 14
+      },
+      {
+       "id": "hits: mb, Belconnen",
+       "ms": 163,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 508
+       },
+       "regime": "features",
+       "inView": 508,
+       "kgMs": 1363,
+       "kgCalls": 11
+      },
+      {
+       "id": "hits: mb, Canberra region",
+       "ms": 123,
+       "bytes": 65536,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "areas",
+        "styled": 134
+       },
+       "regime": "cells",
+       "inView": 6815,
+       "kgMs": 2723,
+       "kgCalls": 12
+      },
+      {
+       "id": "addresses: civic-z15",
+       "ms": 4299,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4299,
+       "drawMs": 459,
+       "pointDraws": 1,
+       "points": {
+        "read": 11602,
+        "drawn": 11602,
+        "ms": 3106,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: civic-pan",
+       "ms": 4161,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4161,
+       "drawMs": 490,
+       "pointDraws": 1,
+       "points": {
+        "read": 11805,
+        "drawn": 11805,
+        "ms": 2955,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: inner-north-z14",
+       "ms": 6476,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6476,
+       "drawMs": 525,
+       "pointDraws": 1,
+       "points": {
+        "read": 16527,
+        "drawn": 16527,
+        "ms": 5124,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      },
+      {
+       "id": "addresses: inner-north-pan",
+       "ms": 6484,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6484,
+       "drawMs": 596,
+       "pointDraws": 1,
+       "points": {
+        "read": 15159,
+        "drawn": 15159,
+        "ms": 5108,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      }
+     ],
+     "errors": [
+      "statistics: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 148
+    },
+    {
+     "stack": "maplibre/parquet/hilbert",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1652,
+       "bytes": 536385,
+       "requests": 13,
+       "codeBytes": 171601,
+       "detail": {
+        "zoom": 5.30692548971207
+       }
+      },
+      {
+       "id": "canberra-region",
+       "ms": 1596,
+       "bytes": 1701454,
+       "requests": 11,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "canberra-pan-east",
+       "ms": 304,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "belconnen-mb",
+       "ms": 2394,
+       "bytes": 2757172,
+       "requests": 10,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.46824186029473,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "belconnen-pan",
+       "ms": 564,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.468241860295866,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "hobart-sa1",
+       "ms": 1950,
+       "bytes": 3214653,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.990421626877575,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "launceston-jump",
+       "ms": 831,
+       "bytes": 742835,
+       "requests": 3,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 10.607297894634906,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, both states",
+       "ms": 113,
+       "bytes": 586,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 4
+       },
+       "regime": "features",
+       "inView": 4,
+       "kgMs": 1122,
+       "kgCalls": 11
+      },
+      {
+       "id": "hits: mb, Belconnen",
+       "ms": 171,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 508
+       },
+       "regime": "features",
+       "inView": 508,
+       "kgMs": 1832,
+       "kgCalls": 11
+      },
+      {
+       "id": "hits: mb, Canberra region",
+       "ms": 162,
+       "bytes": 65536,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "areas",
+        "styled": 134
+       },
+       "regime": "cells",
+       "inView": 6815,
+       "kgMs": 2905,
+       "kgCalls": 15
+      },
+      {
+       "id": "addresses: civic-z15",
+       "ms": 4456,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4456,
+       "drawMs": 486,
+       "pointDraws": 1,
+       "points": {
+        "read": 11602,
+        "drawn": 11602,
+        "ms": 3086,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: civic-pan",
+       "ms": 4088,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4088,
+       "drawMs": 451,
+       "pointDraws": 1,
+       "points": {
+        "read": 11805,
+        "drawn": 11805,
+        "ms": 2965,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: inner-north-z14",
+       "ms": 6573,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6573,
+       "drawMs": 534,
+       "pointDraws": 1,
+       "points": {
+        "read": 16527,
+        "drawn": 16527,
+        "ms": 5111,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      },
+      {
+       "id": "addresses: inner-north-pan",
+       "ms": 6522,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6522,
+       "drawMs": 665,
+       "pointDraws": 1,
+       "points": {
+        "read": 15159,
+        "drawn": 15159,
+        "ms": 5070,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      }
+     ],
+     "errors": [
+      "statistics: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 177
+    }
+   ]
+  },
+  {
+   "stack": "maplibre/parquet/parent",
+   "runs": [
+    {
+     "stack": "maplibre/parquet/parent",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1589,
+       "bytes": 537361,
+       "requests": 13,
+       "codeBytes": 171601,
+       "detail": {
+        "zoom": 5.30692548971207
+       }
+      },
+      {
+       "id": "canberra-region",
+       "ms": 2369,
+       "bytes": 3041958,
+       "requests": 13,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "canberra-pan-east",
+       "ms": 698,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "belconnen-mb",
+       "ms": 1951,
+       "bytes": 1825097,
+       "requests": 12,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.46824186029473,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "belconnen-pan",
+       "ms": 549,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.468241860295866,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "hobart-sa1",
+       "ms": 1964,
+       "bytes": 2647079,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.990421626877575,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "launceston-jump",
+       "ms": 740,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 10.607297894634906,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, both states",
+       "ms": 119,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 4
+       },
+       "regime": "features",
+       "inView": 4,
+       "kgMs": 1100,
+       "kgCalls": 12
+      },
+      {
+       "id": "hits: mb, Belconnen",
+       "ms": 171,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 508
+       },
+       "regime": "features",
+       "inView": 508,
+       "kgMs": 1293,
+       "kgCalls": 10
+      },
+      {
+       "id": "hits: mb, Canberra region",
+       "ms": 159,
+       "bytes": 65536,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "areas",
+        "styled": 134
+       },
+       "regime": "cells",
+       "inView": 6815,
+       "kgMs": 4038,
+       "kgCalls": 16
+      },
+      {
+       "id": "addresses: civic-z15",
+       "ms": 4306,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4306,
+       "drawMs": 352,
+       "pointDraws": 1,
+       "points": {
+        "read": 11602,
+        "drawn": 11602,
+        "ms": 3134,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: civic-pan",
+       "ms": 4143,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4143,
+       "drawMs": 409,
+       "pointDraws": 1,
+       "points": {
+        "read": 11805,
+        "drawn": 11805,
+        "ms": 2982,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: inner-north-z14",
+       "ms": 6186,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6186,
+       "drawMs": 281,
+       "pointDraws": 1,
+       "points": {
+        "read": 16527,
+        "drawn": 16527,
+        "ms": 5126,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      },
+      {
+       "id": "addresses: inner-north-pan",
+       "ms": 6476,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6476,
+       "drawMs": 476,
+       "pointDraws": 1,
+       "points": {
+        "read": 15159,
+        "drawn": 15159,
+        "ms": 5140,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      }
+     ],
+     "errors": [
+      "statistics: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 177
+    },
+    {
+     "stack": "maplibre/parquet/parent",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1822,
+       "bytes": 537572,
+       "requests": 15,
+       "codeBytes": 171601,
+       "detail": {
+        "zoom": 5.30692548971207
+       }
+      },
+      {
+       "id": "canberra-region",
+       "ms": 2323,
+       "bytes": 3041958,
+       "requests": 13,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "canberra-pan-east",
+       "ms": 610,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "belconnen-mb",
+       "ms": 1910,
+       "bytes": 1825015,
+       "requests": 11,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.46824186029473,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "belconnen-pan",
+       "ms": 672,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.468241860295866,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "hobart-sa1",
+       "ms": 1848,
+       "bytes": 2646997,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.990421626877575,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "launceston-jump",
+       "ms": 752,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 10.607297894634906,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, both states",
+       "ms": 134,
+       "bytes": 586,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 4
+       },
+       "regime": "features",
+       "inView": 4,
+       "kgMs": 1582,
+       "kgCalls": 11
+      },
+      {
+       "id": "hits: mb, Belconnen",
+       "ms": 153,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 508
+       },
+       "regime": "features",
+       "inView": 508,
+       "kgMs": 1113,
+       "kgCalls": 10
+      },
+      {
+       "id": "hits: mb, Canberra region",
+       "ms": 127,
+       "bytes": 65536,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "areas",
+        "styled": 134
+       },
+       "regime": "cells",
+       "inView": 6815,
+       "kgMs": 2037,
+       "kgCalls": 12
+      },
+      {
+       "id": "addresses: civic-z15",
+       "ms": 4119,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4119,
+       "drawMs": 284,
+       "pointDraws": 1,
+       "points": {
+        "read": 11602,
+        "drawn": 11602,
+        "ms": 3097,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: civic-pan",
+       "ms": 4035,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4035,
+       "drawMs": 333,
+       "pointDraws": 1,
+       "points": {
+        "read": 11805,
+        "drawn": 11805,
+        "ms": 2955,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: inner-north-z14",
+       "ms": 6242,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6242,
+       "drawMs": 286,
+       "pointDraws": 1,
+       "points": {
+        "read": 16527,
+        "drawn": 16527,
+        "ms": 5173,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      },
+      {
+       "id": "addresses: inner-north-pan",
+       "ms": 6172,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6172,
+       "drawMs": 304,
+       "pointDraws": 1,
+       "points": {
+        "read": 15159,
+        "drawn": 15159,
+        "ms": 5120,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      }
+     ],
+     "errors": [
+      "statistics: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 177
+    },
+    {
+     "stack": "maplibre/parquet/parent",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1746,
+       "bytes": 537361,
+       "requests": 13,
+       "codeBytes": 171601,
+       "detail": {
+        "zoom": 5.30692548971207
+       }
+      },
+      {
+       "id": "canberra-region",
+       "ms": 2347,
+       "bytes": 3041958,
+       "requests": 13,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "canberra-pan-east",
+       "ms": 850,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "belconnen-mb",
+       "ms": 2096,
+       "bytes": 1825097,
+       "requests": 12,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.46824186029473,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "belconnen-pan",
+       "ms": 656,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.468241860295866,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "hobart-sa1",
+       "ms": 1773,
+       "bytes": 2647079,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.990421626877575,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "launceston-jump",
+       "ms": 809,
+       "bytes": 82,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 10.607297894634906,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, both states",
+       "ms": 127,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 4
+       },
+       "regime": "features",
+       "inView": 4,
+       "kgMs": 1027,
+       "kgCalls": 12
+      },
+      {
+       "id": "hits: mb, Belconnen",
+       "ms": 145,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 508
+       },
+       "regime": "features",
+       "inView": 508,
+       "kgMs": 1260,
+       "kgCalls": 11
+      },
+      {
+       "id": "hits: mb, Canberra region",
+       "ms": 201,
+       "bytes": 65536,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "areas",
+        "styled": 134
+       },
+       "regime": "cells",
+       "inView": 6815,
+       "kgMs": 2151,
+       "kgCalls": 12
+      },
+      {
+       "id": "addresses: civic-z15",
+       "ms": 4291,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4291,
+       "drawMs": 355,
+       "pointDraws": 1,
+       "points": {
+        "read": 11602,
+        "drawn": 11602,
+        "ms": 3093,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: civic-pan",
+       "ms": 4072,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4072,
+       "drawMs": 369,
+       "pointDraws": 1,
+       "points": {
+        "read": 11805,
+        "drawn": 11805,
+        "ms": 2963,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: inner-north-z14",
+       "ms": 6328,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6328,
+       "drawMs": 275,
+       "pointDraws": 1,
+       "points": {
+        "read": 16527,
+        "drawn": 16527,
+        "ms": 5120,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      },
+      {
+       "id": "addresses: inner-north-pan",
+       "ms": 6333,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6333,
+       "drawMs": 320,
+       "pointDraws": 1,
+       "points": {
+        "read": 15159,
+        "drawn": 15159,
+        "ms": 5218,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      }
+     ],
+     "errors": [
+      "statistics: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 148
+    }
+   ]
+  },
+  {
+   "stack": "maplibre/fgb",
+   "runs": [
+    {
+     "stack": "maplibre/fgb",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1641,
+       "bytes": 1062684,
+       "requests": 12,
+       "codeBytes": 171601,
+       "detail": {
+        "zoom": 5.30692548971207
+       }
+      },
+      {
+       "id": "canberra-region",
+       "ms": 1154,
+       "bytes": 1511618,
+       "requests": 11,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "canberra-pan-east",
+       "ms": 916,
+       "bytes": 755850,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "belconnen-mb",
+       "ms": 1221,
+       "bytes": 1495138,
+       "requests": 17,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.46824186029473,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "belconnen-pan",
+       "ms": 921,
+       "bytes": 791938,
+       "requests": 9,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.468241860295866,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "hobart-sa1",
+       "ms": 2827,
+       "bytes": 5668610,
+       "requests": 13,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.990421626877575,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "launceston-jump",
+       "ms": 1326,
+       "bytes": 2148178,
+       "requests": 8,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 10.607297894634906,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, both states",
+       "ms": 114,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 4
+       },
+       "regime": "features",
+       "inView": 4,
+       "kgMs": 740,
+       "kgCalls": 8
+      },
+      {
+       "id": "hits: mb, Belconnen",
+       "ms": 268,
+       "bytes": 727,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 508
+       },
+       "regime": "features",
+       "inView": 508,
+       "kgMs": 984,
+       "kgCalls": 8
+      },
+      {
+       "id": "hits: mb, Canberra region",
+       "ms": 261,
+       "bytes": 25888,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "areas",
+        "styled": 134
+       },
+       "regime": "cells",
+       "inView": 6815,
+       "kgMs": 3058,
+       "kgCalls": 12
+      },
+      {
+       "id": "addresses: civic-z15",
+       "ms": 4614,
+       "bytes": 356240,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4614,
+       "drawMs": 745,
+       "pointDraws": 1,
+       "points": {
+        "read": 11602,
+        "drawn": 11602,
+        "ms": 3102,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: civic-pan",
+       "ms": 4516,
+       "bytes": 296144,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4516,
+       "drawMs": 731,
+       "pointDraws": 1,
+       "points": {
+        "read": 11805,
+        "drawn": 11805,
+        "ms": 2962,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: inner-north-z14",
+       "ms": 6624,
+       "bytes": 539336,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6624,
+       "drawMs": 672,
+       "pointDraws": 1,
+       "points": {
+        "read": 16527,
+        "drawn": 16527,
+        "ms": 5107,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      },
+      {
+       "id": "addresses: inner-north-pan",
+       "ms": 6644,
+       "bytes": 526280,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6644,
+       "drawMs": 675,
+       "pointDraws": 1,
+       "points": {
+        "read": 15159,
+        "drawn": 15159,
+        "ms": 5106,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      }
+     ],
+     "errors": [
+      "statistics: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 50.4
+    },
+    {
+     "stack": "maplibre/fgb",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1674,
+       "bytes": 1062684,
+       "requests": 12,
+       "codeBytes": 171601,
+       "detail": {
+        "zoom": 5.30692548971207
+       }
+      },
+      {
+       "id": "canberra-region",
+       "ms": 1213,
+       "bytes": 1511618,
+       "requests": 11,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "canberra-pan-east",
+       "ms": 959,
+       "bytes": 755850,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "belconnen-mb",
+       "ms": 1229,
+       "bytes": 1495138,
+       "requests": 17,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.46824186029473,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "belconnen-pan",
+       "ms": 954,
+       "bytes": 791938,
+       "requests": 9,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.468241860295866,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "hobart-sa1",
+       "ms": 2831,
+       "bytes": 5668610,
+       "requests": 13,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.990421626877575,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "launceston-jump",
+       "ms": 1539,
+       "bytes": 2148178,
+       "requests": 8,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 10.607297894634906,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, both states",
+       "ms": 115,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 4
+       },
+       "regime": "features",
+       "inView": 4,
+       "kgMs": 1062,
+       "kgCalls": 12
+      },
+      {
+       "id": "hits: mb, Belconnen",
+       "ms": 142,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 508
+       },
+       "regime": "features",
+       "inView": 508,
+       "kgMs": 1153,
+       "kgCalls": 10
+      },
+      {
+       "id": "hits: mb, Canberra region",
+       "ms": 196,
+       "bytes": 25888,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "areas",
+        "styled": 134
+       },
+       "regime": "cells",
+       "inView": 6815,
+       "kgMs": 2351,
+       "kgCalls": 12
+      },
+      {
+       "id": "addresses: civic-z15",
+       "ms": 4676,
+       "bytes": 356240,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4676,
+       "drawMs": 791,
+       "pointDraws": 1,
+       "points": {
+        "read": 11602,
+        "drawn": 11602,
+        "ms": 3111,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: civic-pan",
+       "ms": 4268,
+       "bytes": 296144,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4268,
+       "drawMs": 637,
+       "pointDraws": 1,
+       "points": {
+        "read": 11805,
+        "drawn": 11805,
+        "ms": 2945,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: inner-north-z14",
+       "ms": 6768,
+       "bytes": 539336,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6768,
+       "drawMs": 741,
+       "pointDraws": 1,
+       "points": {
+        "read": 16527,
+        "drawn": 16527,
+        "ms": 5139,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      },
+      {
+       "id": "addresses: inner-north-pan",
+       "ms": 6616,
+       "bytes": 526280,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6616,
+       "drawMs": 713,
+       "pointDraws": 1,
+       "points": {
+        "read": 15159,
+        "drawn": 15159,
+        "ms": 5101,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      }
+     ],
+     "errors": [
+      "statistics: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 35.1
+    },
+    {
+     "stack": "maplibre/fgb",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1663,
+       "bytes": 1062684,
+       "requests": 12,
+       "codeBytes": 171601,
+       "detail": {
+        "zoom": 5.30692548971207
+       }
+      },
+      {
+       "id": "canberra-region",
+       "ms": 1176,
+       "bytes": 1511618,
+       "requests": 11,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "canberra-pan-east",
+       "ms": 909,
+       "bytes": 755850,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729220736921228,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "belconnen-mb",
+       "ms": 1224,
+       "bytes": 1495138,
+       "requests": 17,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.46824186029473,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "belconnen-pan",
+       "ms": 895,
+       "bytes": 791938,
+       "requests": 9,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 13.468241860295866,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "hobart-sa1",
+       "ms": 2808,
+       "bytes": 5668610,
+       "requests": 13,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.990421626877575,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "launceston-jump",
+       "ms": 1489,
+       "bytes": 2148178,
+       "requests": 8,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 10.607297894634906,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, both states",
+       "ms": 108,
+       "bytes": 797,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 4
+       },
+       "regime": "features",
+       "inView": 4,
+       "kgMs": 966,
+       "kgCalls": 11
+      },
+      {
+       "id": "hits: mb, Belconnen",
+       "ms": 143,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 508
+       },
+       "regime": "features",
+       "inView": 508,
+       "kgMs": 974,
+       "kgCalls": 10
+      },
+      {
+       "id": "hits: mb, Canberra region",
+       "ms": 145,
+       "bytes": 25888,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "areas",
+        "styled": 134
+       },
+       "regime": "cells",
+       "inView": 6815,
+       "kgMs": 4715,
+       "kgCalls": 16
+      },
+      {
+       "id": "addresses: civic-z15",
+       "ms": 4584,
+       "bytes": 356240,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4584,
+       "drawMs": 711,
+       "pointDraws": 1,
+       "points": {
+        "read": 11602,
+        "drawn": 11602,
+        "ms": 3095,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: civic-pan",
+       "ms": 4359,
+       "bytes": 296144,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.46739633385033,
+        "level": "mb"
+       },
+       "settledMs": 4359,
+       "drawMs": 692,
+       "pointDraws": 1,
+       "points": {
+        "read": 11805,
+        "drawn": 11805,
+        "ms": 2952,
+        "rowGroups": 9,
+        "ranges": 4,
+        "candidates": 33980
+       }
+      },
+      {
+       "id": "addresses: inner-north-z14",
+       "ms": 6749,
+       "bytes": 539336,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6749,
+       "drawMs": 746,
+       "pointDraws": 1,
+       "points": {
+        "read": 16527,
+        "drawn": 16527,
+        "ms": 5100,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      },
+      {
+       "id": "addresses: inner-north-pan",
+       "ms": 6805,
+       "bytes": 526280,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 14.05272393264733,
+        "level": "mb"
+       },
+       "settledMs": 6805,
+       "drawMs": 769,
+       "pointDraws": 1,
+       "points": {
+        "read": 15159,
+        "drawn": 15159,
+        "ms": 5120,
+        "rowGroups": 15,
+        "ranges": 6,
+        "candidates": 58556
+       }
+      }
+     ],
+     "errors": [
+      "statistics: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 56.8
+    }
+   ]
+  }
+ ],
+ "browser": "158.0.8127.88"
+}

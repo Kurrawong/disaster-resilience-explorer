@@ -1,0 +1,10 @@
+# The SKOS scheme for wrybill: the scheme and every triple about its concepts.
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+CONSTRUCT { ?s ?p ?o }
+WHERE {
+  GRAPH ?g {
+    { BIND (<https://example.org/asgs/ed4/scheme> AS ?s) ?s ?p ?o }
+    UNION
+    { ?s skos:inScheme <https://example.org/asgs/ed4/scheme> ; ?p ?o }
+  }
+}

@@ -1,0 +1,27 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX schema: <http://schema.org/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX plc: <https://example.org/asgs/places/def#>
+
+CONSTRUCT {
+  ?event a plc:DisasterEvent, schema:Event ;
+    dcterms:title ?title ;
+    rdfs:label ?title ;
+    dcterms:description ?description ;
+    plc:eventType ?eventType ;
+    schema:startDate ?startDate ;
+    schema:endDate ?endDate ;
+    schema:url ?url ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:source <https://data.gov.au/data/dataset/26e2ebff-6cd5-4631-9653-18b56526e354> ;
+    geo:hasGeometry ?point ;
+    dcterms:spatial ?region ;
+    plc:linkedBy ?linkedBy .
+  ?point a geo:Geometry ; geo:asWKT ?wkt .
+}
+WHERE {
+  VALUES (?event ?title ?description ?eventType ?startDate ?endDate ?url ?point ?wkt ?region ?linkedBy) {
+    (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF)
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "at": "2026-11-24T08:00:00Z",
+  "where": "cloud container, 4 CPUs, 15 GB, no Docker; jena-fuseki-server jar built with Maven from Kurrawong/jena main ff15690",
+  "input": "ed4-text-1/asgs-text.nq.gz (45.7 MB, 3,073,955 quads); no ed4-pattern-1",
+  "tdbloaderSeconds": 34.2,
+  "indexerSeconds": 18,
+  "indexedEntities": { "documents": 12400, "features": 33489 },
+  "tdb2Bytes": 1363068753,
+  "documentsLuceneBytes": 21342160,
+  "featuresLuceneBytes": 4563398,
+  "queries": [
+    { "query": "documents-search q=\"gold rush\" (phrase), title+abstract+body, pageSize 10", "total": 265, "seconds": [0.055, 0.026, 0.034, 0.031, 0.029] },
+    { "query": "documents-facets q=\"gold rush\" (phrase): docType, docSte, docSa4, docSa2", "rows": 275, "seconds": [0.025, 0.023, 0.019, 0.017, 0.024],
+      "byState": { "1": 52, "2": 123, "3": 32, "4": 14, "5": 23, "6": 5, "7": 4 } },
+    { "query": "documents-search q=\"1974 flood\" (phrase)", "total": 5, "seconds": [0.019, 0.016, 0.016, 0.016, 0.017] },
+    { "query": "documents-search q=gold fields=body sa4=201 (Ballarat), pageSize 10", "total": 78, "seconds": [0.039, 0.016, 0.017, 0.015, 0.017],
+      "top3": ["Moliagul", "Buninyong", "Canadian, Victoria"] },
+    { "query": "documents-search q=gold titleBoost=3 sa4=201, pageSize 10", "total": 78, "seconds": [0.027, 0.028, 0.022, 0.032, 0.016],
+      "top3": ["Canadian, Victoria", "Daisy Hill, Victoria", "Yandoit"] }
+  ],
+  "timing": "curl time_total against http://127.0.0.1:3330/pattern/sparql, five runs each, first run first"
+}

@@ -1,0 +1,9 @@
+PREFIX schema: <http://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX txt: <https://example.org/asgs/text/def#>
+SELECT (COUNT(?a) AS ?articles) (COUNT(?rev) AS ?withRevision) (COUNT(?body) AS ?withBody)
+       (SUM(STRLEN(?body)) AS ?bodyChars) WHERE {
+  ?a a txt:WikipediaArticle .
+  OPTIONAL { ?a prov:wasDerivedFrom ?rev . FILTER(STRSTARTS(STR(?rev), "https://en.wikipedia.org/w/index.php?oldid=")) }
+  OPTIONAL { ?a schema:articleBody ?body }
+}

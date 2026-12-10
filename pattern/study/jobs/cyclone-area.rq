@@ -1,0 +1,30 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX hazard: <https://example.org/asgs/hazard/def#>
+
+CONSTRUCT {
+  ?hazard a hazard:CycloneArea, prov:Entity ;
+    dcterms:title ?name ;
+    hazard:cyclone ?cyclone ;
+    hazard:disturbance ?disturbance ;
+    hazard:bufferKm ?km ;
+    hazard:fixes ?fixes ;
+    hazard:firstFix ?t0 ;
+    hazard:lastFix ?t1 ;
+    hazard:track ?trackGeom ;
+    geo:hasGeometry ?areaGeom ;
+    prov:wasDerivedFrom <http://www.bom.gov.au/clim_data/IDCKMSTM0S.csv> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:rightsHolder "Commonwealth of Australia, Bureau of Meteorology" .
+  ?trackGeom geo:asWKT ?trackWkt .
+  ?areaGeom geo:asWKT ?areaWkt .
+  <http://www.bom.gov.au/clim_data/IDCKMSTM0S.csv> a prov:Entity ;
+    dcterms:title "BoM Tropical Cyclone Database" .
+}
+WHERE {
+  VALUES (?hazard ?name ?cyclone ?disturbance ?km ?fixes ?t0 ?t1 ?trackGeom ?trackWkt ?areaGeom ?areaWkt) {
+    (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF)
+  }
+}

@@ -1,0 +1,16 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX asgs: <https://example.org/asgs/def#>
+PREFIX txt: <https://example.org/asgs/text/def#>
+
+CONSTRUCT {
+  ?article txt:asgs2021Region ?region2021 ;
+    dcterms:spatial ?region .
+  ?region2021 a geo:Feature, ?uclClass ;
+    dcterms:identifier ?uclCode ;
+    asgs:edition asgs:Edition3 ;
+    txt:codeNotInCorrespondence ?codeNotIn2021 .
+}
+WHERE {
+  VALUES (?article ?region2021 ?uclClass ?uclCode ?region ?codeNotIn2021) { (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF) }
+}

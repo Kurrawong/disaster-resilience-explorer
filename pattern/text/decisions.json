@@ -1,0 +1,210 @@
+{
+  "project": "spatial-kg-pattern",
+  "packages": {
+    "p1": {
+      "package": "urn:pm:spatial-kg-pattern:asgs-sal-lga",
+      "revision": "urn:pm:spatial-kg-pattern:asgs-sal-lga-r1",
+      "title": "P1 SAL and LGA regions",
+      "metWhen": "15,377 SALs and 567 LGAs are in the KG, each with its MBs and SA overlaps. A query for SAL 10001 returns its SA2."
+    },
+    "p2": {
+      "package": "urn:pm:spatial-kg-pattern:asgs-wikipedia-text",
+      "revision": "urn:pm:spatial-kg-pattern:asgs-wikipedia-text-r1",
+      "title": "P2 Wikipedia articles",
+      "metWhen": "12,459 articles are loaded, each with its revision URL. At least 95% link to an Ed4 SAL, LGA or UCL. The unlinked ones are listed with their codes."
+    },
+    "p6": {
+      "package": "urn:rdfproj:spatial-kg-pattern:package:asgs-vhr-places",
+      "revision": "urn:rdfproj:spatial-kg-pattern:package:asgs-vhr-places-r1",
+      "title": "P6 Victorian Heritage Register places",
+      "metWhen": "2,429 VHR places are in release ed4-places-1, each with its VHR number, text and point, and each linked to an Ed4 Mesh Block or, offshore, to a state."
+    },
+    "p5": {
+      "package": "urn:rdfproj:spatial-kg-pattern:package:asgs-aidr-events",
+      "revision": "urn:rdfproj:spatial-kg-pattern:package:asgs-aidr-events-r1",
+      "title": "P5 AIDR disaster events",
+      "metWhen": "673 AIDR events are in release ed4-places-1, each with its type, dates, impacts and point, and each linked to an Ed4 Mesh Block or, offshore, to a state."
+    },
+    "wp5": {
+      "package": "urn:rdfproj:spatial-kg-pattern:package:dr-facilities-history-data",
+      "revision": "urn:rdfproj:spatial-kg-pattern:package:dr-facilities-history-data-r1",
+      "title": "WP5 Facilities and history data",
+      "metWhen": "Each dataset has a PROV activity, and every row links to a Mesh Block, LGA or SAL or is listed as unlinked."
+    }
+  },
+  "decisions": [
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-text-sal-lga-region-types",
+      "title": "Load SAL and LGA as Ed4 region types, each a set of whole Mesh Blocks",
+      "rationale": "Most text joins to ASGS by suburb or council (plan, join model). SAL_2026_AUST.xlsx and LGA_2026_AUST.xlsx list one row per MB_CODE_2026, so a region is the set of its MBs: <mb> geo:sfWithin <sal|lga>. The region's area is the sum of its MB areas (AREA_ALBERS_SQKM), and its parent is its state. Classes asgs:SuburbAndLocality and asgs:LocalGovernmentArea in pattern/text/vocab/text.ttl; no SKOS, as for SA1."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-text-overlap-from-mb",
+      "title": "Derive SAL and LGA overlaps with SA1 to SA4 from shared Mesh Blocks, as qualified links",
+      "rationale": "SAL and LGA are not built from SAs, so a region can touch several SA2s (LGA median 3, max 137). Each pair that shares at least one MB gets asgs:overlaps and an asgs:Overlap node with the shared MB count, the shared area and the fraction of the SAL or LGA area, so a facet can weight by it later."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-text-correspondence-half",
+      "title": "Map an Ed3 (2021) SAL or LGA to Ed4 (2026) where RATIO_FROM_TO is 0.5 or more",
+      "rationale": "CG_SAL_2021_SAL_2026.csv and CG_LGA_2021_LGA_2026.csv give a ratio per pair. Every row is kept as an asgs:Correspondence with the ratio and the quality flags; asgs:mapsTo is written only where the ratio is 0.5 or more, so each Ed3 code maps to at most one Ed4 code. An Ed3 code with no such row is unmapped."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-text-wikidata-p10112",
+      "title": "Select Wikipedia articles through Wikidata P10112 and an English sitelink",
+      "rationale": "P10112 (Australian Statistical Geography 2021 ID) holds SAL, LGA and UCL codes, so no match by title is needed. queries/wikidata-asgs-articles.rq runs with sqlib query --endpoint https://query.wikidata.org/sparql and returned 12,459 articles on 2026-11-24."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-text-structured-contents",
+      "title": "Take the article text from wikimedia/structured-wikipedia at revision 417c267",
+      "rationale": "The Wikipedia and Wikidata APIs return HTTP 429 to the cloud container. The Hugging Face dataset answers, gives each article's Wikidata QID, revision and sections, and is pinned by its commit. The 86 English Parquet shards are read over HTTP; only the 12,459 selected rows are kept."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-text-title-fallback",
+      "title": "Match a dataset row by its title where it has no Wikidata QID",
+      "rationale": "In wikimedia/structured-wikipedia at 417c267, 387 rows that Wikidata names have an empty main_entity, so a match by QID alone found 12,024 of the 12,459 articles. A row with no main_entity also matches by name against the article title that Wikidata returns, and takes that QID. Each row records matched_by (qid or title)."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-text-whole-articles-first",
+      "title": "Store whole articles, and their top-level sections as child items",
+      "rationale": "The documents index reads title, abstract and body (schema:articleBody, every paragraph and list item in order). Each top-level section is a txt:ArticleSection with its heading and text, so a later step can index sections on their own without a new extract."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-text-ucl-ed3-only",
+      "title": "Link UCL-coded articles to the Ed3 UCL only",
+      "rationale": "ASGS Edition 4 has no UCL allocation file or UCL correspondence yet (allocation-files and correspondences pages, 2026-11-24). An article with a UCL code gets txt:asgs2021Region to the Ed3 UCL and no Ed4 link from it. Most UCL articles also carry a SAL code, which does link."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-text-blob-two-containers",
+      "title": "Keep originals in blob container raw and outputs in derived",
+      "rationale": "Two private containers with one SAS each (plan, storage). raw is write once: its SAS has no write permission, so an existing blob cannot be replaced. Paths raw/<source>/<YYYY-MM-DD>/<file> and derived/<release>/<job>/<run id>/. The 86 Hugging Face shards (37.2 GB) are not copied. raw holds their list with each shard's LFS SHA-256, and the culled original: the 12,853 dataset rows of the selected articles, every column the jobs read, as enwiki-asgs-selected.parquet. The prov graph links that file to the extract run and each shard it read."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-text-graphs",
+      "title": "Write P1 and P2 to named graphs sal-lga, correspondence and wikipedia, with prov in a sidecar",
+      "rationale": "Each source in its own named graph under https://example.org/asgs/ed4/graph/ (plan, other loads). The vocabulary additions go to graph vocab, as in ed4-pattern-1. Provenance goes to asgs-text-prov.nq.gz, as dec-pattern-prov-sidecar does for the main build."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-text-user-agent",
+      "title": "Send a User-Agent to the Wikidata endpoint through a Node preload",
+      "rationale": "query.wikidata.org answers Node's default User-Agent (node) with 403. sqlib 0df65f9 has no option for request headers, so scripts/user-agent.mjs wraps fetch and the query runs as node --import user-agent.mjs cli.js query."
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:dec-places-release",
+      "title": "Build heritage places and AIDR events as release ed4-places-1",
+      "rationale": "See pm project spatial-kg-pattern."
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:dec-places-point-in-mb",
+      "title": "Link each point to the Mesh Block that contains it",
+      "rationale": "See pm project spatial-kg-pattern."
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:dec-places-vhr-from-api",
+      "title": "Take VHR places from the VHD API list and details",
+      "rationale": "See pm project spatial-kg-pattern."
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:dec-places-aidr-csv",
+      "title": "Take AIDR events from the data.gov.au CSV, type from title",
+      "rationale": "See pm project spatial-kg-pattern."
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:dr-wp5-licences",
+      "title": "Load aged care, DRFA and Queensland schools; leave out ACARA",
+      "rationale": "Aged Care Service List (GEN, CC BY 4.0) and DRFA activation history (NEMA, CC BY 2.5 AU) are in. ACARA School Location is under the My School terms of use, which forbid publishing on a public website, so it is left out; Queensland's State and non-state school details (CC BY 4.0) covers the Queensland demo area in its place."
+    }
+  ],
+  "jobs": {
+    "sal": [
+      "p1",
+      "dec-text-sal-lga-region-types"
+    ],
+    "lga": [
+      "p1",
+      "dec-text-sal-lga-region-types"
+    ],
+    "sal-mb": [
+      "p1",
+      "dec-text-sal-lga-region-types"
+    ],
+    "lga-mb": [
+      "p1",
+      "dec-text-sal-lga-region-types"
+    ],
+    "sal-overlap": [
+      "p1",
+      "dec-text-overlap-from-mb"
+    ],
+    "lga-overlap": [
+      "p1",
+      "dec-text-overlap-from-mb"
+    ],
+    "sal-corr": [
+      "p1",
+      "dec-text-correspondence-half"
+    ],
+    "lga-corr": [
+      "p1",
+      "dec-text-correspondence-half"
+    ],
+    "wiki-extract": [
+      "p2",
+      "dec-text-wikidata-p10112",
+      "dec-text-structured-contents",
+      "dec-text-title-fallback",
+      "dec-text-user-agent"
+    ],
+    "wiki-articles": [
+      "p2",
+      "dec-text-structured-contents",
+      "dec-text-whole-articles-first"
+    ],
+    "wiki-sections": [
+      "p2",
+      "dec-text-whole-articles-first"
+    ],
+    "wiki-regions": [
+      "p2",
+      "dec-text-correspondence-half",
+      "dec-text-ucl-ed3-only"
+    ],
+    "wiki-mentions": [
+      "p2",
+      "dec-text-structured-contents"
+    ],
+    "vhr-places": [
+      "p6",
+      "dec-places-release",
+      "dec-places-vhr-from-api",
+      "dec-places-point-in-mb"
+    ],
+    "vhr-terms": [
+      "p6",
+      "dec-places-vhr-from-api"
+    ],
+    "aidr-events": [
+      "p5",
+      "dec-places-release",
+      "dec-places-aidr-csv",
+      "dec-places-point-in-mb"
+    ],
+    "aidr-impacts": [
+      "p5",
+      "dec-places-aidr-csv"
+    ],
+    "aged-care": [
+      "wp5",
+      "dr-wp5-licences",
+      "dec-places-point-in-mb"
+    ],
+    "qld-schools": [
+      "wp5",
+      "dr-wp5-licences",
+      "dec-places-point-in-mb"
+    ],
+    "drfa-activations": [
+      "wp5",
+      "dr-wp5-licences"
+    ]
+  }
+}

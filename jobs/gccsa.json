@@ -1,0 +1,56 @@
+{
+  "sqlFile": "gccsa.sql",
+  "templateFile": "region.rq",
+  "chunkSize": 5000,
+  "columns": [
+    {
+      "columnName": "region",
+      "termType": "uri"
+    },
+    {
+      "columnName": "class",
+      "termType": "uri"
+    },
+    {
+      "columnName": "code",
+      "termType": "literal"
+    },
+    {
+      "columnName": "name",
+      "termType": "literal"
+    },
+    {
+      "columnName": "parent",
+      "termType": "uri"
+    },
+    {
+      "columnName": "changeFlag",
+      "termType": "literal"
+    },
+    {
+      "columnName": "changeLabel",
+      "termType": "literal"
+    },
+    {
+      "columnName": "area",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    {
+      "columnName": "concept",
+      "termType": "uri"
+    },
+    {
+      "columnName": "scheme",
+      "termType": "uri"
+    },
+    {
+      "columnName": "notation",
+      "termType": "literal"
+    },
+    {
+      "columnName": "broader",
+      "termType": "uri"
+    }
+  ]
+}

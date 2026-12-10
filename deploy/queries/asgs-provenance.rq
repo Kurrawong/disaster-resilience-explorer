@@ -1,0 +1,19 @@
+# The ETL run that made one level, its source and output, and the pm decisions
+# behind it. Parameter: ?job, the level key such as "sa2".
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX text: <http://jena.apache.org/text#>
+PREFIX asgs: <https://example.org/asgs/def#>
+SELECT ?activity ?label ?started ?rows ?source ?sourceUrl ?sourceSha ?output ?outputSha ?tool ?decision ?decisionLabel WHERE {
+  VALUES ?job { UNDEF }
+  GRAPH <https://example.org/asgs/ed4/graph/prov> {
+    ?activity asgs:job ?job ; rdfs:label ?label ; prov:startedAtTime ?started ; asgs:rows ?rows ;
+      prov:used ?source ; prov:generated ?output .
+    ?source asgs:sha256 ?sourceSha ; prov:atLocation ?sourceUrl .
+    ?output asgs:sha256 ?outputSha .
+    OPTIONAL { ?activity prov:wasAssociatedWith ?tool FILTER (CONTAINS(STR(?tool), "github.com")) }
+    OPTIONAL { ?activity prov:wasInfluencedBy ?decision . ?decision rdfs:label ?decisionLabel }
+  }
+}

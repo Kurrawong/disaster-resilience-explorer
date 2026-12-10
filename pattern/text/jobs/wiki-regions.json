@@ -1,0 +1,13 @@
+{
+  "sqlFile": "wiki-regions.sql",
+  "templateFile": "wiki-regions.rq",
+  "chunkSize": 5000,
+  "columns": [
+    { "columnName": "article", "termType": "uri" },
+    { "columnName": "region2021", "termType": "uri" },
+    { "columnName": "uclClass", "termType": "uri" },
+    { "columnName": "uclCode", "termType": "literal" },
+    { "columnName": "region", "termType": "uri" },
+    { "columnName": "codeNotIn2021", "termType": "literal", "datatypeIri": "http://www.w3.org/2001/XMLSchema#boolean" }
+  ]
+}

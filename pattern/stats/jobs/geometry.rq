@@ -1,0 +1,13 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX pat: <https://example.org/pattern#>
+
+CONSTRUCT {
+  ?region a pat:SearchRegion ;
+    pat:layer ?layer ;
+    geo:hasDefaultGeometry ?geometry .
+  ?geometry a geo:Geometry ;
+    rdfs:comment ?comment ;
+    geo:asWKT ?wkt .
+}
+WHERE { VALUES (?region ?layer ?geometry ?comment ?wkt) { (UNDEF UNDEF UNDEF UNDEF UNDEF) } }

@@ -1,0 +1,66 @@
+{
+  "command": "etl run",
+  "status": "ok",
+  "startedAt": "2026-10-25T13:13:48.113Z",
+  "finishedAt": "2026-10-25T13:13:48.539Z",
+  "durationMs": 426,
+  "stagesMs": {
+    "duckdbInit": 144.3,
+    "extract": 34.1,
+    "construct": 42.4,
+    "write": 0.5
+  },
+  "job": {
+    "file": "jobs/prov.json",
+    "textHash": "sha256-5202c971e5b10900d8f02dac5d2a51390313b2b18368b5e81e9c0e08087cd4f4",
+    "sqlHash": "sha256-49780ebc11d6bdc6736318b1528fa3409853c457b72d142ff8f10a50379c2d93"
+  },
+  "duckdb": {
+    "capabilities": {
+      "filesystem": true,
+      "http": false,
+      "extensionInstall": false,
+      "unrestricted": false
+    },
+    "limits": {
+      "interactiveTimeoutMs": 30000,
+      "queryTimeoutMs": 300000,
+      "memoryLimit": "1GB"
+    }
+  },
+  "chunkSize": 1000,
+  "rows": 85,
+  "chunks": 1,
+  "output": {
+    "path": "out/prov.nt",
+    "format": "application/n-triples",
+    "bytes": 62455,
+    "sha256": "sha256-98b7cd721b68d230e41e96bf8849de2404a3926379c00745b1a537c91bcbe5ff"
+  },
+  "asgs": {
+    "runId": "20261025T131253Z",
+    "job": "prov",
+    "source": null,
+    "tool": {
+      "name": "sqlib cli",
+      "repository": "https://github.com/recalcitrantsupplant/sqlib",
+      "commit": "6f65c10a2a19d737cdd67836653b511bd812d081",
+      "node": "v22.22.0"
+    },
+    "pipeline": {
+      "repository": "https://github.com/recalcitrantsupplant/asgs-rdf",
+      "commit": "1440edff42787ae9c4620a599343ec6ef3690509"
+    },
+    "agent": "claude-code",
+    "package": "urn:pm:asgs-rdf:wp-asgs-ed4-build",
+    "revision": "urn:pm:asgs-rdf:wp-asgs-ed4-build-r1",
+    "decisions": [
+      {
+        "iri": "urn:pm:asgs-rdf:dec-prov-from-run-reports",
+        "txn": 19,
+        "title": "Build PROV-O provenance from the sqlib run reports with a second sqlib ETL job, and link each run to the pm decisions",
+        "rationale": "sqlib etl run --report writes a JSON record per run: job and SQL hashes, rows, chunks, stage times and output SHA-256. The report does not hold the source file hash or the sqlib version, so the pipeline script adds those to each report. A provenance job reads the reports with DuckDB read_json and constructs prov:Activity, prov:used, prov:generated and prov:wasInfluencedBy the pm decision IRIs. So the provenance is made by the same tool as the data. Data and provenance go to separate named graphs in one N-Quads file."
+      }
+    ]
+  }
+}

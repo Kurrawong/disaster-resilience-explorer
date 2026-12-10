@@ -1,0 +1,12 @@
+{
+  "sqlFile": "wiki-sections.sql",
+  "templateFile": "wiki-sections.rq",
+  "chunkSize": 1000,
+  "columns": [
+    { "columnName": "article", "termType": "uri" },
+    { "columnName": "section", "termType": "uri" },
+    { "columnName": "order", "termType": "literal", "datatypeIri": "http://www.w3.org/2001/XMLSchema#integer" },
+    { "columnName": "heading", "termType": "literal", "lang": "en" },
+    { "columnName": "text", "termType": "literal", "lang": "en" }
+  ]
+}

@@ -1,0 +1,33 @@
+# A study area's name, geometry and size: the SA1s it touches and the Census 2021 Mesh Block persons
+# inside, with the low and high bounds; and the entity its polygon was derived from, with that
+# entity's title, licence and source, where one is recorded (study-record-source).
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX study: <https://example.org/asgs/study/def#>
+SELECT ?title ?wkt ?source ?sourceTitle ?sourceLicense ?sourceOrigin ?sourceOriginTitle (COUNT(?r) AS ?sa1s) (SUM(?p * ?s) AS ?persons) (SUM(?p * ?lo) AS ?personsLow) (SUM(?p * ?hi) AS ?personsHigh) WHERE {
+  VALUES ?area { UNDEF }
+  GRAPH ?area {
+    ?area a study:StudyArea .
+    OPTIONAL { ?area dcterms:title ?title }
+    OPTIONAL { ?area geo:hasGeometry/geo:asWKT ?wkt }
+    OPTIONAL {
+      ?area prov:wasDerivedFrom ?source .
+      OPTIONAL { ?source dcterms:title ?sourceTitle }
+      OPTIONAL { ?source dcterms:license ?sourceLicense }
+      OPTIONAL {
+        ?source prov:wasDerivedFrom ?sourceOrigin .
+        OPTIONAL { ?sourceOrigin dcterms:title ?sourceOriginTitle }
+      }
+    }
+    OPTIONAL {
+      ?r study:area ?area ;
+        study:share ?s ;
+        study:meshBlockPersons ?p .
+      OPTIONAL { ?r study:shareLow ?sl }
+      OPTIONAL { ?r study:shareHigh ?sh }
+      BIND (COALESCE(?sl, ?s) AS ?lo)
+      BIND (COALESCE(?sh, ?s) AS ?hi)
+    }
+  }
+} GROUP BY ?title ?wkt ?source ?sourceTitle ?sourceLicense ?sourceOrigin ?sourceOriginTitle

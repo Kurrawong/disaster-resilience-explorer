@@ -1,0 +1,294 @@
+{
+  "project": "spatial-kg-pattern",
+  "packages": {
+    "s1": {
+      "package": "urn:rdfproj:spatial-kg-pattern:run:2026-11-27-ed3-ed4-crosswalk-and-stats",
+      "revision": "urn:rdfproj:spatial-kg-pattern:run:2026-11-27-ed3-ed4-crosswalk-and-stats",
+      "title": "ASGS crosswalk, statistics and state datasets (run, no package)",
+      "metWhen": "Every Ed3 code in the six correspondence files is an asgs:Edition3Region with its rows; every statistics job writes observations whose regions resolve to an Ed3 or Ed4 region; QHR places each link to a SAL, LGA or the state."
+    },
+    "s2": {
+      "package": "urn:rdfproj:spatial-kg-pattern:package:stats-census-age-assistance",
+      "revision": "urn:rdfproj:spatial-kg-pattern:package:stats-census-age-assistance",
+      "title": "Add Census G04 and G18 jobs to ed4-stats-1",
+      "metWhen": "Census G04 age and G18 need for assistance are observations at Ed3 SA1, SA2 and LGA with their table totals; the Area Brief statistics facets list their items."
+    },
+    "s3": {
+      "package": "urn:rdfproj:spatial-kg-pattern:package:dr-vulnerability-queries",
+      "revision": "urn:rdfproj:spatial-kg-pattern:package:dr-vulnerability-queries",
+      "title": "Add weighted vulnerability queries and G13 proficiency cells",
+      "metWhen": "For a whole SA2 with shares of 1, each total equals the SA2's published value."
+    },
+    "s4": {
+      "package": "urn:rdfproj:spatial-kg-pattern:package:dr-health-conditions-g19",
+      "revision": "urn:rdfproj:spatial-kg-pattern:package:dr-health-conditions-g19",
+      "title": "Load Census G19 long-term health conditions",
+      "metWhen": "For one SA2 with shares of 1 each total equals the published G19 value, and the study panel lists the conditions for the Yasi area."
+    }
+  },
+  "decisions": [
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:stats-release-ed4-stats-1",
+      "title": "Build crosswalk, statistics and QHR as release ed4-stats-1"
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:crosswalk-main-structure",
+      "title": "Load Ed3 to Ed4 correspondences for MB to GCCSA"
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:dec-text-correspondence-half",
+      "title": "Map Ed3 SAL or LGA to Ed4 at ratio 0.5 or more"
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:stats-observations-on-source-geography",
+      "title": "Store statistics as observations on their source regions"
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:stats-census-sa1",
+      "title": "Load Census 2021 tables at SA1 as well"
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:stats-leave-out-phidu-aedc",
+      "title": "Leave PHIDU and AEDC out of the public demo"
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:stats-classification-items-as-documents",
+      "title": "Index counted classification items in the documents index"
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:qhr-link-by-suburb-name",
+      "title": "Link Queensland Heritage Register places to suburbs by name"
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:sal-lga-index-geometry-from-mb",
+      "title": "Give SAL and LGA a simplified union of their Mesh Blocks"
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:dec-pattern-cells-gda2020-as-wgs84",
+      "title": "Compute rHEALPix cells from GDA2020 coordinates taken as WGS84"
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:sal-lga-features-by-search-region-class",
+      "title": "Select Ed4 SAL and LGA for features by an added class"
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:stats-denominators-table-totals",
+      "title": "Load Census table totals, G01 persons and Mesh Block counts"
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:stats-measure-kind-literals",
+      "title": "Write measure kind as a literal and levels as ASGS classes"
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:stats-display-parquet",
+      "title": "Build per-dataset display Parquet beside the item-values query"
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:stats-census-age-assistance-cells",
+      "title": "Load G04 five-year age groups and G18 need by age"
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:stats-g13-english-not-well-dataset",
+      "title": "Load G13 poor-English cells as their own dataset"
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:ed3-hierarchy-materialised",
+      "title": "Materialise the Ed3 SA hierarchy as skos:broader in the graph"
+    },
+    {
+      "iri": "urn:rdfproj:spatial-kg-pattern:decision:stats-g19-health-conditions-dataset",
+      "title": "Load G19 persons per condition with its persons total"
+    }
+  ],
+  "jobs": {
+    "cg-mb": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "crosswalk-main-structure",
+      "dec-text-correspondence-half"
+    ],
+    "cg-sa1": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "crosswalk-main-structure",
+      "dec-text-correspondence-half"
+    ],
+    "cg-sa2": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "crosswalk-main-structure",
+      "dec-text-correspondence-half"
+    ],
+    "cg-sa3": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "crosswalk-main-structure",
+      "dec-text-correspondence-half"
+    ],
+    "cg-sa4": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "crosswalk-main-structure",
+      "dec-text-correspondence-half"
+    ],
+    "cg-gccsa": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "crosswalk-main-structure",
+      "dec-text-correspondence-half"
+    ],
+    "gcp-occupation": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "stats-observations-on-source-geography",
+      "stats-census-sa1"
+    ],
+    "gcp-industry": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "stats-observations-on-source-geography",
+      "stats-census-sa1"
+    ],
+    "gcp-language": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "stats-observations-on-source-geography",
+      "stats-census-sa1"
+    ],
+    "gcp-ancestry": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "stats-observations-on-source-geography",
+      "stats-census-sa1"
+    ],
+    "gcp-age": [
+      "s2",
+      "stats-release-ed4-stats-1",
+      "stats-observations-on-source-geography",
+      "stats-census-sa1",
+      "stats-census-age-assistance-cells"
+    ],
+    "gcp-assistance": [
+      "s2",
+      "stats-release-ed4-stats-1",
+      "stats-observations-on-source-geography",
+      "stats-census-sa1",
+      "stats-census-age-assistance-cells"
+    ],
+    "cabee": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "stats-observations-on-source-geography",
+      "stats-leave-out-phidu-aedc"
+    ],
+    "seifa": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "stats-observations-on-source-geography",
+      "stats-leave-out-phidu-aedc"
+    ],
+    "erp": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "stats-observations-on-source-geography",
+      "stats-leave-out-phidu-aedc"
+    ],
+    "building": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "stats-observations-on-source-geography",
+      "stats-leave-out-phidu-aedc"
+    ],
+    "mort": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "stats-observations-on-source-geography",
+      "stats-leave-out-phidu-aedc"
+    ],
+    "class-anzsco": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "stats-classification-items-as-documents"
+    ],
+    "class-anzsic": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "stats-classification-items-as-documents"
+    ],
+    "class-gcp": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "stats-classification-items-as-documents",
+      "stats-g19-health-conditions-dataset"
+    ],
+    "class-cause": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "stats-classification-items-as-documents"
+    ],
+    "class-building": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "stats-classification-items-as-documents"
+    ],
+    "occurs": [
+      "s1",
+      "stats-classification-items-as-documents",
+      "dec-text-correspondence-half"
+    ],
+    "qhr-places": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "qhr-link-by-suburb-name"
+    ],
+    "sal-geometry": [
+      "s1",
+      "sal-lga-index-geometry-from-mb",
+      "dec-pattern-cells-gda2020-as-wgs84",
+      "sal-lga-features-by-search-region-class"
+    ],
+    "lga-geometry": [
+      "s1",
+      "sal-lga-index-geometry-from-mb",
+      "dec-pattern-cells-gda2020-as-wgs84",
+      "sal-lga-features-by-search-region-class"
+    ],
+    "gcp-totals": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "stats-observations-on-source-geography",
+      "stats-denominators-table-totals",
+      "stats-g19-health-conditions-dataset"
+    ],
+    "mb-counts": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "stats-observations-on-source-geography",
+      "stats-denominators-table-totals"
+    ],
+    "display": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "stats-display-parquet"
+    ],
+    "gcp-language-english": [
+      "s3",
+      "stats-release-ed4-stats-1",
+      "stats-observations-on-source-geography",
+      "stats-census-sa1",
+      "stats-g13-english-not-well-dataset"
+    ],
+    "ed3-hierarchy": [
+      "s1",
+      "stats-release-ed4-stats-1",
+      "ed3-hierarchy-materialised"
+    ],
+    "gcp-health-conditions": [
+      "s4",
+      "stats-release-ed4-stats-1",
+      "stats-observations-on-source-geography",
+      "stats-census-sa1",
+      "stats-g19-health-conditions-dataset"
+    ]
+  }
+}

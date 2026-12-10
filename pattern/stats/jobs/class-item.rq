@@ -1,0 +1,21 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX schema: <http://schema.org/>
+PREFIX stat: <https://example.org/asgs/stat/def#>
+
+CONSTRUCT {
+  ?item a stat:ClassificationItem, skos:Concept ;
+    skos:inScheme ?scheme ;
+    skos:notation ?code ;
+    dcterms:title ?title ;
+    rdfs:label ?title ;
+    dcterms:description ?description ;
+    schema:text ?body ;
+    dcterms:source ?source .
+}
+WHERE {
+  VALUES (?item ?scheme ?code ?title ?description ?body ?source) {
+    (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF)
+  }
+}

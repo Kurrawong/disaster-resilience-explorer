@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ASGS Edition 4 SPARQL</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="./src/sparql.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>ASGS Edition 4, queried in your browser</h1>
+      <div class="sub">Oxigraph runs here as WebAssembly. The RDF file loads into it, and every view on this page is a SPARQL query against it. Nothing is sent to a server.</div>
+    </div>
+  </header>
+
+  <section class="load" aria-labelledby="load-h">
+    <h2 id="load-h" class="vh">Data to load</h2>
+    <div class="choices" role="radiogroup" aria-label="Data to load">
+      <button class="choice" data-set="core" aria-pressed="false">
+        <b>Core</b><span>AUS to SA2, 3,093 regions</span><small id="size-core"></small>
+      </button>
+      <button class="choice" data-set="full" aria-pressed="false">
+        <b>Full</b><span>AUS to SA1, 66,578 regions</span><small id="size-full"></small>
+      </button>
+    </div>
+    <ol class="timeline num" id="timeline" aria-live="polite"></ol>
+  </section>
+
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" id="tab-canvas" data-tab="canvas" aria-selected="true">Hierarchy canvas</button>
+    <button role="tab" id="tab-query" data-tab="query" aria-selected="false">SPARQL</button>
+  </nav>
+
+  <section id="canvas" class="split">
+    <div class="panel canvas-host" id="canvas-host"><div class="empty">Choose Core or Full above. The canvas is drawn by wrybill from its own SPARQL queries, run against the store in this page.</div></div>
+    <aside class="panel" id="region"><div class="empty">Select a card to see the region's triples and where they came from.</div></aside>
+  </section>
+
+  <section id="query" class="stack" hidden>
+    <div class="panel qform">
+      <div class="row">
+        <label for="examples">Example</label>
+        <select id="examples"></select>
+        <button id="run" class="primary">Run query</button>
+        <span id="qtime" class="sub num"></span>
+      </div>
+      <textarea id="sparql" spellcheck="false" rows="12" aria-label="SPARQL query"></textarea>
+      <div class="sub">The default graph is the union of the data, vocabulary and provenance graphs. Use <code>GRAPH</code> to pick one.</div>
+    </div>
+    <div class="panel results" id="results"><div class="empty">Results show here.</div></div>
+  </section>
+</div>
+<script type="module" src="./src/sparql.ts"></script>
+</body>
+</html>

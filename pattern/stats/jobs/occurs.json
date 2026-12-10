@@ -1,0 +1,15 @@
+{
+  "sqlFile": "occurs.sql",
+  "templateFile": "occurs.rq",
+  "chunkSize": 5000,
+  "columns": [
+    {
+      "columnName": "item",
+      "termType": "uri"
+    },
+    {
+      "columnName": "region",
+      "termType": "uri"
+    }
+  ]
+}

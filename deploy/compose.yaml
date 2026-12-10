@@ -1,0 +1,43 @@
+# Option C (dec-viewer-via-sqlib-http): Fuseki with a Lucene index holds the
+# ASGS RDF; sqlib holds the saved queries and runs them on Fuseki. The viewer
+# calls sqlib only. Load the data first with load-fuseki.sh, then
+# `docker compose up -d`, then `node bootstrap-sqlib.mjs`.
+services:
+  fuseki:
+    image: "ghcr.io/kurrawong/fuseki-lucene-shacl:sha-e2f4b0d"
+    restart: "unless-stopped"
+    volumes:
+      - "asgs-fuseki:/data"
+      - "./fuseki/config.ttl:/config.ttl:ro"
+    ports:
+      # For loading and debugging only; the viewer goes through sqlib.
+      - "127.0.0.1:${FUSEKI_PORT:-3399}:3030"
+
+  sqlib:
+    image: "${SQLIB_IMAGE:-ghcr.io/recalcitrantsupplant/sqlib:sha-328eaec5c046}"
+    restart: "unless-stopped"
+    depends_on: [fuseki]
+    environment:
+      APP_MODE: "api"
+      PORT: "3000"
+      FASTIFY_ADDRESS: "0.0.0.0"
+      OTEL_ENABLED: "false"
+      # Read-only queries on public data. Put sqlib behind auth before it
+      # holds anything else.
+      SQLIB_AUTH_MODE: "disabled"
+      FEATURE_QUERIES: "true"
+      FEATURE_BACKENDS: "true"
+      # The catalogue is held in memory; bootstrap-sqlib.mjs rebuilds it.
+      INTERNAL_BACKEND_TYPE: "oxigraph-memory"
+      SQLIB_CORS_ORIGINS: "${SQLIB_CORS_ORIGINS:-*}"
+    ports:
+      - "${SQLIB_BIND:-127.0.0.1}:${SQLIB_PORT:-3025}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: "2s"
+      timeout: "2s"
+      retries: 30
+
+volumes:
+  asgs-fuseki:
+    external: true

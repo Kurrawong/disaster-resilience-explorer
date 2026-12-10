@@ -1,0 +1,3133 @@
+{
+ "measured": "2026-11-23T13:15:07.660Z",
+ "origin": "link",
+ "runs": 3,
+ "cpus": 12,
+ "release": "ed4-pattern-1",
+ "stacks": [
+  {
+   "stack": "maplibre/mvt",
+   "runs": [
+    {
+     "stack": "maplibre/mvt",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 968,
+       "bytes": 204135,
+       "requests": 8,
+       "codeBytes": 147768,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 454,
+       "bytes": 500548,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 19,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 409,
+       "bytes": 350914,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 189,
+       "bytes": 179004,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 959,
+       "bytes": 1582256,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 385,
+       "bytes": 704115,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 53,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 406,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 195,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 551,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 28.326662
+    },
+    {
+     "stack": "maplibre/mvt",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 924,
+       "bytes": 204135,
+       "requests": 8,
+       "codeBytes": 147768,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 402,
+       "bytes": 500548,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 20,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 409,
+       "bytes": 350914,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 186,
+       "bytes": 179004,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 990,
+       "bytes": 1582256,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 405,
+       "bytes": 704115,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 56,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 298,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 207,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 475,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 58.401923
+    },
+    {
+     "stack": "maplibre/mvt",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 982,
+       "bytes": 204135,
+       "requests": 8,
+       "codeBytes": 147768,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 450,
+       "bytes": 500548,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 2,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 408,
+       "bytes": 350914,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 186,
+       "bytes": 179004,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 939,
+       "bytes": 1582256,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 381,
+       "bytes": 704115,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 64,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 295,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 205,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 453,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 53.141184
+    }
+   ]
+  },
+  {
+   "stack": "maplibre/mlt",
+   "runs": [
+    {
+     "stack": "maplibre/mlt",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 887,
+       "bytes": 183962,
+       "requests": 8,
+       "codeBytes": 147768,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 416,
+       "bytes": 395851,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 4,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 392,
+       "bytes": 243356,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 179,
+       "bytes": 128241,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 834,
+       "bytes": 1066898,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 335,
+       "bytes": 478641,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 74,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 302,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 192,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 453,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 72.86388
+    },
+    {
+     "stack": "maplibre/mlt",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1039,
+       "bytes": 183962,
+       "requests": 8,
+       "codeBytes": 147768,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 407,
+       "bytes": 395851,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 19,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 390,
+       "bytes": 243356,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 180,
+       "bytes": 128241,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 764,
+       "bytes": 1066898,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 335,
+       "bytes": 478641,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 101,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 295,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 195,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 437,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 106.734368
+    },
+    {
+     "stack": "maplibre/mlt",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 875,
+       "bytes": 183962,
+       "requests": 8,
+       "codeBytes": 147768,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 412,
+       "bytes": 395851,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 18,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 391,
+       "bytes": 243356,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 179,
+       "bytes": 128241,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 810,
+       "bytes": 1066898,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 348,
+       "bytes": 478641,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 72,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 302,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 210,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 461,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 97.418905
+    }
+   ]
+  },
+  {
+   "stack": "maplibre/sop",
+   "runs": [
+    {
+     "stack": "maplibre/sop",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1937,
+       "bytes": 2193438,
+       "requests": 21,
+       "codeBytes": 147768,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 604,
+       "bytes": 1651185,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 29,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 1702,
+       "bytes": 4904842,
+       "requests": 12,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 71,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 38,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 22,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 54,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 304,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 22,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 558,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 46.097557
+    },
+    {
+     "stack": "maplibre/sop",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1653,
+       "bytes": 2193438,
+       "requests": 21,
+       "codeBytes": 147768,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 597,
+       "bytes": 1651185,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 26,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 1787,
+       "bytes": 4904842,
+       "requests": 12,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 70,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 26,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 25,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 61,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 302,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 30,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 503,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 47.121123
+    },
+    {
+     "stack": "maplibre/sop",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1642,
+       "bytes": 2193438,
+       "requests": 21,
+       "codeBytes": 147768,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 597,
+       "bytes": 1651185,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 30,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 1704,
+       "bytes": 4904842,
+       "requests": 12,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 72,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 21,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 22,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 66,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 306,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 27,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 474,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 47.103349
+    }
+   ]
+  },
+  {
+   "stack": "maplibre/parquet/hilbert",
+   "runs": [
+    {
+     "stack": "maplibre/parquet/hilbert",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 3946,
+       "bytes": 2551683,
+       "requests": 69,
+       "codeBytes": 147768,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 3906,
+       "bytes": 5692406,
+       "requests": 35,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 283,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 2130,
+       "bytes": 2277205,
+       "requests": 18,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 374,
+       "bytes": 133348,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 6088,
+       "bytes": 6608211,
+       "requests": 58,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 2320,
+       "bytes": 3767219,
+       "requests": 22,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 45,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 298,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 212,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 435,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 392.422197
+    },
+    {
+     "stack": "maplibre/parquet/hilbert",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 3937,
+       "bytes": 2551683,
+       "requests": 69,
+       "codeBytes": 147768,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 3921,
+       "bytes": 5692406,
+       "requests": 35,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 315,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 2127,
+       "bytes": 2277205,
+       "requests": 18,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 372,
+       "bytes": 133348,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 6130,
+       "bytes": 6608211,
+       "requests": 58,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 2315,
+       "bytes": 3767219,
+       "requests": 22,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 38,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 301,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 194,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 423,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 427.947032
+    },
+    {
+     "stack": "maplibre/parquet/hilbert",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 3953,
+       "bytes": 2551683,
+       "requests": 69,
+       "codeBytes": 147768,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 3910,
+       "bytes": 5692406,
+       "requests": 35,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 294,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 2130,
+       "bytes": 2277205,
+       "requests": 18,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 373,
+       "bytes": 133348,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 6076,
+       "bytes": 6608211,
+       "requests": 58,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 2287,
+       "bytes": 3767219,
+       "requests": 22,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 41,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 293,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 216,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 435,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 424.121977
+    }
+   ]
+  },
+  {
+   "stack": "maplibre/parquet/parent",
+   "runs": [
+    {
+     "stack": "maplibre/parquet/parent",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 3902,
+       "bytes": 2546628,
+       "requests": 69,
+       "codeBytes": 147768,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 5552,
+       "bytes": 8476739,
+       "requests": 41,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 426,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 7908,
+       "bytes": 11208755,
+       "requests": 48,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 1528,
+       "bytes": 610278,
+       "requests": 10,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 7870,
+       "bytes": 9115536,
+       "requests": 70,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 3940,
+       "bytes": 6598904,
+       "requests": 28,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 51,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 291,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 282,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 423,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 790.609266
+    },
+    {
+     "stack": "maplibre/parquet/parent",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 4002,
+       "bytes": 2546628,
+       "requests": 69,
+       "codeBytes": 147768,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 5577,
+       "bytes": 8476739,
+       "requests": 41,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 437,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 7909,
+       "bytes": 11208755,
+       "requests": 48,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 1524,
+       "bytes": 610278,
+       "requests": 10,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 7891,
+       "bytes": 9115536,
+       "requests": 70,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 3911,
+       "bytes": 6598904,
+       "requests": 28,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 47,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 301,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 226,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 432,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 794.399748
+    },
+    {
+     "stack": "maplibre/parquet/parent",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 3946,
+       "bytes": 2546628,
+       "requests": 69,
+       "codeBytes": 147768,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 5622,
+       "bytes": 8476739,
+       "requests": 41,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 400,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 7943,
+       "bytes": 11208755,
+       "requests": 48,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 1576,
+       "bytes": 610278,
+       "requests": 10,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 7935,
+       "bytes": 9115536,
+       "requests": 70,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 3921,
+       "bytes": 6598904,
+       "requests": 28,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 40,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 300,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 226,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 425,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 806.14072
+    }
+   ]
+  },
+  {
+   "stack": "maplibre/fgb",
+   "runs": [
+    {
+     "stack": "maplibre/fgb",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 2934,
+       "bytes": 5084704,
+       "requests": 13,
+       "codeBytes": 147768,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 2458,
+       "bytes": 5491067,
+       "requests": 18,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 1192,
+       "bytes": 2537832,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 2558,
+       "bytes": 5754672,
+       "requests": 22,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 1381,
+       "bytes": 2667872,
+       "requests": 11,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 4680,
+       "bytes": 10297184,
+       "requests": 16,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 1934,
+       "bytes": 4056872,
+       "requests": 8,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 41,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 301,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 187,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 430,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 56.166493
+    },
+    {
+     "stack": "maplibre/fgb",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 2923,
+       "bytes": 5084704,
+       "requests": 13,
+       "codeBytes": 147768,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 2461,
+       "bytes": 5491067,
+       "requests": 18,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 1199,
+       "bytes": 2537832,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 2581,
+       "bytes": 5754672,
+       "requests": 22,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 1368,
+       "bytes": 2667872,
+       "requests": 11,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 4671,
+       "bytes": 10297184,
+       "requests": 16,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 1936,
+       "bytes": 4056872,
+       "requests": 8,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 48,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 303,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 170,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 438,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 59.814495
+    },
+    {
+     "stack": "maplibre/fgb",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 2908,
+       "bytes": 5084704,
+       "requests": 13,
+       "codeBytes": 147768,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 2459,
+       "bytes": 5491067,
+       "requests": 18,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 1208,
+       "bytes": 2537832,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 2558,
+       "bytes": 5754672,
+       "requests": 22,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 1379,
+       "bytes": 2667872,
+       "requests": 11,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 4672,
+       "bytes": 10297184,
+       "requests": 16,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 1941,
+       "bytes": 4056872,
+       "requests": 8,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 48,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 298,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 172,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 440,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 63.594939
+    }
+   ]
+  },
+  {
+   "stack": "arcgis/sop",
+   "runs": [
+    {
+     "stack": "arcgis/sop",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1893,
+       "bytes": 610535,
+       "requests": 14,
+       "codeBytes": 3099712,
+       "detail": {
+        "zoom": 3.6182773691945735
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 1975,
+       "bytes": 3491639,
+       "requests": 10,
+       "codeBytes": 1271579,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 371,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 4564,
+       "bytes": 13258431,
+       "requests": 26,
+       "codeBytes": 2271085,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 371,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 2464,
+       "bytes": 4965233,
+       "requests": 30,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729729367998795,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 519,
+       "bytes": 720896,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.83174098516195,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 213,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 20792,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 404,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 1001,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 2433,
+       "detail": {
+        "mode": "features",
+        "styled": 7326
+       },
+       "regime": "features",
+       "inView": 7326,
+       "kgMs": 445,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 216.683221
+    },
+    {
+     "stack": "arcgis/sop",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1742,
+       "bytes": 610535,
+       "requests": 14,
+       "codeBytes": 3099712,
+       "detail": {
+        "zoom": 3.6182773691945735
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 1922,
+       "bytes": 3491639,
+       "requests": 10,
+       "codeBytes": 1271579,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 371,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 4566,
+       "bytes": 13258431,
+       "requests": 26,
+       "codeBytes": 2271085,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 371,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 2493,
+       "bytes": 4965233,
+       "requests": 30,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729729367998795,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 525,
+       "bytes": 720896,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.83174098516195,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 236,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 20792,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 300,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 1110,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 2433,
+       "detail": {
+        "mode": "features",
+        "styled": 7326
+       },
+       "regime": "features",
+       "inView": 7326,
+       "kgMs": 446,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 496.711749
+    },
+    {
+     "stack": "arcgis/sop",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1754,
+       "bytes": 610535,
+       "requests": 14,
+       "codeBytes": 3099712,
+       "detail": {
+        "zoom": 3.6182773691945735
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 2048,
+       "bytes": 3491639,
+       "requests": 10,
+       "codeBytes": 1271579,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 371,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 4593,
+       "bytes": 13258431,
+       "requests": 26,
+       "codeBytes": 2271085,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 371,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 2595,
+       "bytes": 4965233,
+       "requests": 30,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729729367998795,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 558,
+       "bytes": 720896,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.83174098516195,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 263,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 20792,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 313,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 1242,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 2433,
+       "detail": {
+        "mode": "features",
+        "styled": 7326
+       },
+       "regime": "features",
+       "inView": 7326,
+       "kgMs": 454,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 532.076308
+    }
+   ]
+  },
+  {
+   "stack": "arcgis/parquet/hilbert",
+   "runs": [
+    {
+     "stack": "arcgis/parquet/hilbert",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 2369,
+       "bytes": 2306321,
+       "requests": 40,
+       "codeBytes": 3099712,
+       "detail": {
+        "zoom": 3.6182773691945735
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 2280,
+       "bytes": 3429602,
+       "requests": 56,
+       "codeBytes": 1271579,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 371,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 12506,
+       "bytes": 28505580,
+       "requests": 433,
+       "codeBytes": 2271085,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 371,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 4540,
+       "bytes": 9695643,
+       "requests": 155,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729729367998795,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 372,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.83174098516195,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 98,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 20792,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 311,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 516,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 2433,
+       "detail": {
+        "mode": "features",
+        "styled": 7326
+       },
+       "regime": "features",
+       "inView": 7326,
+       "kgMs": 505,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 99.429269
+    },
+    {
+     "stack": "arcgis/parquet/hilbert",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 2334,
+       "bytes": 2306321,
+       "requests": 40,
+       "codeBytes": 3099712,
+       "detail": {
+        "zoom": 3.6182773691945735
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 2128,
+       "bytes": 3429602,
+       "requests": 56,
+       "codeBytes": 1271579,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 371,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 12514,
+       "bytes": 28505580,
+       "requests": 433,
+       "codeBytes": 2271085,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 371,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 4720,
+       "bytes": 9695643,
+       "requests": 155,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729729367998795,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 371,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.83174098516195,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 102,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 20792,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 320,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 551,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 2433,
+       "detail": {
+        "mode": "features",
+        "styled": 7326
+       },
+       "regime": "features",
+       "inView": 7326,
+       "kgMs": 464,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 100.142227
+    },
+    {
+     "stack": "arcgis/parquet/hilbert",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 2464,
+       "bytes": 2306321,
+       "requests": 40,
+       "codeBytes": 3099712,
+       "detail": {
+        "zoom": 3.6182773691945735
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 2161,
+       "bytes": 3429602,
+       "requests": 56,
+       "codeBytes": 1271579,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 211,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 12553,
+       "bytes": 28505580,
+       "requests": 433,
+       "codeBytes": 2271085,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 371,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 4667,
+       "bytes": 9695643,
+       "requests": 155,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729729367998795,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 371,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.83174098516195,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 93,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 20792,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 306,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 513,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 2433,
+       "detail": {
+        "mode": "features",
+        "styled": 7326
+       },
+       "regime": "features",
+       "inView": 7326,
+       "kgMs": 434,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 105.685386
+    }
+   ]
+  },
+  {
+   "stack": "arcgis/parquet/parent",
+   "runs": [
+    {
+     "stack": "arcgis/parquet/parent",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 2408,
+       "bytes": 2313399,
+       "requests": 40,
+       "codeBytes": 3099712,
+       "detail": {
+        "zoom": 3.6182773691945735
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 2286,
+       "bytes": 3512875,
+       "requests": 57,
+       "codeBytes": 1271579,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 371,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 12612,
+       "bytes": 29060691,
+       "requests": 441,
+       "codeBytes": 2271085,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 211,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 4615,
+       "bytes": 9607740,
+       "requests": 154,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729729367998795,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 371,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.83174098516195,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 114,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 20792,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 313,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 585,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 2433,
+       "detail": {
+        "mode": "features",
+        "styled": 7326
+       },
+       "regime": "features",
+       "inView": 7326,
+       "kgMs": 516,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 101.210196
+    },
+    {
+     "stack": "arcgis/parquet/parent",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 2222,
+       "bytes": 2313399,
+       "requests": 40,
+       "codeBytes": 3099712,
+       "detail": {
+        "zoom": 3.6182773691945735
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 2269,
+       "bytes": 3512875,
+       "requests": 57,
+       "codeBytes": 1271579,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 211,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 12596,
+       "bytes": 29060691,
+       "requests": 441,
+       "codeBytes": 2271085,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 371,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 4579,
+       "bytes": 9607740,
+       "requests": 154,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729729367998795,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 371,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.83174098516195,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 98,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 20792,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 304,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 402,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 2433,
+       "detail": {
+        "mode": "features",
+        "styled": 7326
+       },
+       "regime": "features",
+       "inView": 7326,
+       "kgMs": 448,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 101.495541
+    },
+    {
+     "stack": "arcgis/parquet/parent",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 2252,
+       "bytes": 2313399,
+       "requests": 40,
+       "codeBytes": 3099712,
+       "detail": {
+        "zoom": 3.6182773691945735
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 2284,
+       "bytes": 3512875,
+       "requests": 57,
+       "codeBytes": 1271579,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 371,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 12646,
+       "bytes": 29060691,
+       "requests": 441,
+       "codeBytes": 2271085,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 371,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 4460,
+       "bytes": 9607740,
+       "requests": 154,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729729367998795,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 371,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.83174098516195,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 100,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 20792,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 293,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 417,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 2433,
+       "detail": {
+        "mode": "features",
+        "styled": 7326
+       },
+       "regime": "features",
+       "inView": 7326,
+       "kgMs": 443,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (AMD, AMD Ryzen 5 7600 6-Core Processor (radeonsi raphael_mendocino ACO), OpenGL ES 3.2)",
+     "heapMB": 100.225622
+    }
+   ]
+  }
+ ],
+ "browser": "153.0.8010.12"
+}

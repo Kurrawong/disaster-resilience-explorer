@@ -1,0 +1,32 @@
+{
+  "name": "asgs-display-stacks",
+  "private": true,
+  "type": "module",
+  "description": "Area Brief: the spatial KG pattern's page, MapLibre over the release's SOP files; ArcGIS Maps SDK when built with ARCGIS=1.",
+  "scripts": {
+    "build": "vite build && cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs dist/ && if [ \"$ARCGIS\" = 1 ]; then cp -r ../../web/node_modules/@arcgis/core/assets dist/arcgis-assets; fi",
+    "typecheck": "tsc --noEmit && if [ -d ../../web/node_modules/@arcgis/core ]; then tsc --noEmit -p tsconfig.arcgis.json; fi",
+    "test": "node --test --experimental-strip-types test/*.test.ts"
+  },
+  "dependencies": {
+    "@codemirror/language": "6.13.1",
+    "@codemirror/legacy-modes": "6.5.5",
+    "@codemirror/state": "6.7.6",
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/geist-mono": "5.3.0",
+    "@rdf-label-cache/client": "0.1.1",
+    "@sparql-query-lib/runtime": "file:vendor/sparql-query-lib-runtime-0.1.0.tgz",
+    "@sparql-query-lib/runtime-oxigraph": "file:vendor/sparql-query-lib-runtime-oxigraph-0.1.0.tgz",
+    "codemirror": "6.0.2",
+    "hyparquet": "1.27.1",
+    "hyparquet-compressors": "1.1.1",
+    "maplibre-gl": "6.17.0",
+    "oxigraph": "0.5.13",
+    "pmtiles": "4.5.0"
+  },
+  "devDependencies": {
+    "@types/geojson": "^7946.0.16",
+    "typescript": "5.9.3",
+    "vite": "7.3.7"
+  }
+}

@@ -1,0 +1,9 @@
+PREFIX asgs: <https://example.org/asgs/def#>
+SELECT (COUNT(?region) AS ?withoutSa2) WHERE {
+  VALUES ?class { asgs:SuburbAndLocality asgs:LocalGovernmentArea }
+  ?region a ?class ; asgs:edition asgs:Edition4 .
+  FILTER NOT EXISTS {
+    ?region asgs:overlaps ?sa2 .
+    FILTER(STRSTARTS(STR(?sa2), "https://example.org/asgs/ed4/sa2/"))
+  }
+}

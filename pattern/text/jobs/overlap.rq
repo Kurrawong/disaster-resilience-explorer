@@ -1,0 +1,14 @@
+PREFIX asgs: <https://example.org/asgs/def#>
+
+CONSTRUCT {
+  ?region asgs:overlaps ?other .
+  ?overlap a asgs:Overlap ;
+    asgs:overlapOf ?region ;
+    asgs:overlapWith ?other ;
+    asgs:meshBlockCount ?meshBlocks ;
+    asgs:areaAlbersSqKm ?area ;
+    asgs:areaFraction ?fraction .
+}
+WHERE {
+  VALUES (?region ?other ?overlap ?meshBlocks ?area ?fraction) { (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF) }
+}

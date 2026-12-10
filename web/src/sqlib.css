@@ -1,0 +1,19 @@
+.connect { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; }
+.connect input { flex: 1 1 260px; min-width: 0; font: inherit; font-family: var(--font-mono); font-size: 0.85rem; padding: 6px 8px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
+.searchpane .hd { padding: 12px 14px; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 6px; }
+.searchpane input[type="search"] { font: inherit; padding: 8px 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); width: 100%; }
+.split { grid-template-columns: minmax(260px, 380px) minmax(0, 1fr); }
+@media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.hits { max-height: 66vh; overflow: auto; padding: 4px 0; }
+.hit { display: flex; gap: 8px; align-items: baseline; width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; padding: 5px 14px; cursor: pointer; }
+.hit:hover, .hit:focus-visible, .hit.sel { background: var(--blue-soft); outline: none; }
+.hit .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hit .cd { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); }
+.lv { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; padding: 1px 6px; background: var(--blue); color: var(--sheet); flex: none; }
+#region { max-height: none; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: 0.86rem; color: var(--muted); }
+.link { font: inherit; background: none; border: 0; padding: 0; color: var(--blue); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.kids { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 0.82rem; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); padding: 3px 8px; cursor: pointer; }
+.chip:hover, .chip:focus-visible { border-color: var(--blue); outline: none; }
+.qt { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }

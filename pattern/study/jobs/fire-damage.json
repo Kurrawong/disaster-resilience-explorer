@@ -1,0 +1,44 @@
+{
+  "sqlFile": "fire-damage.sql",
+  "templateFile": "fire-damage.rq",
+  "columns": [
+    {
+      "columnName": "block",
+      "termType": "uri"
+    },
+    {
+      "columnName": "hazard",
+      "termType": "uri"
+    },
+    {
+      "columnName": "source",
+      "termType": "uri"
+    },
+    {
+      "columnName": "status",
+      "termType": "literal"
+    },
+    {
+      "columnName": "addresses",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#integer"
+    },
+    {
+      "columnName": "geom",
+      "termType": "uri"
+    },
+    {
+      "columnName": "wkt",
+      "termType": "literal",
+      "datatypeIri": "http://www.opengis.net/ont/geosparql#wktLiteral"
+    },
+    {
+      "columnName": "mb",
+      "termType": "uri"
+    },
+    {
+      "columnName": "address",
+      "termType": "uri"
+    }
+  ]
+}

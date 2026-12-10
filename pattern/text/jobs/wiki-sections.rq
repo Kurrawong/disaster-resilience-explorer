@@ -1,0 +1,15 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX schema: <http://schema.org/>
+PREFIX txt: <https://example.org/asgs/text/def#>
+
+CONSTRUCT {
+  ?article schema:hasPart ?section .
+  ?section a txt:ArticleSection ;
+    dcterms:isPartOf ?article ;
+    txt:order ?order ;
+    dcterms:title ?heading ;
+    schema:text ?text .
+}
+WHERE {
+  VALUES (?article ?section ?order ?heading ?text) { (UNDEF UNDEF UNDEF UNDEF UNDEF) }
+}

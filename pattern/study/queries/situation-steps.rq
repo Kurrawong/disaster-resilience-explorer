@@ -1,0 +1,18 @@
+# The steps derived from a sitrep, from <sitrep>/inferred, in order: title, the query or rule set
+# version each ran, and when.
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX study: <https://example.org/asgs/study/def#>
+SELECT ?step ?title ?order ?plan ?started ?ended WHERE {
+  VALUES ?sitrep { UNDEF }
+  BIND (IRI(CONCAT(STR(?sitrep), "/inferred")) AS ?derived)
+  GRAPH ?derived {
+    ?step a study:Step ;
+      dcterms:title ?title ;
+      study:order ?order .
+    OPTIONAL { ?step study:plan ?plan }
+    OPTIONAL { ?step prov:startedAtTime ?started }
+    OPTIONAL { ?step prov:endedAtTime ?ended }
+  }
+}
+ORDER BY ?order

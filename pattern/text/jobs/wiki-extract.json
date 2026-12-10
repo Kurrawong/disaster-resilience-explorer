@@ -1,0 +1,10 @@
+{
+  "sqlFile": "wiki-extract.sql",
+  "templateFile": "wiki-extract.rq",
+  "chunkSize": 100,
+  "columns": [
+    { "columnName": "extract", "termType": "uri" },
+    { "columnName": "shard", "termType": "uri" },
+    { "columnName": "articles", "termType": "literal", "datatypeIri": "http://www.w3.org/2001/XMLSchema#integer" }
+  ]
+}

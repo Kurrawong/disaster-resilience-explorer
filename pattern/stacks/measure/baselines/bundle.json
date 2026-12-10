@@ -1,0 +1,29 @@
+{
+ "about": "Performance ratchet baseline; measure/ratchet.mjs writes it.",
+ "mode": "bundle",
+ "recorded": "2026-12-06T21:02:20.549Z",
+ "limits": {
+  "msTolerance": 0.35,
+  "msSlack": 60,
+  "bytesTolerance": 0.05,
+  "requestSlack": 2,
+  "bundleTolerance": 0.02
+ },
+ "values": {
+  "index.html": {
+   "gzip": 1141
+  },
+  "maplibre-gl-worker.mjs": {
+   "gzip": 148182
+  },
+  "assets/index.js": {
+   "gzip": 127280
+  },
+  "assets/index.css": {
+   "gzip": 5804
+  },
+  "assets/adapter.js": {
+   "gzip": 306698
+  }
+ }
+}

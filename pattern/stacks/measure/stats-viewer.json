@@ -1,0 +1,1083 @@
+{
+ "base": "http://127.0.0.1:3071/",
+ "at": "2026-11-27T05:04:14.000Z",
+ "steps": [
+  {
+   "name": "02-facet-occupation",
+   "ms": 873,
+   "reads": [
+    {
+     "what": "census2021-occupation-sa1 anzsco_3.persons",
+     "ms": 74,
+     "rows": 61423,
+     "at": 1795755855902
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_4.persons",
+     "ms": 99,
+     "rows": 61423,
+     "at": 1795755855928
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_5.persons",
+     "ms": 125,
+     "rows": 61423,
+     "at": 1795755855954
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_6.persons",
+     "ms": 145,
+     "rows": 61423,
+     "at": 1795755855973
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_7.persons",
+     "ms": 173,
+     "rows": 61423,
+     "at": 1795755856001
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_8.persons",
+     "ms": 193,
+     "rows": 61423,
+     "at": 1795755856021
+    }
+   ],
+   "calls": [
+    {
+     "tool": "documents-facet",
+     "ms": 31,
+     "bytes": 1467
+    },
+    {
+     "tool": "features-query",
+     "ms": 21,
+     "bytes": 91593
+    },
+    {
+     "tool": "features-facet",
+     "ms": 31,
+     "bytes": 5735
+    },
+    {
+     "tool": "features-query",
+     "ms": 34,
+     "bytes": 22706
+    },
+    {
+     "tool": "documents-facet",
+     "ms": 32,
+     "bytes": 1467
+    },
+    {
+     "tool": "features-fids",
+     "ms": 72,
+     "bytes": 25289
+    }
+   ]
+  },
+  {
+   "name": "03-managers-share",
+   "ms": 966,
+   "reads": [
+    {
+     "what": "census2021-occupation-sa1 anzsco_3.persons",
+     "ms": 74,
+     "rows": 61423,
+     "at": 1795755855902
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_4.persons",
+     "ms": 99,
+     "rows": 61423,
+     "at": 1795755855928
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_5.persons",
+     "ms": 125,
+     "rows": 61423,
+     "at": 1795755855954
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_6.persons",
+     "ms": 145,
+     "rows": 61423,
+     "at": 1795755855973
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_7.persons",
+     "ms": 173,
+     "rows": 61423,
+     "at": 1795755856001
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_8.persons",
+     "ms": 193,
+     "rows": 61423,
+     "at": 1795755856021
+    }
+   ],
+   "calls": [
+    {
+     "tool": "features-query",
+     "ms": 21,
+     "bytes": 91593
+    },
+    {
+     "tool": "features-facet",
+     "ms": 31,
+     "bytes": 5735
+    },
+    {
+     "tool": "features-query",
+     "ms": 34,
+     "bytes": 22706
+    },
+    {
+     "tool": "documents-facet",
+     "ms": 32,
+     "bytes": 1467
+    },
+    {
+     "tool": "features-fids",
+     "ms": 72,
+     "bytes": 25289
+    },
+    {
+     "tool": "features-query",
+     "ms": 15,
+     "bytes": 6374
+    }
+   ]
+  },
+  {
+   "name": "04-managers-density",
+   "ms": 971,
+   "reads": [
+    {
+     "what": "census2021-occupation-sa1 anzsco_3.persons",
+     "ms": 74,
+     "rows": 61423,
+     "at": 1795755855902
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_4.persons",
+     "ms": 99,
+     "rows": 61423,
+     "at": 1795755855928
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_5.persons",
+     "ms": 125,
+     "rows": 61423,
+     "at": 1795755855954
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_6.persons",
+     "ms": 145,
+     "rows": 61423,
+     "at": 1795755855973
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_7.persons",
+     "ms": 173,
+     "rows": 61423,
+     "at": 1795755856001
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_8.persons",
+     "ms": 193,
+     "rows": 61423,
+     "at": 1795755856021
+    }
+   ],
+   "calls": [
+    {
+     "tool": "features-facet",
+     "ms": 31,
+     "bytes": 5735
+    },
+    {
+     "tool": "features-query",
+     "ms": 34,
+     "bytes": 22706
+    },
+    {
+     "tool": "documents-facet",
+     "ms": 32,
+     "bytes": 1467
+    },
+    {
+     "tool": "features-fids",
+     "ms": 72,
+     "bytes": 25289
+    },
+    {
+     "tool": "features-query",
+     "ms": 15,
+     "bytes": 6374
+    },
+    {
+     "tool": "features-query",
+     "ms": 15,
+     "bytes": 6374
+    }
+   ]
+  },
+  {
+   "name": "05-managers-dots",
+   "ms": 1255,
+   "reads": [
+    {
+     "what": "census2021-occupation-sa1 anzsco_4.persons",
+     "ms": 99,
+     "rows": 61423,
+     "at": 1795755855928
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_5.persons",
+     "ms": 125,
+     "rows": 61423,
+     "at": 1795755855954
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_6.persons",
+     "ms": 145,
+     "rows": 61423,
+     "at": 1795755855973
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_7.persons",
+     "ms": 173,
+     "rows": 61423,
+     "at": 1795755856001
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_8.persons",
+     "ms": 193,
+     "rows": 61423,
+     "at": 1795755856021
+    },
+    {
+     "what": "dots 43 row groups",
+     "ms": 167,
+     "rows": 346708,
+     "at": 1795755859834
+    }
+   ],
+   "calls": [
+    {
+     "tool": "features-query",
+     "ms": 34,
+     "bytes": 22706
+    },
+    {
+     "tool": "documents-facet",
+     "ms": 32,
+     "bytes": 1467
+    },
+    {
+     "tool": "features-fids",
+     "ms": 72,
+     "bytes": 25289
+    },
+    {
+     "tool": "features-query",
+     "ms": 15,
+     "bytes": 6374
+    },
+    {
+     "tool": "features-query",
+     "ms": 15,
+     "bytes": 6374
+    },
+    {
+     "tool": "features-query",
+     "ms": 29,
+     "bytes": 6374
+    }
+   ]
+  },
+  {
+   "name": "06-managers-lq",
+   "ms": 1044,
+   "reads": [
+    {
+     "what": "census2021-occupation-sa1 anzsco_4.persons",
+     "ms": 99,
+     "rows": 61423,
+     "at": 1795755855928
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_5.persons",
+     "ms": 125,
+     "rows": 61423,
+     "at": 1795755855954
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_6.persons",
+     "ms": 145,
+     "rows": 61423,
+     "at": 1795755855973
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_7.persons",
+     "ms": 173,
+     "rows": 61423,
+     "at": 1795755856001
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_8.persons",
+     "ms": 193,
+     "rows": 61423,
+     "at": 1795755856021
+    },
+    {
+     "what": "dots 43 row groups",
+     "ms": 167,
+     "rows": 346708,
+     "at": 1795755859834
+    }
+   ],
+   "calls": [
+    {
+     "tool": "documents-facet",
+     "ms": 32,
+     "bytes": 1467
+    },
+    {
+     "tool": "features-fids",
+     "ms": 72,
+     "bytes": 25289
+    },
+    {
+     "tool": "features-query",
+     "ms": 15,
+     "bytes": 6374
+    },
+    {
+     "tool": "features-query",
+     "ms": 15,
+     "bytes": 6374
+    },
+    {
+     "tool": "features-query",
+     "ms": 29,
+     "bytes": 6374
+    },
+    {
+     "tool": "features-query",
+     "ms": 21,
+     "bytes": 6374
+    }
+   ]
+  },
+  {
+   "name": "07-range",
+   "ms": 1057,
+   "reads": [
+    {
+     "what": "census2021-occupation-sa1 anzsco_4.persons",
+     "ms": 99,
+     "rows": 61423,
+     "at": 1795755855928
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_5.persons",
+     "ms": 125,
+     "rows": 61423,
+     "at": 1795755855954
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_6.persons",
+     "ms": 145,
+     "rows": 61423,
+     "at": 1795755855973
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_7.persons",
+     "ms": 173,
+     "rows": 61423,
+     "at": 1795755856001
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_8.persons",
+     "ms": 193,
+     "rows": 61423,
+     "at": 1795755856021
+    },
+    {
+     "what": "dots 43 row groups",
+     "ms": 167,
+     "rows": 346708,
+     "at": 1795755859834
+    }
+   ],
+   "calls": [
+    {
+     "tool": "features-query",
+     "ms": 15,
+     "bytes": 6374
+    },
+    {
+     "tool": "features-query",
+     "ms": 15,
+     "bytes": 6374
+    },
+    {
+     "tool": "features-query",
+     "ms": 29,
+     "bytes": 6374
+    },
+    {
+     "tool": "features-query",
+     "ms": 21,
+     "bytes": 6374
+    },
+    {
+     "tool": "features-query",
+     "ms": 14,
+     "bytes": 6374
+    },
+    {
+     "tool": "features-query",
+     "ms": 12,
+     "bytes": 6374
+    }
+   ]
+  },
+  {
+   "name": "08-region-profile",
+   "ms": 1757,
+   "reads": [
+    {
+     "what": "census2021-occupation-sa1 anzsco_4.persons",
+     "ms": 99,
+     "rows": 61423,
+     "at": 1795755855928
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_5.persons",
+     "ms": 125,
+     "rows": 61423,
+     "at": 1795755855954
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_6.persons",
+     "ms": 145,
+     "rows": 61423,
+     "at": 1795755855973
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_7.persons",
+     "ms": 173,
+     "rows": 61423,
+     "at": 1795755856001
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_8.persons",
+     "ms": 193,
+     "rows": 61423,
+     "at": 1795755856021
+    },
+    {
+     "what": "dots 43 row groups",
+     "ms": 167,
+     "rows": 346708,
+     "at": 1795755859834
+    }
+   ],
+   "calls": [
+    {
+     "tool": "region-statistics",
+     "ms": 77,
+     "bytes": 8201
+    },
+    {
+     "tool": "documents-query",
+     "ms": 77,
+     "bytes": 96
+    },
+    {
+     "tool": "region-statistics",
+     "ms": 77,
+     "bytes": 107357
+    },
+    {
+     "tool": "documents-query",
+     "ms": 80,
+     "bytes": 96
+    },
+    {
+     "tool": "features-facet",
+     "ms": 81,
+     "bytes": 2268
+    },
+    {
+     "tool": "features-query",
+     "ms": 18,
+     "bytes": 6374
+    }
+   ]
+  },
+  {
+   "name": "09-profile-vs-australia",
+   "ms": 579,
+   "reads": [
+    {
+     "what": "census2021-occupation-sa1 anzsco_4.persons",
+     "ms": 99,
+     "rows": 61423,
+     "at": 1795755855928
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_5.persons",
+     "ms": 125,
+     "rows": 61423,
+     "at": 1795755855954
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_6.persons",
+     "ms": 145,
+     "rows": 61423,
+     "at": 1795755855973
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_7.persons",
+     "ms": 173,
+     "rows": 61423,
+     "at": 1795755856001
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_8.persons",
+     "ms": 193,
+     "rows": 61423,
+     "at": 1795755856021
+    },
+    {
+     "what": "dots 43 row groups",
+     "ms": 167,
+     "rows": 346708,
+     "at": 1795755859834
+    }
+   ],
+   "calls": [
+    {
+     "tool": "region-statistics",
+     "ms": 77,
+     "bytes": 8201
+    },
+    {
+     "tool": "documents-query",
+     "ms": 77,
+     "bytes": 96
+    },
+    {
+     "tool": "region-statistics",
+     "ms": 77,
+     "bytes": 107357
+    },
+    {
+     "tool": "documents-query",
+     "ms": 80,
+     "bytes": 96
+    },
+    {
+     "tool": "features-facet",
+     "ms": 81,
+     "bytes": 2268
+    },
+    {
+     "tool": "features-query",
+     "ms": 18,
+     "bytes": 6374
+    }
+   ]
+  },
+  {
+   "name": "10-smooth",
+   "ms": 982,
+   "reads": [
+    {
+     "what": "census2021-occupation-sa1 anzsco_6.persons",
+     "ms": 145,
+     "rows": 61423,
+     "at": 1795755855973
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_7.persons",
+     "ms": 173,
+     "rows": 61423,
+     "at": 1795755856001
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_8.persons",
+     "ms": 193,
+     "rows": 61423,
+     "at": 1795755856021
+    },
+    {
+     "what": "dots 43 row groups",
+     "ms": 167,
+     "rows": 346708,
+     "at": 1795755859834
+    },
+    {
+     "what": "regions-sa2",
+     "ms": 17,
+     "rows": 2552,
+     "at": 1795755868992
+    },
+    {
+     "what": "census2021-occupation-sa2 anzsco_1.persons",
+     "ms": 5,
+     "rows": 2488,
+     "at": 1795755868997
+    }
+   ],
+   "calls": [
+    {
+     "tool": "documents-query",
+     "ms": 77,
+     "bytes": 96
+    },
+    {
+     "tool": "region-statistics",
+     "ms": 77,
+     "bytes": 107357
+    },
+    {
+     "tool": "documents-query",
+     "ms": 80,
+     "bytes": 96
+    },
+    {
+     "tool": "features-facet",
+     "ms": 81,
+     "bytes": 2268
+    },
+    {
+     "tool": "features-query",
+     "ms": 18,
+     "bytes": 6374
+    },
+    {
+     "tool": "features-query",
+     "ms": 13,
+     "bytes": 6374
+    }
+   ]
+  },
+  {
+   "name": "11-source-kg",
+   "ms": 2346,
+   "reads": [
+    {
+     "what": "census2021-occupation-sa1 anzsco_7.persons",
+     "ms": 173,
+     "rows": 61423,
+     "at": 1795755856001
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_8.persons",
+     "ms": 193,
+     "rows": 61423,
+     "at": 1795755856021
+    },
+    {
+     "what": "dots 43 row groups",
+     "ms": 167,
+     "rows": 346708,
+     "at": 1795755859834
+    },
+    {
+     "what": "regions-sa2",
+     "ms": 17,
+     "rows": 2552,
+     "at": 1795755868992
+    },
+    {
+     "what": "census2021-occupation-sa2 anzsco_1.persons",
+     "ms": 5,
+     "rows": 2488,
+     "at": 1795755868997
+    },
+    {
+     "what": "item-values sa1",
+     "ms": 1425,
+     "rows": 4213,
+     "at": 1795755872628
+    }
+   ],
+   "calls": [
+    {
+     "tool": "features-facet",
+     "ms": 81,
+     "bytes": 2268
+    },
+    {
+     "tool": "features-query",
+     "ms": 18,
+     "bytes": 6374
+    },
+    {
+     "tool": "features-query",
+     "ms": 13,
+     "bytes": 6374
+    },
+    {
+     "tool": "features-query",
+     "ms": 12,
+     "bytes": 6374
+    },
+    {
+     "tool": "item-values",
+     "ms": 1418,
+     "bytes": 2154491
+    },
+    {
+     "tool": "features-query",
+     "ms": 15,
+     "bytes": 6374
+    }
+   ]
+  },
+  {
+   "name": "12-level-sa2",
+   "ms": 1249,
+   "reads": [
+    {
+     "what": "census2021-occupation-sa1 anzsco_7.persons",
+     "ms": 173,
+     "rows": 61423,
+     "at": 1795755856001
+    },
+    {
+     "what": "census2021-occupation-sa1 anzsco_8.persons",
+     "ms": 193,
+     "rows": 61423,
+     "at": 1795755856021
+    },
+    {
+     "what": "dots 43 row groups",
+     "ms": 167,
+     "rows": 346708,
+     "at": 1795755859834
+    },
+    {
+     "what": "regions-sa2",
+     "ms": 17,
+     "rows": 2552,
+     "at": 1795755868992
+    },
+    {
+     "what": "census2021-occupation-sa2 anzsco_1.persons",
+     "ms": 5,
+     "rows": 2488,
+     "at": 1795755868997
+    },
+    {
+     "what": "item-values sa1",
+     "ms": 1425,
+     "rows": 4213,
+     "at": 1795755872628
+    }
+   ],
+   "calls": [
+    {
+     "tool": "features-query",
+     "ms": 12,
+     "bytes": 6374
+    },
+    {
+     "tool": "item-values",
+     "ms": 1418,
+     "bytes": 2154491
+    },
+    {
+     "tool": "features-query",
+     "ms": 15,
+     "bytes": 6374
+    },
+    {
+     "tool": "features-query",
+     "ms": 19,
+     "bytes": 6374
+    },
+    {
+     "tool": "features-fids",
+     "ms": 146,
+     "bytes": 589
+    },
+    {
+     "tool": "features-query",
+     "ms": 13,
+     "bytes": 6349
+    }
+   ]
+  },
+  {
+   "name": "13-search-punjabi",
+   "ms": 869,
+   "reads": [
+    {
+     "what": "census2021-occupation-sa1 anzsco_8.persons",
+     "ms": 193,
+     "rows": 61423,
+     "at": 1795755856021
+    },
+    {
+     "what": "dots 43 row groups",
+     "ms": 167,
+     "rows": 346708,
+     "at": 1795755859834
+    },
+    {
+     "what": "regions-sa2",
+     "ms": 17,
+     "rows": 2552,
+     "at": 1795755868992
+    },
+    {
+     "what": "census2021-occupation-sa2 anzsco_1.persons",
+     "ms": 5,
+     "rows": 2488,
+     "at": 1795755868997
+    },
+    {
+     "what": "item-values sa1",
+     "ms": 1425,
+     "rows": 4213,
+     "at": 1795755872628
+    },
+    {
+     "what": "census2021-language-sa1 language_IAL_Punjabi.persons",
+     "ms": 17,
+     "rows": 57296,
+     "at": 1795755878125
+    }
+   ],
+   "calls": [
+    {
+     "tool": "features-query",
+     "ms": 9,
+     "bytes": 105
+    },
+    {
+     "tool": "features-facet",
+     "ms": 9,
+     "bytes": 82
+    },
+    {
+     "tool": "documents-query",
+     "ms": 9,
+     "bytes": 525
+    },
+    {
+     "tool": "features-query",
+     "ms": 15,
+     "bytes": 91593
+    },
+    {
+     "tool": "documents-facet",
+     "ms": 8,
+     "bytes": 1007
+    },
+    {
+     "tool": "features-query",
+     "ms": 6,
+     "bytes": 105
+    }
+   ]
+  },
+  {
+   "name": "14-punjabi-lq",
+   "ms": 1319,
+   "reads": [
+    {
+     "what": "census2021-occupation-sa1 anzsco_8.persons",
+     "ms": 193,
+     "rows": 61423,
+     "at": 1795755856021
+    },
+    {
+     "what": "dots 43 row groups",
+     "ms": 167,
+     "rows": 346708,
+     "at": 1795755859834
+    },
+    {
+     "what": "regions-sa2",
+     "ms": 17,
+     "rows": 2552,
+     "at": 1795755868992
+    },
+    {
+     "what": "census2021-occupation-sa2 anzsco_1.persons",
+     "ms": 5,
+     "rows": 2488,
+     "at": 1795755868997
+    },
+    {
+     "what": "item-values sa1",
+     "ms": 1425,
+     "rows": 4213,
+     "at": 1795755872628
+    },
+    {
+     "what": "census2021-language-sa1 language_IAL_Punjabi.persons",
+     "ms": 17,
+     "rows": 57296,
+     "at": 1795755878125
+    }
+   ],
+   "calls": [
+    {
+     "tool": "documents-query",
+     "ms": 9,
+     "bytes": 525
+    },
+    {
+     "tool": "features-query",
+     "ms": 15,
+     "bytes": 91593
+    },
+    {
+     "tool": "documents-facet",
+     "ms": 8,
+     "bytes": 1007
+    },
+    {
+     "tool": "features-query",
+     "ms": 6,
+     "bytes": 105
+    },
+    {
+     "tool": "features-query",
+     "ms": 13,
+     "bytes": 6374
+    },
+    {
+     "tool": "features-query",
+     "ms": 15,
+     "bytes": 6374
+    }
+   ]
+  },
+  {
+   "name": "15-council",
+   "ms": 1155,
+   "reads": [
+    {
+     "what": "census2021-occupation-sa1 anzsco_8.persons",
+     "ms": 193,
+     "rows": 61423,
+     "at": 1795755856021
+    },
+    {
+     "what": "dots 43 row groups",
+     "ms": 167,
+     "rows": 346708,
+     "at": 1795755859834
+    },
+    {
+     "what": "regions-sa2",
+     "ms": 17,
+     "rows": 2552,
+     "at": 1795755868992
+    },
+    {
+     "what": "census2021-occupation-sa2 anzsco_1.persons",
+     "ms": 5,
+     "rows": 2488,
+     "at": 1795755868997
+    },
+    {
+     "what": "item-values sa1",
+     "ms": 1425,
+     "rows": 4213,
+     "at": 1795755872628
+    },
+    {
+     "what": "census2021-language-sa1 language_IAL_Punjabi.persons",
+     "ms": 17,
+     "rows": 57296,
+     "at": 1795755878125
+    }
+   ],
+   "calls": [
+    {
+     "tool": "documents-facet",
+     "ms": 9,
+     "bytes": 1691
+    },
+    {
+     "tool": "features-facet",
+     "ms": 9,
+     "bytes": 3373
+    },
+    {
+     "tool": "features-query",
+     "ms": 9,
+     "bytes": 6292
+    },
+    {
+     "tool": "features-query",
+     "ms": 12,
+     "bytes": 105
+    },
+    {
+     "tool": "pattern-feature",
+     "ms": 13,
+     "bytes": 2096
+    },
+    {
+     "tool": "region-fids",
+     "ms": 180,
+     "bytes": 11940
+    }
+   ]
+  }
+ ],
+ "load": {
+  "ms": 1608,
+  "paint": {
+   "kind": "paint",
+   "ms": 1103.199999988079,
+   "at": 1108.300000011921,
+   "detail": {
+    "zoom": 11.32651354047036
+   },
+   "bytes": 7211275,
+   "requests": 20,
+   "codeBytes": 171601
+  }
+ },
+ "facetRows": [
+  "Managers4,016 SA1s",
+  "Professionals4,051 SA1s",
+  "Technicians and Trades Workers3,977 SA1s",
+  "Community and Personal Service Workers4,015 SA1s",
+  "Clerical and Administrative Workers4,033 SA1s",
+  "Sales Workers4,009 SA1s",
+  "Machinery Operators and Drivers3,224 SA1s",
+  "Labourers3,730 SA1s"
+ ],
+ "legend": "4,214 SA1s, 152,242 persons\n0.0%\n32%\nToo few (197)\nEstimate\nTOP\n11801134629\n65%\n11801134631\n50%\n12101168327\n42%\n11703164111\n41%\n11703164420\n40%\nBOTTOM\n12501158303\n0.0%\n12501158304\n0.0%\n12502176227\n0.0%\n12101168212\n0.0%\n12501158216\n0.0%",
+ "profile": "SA1\n11801134629\n×\n11801134629\nNew South Wales › Greater Sydney › Sydney - Eastern Suburbs › Eastern Suburbs - North › Rose Bay - Vaucluse - Watsons Bay\nZoom to\nCopy IRI\n0.329\nkm²\nSTATISTICS\nShare\nvs Australia\nRose Bay - Vaucluse - Watsons Bay\nAustralia\nCENSUS 2021, ANCESTRY\nAustralian\n40%\nEnglish\n37%\nIrish\n9.6%\nScottish\n9.6%\nCENSUS 2021, INDUSTRY OF EMPLOYMENT\nPublic Administration and Safety\n81%\nArts and Recreation Services\n16%\nCENSUS 2021, OCCUPATION OF EMPLOYED PERSONS\nManagers\n65%\nProfessionals\n14%\nCommunity and Personal Service Workers\n11%\nLabourers\n11%\nCENSUS 2021, TOTAL PERSONS, PLACE OF USUAL RESIDENCE\nPersons\n52\nWIKIPEDIA ARTICLES\n5\nWatsons Bay\nPoint Piper\nVaucluse, New South Wales\nRose Bay, New South Wales\nMunicipality of Woollahra\nBOUNDARY\nRDF Turtle\nPROVENANCE",
+ "names": [
+  "States0",
+  "Capital city areas0",
+  "SA41",
+  "SA31",
+  "SA23",
+  "SA10",
+  "Suburbs5",
+  "Councils1",
+  "Wikipedia articles164",
+  "Heritage places328",
+  "Disaster events6",
+  "No change5"
+ ],
+ "errors": []
+}

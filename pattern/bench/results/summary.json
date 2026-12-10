@@ -1,0 +1,716 @@
+{
+ "warm": {
+  "K4": {
+   "fuseki": {
+    "cases": 27,
+    "p50": 30.9,
+    "p95": 231.2,
+    "max": 497.9,
+    "slowest": "all-mb-cell8"
+   },
+   "qlever": {
+    "cases": 27,
+    "p50": 34.8,
+    "p95": 625.5,
+    "max": 837.6,
+    "slowest": "all-mb-cell8"
+   },
+   "qlever-plain": {
+    "cases": 27,
+    "p50": 947.1,
+    "p95": 8630.4,
+    "max": 8633.4,
+    "slowest": "bbox-sydney-mb-cell7"
+   }
+  },
+  "W3": {
+   "fuseki": {
+    "cases": 20,
+    "p50": 8.2,
+    "p95": 10.5,
+    "max": 28.4,
+    "slowest": "common-runs-sa2-101021007"
+   },
+   "qlever": {
+    "cases": 20,
+    "p50": 29.9,
+    "p95": 41.2,
+    "max": 52.4,
+    "slowest": "medium-rubble-sa4-206"
+   }
+  },
+  "W4": {
+   "fuseki": {
+    "cases": 10,
+    "p50": 3.5,
+    "p95": 12.3,
+    "max": 12.3,
+    "slowest": "Q30697047"
+   },
+   "qlever": {
+    "cases": 10,
+    "p50": 10.6,
+    "p95": 228.3,
+    "max": 228.3,
+    "slowest": "Q30697047"
+   }
+  },
+  "K8": {
+   "fuseki": {
+    "cases": 20,
+    "p50": 4.5,
+    "p95": 13.0,
+    "max": 17.8,
+    "slowest": "gccsa-6"
+   },
+   "qlever": {
+    "cases": 20,
+    "p50": 3.1,
+    "p95": 12.2,
+    "max": 54.3,
+    "slowest": "gccsa-6"
+   }
+  },
+  "W2": {
+   "fuseki": {
+    "cases": 12,
+    "p50": 5.0,
+    "p95": 6.6,
+    "max": 19.9,
+    "slowest": "medium-wreck"
+   },
+   "qlever": {
+    "cases": 12,
+    "p50": 9.9,
+    "p95": 11.7,
+    "max": 12.9,
+    "slowest": "common-hill"
+   }
+  },
+  "K5": {
+   "fuseki": {
+    "cases": 27,
+    "p50": 20.1,
+    "p95": 55.2,
+    "max": 59.6,
+    "slowest": "all-mb-ancSa2"
+   },
+   "qlever": {
+    "cases": 27,
+    "p50": 15.3,
+    "p95": 459.0,
+    "max": 533.7,
+    "slowest": "bbox-sydney-mb-ancSa3"
+   },
+   "qlever-plain": {
+    "cases": 27,
+    "p50": 470.1,
+    "p95": 8602.3,
+    "max": 8623.7,
+    "slowest": "bbox-sydney-mb-ancSa4"
+   }
+  },
+  "W5": {
+   "fuseki": {
+    "cases": 25,
+    "p50": 7.6,
+    "p95": 22.1,
+    "max": 26.4,
+    "slowest": "and-highway-rubble"
+   },
+   "qlever": {
+    "cases": 20,
+    "p50": 25.3,
+    "p95": 34.1,
+    "max": 43.4,
+    "slowest": "or-wreck-essential"
+   }
+  },
+  "W1": {
+   "fuseki": {
+    "cases": 18,
+    "p50": 5.6,
+    "p95": 7.5,
+    "max": 25.6,
+    "slowest": "common-runs"
+   },
+   "qlever": {
+    "cases": 18,
+    "p50": 20.6,
+    "p95": 25.5,
+    "max": 26.5,
+    "slowest": "rare-harassed"
+   }
+  },
+  "K2": {
+   "fuseki": {
+    "cases": 34,
+    "p50": 18.9,
+    "p95": 84.8,
+    "max": 118.1,
+    "slowest": "text-code-prefix"
+   },
+   "qlever": {
+    "cases": 34,
+    "p50": 124.0,
+    "p95": 6860.2,
+    "max": 28696.4,
+    "slowest": "bbox-aus"
+   },
+   "qlever-plain": {
+    "cases": 32,
+    "p50": 363.1,
+    "p95": 7992.6,
+    "max": 30772.4,
+    "slowest": "bbox-aus"
+   }
+  },
+  "K1": {
+   "fuseki": {
+    "cases": 33,
+    "p50": 10.2,
+    "p95": 64.8,
+    "max": 182.7,
+    "slowest": "text-code-prefix"
+   },
+   "qlever": {
+    "cases": 33,
+    "p50": 68.7,
+    "p95": 7024.8,
+    "max": 28413.9,
+    "slowest": "bbox-aus"
+   },
+   "qlever-plain": {
+    "cases": 31,
+    "p50": 106.5,
+    "p95": 6767.6,
+    "max": 29674.1,
+    "slowest": "bbox-aus"
+   }
+  },
+  "K7": {
+   "fuseki": {
+    "cases": 22,
+    "p50": 5.1,
+    "p95": 6.3,
+    "max": 46.6,
+    "slowest": "gccsa-19"
+   },
+   "qlever": {
+    "cases": 22,
+    "p50": 52.3,
+    "p95": 58.4,
+    "max": 1742.8,
+    "slowest": "mb-223756"
+   }
+  },
+  "K3": {
+   "fuseki": {
+    "cases": 20,
+    "p50": 52.1,
+    "p95": 596.1,
+    "max": 637.1,
+    "slowest": "mb-aus-100000"
+   },
+   "qlever": {
+    "cases": 20,
+    "p50": 97.1,
+    "p95": 3680.7,
+    "max": 7822.3,
+    "slowest": "sa2-aus-10000"
+   },
+   "qlever-plain": {
+    "cases": 20,
+    "p50": 462.9,
+    "p95": 5581.1,
+    "max": 8189.1,
+    "slowest": "sa2-aus-10000"
+   }
+  },
+  "K6": {
+   "fuseki": {
+    "cases": 3,
+    "p50": 61.7,
+    "p95": 62.7,
+    "max": 62.7,
+    "slowest": "facets-sa2"
+   },
+   "qlever": {
+    "cases": 3,
+    "p50": 9.6,
+    "p95": 19.3,
+    "max": 19.3,
+    "slowest": "facets-sa2"
+   },
+   "qlever-plain": {
+    "cases": 3,
+    "p50": 551.9,
+    "p95": 937.9,
+    "max": 937.9,
+    "slowest": "facets-sa2"
+   }
+  }
+ },
+ "hot": {
+  "K1": {
+   "fuseki": {
+    "cases": 5,
+    "p50": 7.2,
+    "p95": 11.3,
+    "max": 11.3,
+    "slowest": "text-north"
+   },
+   "qlever": {
+    "cases": 5,
+    "p50": 7.5,
+    "p95": 8.1,
+    "max": 8.1,
+    "slowest": "text-braid"
+   },
+   "qlever-plain": {
+    "cases": 5,
+    "p50": 7.6,
+    "p95": 7.7,
+    "max": 7.7,
+    "slowest": "text-north"
+   }
+  },
+  "K2": {
+   "fuseki": {
+    "cases": 5,
+    "p50": 4.7,
+    "p95": 49.5,
+    "max": 49.5,
+    "slowest": "all"
+   },
+   "qlever": {
+    "cases": 5,
+    "p50": 3.3,
+    "p95": 4.1,
+    "max": 4.1,
+    "slowest": "text-north"
+   },
+   "qlever-plain": {
+    "cases": 5,
+    "p50": 5.0,
+    "p95": 5.6,
+    "max": 5.6,
+    "slowest": "text-braid"
+   }
+  },
+  "K3": {
+   "fuseki": {
+    "cases": 5,
+    "p50": 66.2,
+    "p95": 543.3,
+    "max": 543.3,
+    "slowest": "mb-aus-100000"
+   },
+   "qlever": {
+    "cases": 5,
+    "p50": 18.2,
+    "p95": 139.2,
+    "max": 139.2,
+    "slowest": "mb-aus-100000"
+   },
+   "qlever-plain": {
+    "cases": 5,
+    "p50": 142.8,
+    "p95": 262.3,
+    "max": 262.3,
+    "slowest": "mb-aus-100000"
+   }
+  },
+  "K4": {
+   "fuseki": {
+    "cases": 5,
+    "p50": 103.9,
+    "p95": 380.5,
+    "max": 380.5,
+    "slowest": "all-mb-cell8"
+   },
+   "qlever": {
+    "cases": 5,
+    "p50": 76.7,
+    "p95": 398.8,
+    "max": 398.8,
+    "slowest": "all-mb-cell8"
+   },
+   "qlever-plain": {
+    "cases": 5,
+    "p50": 396.5,
+    "p95": 3962.8,
+    "max": 3962.8,
+    "slowest": "anc-nsw-mb-cell7"
+   }
+  },
+  "K5": {
+   "fuseki": {
+    "cases": 5,
+    "p50": 41.8,
+    "p95": 57.2,
+    "max": 57.2,
+    "slowest": "all-mb-ancSa2"
+   },
+   "qlever": {
+    "cases": 5,
+    "p50": 2.5,
+    "p95": 18.5,
+    "max": 18.5,
+    "slowest": "all-mb-ancSa2"
+   },
+   "qlever-plain": {
+    "cases": 5,
+    "p50": 20.3,
+    "p95": 2339.8,
+    "max": 2339.8,
+    "slowest": "anc-nsw-mb-ancSa4"
+   }
+  },
+  "K6": {
+   "fuseki": {
+    "cases": 3,
+    "p50": 47.6,
+    "p95": 66.8,
+    "max": 66.8,
+    "slowest": "facets-sa2"
+   },
+   "qlever": {
+    "cases": 3,
+    "p50": 2.2,
+    "p95": 18.1,
+    "max": 18.1,
+    "slowest": "facets-sa2"
+   },
+   "qlever-plain": {
+    "cases": 3,
+    "p50": 3.6,
+    "p95": 19.9,
+    "max": 19.9,
+    "slowest": "facets-sa2"
+   }
+  },
+  "K7": {
+   "fuseki": {
+    "cases": 5,
+    "p50": 5.0,
+    "p95": 5.4,
+    "max": 5.4,
+    "slowest": "gccsa-6"
+   },
+   "qlever": {
+    "cases": 5,
+    "p50": 16.4,
+    "p95": 16.6,
+    "max": 16.6,
+    "slowest": "gccsa-19"
+   }
+  },
+  "K8": {
+   "fuseki": {
+    "cases": 5,
+    "p50": 4.4,
+    "p95": 17.0,
+    "max": 17.0,
+    "slowest": "gccsa-6"
+   },
+   "qlever": {
+    "cases": 5,
+    "p50": 4.9,
+    "p95": 46.0,
+    "max": 46.0,
+    "slowest": "gccsa-6"
+   }
+  },
+  "W1": {
+   "fuseki": {
+    "cases": 5,
+    "p50": 3.8,
+    "p95": 4.6,
+    "max": 4.6,
+    "slowest": "rare-humanitarian"
+   },
+   "qlever": {
+    "cases": 5,
+    "p50": 9.8,
+    "p95": 10.0,
+    "max": 10.0,
+    "slowest": "rare-rochedale"
+   }
+  },
+  "W2": {
+   "fuseki": {
+    "cases": 5,
+    "p50": 3.1,
+    "p95": 3.1,
+    "max": 3.1,
+    "slowest": "rare-rochedale"
+   },
+   "qlever": {
+    "cases": 5,
+    "p50": 3.4,
+    "p95": 3.9,
+    "max": 3.9,
+    "slowest": "rare-hasluck"
+   }
+  },
+  "W3": {
+   "fuseki": {
+    "cases": 5,
+    "p50": 4.2,
+    "p95": 4.8,
+    "max": 4.8,
+    "slowest": "medium-rubble-ste-2"
+   },
+   "qlever": {
+    "cases": 5,
+    "p50": 10.9,
+    "p95": 11.5,
+    "max": 11.5,
+    "slowest": "medium-rubble-ste-1"
+   }
+  },
+  "W5": {
+   "fuseki": {
+    "cases": 5,
+    "p50": 4.6,
+    "p95": 4.9,
+    "max": 4.9,
+    "slowest": "and-runs-major"
+   },
+   "qlever": {
+    "cases": 5,
+    "p50": 12.1,
+    "p95": 20.7,
+    "max": 20.7,
+    "slowest": "and-highway-runs"
+   }
+  },
+  "W4": {
+   "fuseki": {
+    "cases": 5,
+    "p50": 2.3,
+    "p95": 2.8,
+    "max": 2.8,
+    "slowest": "Q2740519"
+   },
+   "qlever": {
+    "cases": 5,
+    "p50": 6.2,
+    "p95": 6.3,
+    "max": 6.3,
+    "slowest": "Q2740519"
+   }
+  }
+ },
+ "cold": {
+  "K1": {
+   "fuseki": {
+    "cases": 3,
+    "p50": 183.4,
+    "p95": 260.1,
+    "max": 260.1,
+    "slowest": "text-north"
+   },
+   "qlever": {
+    "cases": 3,
+    "p50": 42.7,
+    "p95": 48.3,
+    "max": 48.3,
+    "slowest": "text-north"
+   }
+  },
+  "K2": {
+   "fuseki": {
+    "cases": 3,
+    "p50": 357.9,
+    "p95": 461.6,
+    "max": 461.6,
+    "slowest": "all"
+   },
+   "qlever": {
+    "cases": 3,
+    "p50": 29.9,
+    "p95": 739.0,
+    "max": 739.0,
+    "slowest": "all"
+   }
+  },
+  "K3": {
+   "fuseki": {
+    "cases": 3,
+    "p50": 959.7,
+    "p95": 1450.8,
+    "max": 1450.8,
+    "slowest": "mb-aus-100000"
+   },
+   "qlever": {
+    "cases": 3,
+    "p50": 5675.3,
+    "p95": 5724.0,
+    "max": 5724.0,
+    "slowest": "mb-aus-100000"
+   }
+  },
+  "K4": {
+   "fuseki": {
+    "cases": 3,
+    "p50": 766.8,
+    "p95": 998.8,
+    "max": 998.8,
+    "slowest": "all-mb-cell8"
+   },
+   "qlever": {
+    "cases": 3,
+    "p50": 827.8,
+    "p95": 1043.5,
+    "max": 1043.5,
+    "slowest": "all-mb-cell8"
+   }
+  },
+  "K5": {
+   "fuseki": {
+    "cases": 3,
+    "p50": 488.0,
+    "p95": 515.5,
+    "max": 515.5,
+    "slowest": "all-mb-ancSa2"
+   },
+   "qlever": {
+    "cases": 3,
+    "p50": 620.2,
+    "p95": 637.9,
+    "max": 637.9,
+    "slowest": "all-mb-ancSa2"
+   }
+  },
+  "K6": {
+   "fuseki": {
+    "cases": 3,
+    "p50": 442.8,
+    "p95": 499.6,
+    "max": 499.6,
+    "slowest": "facets-sa2"
+   },
+   "qlever": {
+    "cases": 3,
+    "p50": 22.5,
+    "p95": 41.7,
+    "max": 41.7,
+    "slowest": "facets-sa2"
+   }
+  },
+  "K7": {
+   "fuseki": {
+    "cases": 3,
+    "p50": 170.5,
+    "p95": 174.1,
+    "max": 174.1,
+    "slowest": "gccsa-6"
+   },
+   "qlever": {
+    "cases": 3,
+    "p50": 1738.7,
+    "p95": 1751.4,
+    "max": 1751.4,
+    "slowest": "ste-6"
+   }
+  },
+  "K8": {
+   "fuseki": {
+    "cases": 3,
+    "p50": 80.2,
+    "p95": 117.1,
+    "max": 117.1,
+    "slowest": "gccsa-6"
+   },
+   "qlever": {
+    "cases": 3,
+    "p50": 754.4,
+    "p95": 782.1,
+    "max": 782.1,
+    "slowest": "gccsa-6"
+   }
+  },
+  "W1": {
+   "fuseki": {
+    "cases": 3,
+    "p50": 160.0,
+    "p95": 168.3,
+    "max": 168.3,
+    "slowest": "rare-humanitarian"
+   },
+   "qlever": {
+    "cases": 3,
+    "p50": 48.0,
+    "p95": 49.7,
+    "max": 49.7,
+    "slowest": "rare-humanitarian"
+   }
+  },
+  "W2": {
+   "fuseki": {
+    "cases": 3,
+    "p50": 139.4,
+    "p95": 147.3,
+    "max": 147.3,
+    "slowest": "rare-rochedale"
+   },
+   "qlever": {
+    "cases": 3,
+    "p50": 28.6,
+    "p95": 33.6,
+    "max": 33.6,
+    "slowest": "rare-harassed"
+   }
+  },
+  "W3": {
+   "fuseki": {
+    "cases": 3,
+    "p50": 177.6,
+    "p95": 178.2,
+    "max": 178.2,
+    "slowest": "medium-rubble-ste-2"
+   },
+   "qlever": {
+    "cases": 3,
+    "p50": 63.2,
+    "p95": 67.8,
+    "max": 67.8,
+    "slowest": "medium-rubble-ste-1"
+   }
+  },
+  "W5": {
+   "fuseki": {
+    "cases": 3,
+    "p50": 170.7,
+    "p95": 190.2,
+    "max": 190.2,
+    "slowest": "and-highway-runs"
+   },
+   "qlever": {
+    "cases": 3,
+    "p50": 57.7,
+    "p95": 60.0,
+    "max": 60.0,
+    "slowest": "and-highway-runs"
+   }
+  },
+  "W4": {
+   "fuseki": {
+    "cases": 3,
+    "p50": 65.9,
+    "p95": 68.7,
+    "max": 68.7,
+    "slowest": "Q2740519"
+   },
+   "qlever": {
+    "cases": 3,
+    "p50": 233.0,
+    "p95": 240.9,
+    "max": 240.9,
+    "slowest": "Q55224579"
+   }
+  }
+ }
+}

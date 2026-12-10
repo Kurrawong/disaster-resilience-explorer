@@ -1,0 +1,13 @@
+# The SA1 share rows of a study area, in the shape that area-counts, area-age-bands and
+# area-seifa-deciles take as their (?sa1 ?share ?shareLow ?shareHigh) parameter.
+PREFIX study: <https://example.org/asgs/study/def#>
+SELECT ?sa1 ?share ?shareLow ?shareHigh WHERE {
+  VALUES ?area { UNDEF }
+  GRAPH ?area {
+    ?r study:area ?area ;
+      study:region ?sa1 ;
+      study:share ?share .
+    OPTIONAL { ?r study:shareLow ?shareLow }
+    OPTIONAL { ?r study:shareHigh ?shareHigh }
+  }
+}

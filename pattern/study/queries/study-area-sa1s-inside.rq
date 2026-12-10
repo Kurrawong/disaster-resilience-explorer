@@ -1,0 +1,15 @@
+# The SA1s of a study area that have people inside it: those whose persons inside the area (share ×
+# Mesh Block persons, from the area's graph) round to at least 1. The priority SA1 step passes these,
+# and no other SA1s, to area-priority-facts, so an SA1 that only touches the area's edge is not
+# flagged (decision dr-priority-sa1s-with-persons-inside).
+PREFIX study: <https://example.org/asgs/study/def#>
+SELECT ?sa1 WHERE {
+  VALUES ?area { UNDEF }
+  GRAPH ?area {
+    ?r study:area ?area ;
+      study:region ?sa1 ;
+      study:share ?s ;
+      study:meshBlockPersons ?p .
+  }
+  FILTER (?s * ?p >= 0.5)
+}

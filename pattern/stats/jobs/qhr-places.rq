@@ -1,0 +1,29 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX plc: <https://example.org/asgs/places/def#>
+
+CONSTRUCT {
+  ?place a plc:HeritagePlace, plc:QueenslandHeritagePlace, schema:Place ;
+    dcterms:title ?title ;
+    rdfs:label ?title ;
+    dcterms:alternative ?alternative ;
+    dcterms:identifier ?ref ;
+    dcterms:description ?significance ;
+    plc:physicalDescription ?physical ;
+    plc:historicalNotes ?history ;
+    schema:address ?address ;
+    plc:suburb ?suburb ;
+    plc:municipality ?lga ;
+    plc:registeredOn ?registeredOn ;
+    schema:url ?url ;
+    dcterms:source ?source ;
+    dcterms:license ?license ;
+    dcterms:spatial ?region ;
+    plc:linkedBy ?linkedBy .
+}
+WHERE {
+  VALUES (?place ?title ?alternative ?ref ?significance ?physical ?history ?address ?suburb ?lga ?registeredOn ?url ?source ?license ?region ?linkedBy) {
+    (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF)
+  }
+}

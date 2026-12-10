@@ -1,0 +1,45 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix schema: <http://schema.org/> .
+@prefix asgs: <https://example.org/asgs/def#> .
+@prefix txt: <https://example.org/asgs/text/def#> .
+
+# Region types outside the main structure (dec-text-sal-lga-region-types, dec-text-ucl-ed3-only).
+asgs:SuburbAndLocality a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "Suburb and Locality (SAL)" .
+asgs:LocalGovernmentArea a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "Local Government Area (LGA)" .
+asgs:UrbanCentreAndLocality a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "Urban Centre and Locality (UCL)" .
+asgs:Edition3 a asgs:Edition ; rdfs:label "ASGS Edition 3, July 2021 to June 2026" .
+asgs:meshBlockCount a owl:DatatypeProperty ; rdfs:label "number of Mesh Blocks" ; rdfs:range xsd:integer .
+
+# Overlaps from shared Mesh Blocks (dec-text-overlap-from-mb).
+asgs:overlaps a owl:ObjectProperty ; rdfs:label "shares at least one Mesh Block with" .
+asgs:Overlap a owl:Class ; rdfs:label "overlap of two regions by shared Mesh Blocks" .
+asgs:overlapOf a owl:ObjectProperty ; rdfs:domain asgs:Overlap ; rdfs:label "the SAL or LGA" .
+asgs:overlapWith a owl:ObjectProperty ; rdfs:domain asgs:Overlap ; rdfs:label "the SA1, SA2, SA3 or SA4" .
+asgs:areaFraction a owl:DatatypeProperty ; rdfs:domain asgs:Overlap ; rdfs:range xsd:decimal ;
+  rdfs:label "shared area as a fraction of the SAL or LGA area" .
+
+# Edition 3 to Edition 4 correspondence (dec-text-correspondence-half).
+asgs:Correspondence a owl:Class ; rdfs:label "one row of an ABS correspondence file" .
+asgs:correspondenceFrom a owl:ObjectProperty ; rdfs:domain asgs:Correspondence ; rdfs:label "from region (2021)" .
+asgs:correspondenceTo a owl:ObjectProperty ; rdfs:domain asgs:Correspondence ; rdfs:label "to region (2026)" .
+asgs:ratioFromTo a owl:DatatypeProperty ; rdfs:range xsd:decimal ; rdfs:label "RATIO_FROM_TO" .
+asgs:individualQuality a owl:DatatypeProperty ; rdfs:label "INDIV_TO_REGION_QLTY_INDICATOR" .
+asgs:overallQuality a owl:DatatypeProperty ; rdfs:label "OVERALL_QUALITY_INDICATOR" .
+asgs:bmosNullFlag a owl:DatatypeProperty ; rdfs:label "BMOS_NULL_FLAG" .
+asgs:mapsTo a owl:ObjectProperty ; rdfs:label "maps to (RATIO_FROM_TO 0.5 or more)" .
+
+# Text items (dec-text-whole-articles-first).
+txt:WikipediaArticle a owl:Class ; rdfs:subClassOf schema:Article ; rdfs:label "English Wikipedia article" .
+txt:ArticleSection a owl:Class ; rdfs:label "top-level section of an article" .
+txt:order a owl:DatatypeProperty ; rdfs:range xsd:integer ; rdfs:label "position in the article, from 1" .
+txt:characters a owl:DatatypeProperty ; rdfs:range xsd:integer ; rdfs:label "characters in the revision (Wikimedia)" .
+txt:asgs2021Region a owl:ObjectProperty ; rdfs:label "ASGS 2021 region named by Wikidata P10112" .
+txt:codeNotInCorrespondence a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+  rdfs:label "the P10112 code is not in the 2021 to 2026 correspondence" .
+txt:selectedArticles a owl:DatatypeProperty ; rdfs:range xsd:integer ; rdfs:label "selected articles read from this shard" .
+txt:rawCopy a owl:ObjectProperty ; rdfs:label "copy in blob container raw" .
+txt:derivedCopy a owl:ObjectProperty ; rdfs:label "copy in blob container derived" .
+txt:matchedBy a owl:DatatypeProperty ; rdfs:label "how the dataset row was matched to Wikidata: qid or title" .

@@ -1,0 +1,24 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX hazard: <https://example.org/asgs/hazard/def#>
+
+CONSTRUCT {
+  ?hazard a hazard:FireArea, prov:Entity ;
+    dcterms:title ?name ;
+    hazard:fireDate ?date ;
+    hazard:burnAreaSqKm ?km2 ;
+    geo:hasGeometry ?areaGeom ;
+    prov:wasDerivedFrom ?source ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:rightsHolder "ACT Environment and Sustainable Development Directorate" .
+  ?areaGeom geo:asWKT ?areaWkt .
+  ?source a prov:Entity ;
+    dcterms:title "ACT Government 2003_Bushfire_Data" .
+}
+WHERE {
+  VALUES (?hazard ?name ?date ?source ?km2 ?areaGeom ?areaWkt) {
+    (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF)
+  }
+}

@@ -1,0 +1,10 @@
+# The sqlib etl runs that read each source download (the inverse of prov:used), with the job each
+# ran: the provenance at the foot of a card on the Area Brief's data sources screen.
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX asgs: <https://example.org/asgs/def#>
+SELECT ?source ?run ?job WHERE {
+  VALUES ?source { UNDEF }
+  ?run prov:used ?source .
+  OPTIONAL { ?run asgs:job ?job }
+}
+ORDER BY ?source ?job ?run

@@ -1,0 +1,3198 @@
+{
+ "system": "fuseki",
+ "load": "hot",
+ "experiment": "urn:sqlib:benchmark-experiment:dc1af26df6794e2a8c5369acf5663dc1",
+ "at": "2026-11-26T10:09:07+00:00",
+ "settings": {
+  "executionStrategy": "sequential",
+  "timeoutMs": 120000,
+  "abortOnError": false,
+  "repeats": 5,
+  "warmupRuns": 1,
+  "randomizeOrder": false
+ },
+ "runs": [
+  {
+   "run": "urn:sqlib:benchmark-run:03cfd25f4251482982585f20205aff0c",
+   "version": 28,
+   "seconds": 0.9,
+   "machine": {
+    "load1": 2.32,
+    "load5": 2.39,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2a6c6c1b70c34c1da9afcb239347cdaf",
+     "durationMs": 11.826829999685287,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:0cb504059325425c86eb31fea2e82cff",
+     "durationMs": 7.298266001045704,
+     "success": true,
+     "run": 5,
+     "rows": 22,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:0cb504059325425c86eb31fea2e82cff",
+     "durationMs": 6.686077997088432,
+     "success": true,
+     "run": 1,
+     "rows": 22,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:1a8f0d5e7f244f858226160cb5e4da3b",
+     "durationMs": 5.427421003580093,
+     "success": true,
+     "run": 3,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2a6c6c1b70c34c1da9afcb239347cdaf",
+     "durationMs": 11.892589993774891,
+     "success": true,
+     "run": 3,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ab4eb68566f34263adf8af809bba0f2b",
+     "durationMs": 8.719620995223522,
+     "success": true,
+     "run": 3,
+     "rows": 32,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:0cb504059325425c86eb31fea2e82cff",
+     "durationMs": 8.019454002380371,
+     "success": true,
+     "run": 3,
+     "rows": 22,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:1a8f0d5e7f244f858226160cb5e4da3b",
+     "durationMs": 5.469772003591061,
+     "success": true,
+     "run": 5,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ab4eb68566f34263adf8af809bba0f2b",
+     "durationMs": 8.889561004936695,
+     "success": true,
+     "run": 4,
+     "rows": 32,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ab4eb68566f34263adf8af809bba0f2b",
+     "durationMs": 7.7796140015125275,
+     "success": true,
+     "run": 5,
+     "rows": 32,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ab4eb68566f34263adf8af809bba0f2b",
+     "durationMs": 8.040523998439312,
+     "success": true,
+     "run": 2,
+     "rows": 32,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2a6c6c1b70c34c1da9afcb239347cdaf",
+     "durationMs": 10.476934999227524,
+     "success": true,
+     "run": 4,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:c0ad1e091a5e40fb97e5e41c39f3455b",
+     "durationMs": 6.101299002766609,
+     "success": true,
+     "run": 1,
+     "rows": 7,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:0cb504059325425c86eb31fea2e82cff",
+     "durationMs": 7.16779699921608,
+     "success": true,
+     "run": 2,
+     "rows": 22,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2a6c6c1b70c34c1da9afcb239347cdaf",
+     "durationMs": 11.324603006243706,
+     "success": true,
+     "run": 2,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:1a8f0d5e7f244f858226160cb5e4da3b",
+     "durationMs": 6.484079003334045,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:1a8f0d5e7f244f858226160cb5e4da3b",
+     "durationMs": 6.300329998135567,
+     "success": true,
+     "run": 2,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:c0ad1e091a5e40fb97e5e41c39f3455b",
+     "durationMs": 5.816470004618168,
+     "success": true,
+     "run": 4,
+     "rows": 7,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2a6c6c1b70c34c1da9afcb239347cdaf",
+     "durationMs": 9.867206998169422,
+     "success": true,
+     "run": 5,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ab4eb68566f34263adf8af809bba0f2b",
+     "durationMs": 7.665153995156288,
+     "success": true,
+     "run": 1,
+     "rows": 32,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:0cb504059325425c86eb31fea2e82cff",
+     "durationMs": 6.549828998744488,
+     "success": true,
+     "run": 4,
+     "rows": 22,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:1a8f0d5e7f244f858226160cb5e4da3b",
+     "durationMs": 6.116489000618458,
+     "success": true,
+     "run": 4,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:c0ad1e091a5e40fb97e5e41c39f3455b",
+     "durationMs": 6.505158998072147,
+     "success": true,
+     "run": 5,
+     "rows": 7,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:c0ad1e091a5e40fb97e5e41c39f3455b",
+     "durationMs": 5.833540000021458,
+     "success": true,
+     "run": 2,
+     "rows": 7,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:c0ad1e091a5e40fb97e5e41c39f3455b",
+     "durationMs": 6.791597001254559,
+     "success": true,
+     "run": 3,
+     "rows": 7,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:0193c1abfb3e46b6958c0a3895f629b5",
+   "version": 29,
+   "seconds": 1.0,
+   "machine": {
+    "load1": 2.32,
+    "load5": 2.39,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:3006d279a95a45e99369485e1af35a4c",
+     "durationMs": 4.189425997436047,
+     "success": true,
+     "run": 5,
+     "rows": 9,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2c1cbed8d1f84f84b83842cf0f8e6ede",
+     "durationMs": 4.877693995833397,
+     "success": true,
+     "run": 1,
+     "rows": 84,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:3006d279a95a45e99369485e1af35a4c",
+     "durationMs": 2.9584600031375885,
+     "success": true,
+     "run": 1,
+     "rows": 9,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:007dd7d22c8243b2a7a0f269c849c574",
+     "durationMs": 3.6093180030584335,
+     "success": true,
+     "run": 4,
+     "rows": 6,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a34f6f3fb97f4e3fb1a8d67ea0389908",
+     "durationMs": 49.83942399919033,
+     "success": true,
+     "run": 5,
+     "rows": 130,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2c1cbed8d1f84f84b83842cf0f8e6ede",
+     "durationMs": 5.233623005449772,
+     "success": true,
+     "run": 5,
+     "rows": 84,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2c1cbed8d1f84f84b83842cf0f8e6ede",
+     "durationMs": 5.458312004804611,
+     "success": true,
+     "run": 3,
+     "rows": 84,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:3006d279a95a45e99369485e1af35a4c",
+     "durationMs": 4.470324993133545,
+     "success": true,
+     "run": 4,
+     "rows": 9,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:3006d279a95a45e99369485e1af35a4c",
+     "durationMs": 4.200216002762318,
+     "success": true,
+     "run": 2,
+     "rows": 9,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a34f6f3fb97f4e3fb1a8d67ea0389908",
+     "durationMs": 48.04537099599838,
+     "success": true,
+     "run": 1,
+     "rows": 130,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:8ba02b2b39a3493bbd6e80023c40619d",
+     "durationMs": 4.664024993777275,
+     "success": true,
+     "run": 3,
+     "rows": 15,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a34f6f3fb97f4e3fb1a8d67ea0389908",
+     "durationMs": 48.97216700017452,
+     "success": true,
+     "run": 4,
+     "rows": 130,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a34f6f3fb97f4e3fb1a8d67ea0389908",
+     "durationMs": 51.38511899858713,
+     "success": true,
+     "run": 3,
+     "rows": 130,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:007dd7d22c8243b2a7a0f269c849c574",
+     "durationMs": 3.7226070016622543,
+     "success": true,
+     "run": 3,
+     "rows": 6,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:3006d279a95a45e99369485e1af35a4c",
+     "durationMs": 4.727004997432232,
+     "success": true,
+     "run": 3,
+     "rows": 9,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:007dd7d22c8243b2a7a0f269c849c574",
+     "durationMs": 2.8929599970579147,
+     "success": true,
+     "run": 1,
+     "rows": 6,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:007dd7d22c8243b2a7a0f269c849c574",
+     "durationMs": 3.888316996395588,
+     "success": true,
+     "run": 5,
+     "rows": 6,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a34f6f3fb97f4e3fb1a8d67ea0389908",
+     "durationMs": 49.484745003283024,
+     "success": true,
+     "run": 2,
+     "rows": 130,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:8ba02b2b39a3493bbd6e80023c40619d",
+     "durationMs": 4.3174950033426285,
+     "success": true,
+     "run": 2,
+     "rows": 15,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:8ba02b2b39a3493bbd6e80023c40619d",
+     "durationMs": 4.8162550032138824,
+     "success": true,
+     "run": 4,
+     "rows": 15,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:8ba02b2b39a3493bbd6e80023c40619d",
+     "durationMs": 4.924384005367756,
+     "success": true,
+     "run": 5,
+     "rows": 15,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2c1cbed8d1f84f84b83842cf0f8e6ede",
+     "durationMs": 5.488042004406452,
+     "success": true,
+     "run": 2,
+     "rows": 84,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:8ba02b2b39a3493bbd6e80023c40619d",
+     "durationMs": 3.3180390000343323,
+     "success": true,
+     "run": 1,
+     "rows": 15,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2c1cbed8d1f84f84b83842cf0f8e6ede",
+     "durationMs": 5.541302002966404,
+     "success": true,
+     "run": 4,
+     "rows": 84,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:007dd7d22c8243b2a7a0f269c849c574",
+     "durationMs": 4.184216000139713,
+     "success": true,
+     "run": 2,
+     "rows": 6,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:e9965f7d67c049fa8dd171d0b445520c",
+   "version": 30,
+   "seconds": 5.5,
+   "machine": {
+    "load1": 2.32,
+    "load5": 2.39,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:6c2302ea5fa449c389f77ace6fa52c8a",
+     "durationMs": 81.02451999485493,
+     "success": true,
+     "run": 2,
+     "rows": 10000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:6c2302ea5fa449c389f77ace6fa52c8a",
+     "durationMs": 73.17958699911833,
+     "success": true,
+     "run": 5,
+     "rows": 10000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:5095d214a6fb47c69d168453dda45423",
+     "durationMs": 543.2777130007744,
+     "success": true,
+     "run": 4,
+     "rows": 100000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:04793a81e0254a33bcff99c15b0234f2",
+     "durationMs": 66.23394200205803,
+     "success": true,
+     "run": 3,
+     "rows": 10000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:04793a81e0254a33bcff99c15b0234f2",
+     "durationMs": 66.30558099597692,
+     "success": true,
+     "run": 2,
+     "rows": 10000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:6f37c647692740759838a580a86da5ed",
+     "durationMs": 18.117660000920296,
+     "success": true,
+     "run": 4,
+     "rows": 1000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:83951fc3dfd4443099201af229e34936",
+     "durationMs": 16.456576004624367,
+     "success": true,
+     "run": 5,
+     "rows": 1000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:5095d214a6fb47c69d168453dda45423",
+     "durationMs": 540.1507060006261,
+     "success": true,
+     "run": 5,
+     "rows": 100000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:6c2302ea5fa449c389f77ace6fa52c8a",
+     "durationMs": 78.34903000295162,
+     "success": true,
+     "run": 4,
+     "rows": 10000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:6c2302ea5fa449c389f77ace6fa52c8a",
+     "durationMs": 78.13999100029469,
+     "success": true,
+     "run": 1,
+     "rows": 10000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:83951fc3dfd4443099201af229e34936",
+     "durationMs": 51.465570002794266,
+     "success": true,
+     "run": 1,
+     "rows": 1000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:04793a81e0254a33bcff99c15b0234f2",
+     "durationMs": 64.13358899950981,
+     "success": true,
+     "run": 5,
+     "rows": 10000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:6f37c647692740759838a580a86da5ed",
+     "durationMs": 18.938406996428967,
+     "success": true,
+     "run": 5,
+     "rows": 1000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:6f37c647692740759838a580a86da5ed",
+     "durationMs": 18.54253900051117,
+     "success": true,
+     "run": 3,
+     "rows": 1000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:5095d214a6fb47c69d168453dda45423",
+     "durationMs": 639.640340000391,
+     "success": true,
+     "run": 1,
+     "rows": 100000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:04793a81e0254a33bcff99c15b0234f2",
+     "durationMs": 64.50847700238228,
+     "success": true,
+     "run": 4,
+     "rows": 10000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:6f37c647692740759838a580a86da5ed",
+     "durationMs": 20.0978339985013,
+     "success": true,
+     "run": 2,
+     "rows": 1000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:83951fc3dfd4443099201af229e34936",
+     "durationMs": 17.19352299720049,
+     "success": true,
+     "run": 4,
+     "rows": 1000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:5095d214a6fb47c69d168453dda45423",
+     "durationMs": 551.1052670031786,
+     "success": true,
+     "run": 3,
+     "rows": 100000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:04793a81e0254a33bcff99c15b0234f2",
+     "durationMs": 68.1350750029087,
+     "success": true,
+     "run": 1,
+     "rows": 10000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:5095d214a6fb47c69d168453dda45423",
+     "durationMs": 539.7289729937911,
+     "success": true,
+     "run": 2,
+     "rows": 100000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:6c2302ea5fa449c389f77ace6fa52c8a",
+     "durationMs": 79.99149499833584,
+     "success": true,
+     "run": 3,
+     "rows": 10000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:6f37c647692740759838a580a86da5ed",
+     "durationMs": 20.270663000643253,
+     "success": true,
+     "run": 1,
+     "rows": 1000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:83951fc3dfd4443099201af229e34936",
+     "durationMs": 52.4123370051384,
+     "success": true,
+     "run": 3,
+     "rows": 1000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:83951fc3dfd4443099201af229e34936",
+     "durationMs": 50.48845300078392,
+     "success": true,
+     "run": 2,
+     "rows": 1000,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:0275b40bf1e94098a757f00b117a4df6",
+   "version": 31,
+   "seconds": 5.4,
+   "machine": {
+    "load1": 2.45,
+    "load5": 2.42,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:818cb3e434c141a7b3d11d52c658ce5f",
+     "durationMs": 217.79421200603247,
+     "success": true,
+     "run": 2,
+     "rows": 31878,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:533bd390ce384e79b5f4e2a64089e9ac",
+     "durationMs": 395.27218099683523,
+     "success": true,
+     "run": 1,
+     "rows": 62621,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ef20a19581694d2d90ac2e99cb97bd2d",
+     "durationMs": 34.95642499625683,
+     "success": true,
+     "run": 2,
+     "rows": 2948,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:818cb3e434c141a7b3d11d52c658ce5f",
+     "durationMs": 218.80518899857998,
+     "success": true,
+     "run": 3,
+     "rows": 31878,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:533bd390ce384e79b5f4e2a64089e9ac",
+     "durationMs": 372.61354599893093,
+     "success": true,
+     "run": 2,
+     "rows": 62621,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ef20a19581694d2d90ac2e99cb97bd2d",
+     "durationMs": 33.829688996076584,
+     "success": true,
+     "run": 1,
+     "rows": 2948,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:f1d13b845de54ba8bb0c500af32968c2",
+     "durationMs": 102.5442819967866,
+     "success": true,
+     "run": 5,
+     "rows": 11114,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ef20a19581694d2d90ac2e99cb97bd2d",
+     "durationMs": 34.155627995729446,
+     "success": true,
+     "run": 5,
+     "rows": 2948,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:533bd390ce384e79b5f4e2a64089e9ac",
+     "durationMs": 383.7472800016403,
+     "success": true,
+     "run": 3,
+     "rows": 62621,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ef20a19581694d2d90ac2e99cb97bd2d",
+     "durationMs": 36.72913900017738,
+     "success": true,
+     "run": 3,
+     "rows": 2948,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:80fa323dcf9147119365a44eb6135f7f",
+     "durationMs": 69.76200100034475,
+     "success": true,
+     "run": 1,
+     "rows": 9256,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:818cb3e434c141a7b3d11d52c658ce5f",
+     "durationMs": 208.5849440023303,
+     "success": true,
+     "run": 4,
+     "rows": 31878,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:80fa323dcf9147119365a44eb6135f7f",
+     "durationMs": 67.43215899914503,
+     "success": true,
+     "run": 2,
+     "rows": 9256,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:818cb3e434c141a7b3d11d52c658ce5f",
+     "durationMs": 209.9314799979329,
+     "success": true,
+     "run": 5,
+     "rows": 31878,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:80fa323dcf9147119365a44eb6135f7f",
+     "durationMs": 67.1477799937129,
+     "success": true,
+     "run": 4,
+     "rows": 9256,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ef20a19581694d2d90ac2e99cb97bd2d",
+     "durationMs": 37.308807998895645,
+     "success": true,
+     "run": 4,
+     "rows": 2948,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:80fa323dcf9147119365a44eb6135f7f",
+     "durationMs": 65.77796299755573,
+     "success": true,
+     "run": 3,
+     "rows": 9256,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:f1d13b845de54ba8bb0c500af32968c2",
+     "durationMs": 104.48238499462605,
+     "success": true,
+     "run": 3,
+     "rows": 11114,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:80fa323dcf9147119365a44eb6135f7f",
+     "durationMs": 68.90988399833441,
+     "success": true,
+     "run": 5,
+     "rows": 9256,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:f1d13b845de54ba8bb0c500af32968c2",
+     "durationMs": 100.91058699786663,
+     "success": true,
+     "run": 1,
+     "rows": 11114,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:533bd390ce384e79b5f4e2a64089e9ac",
+     "durationMs": 380.52486199885607,
+     "success": true,
+     "run": 5,
+     "rows": 62621,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:818cb3e434c141a7b3d11d52c658ce5f",
+     "durationMs": 203.96870800107718,
+     "success": true,
+     "run": 1,
+     "rows": 31878,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:f1d13b845de54ba8bb0c500af32968c2",
+     "durationMs": 106.87467800080776,
+     "success": true,
+     "run": 4,
+     "rows": 11114,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:f1d13b845de54ba8bb0c500af32968c2",
+     "durationMs": 103.89418699592352,
+     "success": true,
+     "run": 2,
+     "rows": 11114,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:533bd390ce384e79b5f4e2a64089e9ac",
+     "durationMs": 367.0526549965143,
+     "success": true,
+     "run": 4,
+     "rows": 62621,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:4369338fce7c4318833ff2e76b876f4e",
+   "version": 32,
+   "seconds": 1.7,
+   "machine": {
+    "load1": 2.5,
+    "load5": 2.43,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2a7aeae7afe1495aa8862e056f17275b",
+     "durationMs": 43.8661470040679,
+     "success": true,
+     "run": 5,
+     "rows": 367,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:6959e476ae874f4abac6fe288242a4f5",
+     "durationMs": 19.84180500358343,
+     "success": true,
+     "run": 3,
+     "rows": 94,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2a7aeae7afe1495aa8862e056f17275b",
+     "durationMs": 44.3981050029397,
+     "success": true,
+     "run": 3,
+     "rows": 367,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d780409c70294c4a99dfb644bed9b32e",
+     "durationMs": 41.80844300240278,
+     "success": true,
+     "run": 3,
+     "rows": 108,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:1a7adad0a9b34d25aa06b95cc0438e16",
+     "durationMs": 56.33035600185394,
+     "success": true,
+     "run": 1,
+     "rows": 2571,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:44ed5c11b3fe4e4e8222d4b93d393d3c",
+     "durationMs": 17.82896199822426,
+     "success": true,
+     "run": 3,
+     "rows": 30,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:1a7adad0a9b34d25aa06b95cc0438e16",
+     "durationMs": 59.18738700449467,
+     "success": true,
+     "run": 4,
+     "rows": 2571,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:44ed5c11b3fe4e4e8222d4b93d393d3c",
+     "durationMs": 17.40106300264597,
+     "success": true,
+     "run": 4,
+     "rows": 30,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:44ed5c11b3fe4e4e8222d4b93d393d3c",
+     "durationMs": 17.046294003725052,
+     "success": true,
+     "run": 5,
+     "rows": 30,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2a7aeae7afe1495aa8862e056f17275b",
+     "durationMs": 44.093456000089645,
+     "success": true,
+     "run": 1,
+     "rows": 367,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:6959e476ae874f4abac6fe288242a4f5",
+     "durationMs": 18.58594899624586,
+     "success": true,
+     "run": 5,
+     "rows": 94,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:1a7adad0a9b34d25aa06b95cc0438e16",
+     "durationMs": 57.220142997801304,
+     "success": true,
+     "run": 3,
+     "rows": 2571,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:44ed5c11b3fe4e4e8222d4b93d393d3c",
+     "durationMs": 17.21341399848461,
+     "success": true,
+     "run": 2,
+     "rows": 30,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:1a7adad0a9b34d25aa06b95cc0438e16",
+     "durationMs": 57.048102997243404,
+     "success": true,
+     "run": 2,
+     "rows": 2571,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:1a7adad0a9b34d25aa06b95cc0438e16",
+     "durationMs": 57.196622997522354,
+     "success": true,
+     "run": 5,
+     "rows": 2571,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:6959e476ae874f4abac6fe288242a4f5",
+     "durationMs": 16.964794002473354,
+     "success": true,
+     "run": 1,
+     "rows": 94,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:6959e476ae874f4abac6fe288242a4f5",
+     "durationMs": 18.492969997227192,
+     "success": true,
+     "run": 4,
+     "rows": 94,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2a7aeae7afe1495aa8862e056f17275b",
+     "durationMs": 42.577901005744934,
+     "success": true,
+     "run": 4,
+     "rows": 367,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d780409c70294c4a99dfb644bed9b32e",
+     "durationMs": 43.46311800181866,
+     "success": true,
+     "run": 4,
+     "rows": 108,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d780409c70294c4a99dfb644bed9b32e",
+     "durationMs": 40.628777004778385,
+     "success": true,
+     "run": 1,
+     "rows": 108,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2a7aeae7afe1495aa8862e056f17275b",
+     "durationMs": 42.563489995896816,
+     "success": true,
+     "run": 2,
+     "rows": 367,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d780409c70294c4a99dfb644bed9b32e",
+     "durationMs": 41.260135002434254,
+     "success": true,
+     "run": 2,
+     "rows": 108,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:6959e476ae874f4abac6fe288242a4f5",
+     "durationMs": 18.215130001306534,
+     "success": true,
+     "run": 2,
+     "rows": 94,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:44ed5c11b3fe4e4e8222d4b93d393d3c",
+     "durationMs": 17.945590995252132,
+     "success": true,
+     "run": 1,
+     "rows": 30,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d780409c70294c4a99dfb644bed9b32e",
+     "durationMs": 42.223641999065876,
+     "success": true,
+     "run": 5,
+     "rows": 108,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:986c4e591e94406ea911bb72ab5d2796",
+   "version": 33,
+   "seconds": 1.4,
+   "machine": {
+    "load1": 2.54,
+    "load5": 2.44,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:533ba5650c9c4fc7969a29b416381066",
+     "durationMs": 63.77020199596882,
+     "success": true,
+     "run": 3,
+     "rows": 2593,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ced42f698ca444f3b3326778a0fbd81f",
+     "durationMs": 50.88249400258064,
+     "success": true,
+     "run": 4,
+     "rows": 130,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:65270ffb45734fb8be6c99d0afcd0563",
+     "durationMs": 47.955703005194664,
+     "success": true,
+     "run": 2,
+     "rows": 32,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:533ba5650c9c4fc7969a29b416381066",
+     "durationMs": 66.75767200440168,
+     "success": true,
+     "run": 2,
+     "rows": 2593,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:533ba5650c9c4fc7969a29b416381066",
+     "durationMs": 71.52533600479364,
+     "success": true,
+     "run": 4,
+     "rows": 2593,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:65270ffb45734fb8be6c99d0afcd0563",
+     "durationMs": 47.86454399675131,
+     "success": true,
+     "run": 3,
+     "rows": 32,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:65270ffb45734fb8be6c99d0afcd0563",
+     "durationMs": 47.49261400103569,
+     "success": true,
+     "run": 4,
+     "rows": 32,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:65270ffb45734fb8be6c99d0afcd0563",
+     "durationMs": 46.803286999464035,
+     "success": true,
+     "run": 5,
+     "rows": 32,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ced42f698ca444f3b3326778a0fbd81f",
+     "durationMs": 47.618004001677036,
+     "success": true,
+     "run": 1,
+     "rows": 130,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:65270ffb45734fb8be6c99d0afcd0563",
+     "durationMs": 46.35485799610615,
+     "success": true,
+     "run": 1,
+     "rows": 32,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:533ba5650c9c4fc7969a29b416381066",
+     "durationMs": 62.43705599755049,
+     "success": true,
+     "run": 1,
+     "rows": 2593,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ced42f698ca444f3b3326778a0fbd81f",
+     "durationMs": 47.641084000468254,
+     "success": true,
+     "run": 5,
+     "rows": 130,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ced42f698ca444f3b3326778a0fbd81f",
+     "durationMs": 49.15720000118017,
+     "success": true,
+     "run": 2,
+     "rows": 130,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:533ba5650c9c4fc7969a29b416381066",
+     "durationMs": 69.84572300314903,
+     "success": true,
+     "run": 5,
+     "rows": 2593,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ced42f698ca444f3b3326778a0fbd81f",
+     "durationMs": 47.574005000293255,
+     "success": true,
+     "run": 3,
+     "rows": 130,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:ff921c825f004125be4999b44c6a83be",
+   "version": 34,
+   "seconds": 0.8,
+   "machine": {
+    "load1": 2.54,
+    "load5": 2.44,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:5e637824ec544eeca46d8769fb483437",
+     "durationMs": 4.879654996097088,
+     "success": true,
+     "run": 5,
+     "rows": 16,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:5e637824ec544eeca46d8769fb483437",
+     "durationMs": 5.448072999715805,
+     "success": true,
+     "run": 2,
+     "rows": 16,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:5e637824ec544eeca46d8769fb483437",
+     "durationMs": 5.365362003445625,
+     "success": true,
+     "run": 4,
+     "rows": 16,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:147d0e26b89d4a058012edae0983fa9e",
+     "durationMs": 5.8356010019779205,
+     "success": true,
+     "run": 2,
+     "rows": 17,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d571d63bdf144af7b724a94d9beda916",
+     "durationMs": 5.413771003484726,
+     "success": true,
+     "run": 5,
+     "rows": 18,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d571d63bdf144af7b724a94d9beda916",
+     "durationMs": 5.568652994930744,
+     "success": true,
+     "run": 4,
+     "rows": 18,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:e49c09a70e544dada9c17529f27df065",
+     "durationMs": 4.154266998171806,
+     "success": true,
+     "run": 3,
+     "rows": 11,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:147d0e26b89d4a058012edae0983fa9e",
+     "durationMs": 6.060530997812748,
+     "success": true,
+     "run": 4,
+     "rows": 17,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:147d0e26b89d4a058012edae0983fa9e",
+     "durationMs": 5.289211995899677,
+     "success": true,
+     "run": 5,
+     "rows": 17,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:147d0e26b89d4a058012edae0983fa9e",
+     "durationMs": 5.444142006337643,
+     "success": true,
+     "run": 1,
+     "rows": 17,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d571d63bdf144af7b724a94d9beda916",
+     "durationMs": 5.3057530000805855,
+     "success": true,
+     "run": 2,
+     "rows": 18,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:5e637824ec544eeca46d8769fb483437",
+     "durationMs": 4.834453999996185,
+     "success": true,
+     "run": 3,
+     "rows": 16,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:147d0e26b89d4a058012edae0983fa9e",
+     "durationMs": 5.367062993347645,
+     "success": true,
+     "run": 3,
+     "rows": 17,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:43d6f678f41f43af846b8a60608640aa",
+     "durationMs": 4.3447559997439384,
+     "success": true,
+     "run": 1,
+     "rows": 12,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:5e637824ec544eeca46d8769fb483437",
+     "durationMs": 4.656904995441437,
+     "success": true,
+     "run": 1,
+     "rows": 16,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:43d6f678f41f43af846b8a60608640aa",
+     "durationMs": 5.14665299654007,
+     "success": true,
+     "run": 5,
+     "rows": 12,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:e49c09a70e544dada9c17529f27df065",
+     "durationMs": 3.680307999253273,
+     "success": true,
+     "run": 1,
+     "rows": 11,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:e49c09a70e544dada9c17529f27df065",
+     "durationMs": 4.327816002070904,
+     "success": true,
+     "run": 2,
+     "rows": 11,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d571d63bdf144af7b724a94d9beda916",
+     "durationMs": 3.918106995522976,
+     "success": true,
+     "run": 1,
+     "rows": 18,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:43d6f678f41f43af846b8a60608640aa",
+     "durationMs": 4.985713995993137,
+     "success": true,
+     "run": 3,
+     "rows": 12,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:43d6f678f41f43af846b8a60608640aa",
+     "durationMs": 5.2771420031785965,
+     "success": true,
+     "run": 4,
+     "rows": 12,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:43d6f678f41f43af846b8a60608640aa",
+     "durationMs": 4.852444000542164,
+     "success": true,
+     "run": 2,
+     "rows": 12,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d571d63bdf144af7b724a94d9beda916",
+     "durationMs": 5.482161998748779,
+     "success": true,
+     "run": 3,
+     "rows": 18,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:e49c09a70e544dada9c17529f27df065",
+     "durationMs": 4.990493007004261,
+     "success": true,
+     "run": 4,
+     "rows": 11,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:e49c09a70e544dada9c17529f27df065",
+     "durationMs": 5.229344002902508,
+     "success": true,
+     "run": 5,
+     "rows": 11,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:d2e73bf8c86f4d108c3d631da1179750",
+   "version": 35,
+   "seconds": 0.8,
+   "machine": {
+    "load1": 2.54,
+    "load5": 2.44,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ac8cdcb1e514493c8cb8205b0d2421f5",
+     "durationMs": 16.822304993867874,
+     "success": true,
+     "run": 1,
+     "rows": 30,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:35553f1da43a400ba7ce4cde36cd49be",
+     "durationMs": 4.515475995838642,
+     "success": true,
+     "run": 5,
+     "rows": 31,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9db483ef066242c18c872a6ff5fb133e",
+     "durationMs": 7.168337002396584,
+     "success": true,
+     "run": 5,
+     "rows": 32,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ef6d185b5b57458eb9f3442f3a13d793",
+     "durationMs": 2.712739996612072,
+     "success": true,
+     "run": 3,
+     "rows": 31,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ef6d185b5b57458eb9f3442f3a13d793",
+     "durationMs": 2.440352000296116,
+     "success": true,
+     "run": 1,
+     "rows": 31,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:12a12788d37c440cacdfbe478c439a28",
+     "durationMs": 2.5749919936060905,
+     "success": true,
+     "run": 3,
+     "rows": 16,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ef6d185b5b57458eb9f3442f3a13d793",
+     "durationMs": 2.679620996117592,
+     "success": true,
+     "run": 2,
+     "rows": 31,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ef6d185b5b57458eb9f3442f3a13d793",
+     "durationMs": 2.7719909995794296,
+     "success": true,
+     "run": 5,
+     "rows": 31,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9db483ef066242c18c872a6ff5fb133e",
+     "durationMs": 5.932089999318123,
+     "success": true,
+     "run": 3,
+     "rows": 32,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9db483ef066242c18c872a6ff5fb133e",
+     "durationMs": 6.282420001924038,
+     "success": true,
+     "run": 4,
+     "rows": 32,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ac8cdcb1e514493c8cb8205b0d2421f5",
+     "durationMs": 18.244580000638962,
+     "success": true,
+     "run": 4,
+     "rows": 30,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9db483ef066242c18c872a6ff5fb133e",
+     "durationMs": 5.901009999215603,
+     "success": true,
+     "run": 1,
+     "rows": 32,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:35553f1da43a400ba7ce4cde36cd49be",
+     "durationMs": 4.418676003813744,
+     "success": true,
+     "run": 3,
+     "rows": 31,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ac8cdcb1e514493c8cb8205b0d2421f5",
+     "durationMs": 17.04873499274254,
+     "success": true,
+     "run": 2,
+     "rows": 30,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:12a12788d37c440cacdfbe478c439a28",
+     "durationMs": 2.6085629984736443,
+     "success": true,
+     "run": 5,
+     "rows": 16,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ac8cdcb1e514493c8cb8205b0d2421f5",
+     "durationMs": 15.934688001871109,
+     "success": true,
+     "run": 5,
+     "rows": 30,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:35553f1da43a400ba7ce4cde36cd49be",
+     "durationMs": 3.7896469980478287,
+     "success": true,
+     "run": 2,
+     "rows": 31,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:12a12788d37c440cacdfbe478c439a28",
+     "durationMs": 2.8664309978485107,
+     "success": true,
+     "run": 2,
+     "rows": 16,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:35553f1da43a400ba7ce4cde36cd49be",
+     "durationMs": 3.441569000482559,
+     "success": true,
+     "run": 1,
+     "rows": 31,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ef6d185b5b57458eb9f3442f3a13d793",
+     "durationMs": 2.597221001982689,
+     "success": true,
+     "run": 4,
+     "rows": 31,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:12a12788d37c440cacdfbe478c439a28",
+     "durationMs": 2.4305320009589195,
+     "success": true,
+     "run": 4,
+     "rows": 16,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9db483ef066242c18c872a6ff5fb133e",
+     "durationMs": 6.456938996911049,
+     "success": true,
+     "run": 2,
+     "rows": 32,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:35553f1da43a400ba7ce4cde36cd49be",
+     "durationMs": 4.412326000630856,
+     "success": true,
+     "run": 4,
+     "rows": 31,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:12a12788d37c440cacdfbe478c439a28",
+     "durationMs": 1.5660950019955635,
+     "success": true,
+     "run": 1,
+     "rows": 16,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ac8cdcb1e514493c8cb8205b0d2421f5",
+     "durationMs": 17.985950998961926,
+     "success": true,
+     "run": 3,
+     "rows": 30,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:70ea8e13ff4247cd8e9114d747f306a0",
+   "version": 36,
+   "seconds": 0.7,
+   "machine": {
+    "load1": 2.54,
+    "load5": 2.44,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:64e9c8a430954e8a946ebfd3ab95bc32",
+     "durationMs": 3.778898000717163,
+     "success": true,
+     "run": 4,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9d9f0d29d35d452ba2ae567f3293586e",
+     "durationMs": 4.553774997591972,
+     "success": true,
+     "run": 2,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9d9f0d29d35d452ba2ae567f3293586e",
+     "durationMs": 4.669365003705025,
+     "success": true,
+     "run": 3,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:80edf38a7e114cc7b022486ffa13e8ba",
+     "durationMs": 3.58907800167799,
+     "success": true,
+     "run": 5,
+     "rows": 5,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:64e9c8a430954e8a946ebfd3ab95bc32",
+     "durationMs": 3.675847999751568,
+     "success": true,
+     "run": 1,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:7a0e2b0b64f344ac8699f2803df84d08",
+     "durationMs": 3.7271080017089844,
+     "success": true,
+     "run": 4,
+     "rows": 6,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9d9f0d29d35d452ba2ae567f3293586e",
+     "durationMs": 3.7276879996061325,
+     "success": true,
+     "run": 1,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:80edf38a7e114cc7b022486ffa13e8ba",
+     "durationMs": 3.675788998603821,
+     "success": true,
+     "run": 4,
+     "rows": 5,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a7fde697312443dda19813229d945dd4",
+     "durationMs": 4.584564998745918,
+     "success": true,
+     "run": 5,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:7a0e2b0b64f344ac8699f2803df84d08",
+     "durationMs": 3.0811000019311905,
+     "success": true,
+     "run": 1,
+     "rows": 6,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:80edf38a7e114cc7b022486ffa13e8ba",
+     "durationMs": 3.436589002609253,
+     "success": true,
+     "run": 2,
+     "rows": 5,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:7a0e2b0b64f344ac8699f2803df84d08",
+     "durationMs": 4.028457000851631,
+     "success": true,
+     "run": 2,
+     "rows": 6,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:80edf38a7e114cc7b022486ffa13e8ba",
+     "durationMs": 3.6757990047335625,
+     "success": true,
+     "run": 3,
+     "rows": 5,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a7fde697312443dda19813229d945dd4",
+     "durationMs": 4.094317004084587,
+     "success": true,
+     "run": 1,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9d9f0d29d35d452ba2ae567f3293586e",
+     "durationMs": 4.292506001889706,
+     "success": true,
+     "run": 5,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:7a0e2b0b64f344ac8699f2803df84d08",
+     "durationMs": 3.5994379967451096,
+     "success": true,
+     "run": 5,
+     "rows": 6,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:64e9c8a430954e8a946ebfd3ab95bc32",
+     "durationMs": 3.617978997528553,
+     "success": true,
+     "run": 5,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a7fde697312443dda19813229d945dd4",
+     "durationMs": 4.5980150029063225,
+     "success": true,
+     "run": 3,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:64e9c8a430954e8a946ebfd3ab95bc32",
+     "durationMs": 3.7615170031785965,
+     "success": true,
+     "run": 3,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a7fde697312443dda19813229d945dd4",
+     "durationMs": 4.63917400687933,
+     "success": true,
+     "run": 4,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a7fde697312443dda19813229d945dd4",
+     "durationMs": 4.998833999037743,
+     "success": true,
+     "run": 2,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9d9f0d29d35d452ba2ae567f3293586e",
+     "durationMs": 4.016607999801636,
+     "success": true,
+     "run": 4,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:80edf38a7e114cc7b022486ffa13e8ba",
+     "durationMs": 3.3444099947810173,
+     "success": true,
+     "run": 1,
+     "rows": 5,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:64e9c8a430954e8a946ebfd3ab95bc32",
+     "durationMs": 3.7993670031428337,
+     "success": true,
+     "run": 2,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:7a0e2b0b64f344ac8699f2803df84d08",
+     "durationMs": 4.369544997811317,
+     "success": true,
+     "run": 3,
+     "rows": 6,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:d085f7c9f35541abac03592ad493385a",
+   "version": 37,
+   "seconds": 0.7,
+   "machine": {
+    "load1": 2.54,
+    "load5": 2.44,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2ee7ce459e924ba5aad17f480cfe1380",
+     "durationMs": 3.025119997560978,
+     "success": true,
+     "run": 5,
+     "rows": 41,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a3bce8febbe249e19303af53fe472ea8",
+     "durationMs": 3.425298996269703,
+     "success": true,
+     "run": 5,
+     "rows": 19,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2ee7ce459e924ba5aad17f480cfe1380",
+     "durationMs": 3.34612900018692,
+     "success": true,
+     "run": 2,
+     "rows": 41,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ec1575c7ce28465a9c1a1551ba3fc415",
+     "durationMs": 3.33703900128603,
+     "success": true,
+     "run": 5,
+     "rows": 12,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d205f9bce2f34e10bc90a6420298a3cb",
+     "durationMs": 3.2786300033330917,
+     "success": true,
+     "run": 4,
+     "rows": 12,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2ee7ce459e924ba5aad17f480cfe1380",
+     "durationMs": 2.916491001844406,
+     "success": true,
+     "run": 1,
+     "rows": 41,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ec1575c7ce28465a9c1a1551ba3fc415",
+     "durationMs": 3.3052490055561066,
+     "success": true,
+     "run": 2,
+     "rows": 12,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a3bce8febbe249e19303af53fe472ea8",
+     "durationMs": 3.3035979941487312,
+     "success": true,
+     "run": 4,
+     "rows": 19,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ec1575c7ce28465a9c1a1551ba3fc415",
+     "durationMs": 2.539462000131607,
+     "success": true,
+     "run": 1,
+     "rows": 12,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ec1575c7ce28465a9c1a1551ba3fc415",
+     "durationMs": 3.1074899956583977,
+     "success": true,
+     "run": 3,
+     "rows": 12,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:20c8d6b3cb1f4f48949b886a2875c17c",
+     "durationMs": 2.859661005437374,
+     "success": true,
+     "run": 4,
+     "rows": 7,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d205f9bce2f34e10bc90a6420298a3cb",
+     "durationMs": 2.4569419994950294,
+     "success": true,
+     "run": 1,
+     "rows": 12,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2ee7ce459e924ba5aad17f480cfe1380",
+     "durationMs": 2.777300000190735,
+     "success": true,
+     "run": 4,
+     "rows": 41,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:20c8d6b3cb1f4f48949b886a2875c17c",
+     "durationMs": 2.87984099984169,
+     "success": true,
+     "run": 3,
+     "rows": 7,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:20c8d6b3cb1f4f48949b886a2875c17c",
+     "durationMs": 3.713338002562523,
+     "success": true,
+     "run": 5,
+     "rows": 7,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ec1575c7ce28465a9c1a1551ba3fc415",
+     "durationMs": 2.999300003051758,
+     "success": true,
+     "run": 4,
+     "rows": 12,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d205f9bce2f34e10bc90a6420298a3cb",
+     "durationMs": 3.126170001924038,
+     "success": true,
+     "run": 5,
+     "rows": 12,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2ee7ce459e924ba5aad17f480cfe1380",
+     "durationMs": 3.099430002272129,
+     "success": true,
+     "run": 3,
+     "rows": 41,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:20c8d6b3cb1f4f48949b886a2875c17c",
+     "durationMs": 2.86965099722147,
+     "success": true,
+     "run": 1,
+     "rows": 7,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a3bce8febbe249e19303af53fe472ea8",
+     "durationMs": 3.1024589985609055,
+     "success": true,
+     "run": 3,
+     "rows": 19,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d205f9bce2f34e10bc90a6420298a3cb",
+     "durationMs": 3.497889004647732,
+     "success": true,
+     "run": 3,
+     "rows": 12,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d205f9bce2f34e10bc90a6420298a3cb",
+     "durationMs": 2.655680999159813,
+     "success": true,
+     "run": 2,
+     "rows": 12,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a3bce8febbe249e19303af53fe472ea8",
+     "durationMs": 2.8030410036444664,
+     "success": true,
+     "run": 1,
+     "rows": 19,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:20c8d6b3cb1f4f48949b886a2875c17c",
+     "durationMs": 2.963579997420311,
+     "success": true,
+     "run": 2,
+     "rows": 7,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a3bce8febbe249e19303af53fe472ea8",
+     "durationMs": 2.6579809933900833,
+     "success": true,
+     "run": 2,
+     "rows": 19,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:4f3ad1ecc56b47cb91e2f77a0e09c772",
+   "version": 38,
+   "seconds": 0.7,
+   "machine": {
+    "load1": 2.49,
+    "load5": 2.43,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:51703da41597426c9ff4b17629d64c09",
+     "durationMs": 4.581234000623226,
+     "success": true,
+     "run": 5,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:1e9134562be045b3b369eb1a97de830e",
+     "durationMs": 4.758514001965523,
+     "success": true,
+     "run": 3,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:223aff8b70ab496588712b26a4f49b23",
+     "durationMs": 4.061296999454498,
+     "success": true,
+     "run": 1,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:51703da41597426c9ff4b17629d64c09",
+     "durationMs": 3.8473370000720024,
+     "success": true,
+     "run": 3,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:223aff8b70ab496588712b26a4f49b23",
+     "durationMs": 4.865275003015995,
+     "success": true,
+     "run": 5,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:91a337977bf8420ba27298a12c47d0f1",
+     "durationMs": 4.236976005136967,
+     "success": true,
+     "run": 5,
+     "rows": 7,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:91a337977bf8420ba27298a12c47d0f1",
+     "durationMs": 4.290385998785496,
+     "success": true,
+     "run": 3,
+     "rows": 7,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:223aff8b70ab496588712b26a4f49b23",
+     "durationMs": 4.809773996472359,
+     "success": true,
+     "run": 4,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:5d623878a8e5483fac28fe81e4953226",
+     "durationMs": 3.1219200044870377,
+     "success": true,
+     "run": 1,
+     "rows": 0,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:223aff8b70ab496588712b26a4f49b23",
+     "durationMs": 4.521974995732307,
+     "success": true,
+     "run": 2,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:223aff8b70ab496588712b26a4f49b23",
+     "durationMs": 4.955724000930786,
+     "success": true,
+     "run": 3,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:91a337977bf8420ba27298a12c47d0f1",
+     "durationMs": 4.246826000511646,
+     "success": true,
+     "run": 2,
+     "rows": 7,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:1e9134562be045b3b369eb1a97de830e",
+     "durationMs": 4.184776000678539,
+     "success": true,
+     "run": 1,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:5d623878a8e5483fac28fe81e4953226",
+     "durationMs": 3.7825779989361763,
+     "success": true,
+     "run": 4,
+     "rows": 0,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:51703da41597426c9ff4b17629d64c09",
+     "durationMs": 3.483858995139599,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:1e9134562be045b3b369eb1a97de830e",
+     "durationMs": 4.327756002545357,
+     "success": true,
+     "run": 5,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:51703da41597426c9ff4b17629d64c09",
+     "durationMs": 3.524838998913765,
+     "success": true,
+     "run": 2,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:51703da41597426c9ff4b17629d64c09",
+     "durationMs": 3.8210069984197617,
+     "success": true,
+     "run": 4,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:5d623878a8e5483fac28fe81e4953226",
+     "durationMs": 4.051867000758648,
+     "success": true,
+     "run": 5,
+     "rows": 0,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:91a337977bf8420ba27298a12c47d0f1",
+     "durationMs": 4.0874059945344925,
+     "success": true,
+     "run": 4,
+     "rows": 7,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:5d623878a8e5483fac28fe81e4953226",
+     "durationMs": 3.4606190025806427,
+     "success": true,
+     "run": 3,
+     "rows": 0,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:1e9134562be045b3b369eb1a97de830e",
+     "durationMs": 4.613344997167587,
+     "success": true,
+     "run": 2,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:5d623878a8e5483fac28fe81e4953226",
+     "durationMs": 3.547757998108864,
+     "success": true,
+     "run": 2,
+     "rows": 0,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:1e9134562be045b3b369eb1a97de830e",
+     "durationMs": 4.552345998585224,
+     "success": true,
+     "run": 4,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:91a337977bf8420ba27298a12c47d0f1",
+     "durationMs": 3.2585289999842644,
+     "success": true,
+     "run": 1,
+     "rows": 7,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:d6d266336f244a6098b3049b52036366",
+   "version": 39,
+   "seconds": 0.8,
+   "machine": {
+    "load1": 2.49,
+    "load5": 2.43,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:01447c4b2ffc48fcb0d4b09230ba1875",
+     "durationMs": 5.336732998490334,
+     "success": true,
+     "run": 3,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:843777535d41430c80190098dca93720",
+     "durationMs": 4.128317005932331,
+     "success": true,
+     "run": 3,
+     "rows": 8,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:8e91473db80c476eabbb5113e72a7864",
+     "durationMs": 3.864966996014118,
+     "success": true,
+     "run": 4,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:01447c4b2ffc48fcb0d4b09230ba1875",
+     "durationMs": 5.156362995505333,
+     "success": true,
+     "run": 2,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9ba4b36034d64cd198e191ea11daffd6",
+     "durationMs": 4.249947004020214,
+     "success": true,
+     "run": 2,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:8e91473db80c476eabbb5113e72a7864",
+     "durationMs": 4.587373994290829,
+     "success": true,
+     "run": 5,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:01447c4b2ffc48fcb0d4b09230ba1875",
+     "durationMs": 4.754784002900124,
+     "success": true,
+     "run": 4,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:fca976ceee584fae834c4443ee238905",
+     "durationMs": 4.7414049953222275,
+     "success": true,
+     "run": 5,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:843777535d41430c80190098dca93720",
+     "durationMs": 4.460376001894474,
+     "success": true,
+     "run": 2,
+     "rows": 8,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:01447c4b2ffc48fcb0d4b09230ba1875",
+     "durationMs": 4.795253999531269,
+     "success": true,
+     "run": 1,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:fca976ceee584fae834c4443ee238905",
+     "durationMs": 3.300958998501301,
+     "success": true,
+     "run": 1,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:fca976ceee584fae834c4443ee238905",
+     "durationMs": 4.590514995157719,
+     "success": true,
+     "run": 2,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:8e91473db80c476eabbb5113e72a7864",
+     "durationMs": 3.194810003042221,
+     "success": true,
+     "run": 1,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:fca976ceee584fae834c4443ee238905",
+     "durationMs": 4.7742239981889725,
+     "success": true,
+     "run": 3,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:fca976ceee584fae834c4443ee238905",
+     "durationMs": 4.607854999601841,
+     "success": true,
+     "run": 4,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:843777535d41430c80190098dca93720",
+     "durationMs": 3.6738080009818077,
+     "success": true,
+     "run": 1,
+     "rows": 8,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:843777535d41430c80190098dca93720",
+     "durationMs": 4.789344996213913,
+     "success": true,
+     "run": 5,
+     "rows": 8,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:8e91473db80c476eabbb5113e72a7864",
+     "durationMs": 4.661224998533726,
+     "success": true,
+     "run": 2,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9ba4b36034d64cd198e191ea11daffd6",
+     "durationMs": 3.838957004249096,
+     "success": true,
+     "run": 1,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:01447c4b2ffc48fcb0d4b09230ba1875",
+     "durationMs": 4.847683995962143,
+     "success": true,
+     "run": 5,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:8e91473db80c476eabbb5113e72a7864",
+     "durationMs": 4.158826999366283,
+     "success": true,
+     "run": 3,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9ba4b36034d64cd198e191ea11daffd6",
+     "durationMs": 5.111524000763893,
+     "success": true,
+     "run": 5,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9ba4b36034d64cd198e191ea11daffd6",
+     "durationMs": 4.946194000542164,
+     "success": true,
+     "run": 3,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:843777535d41430c80190098dca93720",
+     "durationMs": 4.121835999190807,
+     "success": true,
+     "run": 4,
+     "rows": 8,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9ba4b36034d64cd198e191ea11daffd6",
+     "durationMs": 4.885303996503353,
+     "success": true,
+     "run": 4,
+     "rows": 10,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:c0b9f35b5df84166a2de77751ac3f387",
+   "version": 40,
+   "seconds": 0.7,
+   "machine": {
+    "load1": 2.49,
+    "load5": 2.43,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ea82025fb46c4577916c57beb11814ac",
+     "durationMs": 1.95176300406456,
+     "success": true,
+     "run": 3,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:bfc7c1ce48bb4fd4bf8081eddddb3ce1",
+     "durationMs": 2.297372005879879,
+     "success": true,
+     "run": 2,
+     "rows": 2,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ea82025fb46c4577916c57beb11814ac",
+     "durationMs": 1.9308739975094795,
+     "success": true,
+     "run": 4,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9e4401eca85d46aab0fda0e272d7b3e3",
+     "durationMs": 2.050993002951145,
+     "success": true,
+     "run": 1,
+     "rows": 5,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:54010db713ec4856a52f8af2be6a6c46",
+     "durationMs": 2.2813720032572746,
+     "success": true,
+     "run": 2,
+     "rows": 2,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:54010db713ec4856a52f8af2be6a6c46",
+     "durationMs": 1.860495001077652,
+     "success": true,
+     "run": 1,
+     "rows": 2,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ea82025fb46c4577916c57beb11814ac",
+     "durationMs": 2.2157140001654625,
+     "success": true,
+     "run": 2,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9e4401eca85d46aab0fda0e272d7b3e3",
+     "durationMs": 2.82065100222826,
+     "success": true,
+     "run": 2,
+     "rows": 5,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:54010db713ec4856a52f8af2be6a6c46",
+     "durationMs": 2.2482340037822723,
+     "success": true,
+     "run": 5,
+     "rows": 2,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:bfc7c1ce48bb4fd4bf8081eddddb3ce1",
+     "durationMs": 2.0236340016126633,
+     "success": true,
+     "run": 3,
+     "rows": 2,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:54010db713ec4856a52f8af2be6a6c46",
+     "durationMs": 1.9512429982423782,
+     "success": true,
+     "run": 3,
+     "rows": 2,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9e4401eca85d46aab0fda0e272d7b3e3",
+     "durationMs": 2.752940997481346,
+     "success": true,
+     "run": 5,
+     "rows": 5,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:96eeb4fc88d14446806596744a0f7a26",
+     "durationMs": 1.5825359970331192,
+     "success": true,
+     "run": 1,
+     "rows": 2,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:96eeb4fc88d14446806596744a0f7a26",
+     "durationMs": 2.714800998568535,
+     "success": true,
+     "run": 2,
+     "rows": 2,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:96eeb4fc88d14446806596744a0f7a26",
+     "durationMs": 2.532972000539303,
+     "success": true,
+     "run": 5,
+     "rows": 2,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:96eeb4fc88d14446806596744a0f7a26",
+     "durationMs": 2.2848130017518997,
+     "success": true,
+     "run": 4,
+     "rows": 2,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:96eeb4fc88d14446806596744a0f7a26",
+     "durationMs": 2.169793002307415,
+     "success": true,
+     "run": 3,
+     "rows": 2,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:bfc7c1ce48bb4fd4bf8081eddddb3ce1",
+     "durationMs": 2.5191629976034164,
+     "success": true,
+     "run": 4,
+     "rows": 2,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:bfc7c1ce48bb4fd4bf8081eddddb3ce1",
+     "durationMs": 1.8120039999485016,
+     "success": true,
+     "run": 1,
+     "rows": 2,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:bfc7c1ce48bb4fd4bf8081eddddb3ce1",
+     "durationMs": 2.442391999065876,
+     "success": true,
+     "run": 5,
+     "rows": 2,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9e4401eca85d46aab0fda0e272d7b3e3",
+     "durationMs": 4.43095600605011,
+     "success": true,
+     "run": 4,
+     "rows": 5,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ea82025fb46c4577916c57beb11814ac",
+     "durationMs": 1.8086139932274818,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ea82025fb46c4577916c57beb11814ac",
+     "durationMs": 2.0349530056118965,
+     "success": true,
+     "run": 5,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:54010db713ec4856a52f8af2be6a6c46",
+     "durationMs": 2.497401997447014,
+     "success": true,
+     "run": 4,
+     "rows": 2,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9e4401eca85d46aab0fda0e272d7b3e3",
+     "durationMs": 2.4350510016083717,
+     "success": true,
+     "run": 3,
+     "rows": 5,
+     "error": null
+    }
+   ]
+  }
+ ],
+ "steps": {
+  "urn:sqlib:argument-set-version:1a8f0d5e7f244f858226160cb5e4da3b": {
+   "task": "K1",
+   "case": "text-braid",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/features-query"
+  },
+  "urn:sqlib:argument-set-version:c0ad1e091a5e40fb97e5e41c39f3455b": {
+   "task": "K1",
+   "case": "text-wagga",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/features-query"
+  },
+  "urn:sqlib:argument-set-version:2a6c6c1b70c34c1da9afcb239347cdaf": {
+   "task": "K1",
+   "case": "text-north",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/features-query"
+  },
+  "urn:sqlib:argument-set-version:0cb504059325425c86eb31fea2e82cff": {
+   "task": "K1",
+   "case": "text-sydney",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/features-query"
+  },
+  "urn:sqlib:argument-set-version:ab4eb68566f34263adf8af809bba0f2b": {
+   "task": "K1",
+   "case": "text-mel",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/features-query"
+  },
+  "urn:sqlib:argument-set-version:a34f6f3fb97f4e3fb1a8d67ea0389908": {
+   "task": "K2",
+   "case": "all",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/features-facet"
+  },
+  "urn:sqlib:argument-set-version:007dd7d22c8243b2a7a0f269c849c574": {
+   "task": "K2",
+   "case": "text-braid",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/features-facet"
+  },
+  "urn:sqlib:argument-set-version:3006d279a95a45e99369485e1af35a4c": {
+   "task": "K2",
+   "case": "text-wagga",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/features-facet"
+  },
+  "urn:sqlib:argument-set-version:2c1cbed8d1f84f84b83842cf0f8e6ede": {
+   "task": "K2",
+   "case": "text-north",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/features-facet"
+  },
+  "urn:sqlib:argument-set-version:8ba02b2b39a3493bbd6e80023c40619d": {
+   "task": "K2",
+   "case": "text-sydney",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/features-facet"
+  },
+  "urn:sqlib:argument-set-version:6f37c647692740759838a580a86da5ed": {
+   "task": "K3",
+   "case": "mb-aus-1000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fuseki/features-fids"
+  },
+  "urn:sqlib:argument-set-version:6c2302ea5fa449c389f77ace6fa52c8a": {
+   "task": "K3",
+   "case": "mb-aus-10000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fuseki/features-fids"
+  },
+  "urn:sqlib:argument-set-version:5095d214a6fb47c69d168453dda45423": {
+   "task": "K3",
+   "case": "mb-aus-100000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fuseki/features-fids"
+  },
+  "urn:sqlib:argument-set-version:83951fc3dfd4443099201af229e34936": {
+   "task": "K3",
+   "case": "mb-nsw-1000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fuseki/features-fids"
+  },
+  "urn:sqlib:argument-set-version:04793a81e0254a33bcff99c15b0234f2": {
+   "task": "K3",
+   "case": "mb-nsw-10000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fuseki/features-fids"
+  },
+  "urn:sqlib:argument-set-version:f1d13b845de54ba8bb0c500af32968c2": {
+   "task": "K4",
+   "case": "all-mb-cell6",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "fuseki/features-facet-drilldown"
+  },
+  "urn:sqlib:argument-set-version:818cb3e434c141a7b3d11d52c658ce5f": {
+   "task": "K4",
+   "case": "all-mb-cell7",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "fuseki/features-facet-drilldown"
+  },
+  "urn:sqlib:argument-set-version:533bd390ce384e79b5f4e2a64089e9ac": {
+   "task": "K4",
+   "case": "all-mb-cell8",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "fuseki/features-facet-drilldown"
+  },
+  "urn:sqlib:argument-set-version:ef20a19581694d2d90ac2e99cb97bd2d": {
+   "task": "K4",
+   "case": "anc-nsw-mb-cell6",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "fuseki/features-facet-drilldown"
+  },
+  "urn:sqlib:argument-set-version:80fa323dcf9147119365a44eb6135f7f": {
+   "task": "K4",
+   "case": "anc-nsw-mb-cell7",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "fuseki/features-facet-drilldown"
+  },
+  "urn:sqlib:argument-set-version:d780409c70294c4a99dfb644bed9b32e": {
+   "task": "K5",
+   "case": "all-mb-ancSa4",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "fuseki/features-facet-drilldown"
+  },
+  "urn:sqlib:argument-set-version:2a7aeae7afe1495aa8862e056f17275b": {
+   "task": "K5",
+   "case": "all-mb-ancSa3",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "fuseki/features-facet-drilldown"
+  },
+  "urn:sqlib:argument-set-version:1a7adad0a9b34d25aa06b95cc0438e16": {
+   "task": "K5",
+   "case": "all-mb-ancSa2",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "fuseki/features-facet-drilldown"
+  },
+  "urn:sqlib:argument-set-version:44ed5c11b3fe4e4e8222d4b93d393d3c": {
+   "task": "K5",
+   "case": "anc-nsw-mb-ancSa4",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "fuseki/features-facet-drilldown"
+  },
+  "urn:sqlib:argument-set-version:6959e476ae874f4abac6fe288242a4f5": {
+   "task": "K5",
+   "case": "anc-nsw-mb-ancSa3",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "fuseki/features-facet-drilldown"
+  },
+  "urn:sqlib:argument-set-version:ced42f698ca444f3b3326778a0fbd81f": {
+   "task": "K6",
+   "case": "facets-sa4",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/features-facet"
+  },
+  "urn:sqlib:argument-set-version:65270ffb45734fb8be6c99d0afcd0563": {
+   "task": "K6",
+   "case": "facets-ste",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/features-facet"
+  },
+  "urn:sqlib:argument-set-version:533ba5650c9c4fc7969a29b416381066": {
+   "task": "K6",
+   "case": "facets-sa2",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/features-facet"
+  },
+  "urn:sqlib:argument-set-version:5e637824ec544eeca46d8769fb483437": {
+   "task": "K7",
+   "case": "ste-6",
+   "step": 0,
+   "steps": 1,
+   "role": "detail",
+   "query": "fuseki/pattern-feature"
+  },
+  "urn:sqlib:argument-set-version:e49c09a70e544dada9c17529f27df065": {
+   "task": "K7",
+   "case": "ste-9",
+   "step": 0,
+   "steps": 1,
+   "role": "detail",
+   "query": "fuseki/pattern-feature"
+  },
+  "urn:sqlib:argument-set-version:147d0e26b89d4a058012edae0983fa9e": {
+   "task": "K7",
+   "case": "gccsa-6",
+   "step": 0,
+   "steps": 1,
+   "role": "detail",
+   "query": "fuseki/pattern-feature"
+  },
+  "urn:sqlib:argument-set-version:43d6f678f41f43af846b8a60608640aa": {
+   "task": "K7",
+   "case": "gccsa-19",
+   "step": 0,
+   "steps": 1,
+   "role": "detail",
+   "query": "fuseki/pattern-feature"
+  },
+  "urn:sqlib:argument-set-version:d571d63bdf144af7b724a94d9beda916": {
+   "task": "K7",
+   "case": "sa4-70",
+   "step": 0,
+   "steps": 1,
+   "role": "detail",
+   "query": "fuseki/pattern-feature"
+  },
+  "urn:sqlib:argument-set-version:ac8cdcb1e514493c8cb8205b0d2421f5": {
+   "task": "K8",
+   "case": "gccsa-6",
+   "step": 0,
+   "steps": 1,
+   "role": "export",
+   "query": "fuseki/pattern-export-rdf"
+  },
+  "urn:sqlib:argument-set-version:12a12788d37c440cacdfbe478c439a28": {
+   "task": "K8",
+   "case": "gccsa-19",
+   "step": 0,
+   "steps": 1,
+   "role": "export",
+   "query": "fuseki/pattern-export-rdf"
+  },
+  "urn:sqlib:argument-set-version:ef6d185b5b57458eb9f3442f3a13d793": {
+   "task": "K8",
+   "case": "sa4-70",
+   "step": 0,
+   "steps": 1,
+   "role": "export",
+   "query": "fuseki/pattern-export-rdf"
+  },
+  "urn:sqlib:argument-set-version:35553f1da43a400ba7ce4cde36cd49be": {
+   "task": "K8",
+   "case": "sa4-78",
+   "step": 0,
+   "steps": 1,
+   "role": "export",
+   "query": "fuseki/pattern-export-rdf"
+  },
+  "urn:sqlib:argument-set-version:9db483ef066242c18c872a6ff5fb133e": {
+   "task": "K8",
+   "case": "sa3-336",
+   "step": 0,
+   "steps": 1,
+   "role": "export",
+   "query": "fuseki/pattern-export-rdf"
+  },
+  "urn:sqlib:argument-set-version:a7fde697312443dda19813229d945dd4": {
+   "task": "W1",
+   "case": "rare-humanitarian",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:9d9f0d29d35d452ba2ae567f3293586e": {
+   "task": "W1",
+   "case": "rare-rochedale",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:80edf38a7e114cc7b022486ffa13e8ba": {
+   "task": "W1",
+   "case": "rare-harassed",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:7a0e2b0b64f344ac8699f2803df84d08": {
+   "task": "W1",
+   "case": "rare-hasluck",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:64e9c8a430954e8a946ebfd3ab95bc32": {
+   "task": "W1",
+   "case": "rare-cubicles",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:a3bce8febbe249e19303af53fe472ea8": {
+   "task": "W2",
+   "case": "rare-humanitarian",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/documents-facet"
+  },
+  "urn:sqlib:argument-set-version:d205f9bce2f34e10bc90a6420298a3cb": {
+   "task": "W2",
+   "case": "rare-rochedale",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/documents-facet"
+  },
+  "urn:sqlib:argument-set-version:ec1575c7ce28465a9c1a1551ba3fc415": {
+   "task": "W2",
+   "case": "rare-harassed",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/documents-facet"
+  },
+  "urn:sqlib:argument-set-version:20c8d6b3cb1f4f48949b886a2875c17c": {
+   "task": "W2",
+   "case": "rare-hasluck",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/documents-facet"
+  },
+  "urn:sqlib:argument-set-version:2ee7ce459e924ba5aad17f480cfe1380": {
+   "task": "W2",
+   "case": "medium-rubble",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/documents-facet"
+  },
+  "urn:sqlib:argument-set-version:91a337977bf8420ba27298a12c47d0f1": {
+   "task": "W3",
+   "case": "medium-rubble-ste-1",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:223aff8b70ab496588712b26a4f49b23": {
+   "task": "W3",
+   "case": "medium-rubble-ste-2",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:51703da41597426c9ff4b17629d64c09": {
+   "task": "W3",
+   "case": "medium-rubble-sa4-101",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:1e9134562be045b3b369eb1a97de830e": {
+   "task": "W3",
+   "case": "medium-rubble-sa4-206",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:5d623878a8e5483fac28fe81e4953226": {
+   "task": "W3",
+   "case": "medium-rubble-sa2-101021007",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:843777535d41430c80190098dca93720": {
+   "task": "W5",
+   "case": "and-highway-rubble",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:01447c4b2ffc48fcb0d4b09230ba1875": {
+   "task": "W5",
+   "case": "and-highway-runs",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:fca976ceee584fae834c4443ee238905": {
+   "task": "W5",
+   "case": "and-runs-wreck",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:9ba4b36034d64cd198e191ea11daffd6": {
+   "task": "W5",
+   "case": "and-runs-major",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:8e91473db80c476eabbb5113e72a7864": {
+   "task": "W5",
+   "case": "and-major-essential",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:9e4401eca85d46aab0fda0e272d7b3e3": {
+   "task": "W4",
+   "case": "Q2740519",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fuseki/documents-item-fids"
+  },
+  "urn:sqlib:argument-set-version:54010db713ec4856a52f8af2be6a6c46": {
+   "task": "W4",
+   "case": "Q55224579",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fuseki/documents-item-fids"
+  },
+  "urn:sqlib:argument-set-version:ea82025fb46c4577916c57beb11814ac": {
+   "task": "W4",
+   "case": "Q4837165",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fuseki/documents-item-fids"
+  },
+  "urn:sqlib:argument-set-version:96eeb4fc88d14446806596744a0f7a26": {
+   "task": "W4",
+   "case": "Q28184066",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fuseki/documents-item-fids"
+  },
+  "urn:sqlib:argument-set-version:bfc7c1ce48bb4fd4bf8081eddddb3ce1": {
+   "task": "W4",
+   "case": "Q21959243",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fuseki/documents-item-fids"
+  }
+ }
+}

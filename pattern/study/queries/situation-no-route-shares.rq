@@ -1,0 +1,14 @@
+# The share of each cut-off SA1's persons in the NoRoute facts of a sitrep's derived graph, in the shape that area-counts,
+# area-age-bands and area-health-conditions take as their (?sa1 ?share ?shareLow ?shareHigh)
+# parameter: the resupply estimates.
+PREFIX situation: <https://example.org/asgs/situation/def#>
+SELECT ?sa1 ?share ?shareLow ?shareHigh WHERE {
+  VALUES ?sitrep { UNDEF }
+  BIND (IRI(CONCAT(STR(?sitrep), "/inferred")) AS ?derived)
+  GRAPH ?derived {
+    ?fact a situation:NoRoute ;
+      situation:region ?sa1 ;
+      situation:share ?share .
+    FILTER (?share > 0)
+  }
+}

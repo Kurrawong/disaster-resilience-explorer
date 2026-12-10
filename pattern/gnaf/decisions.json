@@ -1,0 +1,46 @@
+{
+ "project": "spatial-kg-pattern",
+ "packages": {
+  "gnaf": {
+   "package": "urn:rdfproj:spatial-kg-pattern:package:gnaf-build",
+   "revision": "urn:rdfproj:spatial-kg-pattern:package:gnaf-build-r1",
+   "title": "Build G-NAF as Parquet, SOP and an RDF stub",
+   "metWhen": "A text search for a street address in the Area Brief returns it from Lucene within 500 ms, and opening it shows its Edition 4 Mesh Block, SA1 and LGA, and its full G-NAF record."
+  }
+ },
+ "decisions": [
+  {
+   "iri": "urn:rdfproj:spatial-kg-pattern:decision:gnaf-core-plus-mb2026",
+   "title": "Take G-NAF Core plus the 2026 Mesh Block code"
+  },
+  {
+   "iri": "urn:rdfproj:spatial-kg-pattern:decision:gnaf-core-columns-from-full-release",
+   "title": "Derive the Core columns from the full G-NAF release"
+  },
+  {
+   "iri": "urn:rdfproj:spatial-kg-pattern:decision:gnaf-thin-stub-in-kg",
+   "title": "Load a thin address stub; read records from Parquet"
+  },
+  {
+   "iri": "urn:rdfproj:spatial-kg-pattern:decision:gnaf-fids-in-mesh-block-order",
+   "title": "Give address fids in Mesh Block fid order"
+  }
+ ],
+ "jobs": {
+  "gnaf-addresses": [
+   "gnaf",
+   "gnaf-core-plus-mb2026",
+   "gnaf-core-columns-from-full-release",
+   "gnaf-thin-stub-in-kg",
+   "gnaf-fids-in-mesh-block-order"
+  ],
+  "gnaf-aliases": [
+   "gnaf",
+   "gnaf-core-plus-mb2026"
+  ],
+  "gnaf-mb-counts": [
+   "gnaf",
+   "gnaf-thin-stub-in-kg"
+  ]
+ }
+}

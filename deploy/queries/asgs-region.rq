@@ -1,0 +1,11 @@
+# Every triple about one region, with the graph it is in. Parameter: ?region.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX text: <http://jena.apache.org/text#>
+PREFIX asgs: <https://example.org/asgs/def#>
+SELECT ?p ?o ?g WHERE {
+  VALUES ?region { UNDEF }
+  GRAPH ?g { ?region ?p ?o }
+} ORDER BY ?p ?o

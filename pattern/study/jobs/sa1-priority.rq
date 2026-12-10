@@ -1,0 +1,18 @@
+PREFIX study: <https://example.org/asgs/study/def#>
+
+CONSTRUCT {
+  ?sa1 study:state ?ste ;
+    study:persons ?persons ;
+    study:share75 ?share75 ;
+    study:shareAssist ?shareAssist ;
+    study:shareEnglish ?shareEnglish ;
+    study:adjacentTo ?adjacent .
+  ?ste study:p90Share75 ?p75 ;
+    study:p90ShareAssist ?pAssist ;
+    study:p90ShareEnglish ?pEnglish .
+}
+WHERE {
+  VALUES (?sa1 ?ste ?persons ?share75 ?shareAssist ?shareEnglish ?p75 ?pAssist ?pEnglish ?adjacent) {
+    (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF)
+  }
+}

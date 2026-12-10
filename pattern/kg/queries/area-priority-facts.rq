@@ -1,0 +1,29 @@
+# The facts the priority SA1 rules (pattern/study/rules/priority.srl) read, for a set of Ed3 SA1s such
+# as a study area's (the ?sa1 column of study-area-shares): each SA1's shares and state, its state's
+# 90th percentiles, and its adjacent SA1s. Package dr-srl-priority-clusters.
+PREFIX study: <https://example.org/asgs/study/def#>
+CONSTRUCT {
+  ?sa1 study:state ?ste ;
+    study:persons ?persons ;
+    study:share75 ?share75 ;
+    study:shareAssist ?shareAssist ;
+    study:shareEnglish ?shareEnglish ;
+    study:adjacentTo ?adjacent .
+  ?ste study:p90Share75 ?p75 ;
+    study:p90ShareAssist ?pAssist ;
+    study:p90ShareEnglish ?pEnglish .
+}
+WHERE {
+  VALUES ?sa1 { UNDEF }
+  GRAPH <https://example.org/asgs/ed4/graph/priority> {
+    ?sa1 study:state ?ste ;
+      study:persons ?persons ;
+      study:share75 ?share75 ;
+      study:shareAssist ?shareAssist ;
+      study:shareEnglish ?shareEnglish .
+    ?ste study:p90Share75 ?p75 ;
+      study:p90ShareAssist ?pAssist ;
+      study:p90ShareEnglish ?pEnglish .
+    OPTIONAL { ?sa1 study:adjacentTo ?adjacent }
+  }
+}

@@ -1,0 +1,23 @@
+# The centres of a sitrep with their name, point, capacity and headcount, and from <sitrep>/inferred
+# whether the rules flagged them over capacity, their catchment persons, the scale of their estimates
+# and the number of SA1s in their catchment.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX situation: <https://example.org/asgs/situation/def#>
+SELECT ?centre ?name ?wkt ?capacity ?headcount ?over ?catchmentPersons ?scale (COUNT(?sa1) AS ?sa1s) WHERE {
+  VALUES ?sitrep { UNDEF }
+  BIND (IRI(CONCAT(STR(?sitrep), "/inferred")) AS ?derived)
+  GRAPH ?sitrep {
+    ?centre a situation:Centre ;
+      dcterms:title ?name ;
+      geo:hasGeometry/geo:asWKT ?wkt .
+    OPTIONAL { ?centre situation:capacity ?capacity }
+    OPTIONAL { ?centre situation:headcount ?headcount }
+  }
+  BIND (EXISTS { GRAPH ?derived { ?centre a situation:OverCapacity } } AS ?over)
+  OPTIONAL { GRAPH ?derived { ?centre situation:catchmentPersons ?catchmentPersons } }
+  OPTIONAL { GRAPH ?derived { ?centre situation:scale ?scale } }
+  OPTIONAL { GRAPH ?derived { ?centre situation:catchment ?sa1 } }
+}
+GROUP BY ?centre ?name ?wkt ?capacity ?headcount ?over ?catchmentPersons ?scale
+ORDER BY ?name

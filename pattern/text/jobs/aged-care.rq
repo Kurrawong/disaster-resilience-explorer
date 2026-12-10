@@ -1,0 +1,29 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX schema: <http://schema.org/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX plc: <https://example.org/asgs/places/def#>
+
+CONSTRUCT {
+  ?service a plc:AgedCareService, schema:Place ;
+    dcterms:title ?title ;
+    rdfs:label ?title ;
+    plc:careType ?careType ;
+    plc:residentialPlaces ?residentialPlaces ;
+    plc:homeCarePlaces ?homeCarePlaces ;
+    plc:restorativeCarePlaces ?restorativeCarePlaces ;
+    plc:provider ?provider ;
+    plc:organisationType ?organisationType ;
+    schema:address ?address ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:source <https://www.gen-agedcaredata.gov.au/resources/access-data/2025/october/aged-care-service-list-30-june-2025> ;
+    geo:hasGeometry ?point ;
+    dcterms:spatial ?region ;
+    plc:linkedBy ?linkedBy .
+  ?point a geo:Geometry ; geo:asWKT ?wkt .
+}
+WHERE {
+  VALUES (?service ?title ?careType ?residentialPlaces ?homeCarePlaces ?restorativeCarePlaces ?provider ?organisationType ?address ?point ?wkt ?region ?linkedBy) {
+    (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF)
+  }
+}

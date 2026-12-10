@@ -1,0 +1,9 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX asgs: <https://example.org/asgs/def#>
+PREFIX txt: <https://example.org/asgs/text/def#>
+SELECT ?kind (COUNT(DISTINCT ?a) AS ?articles) WHERE {
+  ?a a txt:WikipediaArticle .
+  OPTIONAL { ?a dcterms:spatial ?r . ?r a ?cls . VALUES ?cls { asgs:SuburbAndLocality asgs:LocalGovernmentArea } }
+  BIND(IF(BOUND(?r), "linked", "unlinked") AS ?kind)
+}
+GROUP BY ?kind

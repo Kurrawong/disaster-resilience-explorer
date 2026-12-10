@@ -1,0 +1,3133 @@
+{
+ "measured": "2026-11-23T07:52:25.628Z",
+ "origin": "link",
+ "runs": 3,
+ "cpus": 4,
+ "release": "ed4-pattern-1",
+ "stacks": [
+  {
+   "stack": "maplibre/mvt",
+   "runs": [
+    {
+     "stack": "maplibre/mvt",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1623,
+       "bytes": 204135,
+       "requests": 8,
+       "codeBytes": 148473,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 815,
+       "bytes": 499206,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 521,
+       "bytes": 2267,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 1519,
+       "bytes": 353162,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 680,
+       "bytes": 180477,
+       "requests": 3,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 1554,
+       "bytes": 1582256,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 867,
+       "bytes": 706319,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 169,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 1404,
+       "kgCalls": 7
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 386,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 1516,
+       "kgCalls": 8
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 76.6
+    },
+    {
+     "stack": "maplibre/mvt",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1669,
+       "bytes": 204135,
+       "requests": 8,
+       "codeBytes": 148473,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 1200,
+       "bytes": 499206,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 494,
+       "bytes": 2267,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 1183,
+       "bytes": 350914,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 479,
+       "bytes": 180477,
+       "requests": 3,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 1845,
+       "bytes": 1582256,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 606,
+       "bytes": 706319,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 200,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 905,
+       "kgCalls": 7
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 517,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 2521,
+       "kgCalls": 9
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 60.3
+    },
+    {
+     "stack": "maplibre/mvt",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1820,
+       "bytes": 204135,
+       "requests": 8,
+       "codeBytes": 148473,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 1020,
+       "bytes": 498910,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 478,
+       "bytes": 2267,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 1128,
+       "bytes": 353162,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 475,
+       "bytes": 179004,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 1794,
+       "bytes": 1582256,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 946,
+       "bytes": 706319,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 193,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 941,
+       "kgCalls": 7
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 392,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 2307,
+       "kgCalls": 8
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 81.4
+    }
+   ]
+  },
+  {
+   "stack": "maplibre/mlt",
+   "runs": [
+    {
+     "stack": "maplibre/mlt",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1670,
+       "bytes": 183962,
+       "requests": 8,
+       "codeBytes": 148473,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 1278,
+       "bytes": 392864,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 437,
+       "bytes": 2267,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 1054,
+       "bytes": 243356,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 509,
+       "bytes": 128241,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 1919,
+       "bytes": 1066898,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 836,
+       "bytes": 480845,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 336,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 777,
+       "kgCalls": 6
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 539,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 1486,
+       "kgCalls": 8
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 97.4
+    },
+    {
+     "stack": "maplibre/mlt",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1960,
+       "bytes": 183962,
+       "requests": 8,
+       "codeBytes": 148473,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 974,
+       "bytes": 394509,
+       "requests": 5,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 572,
+       "bytes": 2267,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 1651,
+       "bytes": 245604,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 557,
+       "bytes": 128241,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 1596,
+       "bytes": 1066898,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 987,
+       "bytes": 480845,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 256,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 902,
+       "kgCalls": 7
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 438,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 3099,
+       "kgCalls": 8
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 97.4
+    },
+    {
+     "stack": "maplibre/mlt",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 1900,
+       "bytes": 183962,
+       "requests": 8,
+       "codeBytes": 148473,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 943,
+       "bytes": 392864,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 474,
+       "bytes": 2267,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 1265,
+       "bytes": 244835,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 705,
+       "bytes": 130310,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 2369,
+       "bytes": 1066898,
+       "requests": 4,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 905,
+       "bytes": 480845,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 257,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 683,
+       "kgCalls": 6
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 539,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 2695,
+       "kgCalls": 9
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 97.4
+    }
+   ]
+  },
+  {
+   "stack": "maplibre/sop",
+   "runs": [
+    {
+     "stack": "maplibre/sop",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 2147,
+       "bytes": 2193438,
+       "requests": 21,
+       "codeBytes": 148473,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 611,
+       "bytes": 1648212,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 61,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 1855,
+       "bytes": 4899693,
+       "requests": 12,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 134,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 51,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 75,
+       "bytes": 71,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 223,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 744,
+       "kgCalls": 6
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 102,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 628,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 50.4
+    },
+    {
+     "stack": "maplibre/sop",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 2042,
+       "bytes": 2193438,
+       "requests": 21,
+       "codeBytes": 148473,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 622,
+       "bytes": 1648212,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 77,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 1762,
+       "bytes": 4899693,
+       "requests": 12,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 139,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 59,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 54,
+       "bytes": 46,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 210,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 709,
+       "kgCalls": 6
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 80,
+       "bytes": 912614,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 674,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 60.3
+    },
+    {
+     "stack": "maplibre/sop",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 2206,
+       "bytes": 2193438,
+       "requests": 21,
+       "codeBytes": 148473,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 628,
+       "bytes": 1649857,
+       "requests": 7,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 95,
+       "bytes": 1673600,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 1763,
+       "bytes": 4899693,
+       "requests": 12,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 150,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 96,
+       "bytes": 865637,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 65,
+       "bytes": 46,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 186,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 952,
+       "kgCalls": 7
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 114,
+       "bytes": 912614,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 629,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 56.8
+    }
+   ]
+  },
+  {
+   "stack": "maplibre/parquet/hilbert",
+   "runs": [
+    {
+     "stack": "maplibre/parquet/hilbert",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 4669,
+       "bytes": 2551683,
+       "requests": 69,
+       "codeBytes": 148473,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 4437,
+       "bytes": 5691064,
+       "requests": 34,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 657,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 2722,
+       "bytes": 2277205,
+       "requests": 18,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 929,
+       "bytes": 133348,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 6970,
+       "bytes": 6608211,
+       "requests": 58,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 2518,
+       "bytes": 3767219,
+       "requests": 22,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 121,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 698,
+       "kgCalls": 6
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 929,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 1178,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 624
+    },
+    {
+     "stack": "maplibre/parquet/hilbert",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 4484,
+       "bytes": 2551683,
+       "requests": 69,
+       "codeBytes": 148473,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 4257,
+       "bytes": 5691064,
+       "requests": 34,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 596,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 2484,
+       "bytes": 2277205,
+       "requests": 18,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 879,
+       "bytes": 133348,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 6740,
+       "bytes": 6608211,
+       "requests": 58,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 2706,
+       "bytes": 3767219,
+       "requests": 22,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 109,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 373,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 818,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 726,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 624
+    },
+    {
+     "stack": "maplibre/parquet/hilbert",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 4579,
+       "bytes": 2551683,
+       "requests": 69,
+       "codeBytes": 148473,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 4275,
+       "bytes": 5692413,
+       "requests": 35,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 516,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 2604,
+       "bytes": 2277205,
+       "requests": 18,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 775,
+       "bytes": 133348,
+       "requests": 2,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 6576,
+       "bytes": 6608211,
+       "requests": 58,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 2557,
+       "bytes": 3767219,
+       "requests": 22,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 135,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 804,
+       "kgCalls": 7
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 560,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 928,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 624
+    }
+   ]
+  },
+  {
+   "stack": "maplibre/parquet/parent",
+   "runs": [
+    {
+     "stack": "maplibre/parquet/parent",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 4533,
+       "bytes": 2546628,
+       "requests": 69,
+       "codeBytes": 148473,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 6284,
+       "bytes": 8475397,
+       "requests": 40,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 1167,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 8867,
+       "bytes": 11208755,
+       "requests": 48,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 2662,
+       "bytes": 610278,
+       "requests": 10,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 8698,
+       "bytes": 9115536,
+       "requests": 70,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 4381,
+       "bytes": 6598904,
+       "requests": 28,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 130,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 898,
+       "kgCalls": 7
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 520,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 709,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 842
+    },
+    {
+     "stack": "maplibre/parquet/parent",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 4369,
+       "bytes": 2546628,
+       "requests": 69,
+       "codeBytes": 148473,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 6087,
+       "bytes": 8475397,
+       "requests": 40,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 989,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 8877,
+       "bytes": 11208755,
+       "requests": 48,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 2673,
+       "bytes": 610278,
+       "requests": 10,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 8647,
+       "bytes": 9115536,
+       "requests": 70,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 4375,
+       "bytes": 6598904,
+       "requests": 28,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 158,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 963,
+       "kgCalls": 7
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 552,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 1264,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 842
+    },
+    {
+     "stack": "maplibre/parquet/parent",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 4442,
+       "bytes": 2546628,
+       "requests": 69,
+       "codeBytes": 148473,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 6087,
+       "bytes": 8475397,
+       "requests": 40,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 747,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 9017,
+       "bytes": 11208755,
+       "requests": 48,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 2643,
+       "bytes": 610278,
+       "requests": 10,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 8575,
+       "bytes": 9115536,
+       "requests": 70,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 4275,
+       "bytes": 6598904,
+       "requests": 28,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 121,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 822,
+       "kgCalls": 7
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 17,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "none",
+        "styled": 0
+       },
+       "regime": "none",
+       "inView": 0,
+       "kgMs": 0,
+       "kgCalls": 0
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 949
+    }
+   ]
+  },
+  {
+   "stack": "maplibre/fgb",
+   "runs": [
+    {
+     "stack": "maplibre/fgb",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 3692,
+       "bytes": 5084704,
+       "requests": 13,
+       "codeBytes": 148473,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 2660,
+       "bytes": 5489725,
+       "requests": 17,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 1558,
+       "bytes": 2537832,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 2815,
+       "bytes": 5754672,
+       "requests": 22,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 1698,
+       "bytes": 2667872,
+       "requests": 11,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 5015,
+       "bytes": 10297184,
+       "requests": 16,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 2430,
+       "bytes": 4056872,
+       "requests": 8,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 184,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 406,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 821,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 1191,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 44.7
+    },
+    {
+     "stack": "maplibre/fgb",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 3449,
+       "bytes": 5084704,
+       "requests": 13,
+       "codeBytes": 148473,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 2608,
+       "bytes": 5489725,
+       "requests": 17,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 1493,
+       "bytes": 2537832,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 2834,
+       "bytes": 5754672,
+       "requests": 22,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 1687,
+       "bytes": 2667872,
+       "requests": 11,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 5102,
+       "bytes": 10297184,
+       "requests": 16,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 2283,
+       "bytes": 4056872,
+       "requests": 8,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 119,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 655,
+       "kgCalls": 6
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 394,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 907,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 44.7
+    },
+    {
+     "stack": "maplibre/fgb",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 3337,
+       "bytes": 5084704,
+       "requests": 13,
+       "codeBytes": 148473,
+       "detail": {
+        "zoom": 3.618277368531368
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 2626,
+       "bytes": 5489725,
+       "requests": 17,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 1464,
+       "bytes": 2537832,
+       "requests": 6,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.828051836244475,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 2757,
+       "bytes": 5754672,
+       "requests": 22,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958929288,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 1546,
+       "bytes": 2667872,
+       "requests": 11,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.829509958930368,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 4977,
+       "bytes": 10297184,
+       "requests": 16,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.757070702456693,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 2430,
+       "bytes": 4056872,
+       "requests": 8,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.859082319619864,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 137,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 702,
+       "kgCalls": 6
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 459,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7053
+       },
+       "regime": "features",
+       "inView": 7053,
+       "kgMs": 1228,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 44.7
+    }
+   ]
+  },
+  {
+   "stack": "arcgis/sop",
+   "runs": [
+    {
+     "stack": "arcgis/sop",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 5286,
+       "bytes": 610535,
+       "requests": 14,
+       "codeBytes": 2540489,
+       "detail": {
+        "zoom": 3.6182773691945735
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 6336,
+       "bytes": 3488652,
+       "requests": 8,
+       "codeBytes": 265811,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 2874,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 8002,
+       "bytes": 13228069,
+       "requests": 27,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 2422,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 12707,
+       "bytes": 4846940,
+       "requests": 30,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729729367998795,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 3608,
+       "bytes": 720896,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.83174098516195,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 9039,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 20839,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 2192,
+       "kgCalls": 7
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 24898,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 2424,
+       "detail": {
+        "mode": "features",
+        "styled": 7326
+       },
+       "regime": "features",
+       "inView": 7326,
+       "kgMs": 3278,
+       "kgCalls": 8
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 199
+    },
+    {
+     "stack": "arcgis/sop",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 5119,
+       "bytes": 610535,
+       "requests": 14,
+       "codeBytes": 2540489,
+       "detail": {
+        "zoom": 3.6182773691945735
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 6744,
+       "bytes": 3488652,
+       "requests": 8,
+       "codeBytes": 265811,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 3051,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 8048,
+       "bytes": 13228069,
+       "requests": 27,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 2813,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 14205,
+       "bytes": 4846940,
+       "requests": 30,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729729367998795,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 4016,
+       "bytes": 720896,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.83174098516195,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 7696,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 20839,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 2493,
+       "kgCalls": 8
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 25955,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 2424,
+       "detail": {
+        "mode": "features",
+        "styled": 7326
+       },
+       "regime": "features",
+       "inView": 7326,
+       "kgMs": 4135,
+       "kgCalls": 9
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 212
+    },
+    {
+     "stack": "arcgis/sop",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 5823,
+       "bytes": 610535,
+       "requests": 14,
+       "codeBytes": 2540489,
+       "detail": {
+        "zoom": 3.6182773691945735
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 6048,
+       "bytes": 3488652,
+       "requests": 8,
+       "codeBytes": 265811,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 2896,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 8234,
+       "bytes": 13228069,
+       "requests": 27,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 2808,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 12328,
+       "bytes": 4846940,
+       "requests": 30,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729729367998795,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 3457,
+       "bytes": 720896,
+       "requests": 1,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.83174098516195,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 7729,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 20839,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 2533,
+       "kgCalls": 8
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 27230,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7326
+       },
+       "regime": "features",
+       "inView": 7326,
+       "kgMs": 3798,
+       "kgCalls": 9
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 212
+    }
+   ]
+  },
+  {
+   "stack": "arcgis/parquet/hilbert",
+   "runs": [
+    {
+     "stack": "arcgis/parquet/hilbert",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 9028,
+       "bytes": 2306321,
+       "requests": 40,
+       "codeBytes": 2540489,
+       "detail": {
+        "zoom": 3.6182773691945735
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 17159,
+       "bytes": 3426615,
+       "requests": 54,
+       "codeBytes": 265811,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 1470,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 105610,
+       "bytes": 28505580,
+       "requests": 433,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 22202,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.739250440010618,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 59731,
+       "bytes": 9695643,
+       "requests": 155,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729729367998795,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 8032,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.768822800699732,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 28392,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 20839,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 757,
+       "kgCalls": 5
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 38313,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7326
+       },
+       "regime": "features",
+       "inView": 7326,
+       "kgMs": 1071,
+       "kgCalls": 7
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 91.7
+    },
+    {
+     "stack": "arcgis/parquet/hilbert",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 9824,
+       "bytes": 2306321,
+       "requests": 40,
+       "codeBytes": 2540489,
+       "detail": {
+        "zoom": 3.6182773691945735
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 19714,
+       "bytes": 3426615,
+       "requests": 54,
+       "codeBytes": 265811,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 9004,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 60509,
+       "bytes": 28505580,
+       "requests": 433,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 44054,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.739250440010618,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 47400,
+       "bytes": 9695643,
+       "requests": 155,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729729367998795,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 1267,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.768822800699732,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 25023,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 20839,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 1389,
+       "kgCalls": 8
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 66657,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7326
+       },
+       "regime": "features",
+       "inView": 7326,
+       "kgMs": 916,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 91.7
+    },
+    {
+     "stack": "arcgis/parquet/hilbert",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 4488,
+       "bytes": 2306321,
+       "requests": 40,
+       "codeBytes": 2540489,
+       "detail": {
+        "zoom": 3.6182773691945735
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 5674,
+       "bytes": 3426615,
+       "requests": 54,
+       "codeBytes": 265811,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 1015,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 48569,
+       "bytes": 28505580,
+       "requests": 433,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 24383,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 14242,
+       "bytes": 9695643,
+       "requests": 155,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729729367998795,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 4561,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.83174098516195,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 2064,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 20839,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 1377,
+       "kgCalls": 8
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 21189,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7326
+       },
+       "regime": "features",
+       "inView": 7326,
+       "kgMs": 815,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 86.4
+    }
+   ]
+  },
+  {
+   "stack": "arcgis/parquet/parent",
+   "runs": [
+    {
+     "stack": "arcgis/parquet/parent",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 4716,
+       "bytes": 2313399,
+       "requests": 40,
+       "codeBytes": 2540489,
+       "detail": {
+        "zoom": 3.6182773691945735
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 5167,
+       "bytes": 3511533,
+       "requests": 56,
+       "codeBytes": 265811,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 950,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 58491,
+       "bytes": 29060691,
+       "requests": 441,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 2051,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.739250440010618,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 14232,
+       "bytes": 9607740,
+       "requests": 154,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729729367998795,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 2501,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.768822800699732,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 7379,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 20839,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 575,
+       "kgCalls": 4
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 31466,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7326
+       },
+       "regime": "features",
+       "inView": 7326,
+       "kgMs": 728,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 81.4
+    },
+    {
+     "stack": "arcgis/parquet/parent",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 8956,
+       "bytes": 2313399,
+       "requests": 40,
+       "codeBytes": 2540489,
+       "detail": {
+        "zoom": 3.6182773691945735
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 8815,
+       "bytes": 3509888,
+       "requests": 55,
+       "codeBytes": 265811,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 769,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 21661,
+       "bytes": 29060691,
+       "requests": 441,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 2167,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.739250440010618,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 7996,
+       "bytes": 9607740,
+       "requests": 154,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729729367998795,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 1775,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.83174098516195,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 7159,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 20839,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 1410,
+       "kgCalls": 8
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 9704,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7326
+       },
+       "regime": "features",
+       "inView": 7326,
+       "kgMs": 749,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 109
+    },
+    {
+     "stack": "arcgis/parquet/parent",
+     "steps": [
+      {
+       "id": "first paint, Australia",
+       "ms": 4270,
+       "bytes": 2313399,
+       "requests": 40,
+       "codeBytes": 2540489,
+       "detail": {
+        "zoom": 3.6182773691945735
+       }
+      },
+      {
+       "id": "sydney-region",
+       "ms": 7777,
+       "bytes": 3509888,
+       "requests": 55,
+       "codeBytes": 265811,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "sydney-pan-east",
+       "ms": 300,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 8.800710501786565,
+        "level": "sa2"
+       }
+      },
+      {
+       "id": "parramatta-mb",
+       "ms": 22894,
+       "bytes": 29060691,
+       "requests": 441,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.802168624472836,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "parramatta-pan",
+       "ms": 1385,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 12.739250440010618,
+        "level": "mb"
+       }
+      },
+      {
+       "id": "melbourne-sa1",
+       "ms": 6392,
+       "bytes": 9607740,
+       "requests": 154,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.729729367998795,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "perth-jump",
+       "ms": 914,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "zoom": 9.83174098516195,
+        "level": "sa1"
+       }
+      },
+      {
+       "id": "hits: text-north, Australia",
+       "ms": 5968,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 20839,
+       "detail": {
+        "mode": "features",
+        "styled": 17
+       },
+       "regime": "features",
+       "inView": 17,
+       "kgMs": 1417,
+       "kgCalls": 8
+      },
+      {
+       "id": "hits: mb, Melbourne",
+       "ms": 7783,
+       "bytes": 0,
+       "requests": 0,
+       "codeBytes": 0,
+       "detail": {
+        "mode": "features",
+        "styled": 7326
+       },
+       "regime": "features",
+       "inView": 7326,
+       "kgMs": 754,
+       "kgCalls": 6
+      }
+     ],
+     "errors": [],
+     "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "heapMB": 103
+    }
+   ]
+  }
+ ],
+ "browser": "157.0.8103.78"
+}

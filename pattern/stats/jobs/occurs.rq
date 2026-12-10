@@ -1,0 +1,4 @@
+PREFIX stat: <https://example.org/asgs/stat/def#>
+
+CONSTRUCT { ?item stat:occursIn ?region . }
+WHERE { VALUES (?item ?region) { (UNDEF UNDEF) } }

@@ -1,0 +1,6 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX asgs: <https://example.org/asgs/def#>
+SELECT (COUNT(*) AS ?dangling) WHERE {
+  ?a dcterms:spatial ?r .
+  FILTER NOT EXISTS { ?r asgs:edition asgs:Edition4 }
+}

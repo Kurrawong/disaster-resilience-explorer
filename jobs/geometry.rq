@@ -1,0 +1,12 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+
+# One geometry per region, full resolution, in GDA2020 (dec-geom-graph-sqlib).
+# The literal is typed and starts with the CRS IRI, so Jena's spatial index reads it.
+CONSTRUCT {
+  ?region geo:hasGeometry ?geometry .
+  ?geometry a geo:Geometry ;
+    geo:asWKT ?wkt .
+}
+WHERE {
+  VALUES (?region ?geometry ?wkt) { (UNDEF UNDEF UNDEF) }
+}

@@ -1,0 +1,25 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX asgs: <https://example.org/asgs/def#>
+
+CONSTRUCT {
+  ?from a geo:Feature, ?class ;
+    rdfs:label ?fromName ;
+    dcterms:identifier ?fromCode ;
+    asgs:edition asgs:Edition3 ;
+    asgs:mapsTo ?mapsTo .
+  ?row a asgs:Correspondence ;
+    asgs:correspondenceFrom ?from ;
+    asgs:correspondenceTo ?to ;
+    asgs:ratioFromTo ?ratio ;
+    asgs:individualQuality ?individualQuality ;
+    asgs:overallQuality ?overallQuality ;
+    asgs:bmosNullFlag ?bmosNull ;
+    dcterms:source ?source .
+}
+WHERE {
+  VALUES (?from ?class ?fromName ?fromCode ?mapsTo ?row ?to ?ratio ?individualQuality ?overallQuality ?bmosNull ?source) {
+    (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF)
+  }
+}

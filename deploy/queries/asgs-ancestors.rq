@@ -1,0 +1,17 @@
+# The regions that contain one region, outermost first. Parameter: ?region.
+# geo:sfWithin is matched as a variable predicate and the rest of the way up is
+# skos:broader, because Fuseki's GeoSPARQL support rewrites a constant
+# geo:sfWithin into a spatial test (dec-sfwithin-not-in-paths).
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX asgs: <https://example.org/asgs/def#>
+SELECT ?ancestor ?label ?class (COUNT(DISTINCT ?up) AS ?depth) WHERE {
+  VALUES ?region { UNDEF }
+  ?region ?within ?parent . FILTER (?within = geo:sfWithin)
+  ?parent skos:broader* ?ancestor .
+  ?ancestor rdfs:label ?label ; a ?class .
+  FILTER (STRSTARTS(STR(?class), STR(asgs:)))
+  ?ancestor skos:broader* ?up .
+} GROUP BY ?ancestor ?label ?class ORDER BY ?depth

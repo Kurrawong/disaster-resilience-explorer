@@ -1,0 +1,9 @@
+[
+  { "columnName": "obs", "termType": "uri" },
+  { "columnName": "dataset", "termType": "uri" },
+  { "columnName": "region", "termType": "uri" },
+  { "columnName": "item", "termType": "uri" },
+  { "columnName": "measure", "termType": "uri" },
+  { "columnName": "period", "termType": "literal" },
+  { "columnName": "value", "termType": "literal", "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal" }
+]

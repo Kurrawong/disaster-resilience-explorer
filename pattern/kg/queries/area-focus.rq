@@ -1,0 +1,36 @@
+# Vulnerable persons per Ed3 SA1 of a study area, for the focus map: the focus is "aged75" (G04 groups
+# 75 and over), "assistance" (G18 all ages) or "english" (G13 total speaking English not well or not at
+# all). Per SA1: its persons, the persons inside the area (persons × share), and the Ed4 SA1 of the
+# same code with its fid, Albers area in km² and bbox, which the map shades.
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX stat: <https://example.org/asgs/stat/def#>
+PREFIX asgs: <https://example.org/asgs/def#>
+PREFIX pat: <https://example.org/pattern#>
+PREFIX age: <https://example.org/asgs/class/age/>
+PREFIX ds: <https://example.org/asgs/stat/dataset/>
+SELECT ?sa1 ?share ?persons ?inside ?ed4 ?fid ?km2 ?minLon ?minLat ?maxLon ?maxLat WHERE {
+  {
+    SELECT ?sa1 ?share (SUM(?v) AS ?persons) (SUM(?v * ?share) AS ?inside) WHERE {
+      VALUES (?sa1 ?share ?shareLow ?shareHigh) { (UNDEF UNDEF UNDEF UNDEF) }
+      VALUES ?focus { UNDEF }
+      {
+        # Fixed data, not a parameter: the G04 five-year groups of 75 and over.
+        VALUES ?item { age:075_079 age:080_084 age:085_089 age:090_094 age:095_099 age:100_ov }
+        ?obs stat:region ?sa1 ; qb:dataSet ds:census2021-age ; stat:item ?item ; stat:value ?v .
+        BIND ("aged75" AS ?focus)
+      } UNION {
+        ?obs stat:region ?sa1 ; qb:dataSet ds:census2021-assistance ;
+          stat:item <https://example.org/asgs/class/assistance/all> ; stat:value ?v .
+        BIND ("assistance" AS ?focus)
+      } UNION {
+        ?obs stat:region ?sa1 ; qb:dataSet ds:census2021-language-english ; stat:value ?v ; a stat:TableTotal .
+        BIND ("english" AS ?focus)
+      }
+    } GROUP BY ?sa1 ?share
+  }
+  BIND (IRI(REPLACE(STR(?sa1), "/ed3/sa1/", "/ed4/sa1/")) AS ?ed4)
+  ?ed4 pat:fid ?fid .
+  OPTIONAL { ?ed4 asgs:areaAlbersSqKm ?km2 }
+  OPTIONAL { ?ed4 pat:minLon ?minLon ; pat:minLat ?minLat ; pat:maxLon ?maxLon ; pat:maxLat ?maxLat }
+}
+ORDER BY ?sa1

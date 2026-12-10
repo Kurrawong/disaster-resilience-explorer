@@ -1,0 +1,27 @@
+{
+  "sqlFile": "vhr-terms.sql",
+  "templateFile": "vhr-terms.rq",
+  "chunkSize": 5000,
+  "columns": [
+    {
+      "columnName": "place",
+      "termType": "uri"
+    },
+    {
+      "columnName": "theme",
+      "termType": "literal"
+    },
+    {
+      "columnName": "category",
+      "termType": "literal"
+    },
+    {
+      "columnName": "architect",
+      "termType": "literal"
+    },
+    {
+      "columnName": "municipality",
+      "termType": "literal"
+    }
+  ]
+}

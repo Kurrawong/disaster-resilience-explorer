@@ -1,0 +1,6 @@
+PREFIX prov: <http://www.w3.org/ns/prov#>
+CONSTRUCT { ?s ?p ?o } WHERE {
+  VALUES ?source { UNDEF }
+  GRAPH ?area { ?area prov:wasDerivedFrom ?source . }
+  GRAPH ?area { ?s ?p ?o }
+}

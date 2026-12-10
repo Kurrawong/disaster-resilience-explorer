@@ -1,0 +1,52 @@
+{
+  "sqlFile": "area-weights.sql",
+  "templateFile": "area-weights.rq",
+  "chunkSize": 5000,
+  "columns": [
+    {
+      "columnName": "area",
+      "termType": "uri"
+    },
+    {
+      "columnName": "name",
+      "termType": "literal"
+    },
+    {
+      "columnName": "wkt",
+      "termType": "literal",
+      "datatypeIri": "http://www.opengis.net/ont/geosparql#wktLiteral"
+    },
+    {
+      "columnName": "geom",
+      "termType": "uri"
+    },
+    {
+      "columnName": "row",
+      "termType": "uri"
+    },
+    {
+      "columnName": "sa1",
+      "termType": "uri"
+    },
+    {
+      "columnName": "share",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    {
+      "columnName": "shareLow",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    {
+      "columnName": "shareHigh",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    {
+      "columnName": "persons",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal"
+    }
+  ]
+}

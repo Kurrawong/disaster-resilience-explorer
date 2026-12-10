@@ -1,0 +1,8 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+CONSTRUCT { ?s ?p ?o . ?g ?gp ?go . } WHERE {
+  VALUES ?iris { UNDEF }
+  BIND (?iris AS ?s)
+  { ?s ?p ?o }
+  UNION
+  { ?s geo:hasGeometry|geo:hasDefaultGeometry ?g . ?g ?gp ?go . }
+}

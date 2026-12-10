@@ -1,0 +1,57 @@
+# Fuseki for asgs-rdf (dec-fuseki-lucene-image): one TDB2 dataset with the
+# data, vocabulary and provenance graphs, and one Lucene index of the regions.
+PREFIX :        <#>
+PREFIX field:   <urn:jena:lucene:field#>
+PREFIX fuseki:  <http://jena.apache.org/fuseki#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX tdb2:    <http://jena.apache.org/2016/tdb#>
+PREFIX text:    <http://jena.apache.org/text#>
+PREFIX idx:     <urn:jena:lucene:index#>
+PREFIX sh:      <http://www.w3.org/ns/shacl#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo:     <http://www.opengis.net/ont/geosparql#>
+
+[] rdf:type fuseki:Server ; fuseki:services ( :service ) .
+
+:service rdf:type fuseki:Service ;
+    fuseki:name "asgs" ;
+    fuseki:endpoint [ fuseki:operation fuseki:query ; fuseki:name "sparql" ] ;
+    fuseki:endpoint [ fuseki:operation fuseki:gsp-r ; fuseki:name "get" ] ;
+    fuseki:dataset :text_dataset .
+
+:text_dataset rdf:type text:TextDataset ;
+    text:dataset :base ;
+    text:indexes ( :regions ) .
+
+# The default graph is the union of the named graphs, so queries that name no
+# graph, such as wrybill's, see everything.
+:base rdf:type tdb2:DatasetTDB2 ;
+    tdb2:location "/data/DB" ;
+    tdb2:unionDefaultGraph true .
+
+:regions rdf:type text:TextIndexShacl ;
+    text:indexId "regions" ;
+    text:directory <file:/data/Lucene-regions> ;
+    text:taxonomyDirectory <file:/data/Taxonomy-regions> ;
+    text:shapes ( :RegionShape ) ;
+    text:storeValues true ;
+    text:exposeConfig true .
+
+field:label       idx:fieldName "label" ; idx:fieldType idx:TextField ; idx:defaultSearch true .
+field:labelPrefix idx:fieldName "labelPrefix" ; idx:fieldType idx:TextField ;
+    idx:analyzer [ a text:EdgeNGramAnalyzer ; text:tokenized true ] .
+field:code        idx:fieldName "code" ; idx:fieldType idx:KeywordField ; idx:sortable true .
+field:codePrefix  idx:fieldName "codePrefix" ; idx:fieldType idx:TextField ;
+    idx:analyzer [ a text:EdgeNGramAnalyzer ] .
+field:level       idx:fieldName "level" ; idx:fieldType idx:KeywordField ; idx:facetable true ; idx:multiValued true .
+field:within      idx:fieldName "within" ; idx:fieldType idx:KeywordField ; idx:facetable true .
+
+:RegionShape a sh:NodeShape ; sh:targetClass geo:Feature ;
+    sh:property [ idx:field field:label ; sh:path rdfs:label ] ;
+    sh:property [ idx:field field:labelPrefix ; sh:path rdfs:label ] ;
+    sh:property [ idx:field field:code ; sh:path dcterms:identifier ] ;
+    sh:property [ idx:field field:codePrefix ; sh:path dcterms:identifier ] ;
+    sh:property [ idx:field field:level ; sh:path rdf:type ] ;
+    sh:property [ idx:field field:within ; sh:path geo:sfWithin ] .

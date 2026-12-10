@@ -1,0 +1,30 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX luc: <urn:jena:lucene:index#>
+PREFIX asgs: <https://example.org/asgs/def#>
+PREFIX pat: <https://example.org/pattern#>
+SELECT ?f ?p ?value ?layer WHERE {
+  VALUES ?filter { UNDEF }
+  (?hit ?f) luc:query ("features" "default" "*" ?filter "" 1 0) .
+  {
+    ?f ?p ?value
+    VALUES ?p {
+      dcterms:identifier rdfs:label pat:layer pat:fid asgs:areaAlbersSqKm asgs:changeLabel rdf:type
+      pat:minLon pat:minLat pat:maxLon pat:maxLat
+    }
+  } UNION {
+    { ?f geo:hasDefaultGeometry ?g . ?g geo:asWKT ?wkt . FILTER NOT EXISTS { ?f pat:minLon ?anyMinLon } }
+    BIND (geof:envelope(?wkt) AS ?env)
+    VALUES ?p { pat:minLon pat:minLat pat:maxLon pat:maxLat }
+    BIND (IF(?p = pat:minLon, geof:minY(?env), IF(?p = pat:minLat, geof:minX(?env),
+          IF(?p = pat:maxLon, geof:maxY(?env), geof:maxX(?env)))) AS ?value)
+  } UNION {
+    ?f ?p ?value FILTER (?p = geo:sfWithin || ?p = skos:broaderTransitive)
+    OPTIONAL { ?value pat:layer ?layer }
+  }
+}

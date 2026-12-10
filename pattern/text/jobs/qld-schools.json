@@ -1,0 +1,20 @@
+{
+  "sqlFile": "qld-schools.sql",
+  "templateFile": "qld-schools.rq",
+  "chunkSize": 2000,
+  "columns": [
+    { "columnName": "school", "termType": "uri" },
+    { "columnName": "title", "termType": "literal" },
+    { "columnName": "centreCode", "termType": "literal" },
+    { "columnName": "schoolType", "termType": "literal" },
+    { "columnName": "sector", "termType": "literal" },
+    { "columnName": "lowYear", "termType": "literal" },
+    { "columnName": "highYear", "termType": "literal" },
+    { "columnName": "students", "termType": "literal", "datatypeIri": "http://www.w3.org/2001/XMLSchema#integer" },
+    { "columnName": "address", "termType": "literal" },
+    { "columnName": "point", "termType": "uri" },
+    { "columnName": "wkt", "termType": "literal", "datatypeIri": "http://www.opengis.net/ont/geosparql#wktLiteral" },
+    { "columnName": "region", "termType": "uri" },
+    { "columnName": "linkedBy", "termType": "literal" }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "sqlFile": "gnaf-addresses.sql",
+  "templateFile": "gnaf-addresses.rq",
+  "chunkSize": 20000,
+  "columns": [
+    {
+      "columnName": "address",
+      "termType": "uri"
+    },
+    {
+      "columnName": "label",
+      "termType": "literal"
+    },
+    {
+      "columnName": "fid",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#integer"
+    },
+    {
+      "columnName": "mb",
+      "termType": "uri"
+    },
+    {
+      "columnName": "point",
+      "termType": "uri"
+    },
+    {
+      "columnName": "wkt",
+      "termType": "literal",
+      "datatypeIri": "http://www.opengis.net/ont/geosparql#wktLiteral"
+    }
+  ]
+}

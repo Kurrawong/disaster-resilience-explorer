@@ -1,0 +1,72 @@
+# Vocabulary of situation reports on a study area (pm project spatial-kg-pattern, packages
+# dr-sitrep-graph-rules, dr-centre-profile and dr-isolated-sa1s; decisions dr-sitrep-named-graphs and
+# dr-sitrep-derivation-graph). A sitrep is a named graph of facts observed at one time during an
+# event; the Area Brief writes it with the stored updates situation-*.ru and derives estimates and
+# flags from it into the graph <sitrep>/inferred with rule set rules/situation.srl.
+
+PREFIX rdfs:      <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:       <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:       <http://www.w3.org/2001/XMLSchema#>
+PREFIX situation: <https://example.org/asgs/situation/def#>
+
+# Observed facts, in the sitrep graph.
+situation:Sitrep a owl:Class ;
+    rdfs:label "Sitrep" ;
+    rdfs:comment "A situation report: the facts observed about a study area at one time (prov:generatedAtTime). Its IRI names the named graph that holds them." .
+situation:forStudy a owl:ObjectProperty ; rdfs:label "for study" ; rdfs:domain situation:Sitrep ;
+    rdfs:comment "The study area (study:StudyArea) the sitrep reports on." .
+situation:scenario a owl:ObjectProperty ; rdfs:label "closure scenario" ; rdfs:domain situation:Sitrep ;
+    rdfs:comment "The travel-time scenario of the study (pattern/travel) whose road closures hold at the sitrep's time, as <https://example.org/asgs/travel/<study stem>/scenario/<id>>." .
+situation:Centre a owl:Class ;
+    rdfs:label "Evacuation centre" ;
+    rdfs:comment "A place where evacuees are sheltered, with its point (geo:hasGeometry) and name (dcterms:title). Its IRI is under the study area, so the same centre keeps its IRI across sitreps." .
+situation:capacity a owl:DatatypeProperty ; rdfs:label "capacity" ; rdfs:domain situation:Centre ; rdfs:range xsd:integer ;
+    rdfs:comment "Persons the centre can shelter." .
+situation:headcount a owl:DatatypeProperty ; rdfs:label "headcount" ; rdfs:domain situation:Centre ; rdfs:range xsd:integer ;
+    rdfs:comment "Persons in the centre at the sitrep's time." .
+situation:Registration a owl:Class ;
+    rdfs:label "Registered count" ;
+    rdfs:comment "A count of one measure among a centre's evacuees, taken at registration, such as persons who need assistance. It replaces the estimate of that measure (rule situation:rule-adopt-estimate)." .
+situation:about a owl:ObjectProperty ; rdfs:label "about" ;
+    rdfs:comment "The centre, or the sitrep's isolated SA1s (<sitrep>/isolated), that a count or estimate describes." .
+situation:measure a owl:ObjectProperty ; rdfs:label "measure" ;
+    rdfs:comment "What a count or estimate counts: a classification item (such as https://example.org/asgs/class/assistance/all), a dataset for its table total, or an age band below." .
+situation:value a owl:DatatypeProperty ; rdfs:label "value" ; rdfs:range xsd:decimal .
+situation:NoRoute a owl:Class ;
+    rdfs:label "No route" ;
+    rdfs:comment "An SA1 with Mesh Blocks that have neither a hospital nor a road out of the study area within 360 minutes in the sitrep's scenario, read from exit-mb.parquet and nearest-mb.parquet of the travel files (decision dr-isolation-from-mesh-block-travel-files)." .
+situation:region a owl:ObjectProperty ; rdfs:label "SA1" ; rdfs:domain situation:NoRoute ;
+    rdfs:comment "An ASGS Edition 3 SA1." .
+situation:meshBlocks a owl:DatatypeProperty ; rdfs:label "Mesh Blocks cut off" ; rdfs:range xsd:integer .
+situation:persons a owl:DatatypeProperty ; rdfs:label "persons cut off" ; rdfs:range xsd:decimal ;
+    rdfs:comment "Census 2021 persons of the cut-off Mesh Blocks." .
+situation:share a owl:DatatypeProperty ; rdfs:label "share cut off" ; rdfs:range xsd:decimal ;
+    rdfs:comment "Persons cut off over the SA1's G01 persons, at most 1: the share the resupply estimates run with." .
+
+# Derived facts, in <sitrep>/inferred.
+situation:catchment a owl:ObjectProperty ; rdfs:label "catchment SA1" ; rdfs:domain situation:Centre ;
+    rdfs:comment "A study SA1 whose centroid is nearer this centre than any other centre of the sitrep (decision dr-centre-catchment-nearest)." .
+situation:catchmentPersons a owl:DatatypeProperty ; rdfs:label "catchment persons" ; rdfs:range xsd:decimal ;
+    rdfs:comment "Census 2021 persons of the catchment inside the study area: the sum of G01 persons × share." .
+situation:scale a owl:DatatypeProperty ; rdfs:label "scale" ; rdfs:range xsd:decimal ;
+    rdfs:comment "Headcount over catchment persons: the factor every estimate of the centre is multiplied by." .
+situation:Estimate a owl:Class ;
+    rdfs:label "Estimate" ;
+    rdfs:comment "One measure of a centre's evacuees or of the isolated SA1s, from Census 2021 counts summed over SA1 shares; for a centre, scaled to its headcount." .
+situation:low a owl:DatatypeProperty ; rdfs:label "low bound" ; rdfs:range xsd:decimal .
+situation:high a owl:DatatypeProperty ; rdfs:label "high bound" ; rdfs:range xsd:decimal .
+situation:decile a owl:DatatypeProperty ; rdfs:label "decile" ; rdfs:range xsd:integer ;
+    rdfs:comment "The SEIFA decile of a persons-by-decile estimate, whose measure is the index." .
+situation:Adopted a owl:Class ; rdfs:label "Adopted figure" ;
+    rdfs:comment "The figure shown for a measure: the registered count where there is one, else the estimate." .
+situation:OverCapacity a owl:Class ; rdfs:label "Over capacity" ;
+    rdfs:comment "A centre whose headcount is above its capacity." .
+situation:IsolatedSA1 a owl:Class ; rdfs:label "Isolated SA1" ;
+    rdfs:comment "An SA1 with a NoRoute fact in the sitrep." .
+situation:ResupplyNeed a owl:Class ; rdfs:label "Needs resupply" ;
+    rdfs:comment "An isolated SA1 where persons live in the cut-off Mesh Blocks." .
+
+# Age bands of the estimates (stored query area-age-bands).
+situation:aged65 rdfs:label "Aged 65 and over" .
+situation:aged75 rdfs:label "Aged 75 and over" .
+situation:aged85 rdfs:label "Aged 85 and over" .

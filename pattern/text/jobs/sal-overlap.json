@@ -1,0 +1,13 @@
+{
+  "sqlFile": "sal-overlap.sql",
+  "templateFile": "overlap.rq",
+  "chunkSize": 5000,
+  "columns": [
+    { "columnName": "region", "termType": "uri" },
+    { "columnName": "other", "termType": "uri" },
+    { "columnName": "overlap", "termType": "uri" },
+    { "columnName": "meshBlocks", "termType": "literal", "datatypeIri": "http://www.w3.org/2001/XMLSchema#integer" },
+    { "columnName": "area", "termType": "literal", "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal" },
+    { "columnName": "fraction", "termType": "literal", "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal" }
+  ]
+}

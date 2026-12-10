@@ -1,0 +1,14 @@
+diff --git a/crates/spatial/src/validate/xz_validator.rs b/crates/spatial/src/validate/xz_validator.rs
+index 594879f..d9bbf97 100644
+--- a/crates/spatial/src/validate/xz_validator.rs
++++ b/crates/spatial/src/validate/xz_validator.rs
+@@ -675,6 +675,9 @@ impl XzValidator {
+       });
+       source_coordinates.push((x, y, z, m));
+     }
++    // Local patch (asgs-pattern-build): look vertices up in a hash set; the scan below was
++    // quadratic and did not finish in 10 minutes on a 1.66M-vertex polygon.
++    let source_coordinates: std::collections::HashSet<_> = source_coordinates.into_iter().collect();
+     let mut offset = 0usize;
+     for length in lengths {
+       let mut x = 0i64;

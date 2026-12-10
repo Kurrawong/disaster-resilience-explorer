@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-22T15:20:20+00:00",
+  "input": "/home/user/pattern-data/stage/ed4-pattern-1-sa2/asgs-pattern.nq.gz",
+  "inputBytes": 117022594,
+  "quads": 88986,
+  "tdbloaderSeconds": 9.7,
+  "indexerSeconds": 66.5,
+  "tdb2Bytes": 609698036,
+  "luceneBytes": 241046893,
+  "taxonomyBytes": 420485
+}

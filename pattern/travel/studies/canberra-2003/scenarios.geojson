@@ -1,0 +1,20 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "id": "baseline", "label": "No closures", "form": null },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "tuggeranong-parkway", "label": "Tuggeranong Parkway closed, Cotter Road to Hindmarsh Drive", "form": "exclude_polygons" },
+      "geometry": {"type": "Polygon", "coordinates": [[[149.063784, -35.328438], [149.063638, -35.329799], [149.063631, -35.330524], [149.063558, -35.330611], [149.063396, -35.330618], [149.063299, -35.330512], [149.063296, -35.32982], [149.063446, -35.328424], [149.063888, -35.325979], [149.063992, -35.325881], [149.064141, -35.325893], [149.064207, -35.325985], [149.063784, -35.328438]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "cotter-road", "label": "Cotter Road closed, Streeton Drive to the Parkway", "form": "exclude_polygons" },
+      "geometry": {"type": "Polygon", "coordinates": [[[149.056819, -35.323394], [149.056795, -35.323482], [149.055749, -35.32459], [149.055489, -35.324607], [149.055408, -35.324564], [149.055407, -35.324412], [149.056621, -35.323129], [149.056708, -35.3231], [149.05679, -35.323141], [149.05682, -35.323228], [149.056782, -35.323322], [149.056819, -35.323394]]]}
+    }
+  ]
+}

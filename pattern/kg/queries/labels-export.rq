@@ -1,0 +1,13 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX schema: <http://schema.org/>
+PREFIX asgs: <https://example.org/asgs/def#>
+PREFIX addr: <https://example.org/asgs/gnaf/def#>
+CONSTRUCT { ?s ?p ?label } WHERE {
+  VALUES ?p { skos:prefLabel rdfs:label dcterms:title schema:name }
+  ?s ?p ?label .
+  FILTER NOT EXISTS { ?s a addr:Address }
+  FILTER NOT EXISTS { ?s a asgs:MeshBlock }
+  FILTER NOT EXISTS { ?s asgs:levelClass asgs:MeshBlock }
+}

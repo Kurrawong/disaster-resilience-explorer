@@ -1,0 +1,3098 @@
+{
+ "system": "qlever-plain",
+ "load": "warm",
+ "experiment": "urn:sqlib:benchmark-experiment:6ae238d67e6b48ca8cdf0697a5fa6b84",
+ "at": "2026-11-26T10:08:37+00:00",
+ "settings": {
+  "executionStrategy": "sequential",
+  "timeoutMs": 120000,
+  "abortOnError": false,
+  "repeats": 1,
+  "warmupRuns": 0,
+  "randomizeOrder": true
+ },
+ "runs": [
+  {
+   "run": "urn:sqlib:benchmark-run:6b37d0878ba44c729f1aa5faf5e4fcaa",
+   "version": 19,
+   "seconds": 87.4,
+   "machine": {
+    "load1": 2.09,
+    "load5": 2.4,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:621e87d220554a69842f74f7fad90d72",
+     "durationMs": 6017.514405995607,
+     "success": true,
+     "run": 1,
+     "rows": 22,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:7620687ce1c645889542d7993d46817f",
+     "durationMs": 7992.569628000259,
+     "success": true,
+     "run": 1,
+     "rows": 38,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:93df40f7f5ed4e3d828d8e170a41297e",
+     "durationMs": 6122.927513003349,
+     "success": true,
+     "run": 1,
+     "rows": 8,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:c1f3bd3a8fc04a01b0945c0418ebe9ba",
+     "durationMs": 96.25425899773836,
+     "success": true,
+     "run": 1,
+     "rows": 8,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:0e081df708f84261be80fd917d85ad26",
+     "durationMs": 31.03277799487114,
+     "success": false,
+     "run": 1,
+     "rows": 0,
+     "error": "HTTP SPARQL query failed with status 500: {\n    \"exception\": \"Assertion `!newPlans.empty()` failed. Please report this to the developers. In file \\\"/qlever/src/engine/QueryPlanner.cpp\\\" at line 1802\",\n    \"query\": \"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\\nPREFIX geo: <http://www.opengis.net/ont/geosparql#>\\nPREFIX geof: <http://www.opengis.net/def/function/geosparql/>\\nPREFIX dcterms: <http://purl.org/dc/terms/>\\nPREFIX schema: <http://schema.org/>\\nPREFIX asgs: <https://example.org/asgs/def#>\\nPREFIX pat: <https://example.org/pattern#>\\nPREFIX txt: <https://example.org/asgs/text/def#>\\nPREFIX plc: <https://example.org/asgs/places/def#>\\nPREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>\\nPREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>\\nSELECT ?dim ?v ( COUNT( DISTINCT ?s ) AS ?n ) WHERE {\\n  {\\n    SELECT DISTINCT ?s WHERE {\\n      VALUES( ?c1p ?c1v ){ ( pat:layer \\\"sa2\\\" ) }\\n      ?s ?c1p ?c1v .\\n      VALUES( ?c2p ?c2v ){ ( skos:broaderTransitive <https://example.org/asgs/ed4/gccsa/1GSYD> ) }\\n      ?s ?c2p ?c2v .\\n      VALUES( ?bx0 ?by0 ?bx1 ?by1 ?box ){ ( \\\"150.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"-35.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"152.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"-33.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"POLYGON((150 -35, 152 -35, 152 -33, 150 -33, 150 -35))\\\"^^<http://www.opengis.net/ont/geosparql#wktLiteral> ) }\\n      ?s pat:minLon ?_x0 .\\n      ?s pat:minLat ?_y0 .\\n      ?s pat:maxLon ?_x1 .\\n      ?s pat:maxLat ?_y1 .\\n      ?s (geo:hasDefaultGeometry/geo:asWKT) ?_w .\\n      FILTER ( ( ( ( ( ?_x1 >= ?bx0 ) && ( ?_x0 <= ?bx1 ) ) && ( ?_y1 >= ?by0 ) ) && ( ?_y0 <= ?by1 ) ) )\\n      FILTER ( geof:sfIntersects ( ?_w , ?box ) )\\n      ?s pat:layer ?_sl .\\n    }\\n  }\\n  VALUES ?dim { rdf:type asgs:changeLabel \\\"sa4\\\" }\\n  {\\n    ?s ?dim ?v .\\n  }\\n  UNION {\\n    ?s skos:broaderTransitive ?v .\\n    ?v pat:layer ?dim .\\n    FILTER ( CONTAINS( STR( ?v ) , CONCAT( \\\"/\\\" , STR( ?dim ) , \\\"/\\\" ) ) )\\n  }\\n}\\nGROUP BY ?dim ?v\",\n    \"resultsize\": 0,\n    \"status\": \"ERROR\",\n    \"time\": {\n        \"computeResult\": 6,\n        \"total\": 6\n    }\n}"
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2d2f4e643cc24239a9f5b917fb3fe187",
+     "durationMs": 12.005066998302937,
+     "success": false,
+     "run": 1,
+     "rows": 0,
+     "error": "HTTP SPARQL query failed with status 500: {\n    \"exception\": \"Assertion `!newPlans.empty()` failed. Please report this to the developers. In file \\\"/qlever/src/engine/QueryPlanner.cpp\\\" at line 1802\",\n    \"query\": \"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\\nPREFIX geo: <http://www.opengis.net/ont/geosparql#>\\nPREFIX geof: <http://www.opengis.net/def/function/geosparql/>\\nPREFIX dcterms: <http://purl.org/dc/terms/>\\nPREFIX schema: <http://schema.org/>\\nPREFIX asgs: <https://example.org/asgs/def#>\\nPREFIX pat: <https://example.org/pattern#>\\nPREFIX txt: <https://example.org/asgs/text/def#>\\nPREFIX plc: <https://example.org/asgs/places/def#>\\nPREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>\\nPREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>\\nSELECT ?dim ?v ( COUNT( DISTINCT ?s ) AS ?n ) WHERE {\\n  {\\n    SELECT DISTINCT ?s WHERE {\\n      VALUES ?000w1 {\\n        \\\"north*\\\"\\n      }\\n      SERVICE ts: {\\n        ?_t ts:contains [\\n          ts:word \\\"north*\\\" ;\\n        ] .\\n        ?_t ts:contains [\\n          ts:entity ?s ;\\n        ] .\\n      }\\n      VALUES( ?c1p ?c1v ){\\n        ( pat:layer \\\"sa2\\\" )\\n        ( pat:layer \\\"sa3\\\" )\\n      }\\n      ?s ?c1p ?c1v .\\n      VALUES( ?c2p ?c2v ){\\n        ( asgs:changeLabel \\\"No change\\\" )\\n      }\\n      ?s ?c2p ?c2v .\\n      VALUES( ?amin ?amax ){\\n        ( \\\"1.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"1000000000000000.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> )\\n      }\\n      ?s asgs:areaAlbersSqKm ?_area .\\n      FILTER ( ( ( ?_area >= ?amin ) && ( ?_area < ?amax ) ) )\\n      VALUES( ?bx0 ?by0 ?bx1 ?by1 ?box ){\\n        ( \\\"140.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"-40.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"155.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"-25.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"POLYGON((140 -40, 155 -40, 155 -25, 140 -25, 140 -40))\\\"^^<http://www.opengis.net/ont/geosparql#wktLiteral> )\\n      }\\n      ?s pat:minLon ?_x0 .\\n      ?s pat:minLat ?_y0 .\\n      ?s pat:maxLon ?_x1 .\\n      ?s pat:maxLat ?_y1 .\\n      ?s (geo:hasDefaultGeometry/geo:asWKT) ?_w .\\n      FILTER ( ( ( ( ( ?_x1 >= ?bx0 ) && ( ?_x0 <= ?bx1 ) ) && ( ?_y1 >= ?by0 ) ) && ( ?_y0 <= ?by1 ) ) )\\n      FILTER ( geof:sfIntersects ( ?_w , ?box ) )\\n      ?s pat:layer ?_sl .\\n    }\\n  }\\n  VALUES ?dim {\\n    rdf:type\\n    \\\"sa4\\\"\\n  }\\n  {\\n    ?s ?dim ?v .\\n  }\\n  UNION {\\n    ?s skos:broaderTransitive ?v .\\n    ?v pat:layer ?dim .\\n    FILTER ( CONTAINS( STR( ?v ) , CONCAT( \\\"/\\\" , STR( ?dim ) , \\\"/\\\" ) ) )\\n  }\\n}\\nGROUP BY ?dim ?v\",\n    \"resultsize\": 0,\n    \"status\": \"ERROR\",\n    \"time\": {\n        \"computeResult\": 6,\n        \"total\": 6\n    }\n}"
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2ea2e5357cdc4a499d88845a3001cef7",
+     "durationMs": 37.7625780031085,
+     "success": true,
+     "run": 1,
+     "rows": 25,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:88c3a25a3eba4ddf9b77bc41ceaae523",
+     "durationMs": 79.51659600436687,
+     "success": true,
+     "run": 1,
+     "rows": 14,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:78d1a275a0bd4923bb793b1a2150c9f7",
+     "durationMs": 269.04920200258493,
+     "success": true,
+     "run": 1,
+     "rows": 10,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:50dfd3e8e6f747c0ad4fe4ddd8f33d60",
+     "durationMs": 586.8422510027885,
+     "success": true,
+     "run": 1,
+     "rows": 5,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:17ec18b5be9a4a4185ac9bf89897752d",
+     "durationMs": 846.953077994287,
+     "success": true,
+     "run": 1,
+     "rows": 112,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:439c54d650af4a6bb4f8d463efda41fe",
+     "durationMs": 43.619777001440525,
+     "success": true,
+     "run": 1,
+     "rows": 74,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:cca49e40d87442f0bbd05f307ce75356",
+     "durationMs": 186.2786980047822,
+     "success": true,
+     "run": 1,
+     "rows": 113,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:609f7e20aede40429ad184ab7219f987",
+     "durationMs": 465.6206490024924,
+     "success": true,
+     "run": 1,
+     "rows": 115,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9ea55de9815a4f27b4475e00d5557e69",
+     "durationMs": 16.20016500353813,
+     "success": true,
+     "run": 1,
+     "rows": 4,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2e290b70cbfe46f5b95542f92cb757e1",
+     "durationMs": 492.8425860032439,
+     "success": true,
+     "run": 1,
+     "rows": 24,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:be37f04c07ce43c4bc726094997a8758",
+     "durationMs": 30772.36357499659,
+     "success": true,
+     "run": 1,
+     "rows": 111,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:b38a486cfabb4bea875cb76f7ed87c06",
+     "durationMs": 20.53252799808979,
+     "success": true,
+     "run": 1,
+     "rows": 21,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:272197453f00464fa668765a17c89ac6",
+     "durationMs": 312.15702100098133,
+     "success": true,
+     "run": 1,
+     "rows": 31,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:7ab0a8be593148caa55dfa30c4d0c475",
+     "durationMs": 363.08889599889517,
+     "success": true,
+     "run": 1,
+     "rows": 130,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:c8b31ffa4bfd4e41beab66002040c968",
+     "durationMs": 23.9293349981308,
+     "success": true,
+     "run": 1,
+     "rows": 8,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:41d97c14fd0a42d4a2d403889aef3c91",
+     "durationMs": 746.2671300023794,
+     "success": true,
+     "run": 1,
+     "rows": 51,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:136f801a1c9a4df4873f2e2851b4dfed",
+     "durationMs": 291.6647720038891,
+     "success": true,
+     "run": 1,
+     "rows": 91,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9086d69fdbfe46c29387c04eef01c96f",
+     "durationMs": 334.1997900009155,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:e8b40dc5f78d41d9968d5086591524de",
+     "durationMs": 29.281457997858524,
+     "success": true,
+     "run": 1,
+     "rows": 6,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:eecfff7f5e264b1aaefb097b608005e1",
+     "durationMs": 9.36404400318861,
+     "success": false,
+     "run": 1,
+     "rows": 0,
+     "error": "HTTP SPARQL query failed with status 500: {\n    \"exception\": \"Assertion `!newPlans.empty()` failed. Please report this to the developers. In file \\\"/qlever/src/engine/QueryPlanner.cpp\\\" at line 1802\",\n    \"query\": \"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\\nPREFIX geo: <http://www.opengis.net/ont/geosparql#>\\nPREFIX geof: <http://www.opengis.net/def/function/geosparql/>\\nPREFIX dcterms: <http://purl.org/dc/terms/>\\nPREFIX schema: <http://schema.org/>\\nPREFIX asgs: <https://example.org/asgs/def#>\\nPREFIX pat: <https://example.org/pattern#>\\nPREFIX txt: <https://example.org/asgs/text/def#>\\nPREFIX plc: <https://example.org/asgs/places/def#>\\nPREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>\\nPREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>\\nSELECT ?dim ?v ( COUNT( DISTINCT ?s ) AS ?n ) WHERE {\\n  {\\n    SELECT DISTINCT ?s WHERE {\\n      VALUES ?000w1 {\\n        \\\"north*\\\"\\n      }\\n      SERVICE ts: {\\n        ?_t ts:contains [\\n          ts:word \\\"north*\\\" ;\\n        ] .\\n        ?_t ts:contains [\\n          ts:entity ?s ;\\n        ] .\\n      }\\n      VALUES( ?c1p ?c1v ){\\n        ( asgs:changeLabel \\\"No change\\\" )\\n      }\\n      ?s ?c1p ?c1v .\\n      VALUES( ?amin ?amax ){\\n        ( \\\"1.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"1000000000000000.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> )\\n      }\\n      ?s asgs:areaAlbersSqKm ?_area .\\n      FILTER ( ( ( ?_area >= ?amin ) && ( ?_area < ?amax ) ) )\\n      VALUES( ?bx0 ?by0 ?bx1 ?by1 ?box ){\\n        ( \\\"140.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"-40.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"155.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"-25.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"POLYGON((140 -40, 155 -40, 155 -25, 140 -25, 140 -40))\\\"^^<http://www.opengis.net/ont/geosparql#wktLiteral> )\\n      }\\n      ?s pat:minLon ?_x0 .\\n      ?s pat:minLat ?_y0 .\\n      ?s pat:maxLon ?_x1 .\\n      ?s pat:maxLat ?_y1 .\\n      ?s (geo:hasDefaultGeometry/geo:asWKT) ?_w .\\n      FILTER ( ( ( ( ( ?_x1 >= ?bx0 ) && ( ?_x0 <= ?bx1 ) ) && ( ?_y1 >= ?by0 ) ) && ( ?_y0 <= ?by1 ) ) )\\n      FILTER ( geof:sfIntersects ( ?_w , ?box ) )\\n      ?s pat:layer ?_sl .\\n    }\\n  }\\n  VALUES ?dim {\\n    pat:layer\\n  }\\n  {\\n    ?s ?dim ?v .\\n  }\\n  UNION {\\n    ?s skos:broaderTransitive ?v .\\n    ?v pat:layer ?dim .\\n    FILTER ( CONTAINS( STR( ?v ) , CONCAT( \\\"/\\\" , STR( ?dim ) , \\\"/\\\" ) ) )\\n  }\\n}\\nGROUP BY ?dim ?v\",\n    \"resultsize\": 0,\n    \"status\": \"ERROR\",\n    \"time\": {\n        \"computeResult\": 5,\n        \"total\": 5\n    }\n}"
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:fef969897da84fe389648a71560cd4e3",
+     "durationMs": 10.22690699994564,
+     "success": false,
+     "run": 1,
+     "rows": 0,
+     "error": "HTTP SPARQL query failed with status 500: {\n    \"exception\": \"Assertion `!newPlans.empty()` failed. Please report this to the developers. In file \\\"/qlever/src/engine/QueryPlanner.cpp\\\" at line 1802\",\n    \"query\": \"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\\nPREFIX geo: <http://www.opengis.net/ont/geosparql#>\\nPREFIX geof: <http://www.opengis.net/def/function/geosparql/>\\nPREFIX dcterms: <http://purl.org/dc/terms/>\\nPREFIX schema: <http://schema.org/>\\nPREFIX asgs: <https://example.org/asgs/def#>\\nPREFIX pat: <https://example.org/pattern#>\\nPREFIX txt: <https://example.org/asgs/text/def#>\\nPREFIX plc: <https://example.org/asgs/places/def#>\\nPREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>\\nPREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>\\nSELECT ?dim ?v ( COUNT( DISTINCT ?s ) AS ?n ) WHERE {\\n  {\\n    SELECT DISTINCT ?s WHERE {\\n      VALUES ?000w1 {\\n        \\\"north*\\\"\\n      }\\n      SERVICE ts: {\\n        ?_t ts:contains [\\n          ts:word \\\"north*\\\" ;\\n        ] .\\n        ?_t ts:contains [\\n          ts:entity ?s ;\\n        ] .\\n      }\\n      VALUES( ?c1p ?c1v ){\\n        ( pat:layer \\\"sa2\\\" )\\n        ( pat:layer \\\"sa3\\\" )\\n      }\\n      ?s ?c1p ?c1v .\\n      VALUES( ?amin ?amax ){\\n        ( \\\"1.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"1000000000000000.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> )\\n      }\\n      ?s asgs:areaAlbersSqKm ?_area .\\n      FILTER ( ( ( ?_area >= ?amin ) && ( ?_area < ?amax ) ) )\\n      VALUES( ?bx0 ?by0 ?bx1 ?by1 ?box ){\\n        ( \\\"140.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"-40.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"155.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"-25.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"POLYGON((140 -40, 155 -40, 155 -25, 140 -25, 140 -40))\\\"^^<http://www.opengis.net/ont/geosparql#wktLiteral> )\\n      }\\n      ?s pat:minLon ?_x0 .\\n      ?s pat:minLat ?_y0 .\\n      ?s pat:maxLon ?_x1 .\\n      ?s pat:maxLat ?_y1 .\\n      ?s (geo:hasDefaultGeometry/geo:asWKT) ?_w .\\n      FILTER ( ( ( ( ( ?_x1 >= ?bx0 ) && ( ?_x0 <= ?bx1 ) ) && ( ?_y1 >= ?by0 ) ) && ( ?_y0 <= ?by1 ) ) )\\n      FILTER ( geof:sfIntersects ( ?_w , ?box ) )\\n      ?s pat:layer ?_sl .\\n    }\\n  }\\n  VALUES ?dim {\\n    asgs:changeLabel\\n  }\\n  {\\n    ?s ?dim ?v .\\n  }\\n  UNION {\\n    ?s skos:broaderTransitive ?v .\\n    ?v pat:layer ?dim .\\n    FILTER ( CONTAINS( STR( ?v ) , CONCAT( \\\"/\\\" , STR( ?dim ) , \\\"/\\\" ) ) )\\n  }\\n}\\nGROUP BY ?dim ?v\",\n    \"resultsize\": 0,\n    \"status\": \"ERROR\",\n    \"time\": {\n        \"computeResult\": 4,\n        \"total\": 4\n    }\n}"
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a460180bd3f746a6bb5c7dffb0dbf276",
+     "durationMs": 59.185584999620914,
+     "success": true,
+     "run": 1,
+     "rows": 11,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:fd480029e4104d67b54c6082e9175ce3",
+     "durationMs": 8241.435864001513,
+     "success": true,
+     "run": 1,
+     "rows": 5,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9f1e912f3ff84ffc8e11d5b6d32cfa9b",
+     "durationMs": 25.81004099547863,
+     "success": true,
+     "run": 1,
+     "rows": 84,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:3d1873397a5142a3b6a77349d3b196fb",
+     "durationMs": 6703.365421995521,
+     "success": true,
+     "run": 1,
+     "rows": 21,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:04be178356ab4b5bb012e4eeed974af8",
+     "durationMs": 105.92047800123692,
+     "success": true,
+     "run": 1,
+     "rows": 4,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:f5dce043f3c54601bd08165e26dada37",
+     "durationMs": 168.06437800079584,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:8c792a71c8444d6ea1c8c8720fd01bdf",
+     "durationMs": 427.77146499603987,
+     "success": true,
+     "run": 1,
+     "rows": 8,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d308890e2fc8427a9a003cdc83d69c52",
+     "durationMs": 17.40954899787903,
+     "success": true,
+     "run": 1,
+     "rows": 9,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:32e82bb36414470f98e123eaefd2e109",
+     "durationMs": 88.26314499974251,
+     "success": true,
+     "run": 1,
+     "rows": 8,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:31173fda21ce409d9652c381cab516ae",
+     "durationMs": 538.6767920032144,
+     "success": true,
+     "run": 1,
+     "rows": 48,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:026112444cc44193b2e8d767bdc4442c",
+     "durationMs": 329.7324869930744,
+     "success": true,
+     "run": 1,
+     "rows": 89,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:4de0b3523cb84781b9ee05fe8b5e4af4",
+     "durationMs": 18.6362119987607,
+     "success": true,
+     "run": 1,
+     "rows": 15,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:654297cecdd14f70beebdc4abaa58782",
+     "durationMs": 6258.321951001883,
+     "success": true,
+     "run": 1,
+     "rows": 31,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a558f650d6064c13ba4b1cf5557a404e",
+     "durationMs": 552.4103680029511,
+     "success": true,
+     "run": 1,
+     "rows": 100,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:c980a58574264038a1f6f6309bc506d0",
+     "durationMs": 18.205481000244617,
+     "success": true,
+     "run": 1,
+     "rows": 14,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9d0f572be48145c4a4e5ccddcaa1172a",
+     "durationMs": 6354.063108995557,
+     "success": true,
+     "run": 1,
+     "rows": 15,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:12f98cfba44440929b77c983a4f782f2",
+     "durationMs": 145.01670799404383,
+     "success": true,
+     "run": 1,
+     "rows": 115,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d528cb298b32453287e7125bcf720cae",
+     "durationMs": 18.141273997724056,
+     "success": true,
+     "run": 1,
+     "rows": 6,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:35abc3a9c35b416592b76f2b1d3840b4",
+   "version": 20,
+   "seconds": 33.8,
+   "machine": {
+    "load1": 2.22,
+    "load5": 2.44,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ac6f34d4d61e4e3c97590fc774cdf3ca",
+     "durationMs": 5581.07807199657,
+     "success": true,
+     "run": 1,
+     "rows": 10000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:4c3e88146d2e46a4ae776ff2cef7040c",
+     "durationMs": 2627.0896030068398,
+     "success": true,
+     "run": 1,
+     "rows": 1000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:be5b6651b3414d5eb1518aa71a73b325",
+     "durationMs": 3653.7954300045967,
+     "success": true,
+     "run": 1,
+     "rows": 919,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:79dc48f1057e4e5d8b6f52567c4f05b9",
+     "durationMs": 488.8672790005803,
+     "success": true,
+     "run": 1,
+     "rows": 366,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:526c835a59684e97a2dbe9eea9e31ebc",
+     "durationMs": 135.20159599930048,
+     "success": true,
+     "run": 1,
+     "rows": 1000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:c0d63e09c18941b6be474d0f6668352f",
+     "durationMs": 146.6631449982524,
+     "success": true,
+     "run": 1,
+     "rows": 10000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:21f98a9314e34e909a4bbc07600299bb",
+     "durationMs": 154.70093200355768,
+     "success": true,
+     "run": 1,
+     "rows": 10000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:329a2693790b4ba4b6f054cd5709b674",
+     "durationMs": 8189.101187996566,
+     "success": true,
+     "run": 1,
+     "rows": 2548,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:931d254617d04e64a466568ab04d627a",
+     "durationMs": 128.35558000206947,
+     "success": true,
+     "run": 1,
+     "rows": 1196,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:749b4287cf784df08bb3b9f13f8cff7a",
+     "durationMs": 272.872923001647,
+     "success": true,
+     "run": 1,
+     "rows": 100000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a9c5481c193542a1b8aedc04aa3fcc57",
+     "durationMs": 462.8648310005665,
+     "success": true,
+     "run": 1,
+     "rows": 1196,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:714d547c33b640dd9dff1d130addcc77",
+     "durationMs": 4859.694921001792,
+     "success": true,
+     "run": 1,
+     "rows": 10000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:30c40823aea547a58e69e11574506bdf",
+     "durationMs": 4324.358262002468,
+     "success": true,
+     "run": 1,
+     "rows": 10000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:f5dac647814748d38f025d98ea7d83f2",
+     "durationMs": 140.6507000029087,
+     "success": true,
+     "run": 1,
+     "rows": 1000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:73111f8565f04765baf016bc620eaff5",
+     "durationMs": 273.0794510021806,
+     "success": true,
+     "run": 1,
+     "rows": 100000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:c9625fef54c647cab3296a7dc6c938f2",
+     "durationMs": 705.9527449980378,
+     "success": true,
+     "run": 1,
+     "rows": 55753,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:31a0e5922aaf4507b2cb6575f506ad42",
+     "durationMs": 178.92926900088787,
+     "success": true,
+     "run": 1,
+     "rows": 208,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d71629ab60854cf7a767e2ce9cd85b9e",
+     "durationMs": 502.3214939981699,
+     "success": true,
+     "run": 1,
+     "rows": 10000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2df1c4bb5eac4c3cb152bd61049c1b9f",
+     "durationMs": 134.0515529960394,
+     "success": true,
+     "run": 1,
+     "rows": 1000,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:4f13ec211522444eac352d092c445a47",
+     "durationMs": 218.579727999866,
+     "success": true,
+     "run": 1,
+     "rows": 34,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:e5bf63857be4432285bd5a0e61e0ec8b",
+   "version": 21,
+   "seconds": 60.3,
+   "machine": {
+    "load1": 2.22,
+    "load5": 2.42,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:c8fbb169bb2d4b45bbba135557aacec2",
+     "durationMs": 10.58915700018406,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d68433a7dd784f98b91328692fd93a8a",
+     "durationMs": 6.8585419952869415,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:4365d981b2da4b82a795789b5f51f55d",
+     "durationMs": 28.985531993210316,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2d2845bb063743409bf527105578f63c",
+     "durationMs": 5936.707751005888,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d0d9d7509a4c4ac09ec505fbe2e6dc3b",
+     "durationMs": 12.206569001078606,
+     "success": true,
+     "run": 1,
+     "rows": 5,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9974ddc12920479697cd19e1d5b4da9f",
+     "durationMs": 29609.690879002213,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:7716a6e8e90049918e6c7d6d438faf10",
+     "durationMs": 7.34995000064373,
+     "success": true,
+     "run": 1,
+     "rows": 32,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ba1d85c8440448c586c36f9749b99c31",
+     "durationMs": 64.03453600406647,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:36a58087079d4eec824058e72d139178",
+     "durationMs": 37.606007002294064,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:fcf6b8dd707344b8bb20b7d5c202b2ac",
+     "durationMs": 15.846275001764297,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a9227f7c0f154ee7917690a9362c847f",
+     "durationMs": 64.42162900418043,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:c143f3bba4fa4bde8ef4ca1b76f04be8",
+     "durationMs": 35.44303400069475,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:43dadb52c4974548981a87d154a5fa7e",
+     "durationMs": 64.94838300347328,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:287ecb8191294efba72dd86d84ed99a6",
+     "durationMs": 10.642613001167774,
+     "success": false,
+     "run": 1,
+     "rows": 0,
+     "error": "HTTP SPARQL query failed with status 500: {\n    \"exception\": \"Assertion `!newPlans.empty()` failed. Please report this to the developers. In file \\\"/qlever/src/engine/QueryPlanner.cpp\\\" at line 1802\",\n    \"query\": \"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\\nPREFIX geo: <http://www.opengis.net/ont/geosparql#>\\nPREFIX geof: <http://www.opengis.net/def/function/geosparql/>\\nPREFIX dcterms: <http://purl.org/dc/terms/>\\nPREFIX schema: <http://schema.org/>\\nPREFIX asgs: <https://example.org/asgs/def#>\\nPREFIX pat: <https://example.org/pattern#>\\nPREFIX txt: <https://example.org/asgs/text/def#>\\nPREFIX plc: <https://example.org/asgs/places/def#>\\nPREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>\\nPREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>\\nSELECT ( COUNT( DISTINCT ?s ) AS ?total ) WHERE {\\n  VALUES ?000w1 {\\n    \\\"north*\\\"\\n  }\\n  SERVICE ts: {\\n    ?_t ts:contains [\\n      ts:word \\\"north*\\\" ;\\n    ] .\\n    ?_t ts:contains [\\n      ts:entity ?s ;\\n    ] .\\n  }\\n  VALUES( ?c1p ?c1v ){\\n    ( pat:layer \\\"sa2\\\" )\\n    ( pat:layer \\\"sa3\\\" )\\n  }\\n  ?s ?c1p ?c1v .\\n  VALUES( ?c2p ?c2v ){\\n    ( asgs:changeLabel \\\"No change\\\" )\\n  }\\n  ?s ?c2p ?c2v .\\n  VALUES( ?amin ?amax ){\\n    ( \\\"1.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"1000000000000000.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> )\\n  }\\n  ?s asgs:areaAlbersSqKm ?_area .\\n  FILTER ( ( ( ?_area >= ?amin ) && ( ?_area < ?amax ) ) )\\n  VALUES( ?bx0 ?by0 ?bx1 ?by1 ?box ){\\n    ( \\\"140.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"-40.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"155.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"-25.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"POLYGON((140 -40, 155 -40, 155 -25, 140 -25, 140 -40))\\\"^^<http://www.opengis.net/ont/geosparql#wktLiteral> )\\n  }\\n  ?s pat:minLon ?_x0 .\\n  ?s pat:minLat ?_y0 .\\n  ?s pat:maxLon ?_x1 .\\n  ?s pat:maxLat ?_y1 .\\n  ?s (geo:hasDefaultGeometry/geo:asWKT) ?_w .\\n  FILTER ( ( ( ( ( ?_x1 >= ?bx0 ) && ( ?_x0 <= ?bx1 ) ) && ( ?_y1 >= ?by0 ) ) && ( ?_y0 <= ?by1 ) ) )\\n  FILTER ( geof:sfIntersects ( ?_w , ?box ) )\\n  ?s pat:layer ?_sl .\\n}\",\n    \"resultsize\": 0,\n    \"status\": \"ERROR\",\n    \"time\": {\n        \"computeResult\": 6,\n        \"total\": 6\n    }\n}"
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:56aa6cc0c31e475fbd1ac2197330a244",
+     "durationMs": 7.717458002269268,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:aec6a2df95f3421caaaba1378806c9e7",
+     "durationMs": 2.4096089974045753,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:54be4881674243dba6a4efb81fbde486",
+     "durationMs": 10.677234999835491,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9fe1193a0ec04625b9da7cfd03dec2ef",
+     "durationMs": 2.1121620014309883,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:5e8e73fd69db4b7587a30df386a34e35",
+     "durationMs": 6748.770141005516,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:dc78e148a8d449da86ed891df4c82fbb",
+     "durationMs": 76.67420599609613,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2407717bc86d4bb892b7aad4fcf5e778",
+     "durationMs": 11.83000099658966,
+     "success": true,
+     "run": 1,
+     "rows": 3,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:e34b02c230cf4907999b6719370a8aa7",
+     "durationMs": 24.514375999569893,
+     "success": false,
+     "run": 1,
+     "rows": 0,
+     "error": "HTTP SPARQL query failed with status 500: {\n    \"exception\": \"Assertion `!newPlans.empty()` failed. Please report this to the developers. In file \\\"/qlever/src/engine/QueryPlanner.cpp\\\" at line 1802\",\n    \"query\": \"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\\nPREFIX geo: <http://www.opengis.net/ont/geosparql#>\\nPREFIX geof: <http://www.opengis.net/def/function/geosparql/>\\nPREFIX dcterms: <http://purl.org/dc/terms/>\\nPREFIX schema: <http://schema.org/>\\nPREFIX asgs: <https://example.org/asgs/def#>\\nPREFIX pat: <https://example.org/pattern#>\\nPREFIX txt: <https://example.org/asgs/text/def#>\\nPREFIX plc: <https://example.org/asgs/places/def#>\\nPREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>\\nPREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>\\nSELECT ( COUNT( DISTINCT ?s ) AS ?total ) WHERE {\\n  VALUES( ?c1p ?c1v ){ ( pat:layer \\\"sa2\\\" ) }\\n  ?s ?c1p ?c1v .\\n  VALUES( ?c2p ?c2v ){ ( skos:broaderTransitive <https://example.org/asgs/ed4/gccsa/1GSYD> ) }\\n  ?s ?c2p ?c2v .\\n  VALUES( ?bx0 ?by0 ?bx1 ?by1 ?box ){ ( \\\"150.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"-35.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"152.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"-33.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"POLYGON((150 -35, 152 -35, 152 -33, 150 -33, 150 -35))\\\"^^<http://www.opengis.net/ont/geosparql#wktLiteral> ) }\\n  ?s pat:minLon ?_x0 .\\n  ?s pat:minLat ?_y0 .\\n  ?s pat:maxLon ?_x1 .\\n  ?s pat:maxLat ?_y1 .\\n  ?s (geo:hasDefaultGeometry/geo:asWKT) ?_w .\\n  FILTER ( ( ( ( ( ?_x1 >= ?bx0 ) && ( ?_x0 <= ?bx1 ) ) && ( ?_y1 >= ?by0 ) ) && ( ?_y0 <= ?by1 ) ) )\\n  FILTER ( geof:sfIntersects ( ?_w , ?box ) )\\n  ?s pat:layer ?_sl .\\n}\",\n    \"resultsize\": 0,\n    \"status\": \"ERROR\",\n    \"time\": {\n        \"computeResult\": 5,\n        \"total\": 5\n    }\n}"
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:b81aebb7535c4dc891aadd9a2227bcb4",
+     "durationMs": 38.843290999531746,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:720f551e35394a878fed2832815287ac",
+     "durationMs": 28.241373002529144,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:e1ceb9d4444840f89a13cfdf8f83b396",
+     "durationMs": 253.44574999809265,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:961c60668555491b93d6db95cf2546ea",
+     "durationMs": 8.506104998290539,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:32cc9b13be4d43fd8f00836c16361552",
+     "durationMs": 144.63712300360203,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:885e4447dc1e4474ac73d6a2dede1a01",
+     "durationMs": 66.4287189990282,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:6628d50f828e468fa23e485d69cb44bb",
+     "durationMs": 4.07336400449276,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:f2dbde0a8ebb411a9b7e5e3f49cf8cd6",
+     "durationMs": 2.3538400009274483,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d32ed75eb7df4219bf6af59dbab487b0",
+     "durationMs": 5.338838003575802,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:daff5db88c1b40d3a689735fe8af8bf0",
+     "durationMs": 18.87815200537443,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:01e732bdc8754a3993362fb85caaae92",
+     "durationMs": 70.0231050029397,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:17496e490a1144a4a1ffe0e546a37ba6",
+     "durationMs": 154.3992100059986,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:dc9baff1584f48bbb7308fec00e8449a",
+     "durationMs": 55.95526399463415,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:db4b85e73724464aaf11af094ce87bf7",
+     "durationMs": 58.87050900608301,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d949e98a8e804972b22c8169791918ad",
+     "durationMs": 10.66007500141859,
+     "success": true,
+     "run": 1,
+     "rows": 22,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:c1c62343dd60432ab9a04bf5d70cefb6",
+     "durationMs": 8.55425500124693,
+     "success": true,
+     "run": 1,
+     "rows": 7,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:5f6825a397724489a06ca272e8ee555c",
+     "durationMs": 3.768674999475479,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9c8339a7709c4f9e8997bfe31054e3f4",
+     "durationMs": 100.4346669986844,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:777c34d1d8ce4c2cb26e6b1a84f3aad7",
+     "durationMs": 7.147158995270729,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:dc6c512894de4140a4c13b2883fb3d42",
+     "durationMs": 8.094576999545097,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:8dde8ec644b8413e975208bd578f28d7",
+     "durationMs": 57.92763999849558,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:1f65634fea3b4a2f99f7b9ae00ccf8f2",
+     "durationMs": 66.14132700115442,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:65f51ee183fd4fd185c86cfa53bd8133",
+     "durationMs": 401.475782006979,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:4554daf65590414197b3756b81d141a5",
+     "durationMs": 98.70286600291729,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:91ff435592dd4215a8ec996fd045c889",
+     "durationMs": 7007.89363399893,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:c715460bf8204b0bbd7c0a75377b0d82",
+     "durationMs": 26.627270996570587,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:998b32405f1b400f811f71b9ef524adc",
+     "durationMs": 6042.423109993339,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:5dc8f9639ce54b1ca153bebd5bded064",
+     "durationMs": 51.21440399438143,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:10328a49520f44dda05047279f86d00b",
+     "durationMs": 168.66086300462484,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:633dc855f4a4492f95d48d0d437fb36a",
+     "durationMs": 19.6029290035367,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:38ee8648a4714539a456c93385e352e1",
+     "durationMs": 24.466067001223564,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ee0277fabf9a4beab9ade5ee3bc6a875",
+     "durationMs": 5.056707002222538,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:dc694040680f4076ba399d86abe413b2",
+     "durationMs": 25.407565005123615,
+     "success": false,
+     "run": 1,
+     "rows": 0,
+     "error": "HTTP SPARQL query failed with status 500: {\n    \"exception\": \"Assertion `!newPlans.empty()` failed. Please report this to the developers. In file \\\"/qlever/src/engine/QueryPlanner.cpp\\\" at line 1802\",\n    \"query\": \"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\\nPREFIX geo: <http://www.opengis.net/ont/geosparql#>\\nPREFIX geof: <http://www.opengis.net/def/function/geosparql/>\\nPREFIX dcterms: <http://purl.org/dc/terms/>\\nPREFIX schema: <http://schema.org/>\\nPREFIX asgs: <https://example.org/asgs/def#>\\nPREFIX pat: <https://example.org/pattern#>\\nPREFIX txt: <https://example.org/asgs/text/def#>\\nPREFIX plc: <https://example.org/asgs/places/def#>\\nPREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>\\nPREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>\\nSELECT ?s ?layer ?fid ?code WHERE {\\n  {\\n    SELECT DISTINCT ?s WHERE {\\n      VALUES( ?c1p ?c1v ){ ( pat:layer \\\"sa2\\\" ) }\\n      ?s ?c1p ?c1v .\\n      VALUES( ?c2p ?c2v ){ ( skos:broaderTransitive <https://example.org/asgs/ed4/gccsa/1GSYD> ) }\\n      ?s ?c2p ?c2v .\\n      VALUES( ?bx0 ?by0 ?bx1 ?by1 ?box ){ ( \\\"150.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"-35.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"152.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"-33.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"POLYGON((150 -35, 152 -35, 152 -33, 150 -33, 150 -35))\\\"^^<http://www.opengis.net/ont/geosparql#wktLiteral> ) }\\n      ?s pat:minLon ?_x0 .\\n      ?s pat:minLat ?_y0 .\\n      ?s pat:maxLon ?_x1 .\\n      ?s pat:maxLat ?_y1 .\\n      ?s (geo:hasDefaultGeometry/geo:asWKT) ?_w .\\n      FILTER ( ( ( ( ( ?_x1 >= ?bx0 ) && ( ?_x0 <= ?bx1 ) ) && ( ?_y1 >= ?by0 ) ) && ( ?_y0 <= ?by1 ) ) )\\n      FILTER ( geof:sfIntersects ( ?_w , ?box ) )\\n      ?s pat:layer ?_sl .\\n    }\\n  }\\n  ?s pat:layer ?layer .\\n  ?s pat:fid ?fid .\\n  ?s dcterms:identifier ?code .\\n}\\nORDER BY ASC ( ?code ) ASC ( ?s )\\nLIMIT 50\",\n    \"resultsize\": 0,\n    \"status\": \"ERROR\",\n    \"time\": {\n        \"computeResult\": 5,\n        \"total\": 5\n    }\n}"
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:1db86bb2712c455d978d24b01f389421",
+     "durationMs": 71.24646600335836,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:c434e968292f4adf9ae5072dce38dad3",
+     "durationMs": 435.6721339970827,
+     "success": true,
+     "run": 1,
+     "rows": 48,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:865e39e110bf4211b5d6e3dcbbed56d9",
+     "durationMs": 50.42354799807072,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:e81f0ec50c1f4bc18978b2b521228f9b",
+     "durationMs": 3.732735000550747,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d774806077854812baadc90ff1071efa",
+     "durationMs": 57.79221600294113,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:aa68af6bf53d49b593932f0d45baa45e",
+     "durationMs": 2.677839994430542,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:09575491b2984a2bbc887c9430a5c2e7",
+     "durationMs": 317.82046800106764,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:60f73227a100410f862a511de082d270",
+     "durationMs": 26.21993200480938,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ca3ba16ac11a460996eb52a6b0c0be69",
+     "durationMs": 50.56937299668789,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:67ae9c34e0dc4ff1b405367893943615",
+     "durationMs": 66.26530999690294,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:c63333eba1ba47bda0351e88b74fb942",
+     "durationMs": 12.341947995126247,
+     "success": false,
+     "run": 1,
+     "rows": 0,
+     "error": "HTTP SPARQL query failed with status 500: {\n    \"exception\": \"Assertion `!newPlans.empty()` failed. Please report this to the developers. In file \\\"/qlever/src/engine/QueryPlanner.cpp\\\" at line 1802\",\n    \"query\": \"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\\nPREFIX geo: <http://www.opengis.net/ont/geosparql#>\\nPREFIX geof: <http://www.opengis.net/def/function/geosparql/>\\nPREFIX dcterms: <http://purl.org/dc/terms/>\\nPREFIX schema: <http://schema.org/>\\nPREFIX asgs: <https://example.org/asgs/def#>\\nPREFIX pat: <https://example.org/pattern#>\\nPREFIX txt: <https://example.org/asgs/text/def#>\\nPREFIX plc: <https://example.org/asgs/places/def#>\\nPREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>\\nPREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>\\nSELECT ?s ?layer ?fid ?code WHERE {\\n  {\\n    SELECT DISTINCT ?s WHERE {\\n      VALUES ?000w1 {\\n        \\\"north*\\\"\\n      }\\n      SERVICE ts: {\\n        ?_t ts:contains [\\n          ts:word \\\"north*\\\" ;\\n        ] .\\n        ?_t ts:contains [\\n          ts:entity ?s ;\\n        ] .\\n      }\\n      VALUES( ?c1p ?c1v ){\\n        ( pat:layer \\\"sa2\\\" )\\n        ( pat:layer \\\"sa3\\\" )\\n      }\\n      ?s ?c1p ?c1v .\\n      VALUES( ?c2p ?c2v ){\\n        ( asgs:changeLabel \\\"No change\\\" )\\n      }\\n      ?s ?c2p ?c2v .\\n      VALUES( ?amin ?amax ){\\n        ( \\\"1.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"1000000000000000.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> )\\n      }\\n      ?s asgs:areaAlbersSqKm ?_area .\\n      FILTER ( ( ( ?_area >= ?amin ) && ( ?_area < ?amax ) ) )\\n      VALUES( ?bx0 ?by0 ?bx1 ?by1 ?box ){\\n        ( \\\"140.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"-40.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"155.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"-25.0\\\"^^<http://www.w3.org/2001/XMLSchema#double> \\\"POLYGON((140 -40, 155 -40, 155 -25, 140 -25, 140 -40))\\\"^^<http://www.opengis.net/ont/geosparql#wktLiteral> )\\n      }\\n      ?s pat:minLon ?_x0 .\\n      ?s pat:minLat ?_y0 .\\n      ?s pat:maxLon ?_x1 .\\n      ?s pat:maxLat ?_y1 .\\n      ?s (geo:hasDefaultGeometry/geo:asWKT) ?_w .\\n      FILTER ( ( ( ( ( ?_x1 >= ?bx0 ) && ( ?_x0 <= ?bx1 ) ) && ( ?_y1 >= ?by0 ) ) && ( ?_y0 <= ?by1 ) ) )\\n      FILTER ( geof:sfIntersects ( ?_w , ?box ) )\\n      ?s pat:layer ?_sl .\\n    }\\n  }\\n  ?s pat:layer ?layer .\\n  ?s pat:fid ?fid .\\n  ?s dcterms:identifier ?code .\\n}\\nORDER BY ASC ( ?code ) ASC ( ?s )\\nLIMIT 50\",\n    \"resultsize\": 0,\n    \"status\": \"ERROR\",\n    \"time\": {\n        \"computeResult\": 7,\n        \"total\": 7\n    }\n}"
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:618aa9158a83474dbe4bb23d10c8e5aa",
+   "version": 22,
+   "seconds": 77.3,
+   "machine": {
+    "load1": 2.38,
+    "load5": 2.46,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:e9931cd87cf84d4ea2ea4e8434852404",
+     "durationMs": 7386.338805995882,
+     "success": true,
+     "run": 1,
+     "rows": 26,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:4afbc037b3bd47d89846666a5d0c4e70",
+     "durationMs": 8630.379572995007,
+     "success": true,
+     "run": 1,
+     "rows": 46,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ca5fb045c87e49c787a25d9f8414cff8",
+     "durationMs": 3696.7675380036235,
+     "success": true,
+     "run": 1,
+     "rows": 349,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:cd4cbad42b4648dba5f6f644ab764dbe",
+     "durationMs": 3735.7408520057797,
+     "success": true,
+     "run": 1,
+     "rows": 673,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:60da332b237241c782f73bf61d803d65",
+     "durationMs": 406.2358120009303,
+     "success": true,
+     "run": 1,
+     "rows": 27350,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:1352d838210444fc826712719954e8f1",
+     "durationMs": 6837.046036995947,
+     "success": true,
+     "run": 1,
+     "rows": 1237,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:3afe74564a924700b16ddf75564d35da",
+     "durationMs": 426.57413099706173,
+     "success": true,
+     "run": 1,
+     "rows": 4638,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:4ca3e503e8a0465b91622213e472fece",
+     "durationMs": 66.03589200228453,
+     "success": true,
+     "run": 1,
+     "rows": 0,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a15b2fce73a743d4bd9da15923afc2ac",
+     "durationMs": 8633.381265997887,
+     "success": true,
+     "run": 1,
+     "rows": 302,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:56cb3c7abdf7464f9ee74c356389aa1e",
+     "durationMs": 8595.286477997899,
+     "success": true,
+     "run": 1,
+     "rows": 1851,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:6901496ecb174e3abea4aced922c0058",
+     "durationMs": 904.657324001193,
+     "success": true,
+     "run": 1,
+     "rows": 2948,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:60a0be982eed4cd981c2260719f05b77",
+     "durationMs": 51.17417199909687,
+     "success": true,
+     "run": 1,
+     "rows": 0,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:147b811ee4b54c679df4a0153aaa58b9",
+     "durationMs": 2289.9878950044513,
+     "success": true,
+     "run": 1,
+     "rows": 89,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:54822bf38b43454790e92ecc5a3c610f",
+     "durationMs": 570.5897919982672,
+     "success": true,
+     "run": 1,
+     "rows": 31878,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2a4d27d291d34b69ba4eccf8710f1d99",
+     "durationMs": 7423.2383699938655,
+     "success": true,
+     "run": 1,
+     "rows": 176,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:e3918f67d4e04fe7b5af86d5d8da2812",
+     "durationMs": 3845.743626996875,
+     "success": true,
+     "run": 1,
+     "rows": 1308,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:c107c79965ba466eafd44e677ebd5d77",
+     "durationMs": 4021.890433996916,
+     "success": true,
+     "run": 1,
+     "rows": 17932,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:3a9ee34bf75445cd9c2ab24f5744ac29",
+     "durationMs": 8.228209003806114,
+     "success": true,
+     "run": 1,
+     "rows": 0,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:68bb46886d4947dab3b484b1a635cf9b",
+     "durationMs": 129.79507199674845,
+     "success": true,
+     "run": 1,
+     "rows": 1662,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:1ef700bb03fd4e7db8366e0eb784768c",
+     "durationMs": 59.92757999897003,
+     "success": true,
+     "run": 1,
+     "rows": 2610,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:eb1e0b39df464701b5761fc58409dde9",
+     "durationMs": 479.9216840043664,
+     "success": true,
+     "run": 1,
+     "rows": 10728,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:791061d9f44e43d3b2cb948b0f752085",
+     "durationMs": 3825.4358709976077,
+     "success": true,
+     "run": 1,
+     "rows": 529,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:f9703e422fd14230a8e47249511a3db5",
+     "durationMs": 2300.046010002494,
+     "success": true,
+     "run": 1,
+     "rows": 279,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ab268a4f67e14d94b0a1deaedfd799c7",
+     "durationMs": 157.87044099718332,
+     "success": true,
+     "run": 1,
+     "rows": 11114,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:3a9843781d0141f1a4b1ec00de962f1d",
+     "durationMs": 733.5544670000672,
+     "success": true,
+     "run": 1,
+     "rows": 62621,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d2f3945636884aef8bd3c663de56ea92",
+     "durationMs": 319.001699000597,
+     "success": true,
+     "run": 1,
+     "rows": 2162,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a749f4f6e20147d19e4701b3036dad49",
+     "durationMs": 947.0753339976072,
+     "success": true,
+     "run": 1,
+     "rows": 9256,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:45e11e56f49949d9aa9e310623fe1684",
+   "version": 23,
+   "seconds": 2.2,
+   "machine": {
+    "load1": 2.48,
+    "load5": 2.47,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:39a1458573f94a3aab7e675c9dd22e02",
+     "durationMs": 489.964781999588,
+     "success": true,
+     "run": 1,
+     "rows": 32,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:366cf0dccabe4edc94c582dee47cf89a",
+     "durationMs": 551.8606810048223,
+     "success": true,
+     "run": 1,
+     "rows": 130,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:89b68fd02719408c8aa3c7e077d80efd",
+     "durationMs": 937.8786199986935,
+     "success": true,
+     "run": 1,
+     "rows": 2593,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:8f032db4fdc3445a83f224091081a149",
+   "version": 24,
+   "seconds": 67.5,
+   "machine": {
+    "load1": 2.48,
+    "load5": 2.47,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:70b6cc0258154eaba8f95fe9f2cec017",
+     "durationMs": 291.7838519960642,
+     "success": true,
+     "run": 1,
+     "rows": 186,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:e97c1a85cadd4ab08fb33ae155fbe2b4",
+     "durationMs": 7447.792257003486,
+     "success": true,
+     "run": 1,
+     "rows": 41,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:6bc577215f494d7a86f7853a131d0394",
+     "durationMs": 351.7042770013213,
+     "success": true,
+     "run": 1,
+     "rows": 89,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:46fff048ab4a4c6c8950e4234f6054d7",
+     "durationMs": 50.28795000165701,
+     "success": true,
+     "run": 1,
+     "rows": 30,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ce43ebe03e1b4c7ba81b8dbc1a1962fb",
+     "durationMs": 1095.845500998199,
+     "success": true,
+     "run": 1,
+     "rows": 94,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9b392e6e0a244c429a2dc8358f65e67f",
+     "durationMs": 360.6680070012808,
+     "success": true,
+     "run": 1,
+     "rows": 367,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:f386fa271db749bd843d28aad67c395a",
+     "durationMs": 319.33533000200987,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:83c3f91fc6a14f828a9cd532e1081725",
+     "durationMs": 6727.52834700048,
+     "success": true,
+     "run": 1,
+     "rows": 324,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:c93dc416356c4c9a95791c279507a833",
+     "durationMs": 67.04608000069857,
+     "success": true,
+     "run": 1,
+     "rows": 2571,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:5ffbf9c4607e4757bdc85ea1c8e8286d",
+     "durationMs": 3731.015497997403,
+     "success": true,
+     "run": 1,
+     "rows": 78,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:30e5c3d6ab3e4606a63681fabf58c7ad",
+     "durationMs": 53.31439400464296,
+     "success": true,
+     "run": 1,
+     "rows": 0,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:870cdb186f674f51b2854bcbb395fff2",
+     "durationMs": 159.48301299661398,
+     "success": true,
+     "run": 1,
+     "rows": 9,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:07b050dff0d84fbe8c71a761a49ad55c",
+     "durationMs": 3712.6376880034804,
+     "success": true,
+     "run": 1,
+     "rows": 5,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:15a10ee38627483f8a733c2538e1f6dd",
+     "durationMs": 3620.8430030047894,
+     "success": true,
+     "run": 1,
+     "rows": 29,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:61a177054ba1477cb2ceb3df5f1078c0",
+     "durationMs": 8623.726047001779,
+     "success": true,
+     "run": 1,
+     "rows": 16,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:b6ccbb029e4b41aaaa3d28dddb97ab86",
+     "durationMs": 90.85712400078773,
+     "success": true,
+     "run": 1,
+     "rows": 15,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:dab3234465484d27a41cd63be6e19647",
+     "durationMs": 3662.8921170011163,
+     "success": true,
+     "run": 1,
+     "rows": 396,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:c250ea4747704f83b744babceadefe76",
+     "durationMs": 3885.7770719975233,
+     "success": true,
+     "run": 1,
+     "rows": 417,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:603816ae0f154d93810d16495ea95bc7",
+     "durationMs": 3740.4743090048432,
+     "success": true,
+     "run": 1,
+     "rows": 47,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9c3e92434b604fa595a5f2529fb7cfe6",
+     "durationMs": 7836.274086996913,
+     "success": true,
+     "run": 1,
+     "rows": 47,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a54d24e32a614ffbbcc9ba942b37e19c",
+     "durationMs": 1043.8854419961572,
+     "success": true,
+     "run": 1,
+     "rows": 669,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:373ed389140d4eabb9152894c4438829",
+     "durationMs": 400.0280019938946,
+     "success": true,
+     "run": 1,
+     "rows": 348,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:12139222b6154b1c946f9fe0add107ad",
+     "durationMs": 21.908743001520634,
+     "success": true,
+     "run": 1,
+     "rows": 0,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:7a945aa6d009408aaf5c03fb1708873c",
+     "durationMs": 8602.25790400058,
+     "success": true,
+     "run": 1,
+     "rows": 366,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9beb1a2f7388429c9841cf373010b4cc",
+     "durationMs": 320.61176400631666,
+     "success": true,
+     "run": 1,
+     "rows": 108,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:f8c8b0cb6d474f53a469eaf4efc06240",
+     "durationMs": 470.10402700304985,
+     "success": true,
+     "run": 1,
+     "rows": 2516,
+     "error": null
+    },
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:863440d0304546eda6a0e16506962dc4",
+     "durationMs": 58.12972400337458,
+     "success": true,
+     "run": 1,
+     "rows": 0,
+     "error": null
+    }
+   ]
+  }
+ ],
+ "steps": {
+  "urn:sqlib:argument-set-version:54be4881674243dba6a4efb81fbde486": {
+   "task": "K1",
+   "case": "text-braid",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:e81f0ec50c1f4bc18978b2b521228f9b": {
+   "task": "K1",
+   "case": "text-braid",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:c1c62343dd60432ab9a04bf5d70cefb6": {
+   "task": "K1",
+   "case": "text-wagga",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:777c34d1d8ce4c2cb26e6b1a84f3aad7": {
+   "task": "K1",
+   "case": "text-wagga",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:dc6c512894de4140a4c13b2883fb3d42": {
+   "task": "K1",
+   "case": "text-north",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:6628d50f828e468fa23e485d69cb44bb": {
+   "task": "K1",
+   "case": "text-north",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:d949e98a8e804972b22c8169791918ad": {
+   "task": "K1",
+   "case": "text-sydney",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:5f6825a397724489a06ca272e8ee555c": {
+   "task": "K1",
+   "case": "text-sydney",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:7716a6e8e90049918e6c7d6d438faf10": {
+   "task": "K1",
+   "case": "text-mel",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:d68433a7dd784f98b91328692fd93a8a": {
+   "task": "K1",
+   "case": "text-mel",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:2407717bc86d4bb892b7aad4fcf5e778": {
+   "task": "K1",
+   "case": "text-st-kilda",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w2c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:fcf6b8dd707344b8bb20b7d5c202b2ac": {
+   "task": "K1",
+   "case": "text-st-kilda",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w2c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:d0d9d7509a4c4ac09ec505fbe2e6dc3b": {
+   "task": "K1",
+   "case": "text-port-mac",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w2c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:c8fbb169bb2d4b45bbba135557aacec2": {
+   "task": "K1",
+   "case": "text-port-mac",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w2c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:b81aebb7535c4dc891aadd9a2227bcb4": {
+   "task": "K1",
+   "case": "text-code-prefix",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:43dadb52c4974548981a87d154a5fa7e": {
+   "task": "K1",
+   "case": "text-code-prefix",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:961c60668555491b93d6db95cf2546ea": {
+   "task": "K1",
+   "case": "text-code-10102",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:ee0277fabf9a4beab9ade5ee3bc6a875": {
+   "task": "K1",
+   "case": "text-code-10102",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:38ee8648a4714539a456c93385e352e1": {
+   "task": "K1",
+   "case": "text-and-layer",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w1c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:56aa6cc0c31e475fbd1ac2197330a244": {
+   "task": "K1",
+   "case": "text-and-layer",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w1c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:633dc855f4a4492f95d48d0d437fb36a": {
+   "task": "K1",
+   "case": "text-and-state",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w1c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:d32ed75eb7df4219bf6af59dbab487b0": {
+   "task": "K1",
+   "case": "text-and-state",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w1c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:d774806077854812baadc90ff1071efa": {
+   "task": "K1",
+   "case": "layer-sa2",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:aec6a2df95f3421caaaba1378806c9e7": {
+   "task": "K1",
+   "case": "layer-sa2",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:dc9baff1584f48bbb7308fec00e8449a": {
+   "task": "K1",
+   "case": "layer-sa3-sa4",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:ca3ba16ac11a460996eb52a6b0c0be69": {
+   "task": "K1",
+   "case": "layer-sa3-sa4",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:32cc9b13be4d43fd8f00836c16361552": {
+   "task": "K1",
+   "case": "layer-mb",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:36a58087079d4eec824058e72d139178": {
+   "task": "K1",
+   "case": "layer-mb",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:4554daf65590414197b3756b81d141a5": {
+   "task": "K1",
+   "case": "anc-nsw",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:1f65634fea3b4a2f99f7b9ae00ccf8f2": {
+   "task": "K1",
+   "case": "anc-nsw",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:dc78e148a8d449da86ed891df4c82fbb": {
+   "task": "K1",
+   "case": "anc-gsyd",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:885e4447dc1e4474ac73d6a2dede1a01": {
+   "task": "K1",
+   "case": "anc-gsyd",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:db4b85e73724464aaf11af094ce87bf7": {
+   "task": "K1",
+   "case": "anc-sa4-101",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:5dc8f9639ce54b1ca153bebd5bded064": {
+   "task": "K1",
+   "case": "anc-sa4-101",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:01e732bdc8754a3993362fb85caaae92": {
+   "task": "K1",
+   "case": "anc-sa3-10102",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:f2dbde0a8ebb411a9b7e5e3f49cf8cd6": {
+   "task": "K1",
+   "case": "anc-sa3-10102",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:9c8339a7709c4f9e8997bfe31054e3f4": {
+   "task": "K1",
+   "case": "anc-two-states",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:1db86bb2712c455d978d24b01f389421": {
+   "task": "K1",
+   "case": "anc-two-states",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:e1ceb9d4444840f89a13cfdf8f83b396": {
+   "task": "K1",
+   "case": "change-new",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:aa68af6bf53d49b593932f0d45baa45e": {
+   "task": "K1",
+   "case": "change-new",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:17496e490a1144a4a1ffe0e546a37ba6": {
+   "task": "K1",
+   "case": "area-small",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w0c0a1b0"
+  },
+  "urn:sqlib:argument-set-version:67ae9c34e0dc4ff1b405367893943615": {
+   "task": "K1",
+   "case": "area-small",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w0c0a1b0"
+  },
+  "urn:sqlib:argument-set-version:4365d981b2da4b82a795789b5f51f55d": {
+   "task": "K1",
+   "case": "area-large",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w0c0a1b0"
+  },
+  "urn:sqlib:argument-set-version:9fe1193a0ec04625b9da7cfd03dec2ef": {
+   "task": "K1",
+   "case": "area-large",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w0c0a1b0"
+  },
+  "urn:sqlib:argument-set-version:720f551e35394a878fed2832815287ac": {
+   "task": "K1",
+   "case": "area-mid-sa2",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w0c1a1b0"
+  },
+  "urn:sqlib:argument-set-version:ba1d85c8440448c586c36f9749b99c31": {
+   "task": "K1",
+   "case": "area-mid-sa2",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w0c1a1b0"
+  },
+  "urn:sqlib:argument-set-version:8dde8ec644b8413e975208bd578f28d7": {
+   "task": "K1",
+   "case": "type-sa2",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:865e39e110bf4211b5d6e3dcbbed56d9": {
+   "task": "K1",
+   "case": "type-sa2",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:9974ddc12920479697cd19e1d5b4da9f": {
+   "task": "K1",
+   "case": "bbox-aus",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w0c0a0b1"
+  },
+  "urn:sqlib:argument-set-version:a9227f7c0f154ee7917690a9362c847f": {
+   "task": "K1",
+   "case": "bbox-aus",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w0c0a0b1"
+  },
+  "urn:sqlib:argument-set-version:91ff435592dd4215a8ec996fd045c889": {
+   "task": "K1",
+   "case": "bbox-sydney",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w0c0a0b1"
+  },
+  "urn:sqlib:argument-set-version:60f73227a100410f862a511de082d270": {
+   "task": "K1",
+   "case": "bbox-sydney",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w0c0a0b1"
+  },
+  "urn:sqlib:argument-set-version:998b32405f1b400f811f71b9ef524adc": {
+   "task": "K1",
+   "case": "bbox-melbourne",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w0c0a0b1"
+  },
+  "urn:sqlib:argument-set-version:c143f3bba4fa4bde8ef4ca1b76f04be8": {
+   "task": "K1",
+   "case": "bbox-melbourne",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w0c0a0b1"
+  },
+  "urn:sqlib:argument-set-version:65f51ee183fd4fd185c86cfa53bd8133": {
+   "task": "K1",
+   "case": "bbox-brisbane-sa1",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w0c1a0b1"
+  },
+  "urn:sqlib:argument-set-version:10328a49520f44dda05047279f86d00b": {
+   "task": "K1",
+   "case": "bbox-brisbane-sa1",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w0c1a0b1"
+  },
+  "urn:sqlib:argument-set-version:5e8e73fd69db4b7587a30df386a34e35": {
+   "task": "K1",
+   "case": "bbox-canberra-small",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w0c0a0b1"
+  },
+  "urn:sqlib:argument-set-version:daff5db88c1b40d3a689735fe8af8bf0": {
+   "task": "K1",
+   "case": "bbox-canberra-small",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w0c0a0b1"
+  },
+  "urn:sqlib:argument-set-version:c715460bf8204b0bbd7c0a75377b0d82": {
+   "task": "K1",
+   "case": "bbox-outback",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w0c0a0b1"
+  },
+  "urn:sqlib:argument-set-version:2d2845bb063743409bf527105578f63c": {
+   "task": "K1",
+   "case": "bbox-outback",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w0c0a0b1"
+  },
+  "urn:sqlib:argument-set-version:c434e968292f4adf9ae5072dce38dad3": {
+   "task": "K1",
+   "case": "bbox-text",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w1c0a0b1"
+  },
+  "urn:sqlib:argument-set-version:09575491b2984a2bbc887c9430a5c2e7": {
+   "task": "K1",
+   "case": "bbox-text",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w1c0a0b1"
+  },
+  "urn:sqlib:argument-set-version:dc694040680f4076ba399d86abe413b2": {
+   "task": "K1",
+   "case": "bbox-layer-anc",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w0c2a0b1"
+  },
+  "urn:sqlib:argument-set-version:e34b02c230cf4907999b6719370a8aa7": {
+   "task": "K1",
+   "case": "bbox-layer-anc",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w0c2a0b1"
+  },
+  "urn:sqlib:argument-set-version:c63333eba1ba47bda0351e88b74fb942": {
+   "task": "K1",
+   "case": "combo-all",
+   "step": 0,
+   "steps": 2,
+   "role": "page",
+   "query": "page/plain/w1c2a1b1"
+  },
+  "urn:sqlib:argument-set-version:287ecb8191294efba72dd86d84ed99a6": {
+   "task": "K1",
+   "case": "combo-all",
+   "step": 1,
+   "steps": 2,
+   "role": "total",
+   "query": "count/plain/w1c2a1b1"
+  },
+  "urn:sqlib:argument-set-version:7ab0a8be593148caa55dfa30c4d0c475": {
+   "task": "K2",
+   "case": "all",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w0c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:d528cb298b32453287e7125bcf720cae": {
+   "task": "K2",
+   "case": "text-braid",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:d308890e2fc8427a9a003cdc83d69c52": {
+   "task": "K2",
+   "case": "text-wagga",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:9f1e912f3ff84ffc8e11d5b6d32cfa9b": {
+   "task": "K2",
+   "case": "text-north",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:4de0b3523cb84781b9ee05fe8b5e4af4": {
+   "task": "K2",
+   "case": "text-sydney",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:b38a486cfabb4bea875cb76f7ed87c06": {
+   "task": "K2",
+   "case": "text-mel",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:e8b40dc5f78d41d9968d5086591524de": {
+   "task": "K2",
+   "case": "text-st-kilda",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w2c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:c8b31ffa4bfd4e41beab66002040c968": {
+   "task": "K2",
+   "case": "text-port-mac",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w2c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:9086d69fdbfe46c29387c04eef01c96f": {
+   "task": "K2",
+   "case": "text-code-prefix",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:c980a58574264038a1f6f6309bc506d0": {
+   "task": "K2",
+   "case": "text-code-10102",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:439c54d650af4a6bb4f8d463efda41fe": {
+   "task": "K2",
+   "case": "text-and-layer",
+   "step": 0,
+   "steps": 2,
+   "role": "facets",
+   "query": "facets/plain/w1c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:9ea55de9815a4f27b4475e00d5557e69": {
+   "task": "K2",
+   "case": "text-and-layer",
+   "step": 1,
+   "steps": 2,
+   "role": "sideways:layer",
+   "query": "facets/plain/w1c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:2ea2e5357cdc4a499d88845a3001cef7": {
+   "task": "K2",
+   "case": "text-and-state",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w1c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:609f7e20aede40429ad184ab7219f987": {
+   "task": "K2",
+   "case": "layer-sa2",
+   "step": 0,
+   "steps": 2,
+   "role": "facets",
+   "query": "facets/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:8c792a71c8444d6ea1c8c8720fd01bdf": {
+   "task": "K2",
+   "case": "layer-sa2",
+   "step": 1,
+   "steps": 2,
+   "role": "sideways:layer",
+   "query": "facets/plain/w0c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:12f98cfba44440929b77c983a4f782f2": {
+   "task": "K2",
+   "case": "layer-sa3-sa4",
+   "step": 0,
+   "steps": 2,
+   "role": "facets",
+   "query": "facets/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:c1f3bd3a8fc04a01b0945c0418ebe9ba": {
+   "task": "K2",
+   "case": "layer-sa3-sa4",
+   "step": 1,
+   "steps": 2,
+   "role": "sideways:layer",
+   "query": "facets/plain/w0c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:17ec18b5be9a4a4185ac9bf89897752d": {
+   "task": "K2",
+   "case": "layer-mb",
+   "step": 0,
+   "steps": 2,
+   "role": "facets",
+   "query": "facets/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:32e82bb36414470f98e123eaefd2e109": {
+   "task": "K2",
+   "case": "layer-mb",
+   "step": 1,
+   "steps": 2,
+   "role": "sideways:layer",
+   "query": "facets/plain/w0c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:31173fda21ce409d9652c381cab516ae": {
+   "task": "K2",
+   "case": "anc-nsw",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:272197453f00464fa668765a17c89ac6": {
+   "task": "K2",
+   "case": "anc-gsyd",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:88c3a25a3eba4ddf9b77bc41ceaae523": {
+   "task": "K2",
+   "case": "anc-sa4-101",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:a460180bd3f746a6bb5c7dffb0dbf276": {
+   "task": "K2",
+   "case": "anc-sa3-10102",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:41d97c14fd0a42d4a2d403889aef3c91": {
+   "task": "K2",
+   "case": "anc-two-states",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:136f801a1c9a4df4873f2e2851b4dfed": {
+   "task": "K2",
+   "case": "change-new",
+   "step": 0,
+   "steps": 2,
+   "role": "facets",
+   "query": "facets/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:04be178356ab4b5bb012e4eeed974af8": {
+   "task": "K2",
+   "case": "change-new",
+   "step": 1,
+   "steps": 2,
+   "role": "sideways:changeLabel",
+   "query": "facets/plain/w0c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:a558f650d6064c13ba4b1cf5557a404e": {
+   "task": "K2",
+   "case": "area-small",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w0c0a1b0"
+  },
+  "urn:sqlib:argument-set-version:f5dce043f3c54601bd08165e26dada37": {
+   "task": "K2",
+   "case": "area-large",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w0c0a1b0"
+  },
+  "urn:sqlib:argument-set-version:026112444cc44193b2e8d767bdc4442c": {
+   "task": "K2",
+   "case": "area-mid-sa2",
+   "step": 0,
+   "steps": 2,
+   "role": "facets",
+   "query": "facets/plain/w0c1a1b0"
+  },
+  "urn:sqlib:argument-set-version:50dfd3e8e6f747c0ad4fe4ddd8f33d60": {
+   "task": "K2",
+   "case": "area-mid-sa2",
+   "step": 1,
+   "steps": 2,
+   "role": "sideways:layer",
+   "query": "facets/plain/w0c0a1b0"
+  },
+  "urn:sqlib:argument-set-version:cca49e40d87442f0bbd05f307ce75356": {
+   "task": "K2",
+   "case": "type-sa2",
+   "step": 0,
+   "steps": 2,
+   "role": "facets",
+   "query": "facets/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:78d1a275a0bd4923bb793b1a2150c9f7": {
+   "task": "K2",
+   "case": "type-sa2",
+   "step": 1,
+   "steps": 2,
+   "role": "sideways:entityType",
+   "query": "facets/plain/w0c0a0b0"
+  },
+  "urn:sqlib:argument-set-version:be37f04c07ce43c4bc726094997a8758": {
+   "task": "K2",
+   "case": "bbox-aus",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w0c0a0b1"
+  },
+  "urn:sqlib:argument-set-version:7620687ce1c645889542d7993d46817f": {
+   "task": "K2",
+   "case": "bbox-sydney",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w0c0a0b1"
+  },
+  "urn:sqlib:argument-set-version:654297cecdd14f70beebdc4abaa58782": {
+   "task": "K2",
+   "case": "bbox-melbourne",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w0c0a0b1"
+  },
+  "urn:sqlib:argument-set-version:9d0f572be48145c4a4e5ccddcaa1172a": {
+   "task": "K2",
+   "case": "bbox-brisbane-sa1",
+   "step": 0,
+   "steps": 2,
+   "role": "facets",
+   "query": "facets/plain/w0c1a0b1"
+  },
+  "urn:sqlib:argument-set-version:93df40f7f5ed4e3d828d8e170a41297e": {
+   "task": "K2",
+   "case": "bbox-brisbane-sa1",
+   "step": 1,
+   "steps": 2,
+   "role": "sideways:layer",
+   "query": "facets/plain/w0c0a0b1"
+  },
+  "urn:sqlib:argument-set-version:3d1873397a5142a3b6a77349d3b196fb": {
+   "task": "K2",
+   "case": "bbox-canberra-small",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w0c0a0b1"
+  },
+  "urn:sqlib:argument-set-version:621e87d220554a69842f74f7fad90d72": {
+   "task": "K2",
+   "case": "bbox-outback",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w0c0a0b1"
+  },
+  "urn:sqlib:argument-set-version:2e290b70cbfe46f5b95542f92cb757e1": {
+   "task": "K2",
+   "case": "bbox-text",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "facets/plain/w1c0a0b1"
+  },
+  "urn:sqlib:argument-set-version:0e081df708f84261be80fd917d85ad26": {
+   "task": "K2",
+   "case": "bbox-layer-anc",
+   "step": 0,
+   "steps": 2,
+   "role": "facets",
+   "query": "facets/plain/w0c2a0b1"
+  },
+  "urn:sqlib:argument-set-version:fd480029e4104d67b54c6082e9175ce3": {
+   "task": "K2",
+   "case": "bbox-layer-anc",
+   "step": 1,
+   "steps": 2,
+   "role": "sideways:layer",
+   "query": "facets/plain/w0c1a0b1"
+  },
+  "urn:sqlib:argument-set-version:2d2f4e643cc24239a9f5b917fb3fe187": {
+   "task": "K2",
+   "case": "combo-all",
+   "step": 0,
+   "steps": 3,
+   "role": "facets",
+   "query": "facets/plain/w1c2a1b1"
+  },
+  "urn:sqlib:argument-set-version:eecfff7f5e264b1aaefb097b608005e1": {
+   "task": "K2",
+   "case": "combo-all",
+   "step": 1,
+   "steps": 3,
+   "role": "sideways:layer",
+   "query": "facets/plain/w1c1a1b1"
+  },
+  "urn:sqlib:argument-set-version:fef969897da84fe389648a71560cd4e3": {
+   "task": "K2",
+   "case": "combo-all",
+   "step": 2,
+   "steps": 3,
+   "role": "sideways:changeLabel",
+   "query": "facets/plain/w1c1a1b1"
+  },
+  "urn:sqlib:argument-set-version:526c835a59684e97a2dbe9eea9e31ebc": {
+   "task": "K3",
+   "case": "mb-aus-1000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fids/plain/viewport"
+  },
+  "urn:sqlib:argument-set-version:ac6f34d4d61e4e3c97590fc774cdf3ca": {
+   "task": "K3",
+   "case": "mb-aus-10000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fids/plain/viewport"
+  },
+  "urn:sqlib:argument-set-version:749b4287cf784df08bb3b9f13f8cff7a": {
+   "task": "K3",
+   "case": "mb-aus-100000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fids/plain/viewport"
+  },
+  "urn:sqlib:argument-set-version:4c3e88146d2e46a4ae776ff2cef7040c": {
+   "task": "K3",
+   "case": "mb-nsw-1000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fids/plain/viewport"
+  },
+  "urn:sqlib:argument-set-version:c0d63e09c18941b6be474d0f6668352f": {
+   "task": "K3",
+   "case": "mb-nsw-10000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fids/plain/viewport"
+  },
+  "urn:sqlib:argument-set-version:73111f8565f04765baf016bc620eaff5": {
+   "task": "K3",
+   "case": "mb-nsw-100000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fids/plain/viewport"
+  },
+  "urn:sqlib:argument-set-version:2df1c4bb5eac4c3cb152bd61049c1b9f": {
+   "task": "K3",
+   "case": "mb-sydney-1000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fids/plain/viewport"
+  },
+  "urn:sqlib:argument-set-version:21f98a9314e34e909a4bbc07600299bb": {
+   "task": "K3",
+   "case": "mb-sydney-10000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fids/plain/viewport"
+  },
+  "urn:sqlib:argument-set-version:c9625fef54c647cab3296a7dc6c938f2": {
+   "task": "K3",
+   "case": "mb-sydney-100000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fids/plain/viewport"
+  },
+  "urn:sqlib:argument-set-version:f5dac647814748d38f025d98ea7d83f2": {
+   "task": "K3",
+   "case": "mb-canberra-10km-1000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fids/plain/viewport"
+  },
+  "urn:sqlib:argument-set-version:a9c5481c193542a1b8aedc04aa3fcc57": {
+   "task": "K3",
+   "case": "mb-canberra-10km-10000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fids/plain/viewport"
+  },
+  "urn:sqlib:argument-set-version:931d254617d04e64a466568ab04d627a": {
+   "task": "K3",
+   "case": "mb-canberra-10km-100000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fids/plain/viewport"
+  },
+  "urn:sqlib:argument-set-version:714d547c33b640dd9dff1d130addcc77": {
+   "task": "K3",
+   "case": "sa1-aus-10000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fids/plain/viewport"
+  },
+  "urn:sqlib:argument-set-version:30c40823aea547a58e69e11574506bdf": {
+   "task": "K3",
+   "case": "sa1-nsw-10000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fids/plain/viewport"
+  },
+  "urn:sqlib:argument-set-version:d71629ab60854cf7a767e2ce9cd85b9e": {
+   "task": "K3",
+   "case": "sa1-sydney-10000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fids/plain/viewport"
+  },
+  "urn:sqlib:argument-set-version:31a0e5922aaf4507b2cb6575f506ad42": {
+   "task": "K3",
+   "case": "sa1-canberra-10km-10000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fids/plain/viewport"
+  },
+  "urn:sqlib:argument-set-version:329a2693790b4ba4b6f054cd5709b674": {
+   "task": "K3",
+   "case": "sa2-aus-10000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fids/plain/viewport"
+  },
+  "urn:sqlib:argument-set-version:be5b6651b3414d5eb1518aa71a73b325": {
+   "task": "K3",
+   "case": "sa2-nsw-10000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fids/plain/viewport"
+  },
+  "urn:sqlib:argument-set-version:79dc48f1057e4e5d8b6f52567c4f05b9": {
+   "task": "K3",
+   "case": "sa2-sydney-10000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fids/plain/viewport"
+  },
+  "urn:sqlib:argument-set-version:4f13ec211522444eac352d092c445a47": {
+   "task": "K3",
+   "case": "sa2-canberra-10km-10000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fids/plain/viewport"
+  },
+  "urn:sqlib:argument-set-version:ab268a4f67e14d94b0a1deaedfd799c7": {
+   "task": "K4",
+   "case": "all-mb-cell6",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:54822bf38b43454790e92ecc5a3c610f": {
+   "task": "K4",
+   "case": "all-mb-cell7",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:3a9843781d0141f1a4b1ec00de962f1d": {
+   "task": "K4",
+   "case": "all-mb-cell8",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:6901496ecb174e3abea4aced922c0058": {
+   "task": "K4",
+   "case": "anc-nsw-mb-cell6",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:a749f4f6e20147d19e4701b3036dad49": {
+   "task": "K4",
+   "case": "anc-nsw-mb-cell7",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:c107c79965ba466eafd44e677ebd5d77": {
+   "task": "K4",
+   "case": "anc-nsw-mb-cell8",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:147b811ee4b54c679df4a0153aaa58b9": {
+   "task": "K4",
+   "case": "anc-gsyd-mb-cell6",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:791061d9f44e43d3b2cb948b0f752085": {
+   "task": "K4",
+   "case": "anc-gsyd-mb-cell7",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:1ef700bb03fd4e7db8366e0eb784768c": {
+   "task": "K4",
+   "case": "anc-gsyd-mb-cell8",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:ca5fb045c87e49c787a25d9f8414cff8": {
+   "task": "K4",
+   "case": "anc-sa4-101-mb-cell6",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:e3918f67d4e04fe7b5af86d5d8da2812": {
+   "task": "K4",
+   "case": "anc-sa4-101-mb-cell7",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:d2f3945636884aef8bd3c663de56ea92": {
+   "task": "K4",
+   "case": "anc-sa4-101-mb-cell8",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:f9703e422fd14230a8e47249511a3db5": {
+   "task": "K4",
+   "case": "change-new-mb-cell6",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:cd4cbad42b4648dba5f6f644ab764dbe": {
+   "task": "K4",
+   "case": "change-new-mb-cell7",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:68bb46886d4947dab3b484b1a635cf9b": {
+   "task": "K4",
+   "case": "change-new-mb-cell8",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:3afe74564a924700b16ddf75564d35da": {
+   "task": "K4",
+   "case": "area-small-mb-cell6",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a1b0"
+  },
+  "urn:sqlib:argument-set-version:eb1e0b39df464701b5761fc58409dde9": {
+   "task": "K4",
+   "case": "area-small-mb-cell7",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a1b0"
+  },
+  "urn:sqlib:argument-set-version:60da332b237241c782f73bf61d803d65": {
+   "task": "K4",
+   "case": "area-small-mb-cell8",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a1b0"
+  },
+  "urn:sqlib:argument-set-version:4afbc037b3bd47d89846666a5d0c4e70": {
+   "task": "K4",
+   "case": "bbox-sydney-mb-cell6",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a0b1"
+  },
+  "urn:sqlib:argument-set-version:a15b2fce73a743d4bd9da15923afc2ac": {
+   "task": "K4",
+   "case": "bbox-sydney-mb-cell7",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a0b1"
+  },
+  "urn:sqlib:argument-set-version:56cb3c7abdf7464f9ee74c356389aa1e": {
+   "task": "K4",
+   "case": "bbox-sydney-mb-cell8",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a0b1"
+  },
+  "urn:sqlib:argument-set-version:e9931cd87cf84d4ea2ea4e8434852404": {
+   "task": "K4",
+   "case": "bbox-melbourne-mb-cell6",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a0b1"
+  },
+  "urn:sqlib:argument-set-version:2a4d27d291d34b69ba4eccf8710f1d99": {
+   "task": "K4",
+   "case": "bbox-melbourne-mb-cell7",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a0b1"
+  },
+  "urn:sqlib:argument-set-version:1352d838210444fc826712719954e8f1": {
+   "task": "K4",
+   "case": "bbox-melbourne-mb-cell8",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a0b1"
+  },
+  "urn:sqlib:argument-set-version:3a9ee34bf75445cd9c2ab24f5744ac29": {
+   "task": "K4",
+   "case": "text-north-mb-cell6",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w1c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:4ca3e503e8a0465b91622213e472fece": {
+   "task": "K4",
+   "case": "text-north-mb-cell7",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w1c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:60a0be982eed4cd981c2260719f05b77": {
+   "task": "K4",
+   "case": "text-north-mb-cell8",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w1c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:9beb1a2f7388429c9841cf373010b4cc": {
+   "task": "K5",
+   "case": "all-mb-ancSa4",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:9b392e6e0a244c429a2dc8358f65e67f": {
+   "task": "K5",
+   "case": "all-mb-ancSa3",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:c93dc416356c4c9a95791c279507a833": {
+   "task": "K5",
+   "case": "all-mb-ancSa2",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:46fff048ab4a4c6c8950e4234f6054d7": {
+   "task": "K5",
+   "case": "anc-nsw-mb-ancSa4",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:ce43ebe03e1b4c7ba81b8dbc1a1962fb": {
+   "task": "K5",
+   "case": "anc-nsw-mb-ancSa3",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:a54d24e32a614ffbbcc9ba942b37e19c": {
+   "task": "K5",
+   "case": "anc-nsw-mb-ancSa2",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:b6ccbb029e4b41aaaa3d28dddb97ab86": {
+   "task": "K5",
+   "case": "anc-gsyd-mb-ancSa4",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:603816ae0f154d93810d16495ea95bc7": {
+   "task": "K5",
+   "case": "anc-gsyd-mb-ancSa3",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:dab3234465484d27a41cd63be6e19647": {
+   "task": "K5",
+   "case": "anc-gsyd-mb-ancSa2",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:f386fa271db749bd843d28aad67c395a": {
+   "task": "K5",
+   "case": "anc-sa4-101-mb-ancSa4",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:07b050dff0d84fbe8c71a761a49ad55c": {
+   "task": "K5",
+   "case": "anc-sa4-101-mb-ancSa3",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:15a10ee38627483f8a733c2538e1f6dd": {
+   "task": "K5",
+   "case": "anc-sa4-101-mb-ancSa2",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:5ffbf9c4607e4757bdc85ea1c8e8286d": {
+   "task": "K5",
+   "case": "change-new-mb-ancSa4",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:70b6cc0258154eaba8f95fe9f2cec017": {
+   "task": "K5",
+   "case": "change-new-mb-ancSa3",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:c250ea4747704f83b744babceadefe76": {
+   "task": "K5",
+   "case": "change-new-mb-ancSa2",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c2a0b0"
+  },
+  "urn:sqlib:argument-set-version:6bc577215f494d7a86f7853a131d0394": {
+   "task": "K5",
+   "case": "area-small-mb-ancSa4",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a1b0"
+  },
+  "urn:sqlib:argument-set-version:373ed389140d4eabb9152894c4438829": {
+   "task": "K5",
+   "case": "area-small-mb-ancSa3",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a1b0"
+  },
+  "urn:sqlib:argument-set-version:f8c8b0cb6d474f53a469eaf4efc06240": {
+   "task": "K5",
+   "case": "area-small-mb-ancSa2",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a1b0"
+  },
+  "urn:sqlib:argument-set-version:61a177054ba1477cb2ceb3df5f1078c0": {
+   "task": "K5",
+   "case": "bbox-sydney-mb-ancSa4",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a0b1"
+  },
+  "urn:sqlib:argument-set-version:9c3e92434b604fa595a5f2529fb7cfe6": {
+   "task": "K5",
+   "case": "bbox-sydney-mb-ancSa3",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a0b1"
+  },
+  "urn:sqlib:argument-set-version:7a945aa6d009408aaf5c03fb1708873c": {
+   "task": "K5",
+   "case": "bbox-sydney-mb-ancSa2",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a0b1"
+  },
+  "urn:sqlib:argument-set-version:870cdb186f674f51b2854bcbb395fff2": {
+   "task": "K5",
+   "case": "bbox-melbourne-mb-ancSa4",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a0b1"
+  },
+  "urn:sqlib:argument-set-version:e97c1a85cadd4ab08fb33ae155fbe2b4": {
+   "task": "K5",
+   "case": "bbox-melbourne-mb-ancSa3",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a0b1"
+  },
+  "urn:sqlib:argument-set-version:83c3f91fc6a14f828a9cd532e1081725": {
+   "task": "K5",
+   "case": "bbox-melbourne-mb-ancSa2",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w0c1a0b1"
+  },
+  "urn:sqlib:argument-set-version:863440d0304546eda6a0e16506962dc4": {
+   "task": "K5",
+   "case": "text-north-mb-ancSa4",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w1c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:12139222b6154b1c946f9fe0add107ad": {
+   "task": "K5",
+   "case": "text-north-mb-ancSa3",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w1c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:30e5c3d6ab3e4606a63681fabf58c7ad": {
+   "task": "K5",
+   "case": "text-north-mb-ancSa2",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "facets/plain/w1c1a0b0"
+  },
+  "urn:sqlib:argument-set-version:366cf0dccabe4edc94c582dee47cf89a": {
+   "task": "K6",
+   "case": "facets-sa4",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "agg/plain/all"
+  },
+  "urn:sqlib:argument-set-version:39a1458573f94a3aab7e675c9dd22e02": {
+   "task": "K6",
+   "case": "facets-ste",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "agg/plain/all"
+  },
+  "urn:sqlib:argument-set-version:89b68fd02719408c8aa3c7e077d80efd": {
+   "task": "K6",
+   "case": "facets-sa2",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "agg/plain/all"
+  }
+ }
+}

@@ -1,0 +1,34 @@
+# Where a KG entity came from: for each dataset or named graph, the job output files it was derived
+# from, the sqlib etl run that wrote each file, and the source download each run read. Titles,
+# publishers and licences are IRIs for the label cache.
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX asgs: <https://example.org/asgs/def#>
+SELECT ?entity ?publisher ?license ?page ?temporal ?file ?run ?job ?started ?ended ?rows ?plan
+  ?sqlib ?source ?sourceUrl ?sha256 ?bytes (GROUP_CONCAT(DISTINCT STR(?decision); separator=" ") AS ?decisions)
+WHERE {
+  VALUES ?entity { UNDEF }
+  OPTIONAL { ?entity dcterms:publisher ?publisher }
+  OPTIONAL { ?entity dcterms:license ?license }
+  OPTIONAL { ?entity dcterms:source ?page }
+  OPTIONAL { ?entity dcterms:temporal ?temporal }
+  OPTIONAL {
+    ?entity prov:wasDerivedFrom ?file .
+    ?file prov:wasGeneratedBy ?run .
+    OPTIONAL { ?run asgs:job ?job }
+    OPTIONAL { ?run prov:startedAtTime ?started }
+    OPTIONAL { ?run prov:endedAtTime ?ended }
+    OPTIONAL { ?run asgs:rows ?rows }
+    OPTIONAL { ?run asgs:plan ?plan }
+    OPTIONAL { ?run prov:wasAssociatedWith ?sqlib FILTER (STRSTARTS(STR(?sqlib), "https://github.com/recalcitrantsupplant/sqlib/")) }
+    OPTIONAL { ?run prov:wasInfluencedBy ?decision }
+    OPTIONAL {
+      ?run prov:used ?source .
+      OPTIONAL { ?source prov:atLocation ?sourceUrl }
+      OPTIONAL { ?source asgs:sha256 ?sha256 }
+      OPTIONAL { ?source asgs:bytes ?bytes }
+    }
+  }
+}
+GROUP BY ?entity ?publisher ?license ?page ?temporal ?file ?run ?job ?started ?ended ?rows ?plan ?sqlib ?source ?sourceUrl ?sha256 ?bytes
+ORDER BY ?entity ?started ?file ?source

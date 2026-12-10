@@ -1,0 +1,22 @@
+# A study area's priority SA1s, as the rule set priority (pattern/study/rules/priority.srl) inferred
+# them into the graph <area>/inferred: each SA1 with its cluster, the measures it is a priority for,
+# and the Mesh Block persons of the SA1 inside the area (share × persons, from the area's graph).
+PREFIX study: <https://example.org/asgs/study/def#>
+SELECT ?sa1 ?cluster (GROUP_CONCAT(DISTINCT STR(?measure); SEPARATOR=" ") AS ?measures) (SAMPLE(?inside) AS ?persons) WHERE {
+  VALUES ?area { UNDEF }
+  BIND (IRI(CONCAT(STR(?area), "/inferred")) AS ?inferred)
+  GRAPH ?inferred {
+    ?sa1 a study:PrioritySA1 ;
+      study:cluster ?cluster ;
+      study:priorityFor ?measure .
+  }
+  OPTIONAL {
+    GRAPH ?area {
+      ?r study:area ?area ;
+        study:region ?sa1 ;
+        study:share ?s ;
+        study:meshBlockPersons ?p .
+      BIND (?s * ?p AS ?inside)
+    }
+  }
+} GROUP BY ?sa1 ?cluster ORDER BY ?cluster ?sa1

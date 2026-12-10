@@ -1,0 +1,33 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix asgs: <https://example.org/asgs/def#> .
+
+# A small local vocabulary for the ASGS main structure (dec-model-geosparql-skos).
+
+asgs:Australia a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "Australia (AUS)" ; asgs:levelOrder 0 .
+asgs:State a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "State or Territory (STE)" ; asgs:levelOrder 1 .
+asgs:GreaterCapitalCityStatisticalArea a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "Greater Capital City Statistical Area (GCCSA)" ; asgs:levelOrder 2 .
+asgs:StatisticalArea4 a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "Statistical Area Level 4 (SA4)" ; asgs:levelOrder 3 .
+asgs:StatisticalArea3 a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "Statistical Area Level 3 (SA3)" ; asgs:levelOrder 4 .
+asgs:StatisticalArea2 a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "Statistical Area Level 2 (SA2)" ; asgs:levelOrder 5 .
+asgs:StatisticalArea1 a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "Statistical Area Level 1 (SA1)" ; asgs:levelOrder 6 .
+
+asgs:Edition4 a asgs:Edition ; rdfs:label "ASGS Edition 4, July 2026 to June 2031" ;
+  rdfs:seeAlso <https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031> .
+
+asgs:edition a owl:ObjectProperty ; rdfs:label "edition" .
+asgs:changeFlag a owl:DatatypeProperty ; rdfs:label "change flag against the previous edition" .
+asgs:changeLabel a owl:DatatypeProperty ; rdfs:label "change label against the previous edition" .
+asgs:areaAlbersSqKm a owl:DatatypeProperty ; rdfs:label "area in square kilometres (Albers)" ; rdfs:range xsd:decimal .
+asgs:levelOrder a owl:DatatypeProperty ; rdfs:label "level order, 0 for AUS" .
+
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# The concept scheme wrybill draws: AUS to SA2 (dec-skos-to-sa2).
+<https://example.org/asgs/ed4/scheme> a skos:ConceptScheme ;
+  skos:prefLabel "ASGS Edition 4 main structure, AUS to SA2"@en ;
+  dcterms:source <https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031> ;
+  skos:hasTopConcept <https://example.org/asgs/ed4/aus/AUS>, <https://example.org/asgs/ed4/aus/ZZZ> .

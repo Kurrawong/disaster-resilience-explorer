@@ -1,0 +1,7 @@
+# Every triple about one resource in the KG, as (p, o) rows, at most 500: the provenance panel's
+# record view of a dataset, an etl run, a job output file or a source download.
+SELECT ?p ?o WHERE {
+  VALUES ?resource { UNDEF }
+  ?resource ?p ?o
+}
+LIMIT 500

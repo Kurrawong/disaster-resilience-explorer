@@ -1,0 +1,10 @@
+{
+  "sqlFile": "ed3-hierarchy.sql",
+  "templateFile": "ed3-hierarchy.rq",
+  "chunkSize": 50000,
+  "columns": [
+    { "columnName": "child", "termType": "uri" },
+    { "columnName": "broader", "termType": "uri" },
+    { "columnName": "ancestor", "termType": "uri" }
+  ]
+}

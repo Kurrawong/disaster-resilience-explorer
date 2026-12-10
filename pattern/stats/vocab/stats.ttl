@@ -1,0 +1,227 @@
+# Vocabulary of release ed4-stats-1 (pm project spatial-kg-pattern, decision stats-release-ed4-stats-1):
+# Ed3 regions of the crosswalk, statistical observations, the datasets and measures they belong to,
+# and the classification schemes their items come from. Classification items themselves are written
+# by the class-* jobs from the publishers' files.
+
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX qb:      <http://purl.org/linked-data/cube#>
+PREFIX schema:  <http://schema.org/>
+PREFIX asgs:    <https://example.org/asgs/def#>
+PREFIX stat:    <https://example.org/asgs/stat/def#>
+PREFIX ds:      <https://example.org/asgs/stat/dataset/>
+PREFIX m:       <https://example.org/asgs/stat/measure/>
+PREFIX cls:     <https://example.org/asgs/class/>
+
+## ---------------------------------------------------------------- Edition 3 regions --
+
+asgs:Edition3Region a owl:Class ;
+    rdfs:label "ASGS Edition 3 region" ;
+    rdfs:comment "A region of ASGS Edition 3 (2021) named in an ABS correspondence file. Its level is asgs:levelClass; it is not an instance of the Ed4 level class, so the features index leaves it out." .
+
+asgs:levelClass a owl:ObjectProperty ;
+    rdfs:label "level" ;
+    rdfs:domain asgs:Edition3Region ;
+    rdfs:comment "The ASGS level class of an Edition 3 region, such as asgs:StatisticalArea2." .
+
+## ---------------------------------------------------------------- Observations --
+
+stat:region a owl:ObjectProperty ; rdfs:subPropertyOf qb:dimension ;
+    rdfs:label "region" ;
+    rdfs:comment "The region the publisher reported the value for, in the publisher's edition of the ASGS." .
+stat:item a owl:ObjectProperty ;
+    rdfs:label "classification item" ;
+    rdfs:comment "The classification item the value counts or describes, such as an occupation major group." .
+stat:measure a owl:ObjectProperty ;
+    rdfs:label "measure" ;
+    rdfs:comment "What the value is: a count of persons, a count of businesses in a size range, a rate." .
+stat:period a owl:DatatypeProperty ;
+    rdfs:label "period" ;
+    rdfs:comment "The reference period as the publisher writes it: 2021, 2024-25, June 2025, 2020-2024." .
+stat:value a owl:DatatypeProperty ;
+    rdfs:label "value" ; rdfs:range xsd:decimal .
+stat:occursIn a owl:ObjectProperty ;
+    rdfs:label "occurs in" ;
+    rdfs:comment "An Ed4 region with at least one non-zero observation of this item, reached through asgs:mapsTo from the observation's Ed3 region. Written for the documents index (decision stats-classification-items-as-documents)." .
+
+stat:ClassificationItem a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Classification item" ;
+    rdfs:comment "An item that a loaded dataset counts. dcterms:title is its name, dcterms:description the publisher's definition, schema:text the narrower text that rolls up to it." .
+stat:Measure a owl:Class ; rdfs:label "Measure" .
+
+## ---------------------------------------------------------------- Schemes --
+
+cls:anzsco a skos:ConceptScheme ; dcterms:title "ANZSCO 2021 major groups, described by OSCA 2024" ;
+    dcterms:source <https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0> ;
+    rdfs:comment "Census 2021 counts occupation by ANZSCO 2021 major group. The descriptions and the narrower occupation text are from OSCA 2024 v1.0, linked through the ABS OSCA to ANZSCO 2021 correspondence." .
+cls:anzsic a skos:ConceptScheme ; dcterms:title "ANZSIC 2006 (Revision 2.0) divisions" ;
+    dcterms:source <https://www.abs.gov.au/statistics/classifications/australian-and-new-zealand-standard-industrial-classification-anzsic/2006-revision-2-0/division-definitions> .
+cls:language a skos:ConceptScheme ; dcterms:title "Languages used at home, Census 2021 GCP table G13" .
+cls:ancestry a skos:ConceptScheme ; dcterms:title "Ancestries, Census 2021 GCP table G08" .
+cls:age a skos:ConceptScheme ; dcterms:title "Age in five-year groups, Census 2021 GCP table G04" .
+cls:assistance a skos:ConceptScheme ; dcterms:title "Core activity need for assistance by age, Census 2021 GCP table G18" .
+cls:health a skos:ConceptScheme ; dcterms:title "Type of long-term health condition, Census 2021 GCP table G19" .
+cls:cause a skos:ConceptScheme ; dcterms:title "AIHW leading causes of death groups (ICD-10)" .
+cls:building a skos:ConceptScheme ; dcterms:title "ABS building approvals, type of building" .
+cls:seifa a skos:ConceptScheme ; dcterms:title "SEIFA 2021 indexes" ;
+    dcterms:source <https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia/latest-release> .
+
+<https://example.org/asgs/class/seifa/IRSD> a stat:ClassificationItem ; skos:inScheme cls:seifa ; skos:notation "IRSD" ;
+    dcterms:title "Index of Relative Socio-economic Disadvantage" ;
+    dcterms:description "SEIFA 2021 index that ranks areas by relative socio-economic disadvantage, from Census variables such as low income, low educational attainment, unemployment and jobs in low skilled occupations. A low score means relatively greater disadvantage." .
+<https://example.org/asgs/class/seifa/IRSAD> a stat:ClassificationItem ; skos:inScheme cls:seifa ; skos:notation "IRSAD" ;
+    dcterms:title "Index of Relative Socio-economic Advantage and Disadvantage" ;
+    dcterms:description "SEIFA 2021 index that summarises both advantage and disadvantage, from Census variables on income, education, occupation and housing. A low score means relatively greater disadvantage and less advantage." .
+<https://example.org/asgs/class/seifa/IER> a stat:ClassificationItem ; skos:inScheme cls:seifa ; skos:notation "IER" ;
+    dcterms:title "Index of Economic Resources" ;
+    dcterms:description "SEIFA 2021 index of the financial aspects of advantage and disadvantage, from Census variables on household income, housing costs and assets. A low score means relatively less access to economic resources." .
+<https://example.org/asgs/class/seifa/IEO> a stat:ClassificationItem ; skos:inScheme cls:seifa ; skos:notation "IEO" ;
+    dcterms:title "Index of Education and Occupation" ;
+    dcterms:description "SEIFA 2021 index of the educational and occupational level of communities, from Census variables on qualifications, school attendance and skilled occupations. A low score means relatively lower education and occupation levels." .
+
+## ---------------------------------------------------------------- Datasets --
+
+ds:census2021-occupation a qb:DataSet ;
+    dcterms:title "Census 2021, occupation of employed persons (GCP G60), persons" ;
+    dcterms:publisher <https://www.abs.gov.au/> ; dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    stat:level asgs:StatisticalArea1, asgs:StatisticalArea2, asgs:LocalGovernmentArea ; stat:complete true ;
+    dcterms:temporal "2021" ; stat:scheme cls:anzsco ;
+    dcterms:source <https://www.abs.gov.au/census/find-census-data/datapacks> .
+ds:census2021-industry a qb:DataSet ;
+    dcterms:title "Census 2021, industry of employment (GCP G54), persons" ;
+    dcterms:publisher <https://www.abs.gov.au/> ; dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    stat:level asgs:StatisticalArea1, asgs:StatisticalArea2, asgs:LocalGovernmentArea ; stat:complete true ;
+    dcterms:temporal "2021" ; stat:scheme cls:anzsic ;
+    dcterms:source <https://www.abs.gov.au/census/find-census-data/datapacks> .
+ds:census2021-language a qb:DataSet ;
+    dcterms:title "Census 2021, language used at home (GCP G13), persons" ;
+    dcterms:publisher <https://www.abs.gov.au/> ; dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    stat:level asgs:StatisticalArea1, asgs:StatisticalArea2, asgs:LocalGovernmentArea ; stat:complete true ;
+    dcterms:temporal "2021" ; stat:scheme cls:language ;
+    dcterms:source <https://www.abs.gov.au/census/find-census-data/datapacks> .
+ds:census2021-language-english a qb:DataSet ;
+    dcterms:title "Census 2021, language used at home by persons who speak English not well or not at all (GCP G13), persons" ;
+    dcterms:publisher <https://www.abs.gov.au/> ; dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    stat:level asgs:StatisticalArea1, asgs:StatisticalArea2, asgs:LocalGovernmentArea ; stat:complete true ;
+    dcterms:temporal "2021" ; stat:scheme cls:language ;
+    dcterms:source <https://www.abs.gov.au/census/find-census-data/datapacks> .
+ds:census2021-ancestry a qb:DataSet ;
+    dcterms:title "Census 2021, ancestry (GCP G08), total responses" ;
+    dcterms:publisher <https://www.abs.gov.au/> ; dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    stat:level asgs:StatisticalArea1, asgs:StatisticalArea2, asgs:LocalGovernmentArea ; stat:complete true ;
+    dcterms:temporal "2021" ; stat:scheme cls:ancestry ;
+    dcterms:source <https://www.abs.gov.au/census/find-census-data/datapacks> .
+ds:census2021-age a qb:DataSet ;
+    dcterms:title "Census 2021, age (GCP G04), persons" ;
+    dcterms:publisher <https://www.abs.gov.au/> ; dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    stat:level asgs:StatisticalArea1, asgs:StatisticalArea2, asgs:LocalGovernmentArea ; stat:complete true ;
+    dcterms:temporal "2021" ; stat:scheme cls:age ;
+    dcterms:source <https://www.abs.gov.au/census/find-census-data/datapacks> .
+ds:census2021-assistance a qb:DataSet ;
+    dcterms:title "Census 2021, need for assistance with core activities (GCP G18), persons" ;
+    dcterms:publisher <https://www.abs.gov.au/> ; dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    stat:level asgs:StatisticalArea1, asgs:StatisticalArea2, asgs:LocalGovernmentArea ; stat:complete true ;
+    dcterms:temporal "2021" ; stat:scheme cls:assistance ;
+    dcterms:source <https://www.abs.gov.au/census/find-census-data/datapacks> .
+ds:census2021-health-conditions a qb:DataSet ;
+    dcterms:title "Census 2021, type of long-term health condition (GCP G19), persons" ;
+    dcterms:publisher <https://www.abs.gov.au/> ; dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    stat:level asgs:StatisticalArea1, asgs:StatisticalArea2, asgs:LocalGovernmentArea ; stat:complete true ;
+    dcterms:temporal "2021" ; stat:scheme cls:health ;
+    dcterms:source <https://www.abs.gov.au/census/find-census-data/datapacks> ;
+    rdfs:comment "A person can report more than one condition, so the items do not sum to the table total." .
+ds:cabee-2025 a qb:DataSet ;
+    dcterms:title "Counts of Australian Businesses (8165.0), by industry division and employment size, June 2025" ;
+    dcterms:publisher <https://www.abs.gov.au/> ; dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    stat:level asgs:StatisticalArea2 ; stat:complete true ;
+    dcterms:temporal "June 2025" ; stat:scheme cls:anzsic ;
+    dcterms:source <https://www.abs.gov.au/statistics/economy/business-indicators/counts-australian-businesses-including-entries-and-exits/jul2021-jun2025> .
+ds:seifa-2021 a qb:DataSet ;
+    dcterms:title "Socio-Economic Indexes for Areas (SEIFA) 2021, summary" ;
+    dcterms:publisher <https://www.abs.gov.au/> ; dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    stat:level asgs:StatisticalArea2, asgs:LocalGovernmentArea ; stat:complete false ;
+    dcterms:temporal "2021" ; stat:scheme cls:seifa ;
+    dcterms:source <https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia/latest-release> .
+ds:erp-2025 a qb:DataSet ;
+    dcterms:title "Regional population (3218.0), estimated resident population and components, SA2, 2024-25" ;
+    dcterms:publisher <https://www.abs.gov.au/> ; dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    stat:level asgs:StatisticalArea2 ; stat:complete true ;
+    dcterms:temporal "2024-25" ;
+    dcterms:source <https://www.abs.gov.au/statistics/people/population/regional-population/2024-25> .
+ds:building-approvals-2025-26 a qb:DataSet ;
+    dcterms:title "Building approvals (8731.0), SA2, total work, all sectors, July 2025 to June 2026" ;
+    dcterms:publisher <https://www.abs.gov.au/> ; dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    stat:level asgs:StatisticalArea2 ; stat:complete true ;
+    dcterms:temporal "2025-26" ; stat:scheme cls:building ;
+    dcterms:source <https://www.abs.gov.au/statistics/industry/building-and-construction/building-approvals-australia/sep-2026> .
+ds:mort-2020-2024 a qb:DataSet ;
+    dcterms:title "AIHW Mortality Over Regions and Time (MORT) books, leading causes of death, persons, 2020-2024" ;
+    dcterms:publisher <https://www.aihw.gov.au/> ; dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    stat:level asgs:StatisticalArea3, asgs:LocalGovernmentArea ; stat:complete false ;
+    dcterms:temporal "2020-2024" ; stat:scheme cls:cause ;
+    dcterms:source <https://www.aihw.gov.au/reports/life-expectancy-deaths/mort-books/contents/mort-books> .
+
+ds:census2021-persons a qb:DataSet ;
+    dcterms:title "Census 2021, total persons, place of usual residence (GCP G01)" ;
+    dcterms:publisher <https://www.abs.gov.au/> ; dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    stat:level asgs:StatisticalArea1, asgs:StatisticalArea2, asgs:LocalGovernmentArea ; stat:complete true ;
+    dcterms:temporal "2021" ;
+    dcterms:source <https://www.abs.gov.au/census/find-census-data/datapacks> .
+ds:census2021-mesh-blocks a qb:DataSet ;
+    dcterms:title "Census 2021, Mesh Block counts: usual resident persons and dwellings" ;
+    dcterms:publisher <https://www.abs.gov.au/> ; dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    stat:level asgs:MeshBlock ; stat:complete true ;
+    dcterms:temporal "2021" ;
+    dcterms:source <https://www.abs.gov.au/census/guide-census-data/mesh-block-counts/2021> ;
+    rdfs:comment "Display weights for dots and populated area. The ABS advises against analysing one Mesh Block alone." .
+
+stat:scheme a owl:ObjectProperty ; rdfs:label "classification scheme" .
+stat:level a owl:ObjectProperty ; rdfs:label "published level" ;
+    rdfs:comment "An ASGS level class the dataset publishes values at." .
+stat:complete a owl:DatatypeProperty ; rdfs:label "complete" ; rdfs:range xsd:boolean ;
+    rdfs:comment "true when the dataset covers every region of its levels, so a missing observation is 0; false when it leaves regions out, so a missing observation is no data." .
+stat:TableTotal a owl:Class ; rdfs:subClassOf qb:Observation ;
+    rdfs:label "Table total" ;
+    rdfs:comment "The publisher's total of a table for one region, with no stat:item: the denominator of an item's share. It counts not stated and inadequately described responses, which the loaded items leave out." .
+
+## ---------------------------------------------------------------- Measures --
+
+m:persons a stat:Measure ; rdfs:label "Persons" ; stat:kind "count" ; stat:unit "persons" .
+m:responses a stat:Measure ; rdfs:label "Responses" ; stat:kind "count" ; stat:unit "responses" ;
+    rdfs:comment "Census ancestry counts responses: a person can give two ancestries." .
+m:businesses-non-employing a stat:Measure ; rdfs:label "Businesses, non employing" ; stat:kind "count" ; stat:unit "businesses" .
+m:businesses-1-4 a stat:Measure ; rdfs:label "Businesses, 1-4 employees" ; stat:kind "count" ; stat:unit "businesses" .
+m:businesses-5-19 a stat:Measure ; rdfs:label "Businesses, 5-19 employees" ; stat:kind "count" ; stat:unit "businesses" .
+m:businesses-20-199 a stat:Measure ; rdfs:label "Businesses, 20-199 employees" ; stat:kind "count" ; stat:unit "businesses" .
+m:businesses-200-plus a stat:Measure ; rdfs:label "Businesses, 200 or more employees" ; stat:kind "count" ; stat:unit "businesses" .
+m:businesses a stat:Measure ; rdfs:label "Businesses, total" ; stat:kind "count" ; stat:unit "businesses" .
+m:seifa-score a stat:Measure ; rdfs:label "SEIFA score" ; stat:kind "score" ; stat:unit "score" .
+m:seifa-decile a stat:Measure ; rdfs:label "SEIFA decile within Australia" ; stat:kind "decile" ; stat:unit "decile" .
+m:erp-2024 a stat:Measure ; rdfs:label "Estimated resident population, 30 June 2024" ; stat:kind "count" ; stat:unit "persons" .
+m:erp-2025 a stat:Measure ; rdfs:label "Estimated resident population, 30 June 2025" ; stat:kind "count" ; stat:unit "persons" .
+m:erp-change a stat:Measure ; rdfs:label "ERP change 2024-25" ; stat:kind "count" ; stat:unit "persons" .
+m:natural-increase a stat:Measure ; rdfs:label "Natural increase 2024-25" ; stat:kind "count" ; stat:unit "persons" .
+m:net-internal-migration a stat:Measure ; rdfs:label "Net internal migration 2024-25" ; stat:kind "count" ; stat:unit "persons" .
+m:net-overseas-migration a stat:Measure ; rdfs:label "Net overseas migration 2024-25" ; stat:kind "count" ; stat:unit "persons" .
+m:population-density a stat:Measure ; rdfs:label "Population density, 30 June 2025" ; stat:kind "rate" ; stat:unit "persons per km2" .
+m:dwellings-approved a stat:Measure ; rdfs:label "Dwellings approved" ; stat:kind "count" ; stat:unit "dwellings" .
+m:value-approved a stat:Measure ; rdfs:label "Value of building jobs approved" ; stat:kind "count" ; stat:unit "AUD thousand" .
+m:deaths a stat:Measure ; rdfs:label "Deaths" ; stat:kind "count" ; stat:unit "deaths" .
+m:deaths-rank a stat:Measure ; rdfs:label "Rank among causes of death" ; stat:kind "rank" ; stat:unit "rank" .
+m:deaths-percent a stat:Measure ; rdfs:label "Per cent of all deaths" ; stat:kind "rate" ; stat:unit "per cent" .
+m:deaths-crude-rate a stat:Measure ; rdfs:label "Crude death rate" ; stat:kind "rate" ; stat:unit "per 100,000" .
+m:deaths-asr a stat:Measure ; rdfs:label "Age-standardised death rate" ; stat:kind "rate" ; stat:unit "per 100,000" .
+m:dwellings a stat:Measure ; rdfs:label "Dwellings" ; stat:kind "count" ; stat:unit "dwellings" .
+stat:unit a owl:DatatypeProperty ; rdfs:label "unit" .
+stat:kind a owl:DatatypeProperty ; rdfs:label "kind" ;
+    rdfs:comment "How a value may be combined and shown (decision stats-viewer-measure-kind): count (summed and apportioned by asgs:ratioFromTo), rate, score, decile (each taken from the Ed3 region asgs:mapsTo names, never blended) or rank (listed, not mapped)." .
+
+## ---------------------------------------------------------------- Name results --
+
+<https://example.org/pattern#SearchRegion> a owl:Class ;
+    rdfs:label "Region in the features index outside the main structure" ;
+    rdfs:comment "An Ed4 Suburb and Locality or Local Government Area with a Mesh Block polygon, indexed as a name result with layer sal or lga (decision sal-lga-features-by-search-region-class)." .

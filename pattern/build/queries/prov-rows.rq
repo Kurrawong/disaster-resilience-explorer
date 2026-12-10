@@ -1,0 +1,20 @@
+# The provenance rows of every sqlib run, as the map popup shows them: one row per activity,
+# source and decision, keyed by the run's job ("sa2", "geom-sa2", "pattern-sa2").
+# scripts/prov_json.py groups them by layer into prov.json.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX asgs: <https://example.org/asgs/def#>
+SELECT ?job ?kind ?key ?value ?label WHERE {
+  ?run asgs:job ?job .
+  {
+    ?run rdfs:label ?label ; prov:startedAtTime ?key
+    BIND ("activity" AS ?kind) BIND (?run AS ?value)
+  } UNION {
+    ?run prov:used ?value BIND ("source" AS ?kind)
+    OPTIONAL { ?value asgs:sha256 ?key } OPTIONAL { ?value prov:atLocation ?label }
+  } UNION {
+    ?run prov:wasInfluencedBy ?value BIND ("decision" AS ?kind)
+    OPTIONAL { ?value rdfs:label ?label }
+  }
+}
+ORDER BY ?job ?kind ?value

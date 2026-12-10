@@ -1,0 +1,22 @@
+# Regions that break the hierarchy: no parent (other than AUS), more than one
+# parent, or a parent that is not a region. Zero rows means the check passes.
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX asgs: <https://example.org/asgs/def#>
+SELECT ?region ?problem
+WHERE {
+  GRAPH <https://example.org/asgs/ed4/graph/data> {
+    {
+      ?region a geo:Feature .
+      FILTER NOT EXISTS { ?region a asgs:Australia }
+      FILTER NOT EXISTS { ?region geo:sfWithin ?p }
+      BIND ("no parent" AS ?problem)
+    } UNION {
+      SELECT ?region ("more than one parent" AS ?problem)
+      WHERE { ?region geo:sfWithin ?p } GROUP BY ?region HAVING (COUNT(?p) > 1)
+    } UNION {
+      ?region geo:sfWithin ?p .
+      FILTER NOT EXISTS { ?p a geo:Feature }
+      BIND ("parent is not a region" AS ?problem)
+    }
+  }
+}

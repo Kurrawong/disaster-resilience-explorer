@@ -1,0 +1,45 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX asgs: <https://example.org/asgs/def#>
+
+CONSTRUCT {
+  ?activity a prov:Activity ;
+    rdfs:label ?label ;
+    asgs:job ?job ;
+    prov:startedAtTime ?started ;
+    prov:endedAtTime ?ended ;
+    asgs:status ?status ;
+    asgs:rows ?rows ;
+    asgs:chunks ?chunks ;
+    asgs:durationMs ?duration ;
+    asgs:sqlHash ?sqlHash ;
+    asgs:jobHash ?jobHash ;
+    prov:used ?source ;
+    prov:generated ?output ;
+    prov:wasAssociatedWith ?tool, ?agent ;
+    asgs:plan ?plan ;
+    asgs:jobFile ?jobFile ;
+    prov:wasInfluencedBy ?decision .
+  ?source a prov:Entity ;
+    prov:atLocation ?sourceUrl ;
+    asgs:sha256 ?sourceSha ;
+    asgs:bytes ?sourceBytes .
+  ?output a prov:Entity ;
+    prov:wasGeneratedBy ?activity ;
+    prov:wasDerivedFrom ?source ;
+    asgs:sha256 ?outputSha ;
+    asgs:bytes ?outputBytes .
+  ?tool a prov:SoftwareAgent ; rdfs:label "sqlib CLI" .
+  ?agent a prov:SoftwareAgent ; rdfs:label "claude-code" .
+  ?plan a prov:Plan .
+  ?decision a prov:Entity, asgs:Decision ; rdfs:label ?decisionTitle .
+}
+WHERE {
+  VALUES (?activity ?label ?job ?started ?ended ?status ?rows ?chunks ?duration
+          ?sqlHash ?jobHash ?source ?sourceUrl ?sourceSha ?sourceBytes
+          ?output ?outputSha ?outputBytes ?tool ?agent ?plan ?jobFile ?decision ?decisionTitle) {
+    (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF
+     UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF)
+  }
+}

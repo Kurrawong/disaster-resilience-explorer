@@ -1,0 +1,10 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX schema: <http://schema.org/>
+PREFIX txt: <https://example.org/asgs/text/def#>
+SELECT ?article ?title ?code2021 ?notInCorrespondence WHERE {
+  ?article a txt:WikipediaArticle ; dcterms:title ?title ; txt:asgs2021Region ?r2021 .
+  FILTER NOT EXISTS { ?article dcterms:spatial ?any }
+  BIND(REPLACE(STR(?r2021), "^https://example.org/asgs/ed3/", "") AS ?code2021)
+  OPTIONAL { ?r2021 txt:codeNotInCorrespondence ?notInCorrespondence }
+}
+ORDER BY ?code2021

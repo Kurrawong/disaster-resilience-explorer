@@ -1,0 +1,8 @@
+# Every triple about one resource in the study store, in any graph: the area, a step, a result row,
+# a cluster or the hazard it came from. The provenance panel's record view draws them with labels
+# from the label cache.
+SELECT ?p ?o WHERE {
+  VALUES ?resource { UNDEF }
+  GRAPH ?g { ?resource ?p ?o }
+}
+LIMIT 500

@@ -1,0 +1,29 @@
+{
+  "sqlFile": "lga-geometry.sql",
+  "templateFile": "geometry.rq",
+  "chunkSize": 500,
+  "columns": [
+    {
+      "columnName": "region",
+      "termType": "uri"
+    },
+    {
+      "columnName": "layer",
+      "termType": "literal"
+    },
+    {
+      "columnName": "geometry",
+      "termType": "uri"
+    },
+    {
+      "columnName": "comment",
+      "termType": "literal",
+      "lang": "en"
+    },
+    {
+      "columnName": "wkt",
+      "termType": "literal",
+      "datatypeIri": "http://www.opengis.net/ont/geosparql#wktLiteral"
+    }
+  ]
+}

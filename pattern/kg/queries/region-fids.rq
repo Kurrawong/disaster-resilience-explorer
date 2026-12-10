@@ -1,0 +1,7 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX pat: <https://example.org/pattern#>
+SELECT DISTINCT ?fid WHERE {
+  VALUES ?region { UNDEF }
+  ?mb ?within ?region FILTER (?within = geo:sfWithin)
+  ?mb pat:layer "mb" ; pat:fid ?fid .
+} ORDER BY ?fid

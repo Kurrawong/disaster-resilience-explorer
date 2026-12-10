@@ -1,0 +1,77 @@
+# Vocabulary of study areas (pm project spatial-kg-pattern, package dr-polygon-mesh-block-weights):
+# a polygon a planner draws or picks, and the share of each Ed3 SA1's persons inside it. Written by
+# job jobs/area-weights.json; read by the stored queries area-counts, area-age-bands and
+# area-seifa-deciles as their (?sa1 ?share ?shareLow ?shareHigh) rows.
+
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX study:   <https://example.org/asgs/study/def#>
+
+study:StudyArea a owl:Class ;
+    rdfs:label "Study area" ;
+    rdfs:comment "One polygon with a name. Its IRI ends in the MD5 of its normalised WKB, so the same polygon gets the same IRI." .
+
+study:RegionShare a owl:Class ;
+    rdfs:label "Region share" ;
+    rdfs:comment "The share of one Ed3 SA1's Census 2021 Mesh Block persons that lives inside a study area." .
+
+study:area a owl:ObjectProperty ; rdfs:label "study area" ; rdfs:domain study:RegionShare ; rdfs:range study:StudyArea .
+study:region a owl:ObjectProperty ; rdfs:label "region" ; rdfs:domain study:RegionShare ;
+    rdfs:comment "An ASGS Edition 3 SA1." .
+study:share a owl:DatatypeProperty ; rdfs:label "share" ; rdfs:range xsd:decimal ;
+    rdfs:comment "Persons inside / persons, by Mesh Block: inside Mesh Blocks count whole, edge Mesh Blocks by the share of their G-NAF addresses inside, else of their area." .
+study:shareLow a owl:DatatypeProperty ; rdfs:label "low share" ; rdfs:range xsd:decimal ;
+    rdfs:comment "The share counting inside Mesh Blocks only." .
+study:shareHigh a owl:DatatypeProperty ; rdfs:label "high share" ; rdfs:range xsd:decimal ;
+    rdfs:comment "The share counting every Mesh Block the polygon touches." .
+study:meshBlockPersons a owl:DatatypeProperty ; rdfs:label "Mesh Block persons" ; rdfs:range xsd:decimal ;
+    rdfs:comment "The SA1's persons as the sum of its Census 2021 Mesh Block counts, the denominator of the share. It differs from the G01 SA1 count by the ABS perturbation." .
+
+# Priority SA1s (package dr-srl-priority-clusters): facts that jobs/sa1-priority.json writes and terms
+# that rules/priority.srl infers.
+study:state a owl:ObjectProperty ; rdfs:label "state" ; rdfs:comment "The Ed3 state of an Ed3 SA1." .
+study:persons a owl:DatatypeProperty ; rdfs:label "persons" ; rdfs:range xsd:decimal ;
+    rdfs:comment "The SA1's Census 2021 G04 total persons, the denominator of its priority shares." .
+study:share75 a owl:DatatypeProperty ; rdfs:label "share aged 75 and over" ; rdfs:range xsd:decimal .
+study:shareAssist a owl:DatatypeProperty ; rdfs:label "share needing assistance" ; rdfs:range xsd:decimal ;
+    rdfs:comment "Persons who need assistance with core activities (G18) over persons." .
+study:shareEnglish a owl:DatatypeProperty ; rdfs:label "share speaking English not well" ; rdfs:range xsd:decimal ;
+    rdfs:comment "Persons who speak English not well or not at all (G13) over persons." .
+study:p90Share75 a owl:DatatypeProperty ; rdfs:label "90th percentile, aged 75 and over" ; rdfs:range xsd:decimal ;
+    rdfs:comment "Of study:share75 over the state's SA1s with at least one person." .
+study:p90ShareAssist a owl:DatatypeProperty ; rdfs:label "90th percentile, needing assistance" ; rdfs:range xsd:decimal .
+study:p90ShareEnglish a owl:DatatypeProperty ; rdfs:label "90th percentile, English not well" ; rdfs:range xsd:decimal .
+study:adjacentTo a owl:SymmetricProperty ; rdfs:label "adjacent to" ;
+    rdfs:comment "Two Ed3 SA1s that share an edge: two or more boundary vertices of their Mesh Blocks." .
+study:PrioritySA1 a owl:Class ; rdfs:label "Priority SA1" ;
+    rdfs:comment "An Ed3 SA1 in the top 10% of its state for at least one of the three shares." .
+study:priorityFor a owl:ObjectProperty ; rdfs:label "priority for" ; rdfs:range study:Measure .
+study:Measure a owl:Class ; rdfs:label "Priority measure" .
+study:aged75 a study:Measure ; rdfs:label "Aged 75 and over" .
+study:needAssistance a study:Measure ; rdfs:label "Needs assistance with core activities" .
+study:englishNotWell a study:Measure ; rdfs:label "Speaks English not well or not at all" .
+study:linked a owl:TransitiveProperty ; rdfs:label "linked" ;
+    rdfs:comment "Two priority SA1s joined by a chain of adjacent priority SA1s." .
+study:cluster a owl:ObjectProperty ; rdfs:label "cluster" ;
+    rdfs:comment "The member of the SA1's cluster with the smallest IRI, which names the cluster." .
+
+# The workbook's record of a run (stored updates study-record-step and study-record-results).
+study:Step a owl:Class ; rdfs:label "Study step" ;
+    rdfs:comment "One step of the workbook, a prov:Activity with the query, rule set or job it ran." .
+study:order a owl:DatatypeProperty ; rdfs:label "order" ; rdfs:range xsd:integer .
+study:plan a owl:ObjectProperty ; rdfs:label "ran" ;
+    rdfs:comment "The query version, rule set version or job file the step ran." .
+study:planHash a owl:DatatypeProperty ; rdfs:label "plan hash" .
+study:Result a owl:Class ; rdfs:label "Study result" .
+study:dataset a owl:ObjectProperty ; rdfs:label "data set" .
+study:item a owl:ObjectProperty ; rdfs:label "item" .
+study:measure a owl:ObjectProperty ; rdfs:label "measure" .
+study:band a owl:DatatypeProperty ; rdfs:label "age band" .
+study:index rdfs:label "index" .
+study:decile a owl:DatatypeProperty ; rdfs:label "decile" .
+study:tableTotal a owl:DatatypeProperty ; rdfs:label "table total" .
+study:estimate a owl:DatatypeProperty ; rdfs:label "estimate" .
+study:low a owl:DatatypeProperty ; rdfs:label "low bound" .
+study:high a owl:DatatypeProperty ; rdfs:label "high bound" .
+study:regions a owl:DatatypeProperty ; rdfs:label "regions" .

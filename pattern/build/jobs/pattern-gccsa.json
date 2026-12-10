@@ -1,0 +1,92 @@
+{
+  "sqlFile": "pattern-gccsa.sql",
+  "templateFile": "pattern.rq",
+  "chunkSize": 2000,
+  "columns": [
+    {
+      "columnName": "region",
+      "termType": "uri"
+    },
+    {
+      "columnName": "layer",
+      "termType": "literal"
+    },
+    {
+      "columnName": "fid",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#integer"
+    },
+    {
+      "columnName": "cell",
+      "termType": "literal"
+    },
+    {
+      "columnName": "cell5",
+      "termType": "literal"
+    },
+    {
+      "columnName": "cell6",
+      "termType": "literal"
+    },
+    {
+      "columnName": "cell7",
+      "termType": "literal"
+    },
+    {
+      "columnName": "cell8",
+      "termType": "literal"
+    },
+    {
+      "columnName": "minLon",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    {
+      "columnName": "minLat",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    {
+      "columnName": "maxLon",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    {
+      "columnName": "maxLat",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    {
+      "columnName": "geometry",
+      "termType": "uri"
+    },
+    {
+      "columnName": "a1",
+      "termType": "uri"
+    },
+    {
+      "columnName": "a2",
+      "termType": "uri"
+    },
+    {
+      "columnName": "a3",
+      "termType": "uri"
+    },
+    {
+      "columnName": "a4",
+      "termType": "uri"
+    },
+    {
+      "columnName": "a5",
+      "termType": "uri"
+    },
+    {
+      "columnName": "a6",
+      "termType": "uri"
+    },
+    {
+      "columnName": "a7",
+      "termType": "uri"
+    }
+  ]
+}

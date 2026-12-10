@@ -1,0 +1,11 @@
+{
+  "sqlFile": "aidr-impacts.sql",
+  "templateFile": "aidr-impacts.rq",
+  "chunkSize": 2000,
+  "columns": [
+    { "columnName": "event", "termType": "uri" },
+    { "columnName": "impact", "termType": "uri" },
+    { "columnName": "measure", "termType": "literal" },
+    { "columnName": "amount", "termType": "literal", "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal" }
+  ]
+}

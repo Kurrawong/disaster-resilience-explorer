@@ -1,0 +1,9 @@
+{
+  "sqlFile": "sal-mb.sql",
+  "templateFile": "members.rq",
+  "chunkSize": 10000,
+  "columns": [
+    { "columnName": "mb", "termType": "uri" },
+    { "columnName": "region", "termType": "uri" }
+  ]
+}

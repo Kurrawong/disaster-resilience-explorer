@@ -1,0 +1,39 @@
+{
+  "sqlFile": "blob-prov.sql",
+  "templateFile": "blob-prov.rq",
+  "chunkSize": 1000,
+  "columns": [
+    {
+      "columnName": "source",
+      "termType": "uri"
+    },
+    {
+      "columnName": "raw",
+      "termType": "uri"
+    },
+    {
+      "columnName": "output",
+      "termType": "uri"
+    },
+    {
+      "columnName": "derived",
+      "termType": "uri"
+    },
+    {
+      "columnName": "extract",
+      "termType": "uri"
+    },
+    {
+      "columnName": "extractRun",
+      "termType": "uri"
+    },
+    {
+      "columnName": "extractFile",
+      "termType": "uri"
+    },
+    {
+      "columnName": "extractRaw",
+      "termType": "uri"
+    }
+  ]
+}

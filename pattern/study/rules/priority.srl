@@ -1,0 +1,33 @@
+# Priority SA1s and their clusters (package dr-srl-priority-clusters, decision dr-priority-sa1-rule).
+# Input: the facts that the stored query area-priority-facts returns for a study area's SA1s, from the
+# graph that jobs/sa1-priority.json writes.
+PREFIX study: <https://example.org/asgs/study/def#>
+
+# An SA1 is a priority SA1 for a measure when its share is in the top 10% of its state's SA1s: at or
+# above the state's 90th percentile, and above zero.
+RULE study:rule-priority-75 { ?s study:priorityFor study:aged75 } WHERE {
+  ?s study:share75 ?v ; study:state ?st . ?st study:p90Share75 ?t .
+  FILTER (?v >= ?t && ?v > 0)
+}
+RULE study:rule-priority-assistance { ?s study:priorityFor study:needAssistance } WHERE {
+  ?s study:shareAssist ?v ; study:state ?st . ?st study:p90ShareAssist ?t .
+  FILTER (?v >= ?t && ?v > 0)
+}
+RULE study:rule-priority-english { ?s study:priorityFor study:englishNotWell } WHERE {
+  ?s study:shareEnglish ?v ; study:state ?st . ?st study:p90ShareEnglish ?t .
+  FILTER (?v >= ?t && ?v > 0)
+}
+RULE study:rule-priority { ?s a study:PrioritySA1 } WHERE { ?s study:priorityFor ?m }
+
+# Two priority SA1s are linked when a chain of adjacent priority SA1s joins them.
+RULE study:rule-linked-self { ?a study:linked ?a } WHERE { ?a a study:PrioritySA1 }
+RULE study:rule-linked-adjacent { ?a study:linked ?b } WHERE {
+  ?a a study:PrioritySA1 ; study:adjacentTo ?b . ?b a study:PrioritySA1
+}
+RULE study:rule-linked-chain { ?a study:linked ?c } WHERE { ?a study:linked ?b . ?b study:linked ?c }
+
+# A cluster is named by its member with the smallest IRI, so two runs name it the same way.
+RULE study:rule-cluster { ?a study:cluster ?r } WHERE {
+  ?a study:linked ?r .
+  NOT { ?a study:linked ?r2 . FILTER (STR(?r2) < STR(?r)) }
+}

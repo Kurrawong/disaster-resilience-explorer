@@ -1,0 +1,11 @@
+PREFIX plc: <https://example.org/asgs/places/def#>
+
+CONSTRUCT {
+  ?place plc:theme ?theme ;
+    plc:category ?category ;
+    plc:architect ?architect ;
+    plc:municipality ?municipality .
+}
+WHERE {
+  VALUES (?place ?theme ?category ?architect ?municipality) { (UNDEF UNDEF UNDEF UNDEF UNDEF) }
+}

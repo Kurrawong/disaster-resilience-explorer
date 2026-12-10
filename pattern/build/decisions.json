@@ -1,0 +1,109 @@
+{
+  "project": "spatial-kg-pattern",
+  "package": "urn:pm:spatial-kg-pattern:asgs-pattern-build",
+  "revision": "urn:pm:spatial-kg-pattern:asgs-pattern-build-r1",
+  "decisions": [
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-pattern-mb-in-scope",
+      "title": "Add Mesh Blocks as an eighth level, parent from the MB allocation file",
+      "rationale": "The pattern needs ASGS down to Mesh Block (test plan step 1). An MB code does not hold its SA1, so jobs/mb.sql takes the parent from SA1_CODE_2026 in MB_2026_AUST.xlsx. Class asgs:MeshBlock, label is the code, no SKOS, as for SA1. Supersedes the MB exclusion in asgs-rdf dec-scope-aus-to-sa1 for this package."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-pattern-fid-no-geometry-last",
+      "title": "Give regions without geometry the last fids of their layer, by code",
+      "rationale": "About 19 regions per level below STE (Migratory, No usual address, Outside Australia) have no boundary and so no bbox centre to rank. Every region keeps a fid, so the index can key on pat:fid, and the ranked regions stay 0..m-1 with no gaps. These regions have no pat:cell, no geo:hasDefaultGeometry, and are not in the SOP files."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-pattern-hilbert-bounds",
+      "title": "Rank fids by ST_Hilbert over fixed bounds 96,-44,169,-9 (lon/lat GDA2020)",
+      "rationale": "The AUS layer extent is 96.817,-43.740 to 167.998,-9.142. Rounding out to whole degrees gives fixed bounds that do not move when a layer is added, so fids of one layer do not depend on another. The centre is the bbox centre of the full-resolution geometry. Ties by code."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-pattern-cells-gda2020-as-wgs84",
+      "title": "Compute rHEALPix cells from GDA2020 coordinates taken as WGS84",
+      "rationale": "rhealpixdggs WGS84_003 is defined on the WGS84 ellipsoid. GDA2020 and WGS84 differ by well under 2 m in 2026, against about 156 m for a resolution-10 cell. asgs-rdf dec-geom-source-gpkg already uses GDA2020 coordinates as WGS84 for tiles. The representative point is DuckDB ST_PointOnSurface."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-pattern-sop-from-geoparquet",
+      "title": "Feed the SOP writer a GeoParquet per layer, not a GeoPackage",
+      "rationale": "sop write reads GeoPackage through GDAL with INCLUDE_FID=NO, so a GeoPackage column named fid becomes the GPKG FID and is dropped. sop at 800b247 also reads GeoParquet, which keeps fid as an int32 column. The geometry column has no CRS, so it reads as OGC:CRS84 and the writer output (EPSG:4326) needs no datum transformation: coordinates stay the GDA2020 values."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-pattern-sop-snappy",
+      "title": "Write every SOP file with snappy compression and int32 fid",
+      "rationale": "The ArcGIS Maps SDK 5.2.1 ParquetLayer refuses zstd (esri-sop-client worker, measured). snappy is the writer default; the build passes it explicitly and the verifier checks it. fid is int32 because the s32 work found int64 queries fragile in the SDK. cover-r6.parquet is not read by the map and stays zstd."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-pattern-cover-albers",
+      "title": "Compute cover fractions in EPSG:3577 against every resolution-6 cell that intersects AUS",
+      "rationale": "Candidate cells come from descent from resolution 2 against the AUS geometry (49,952 cells). Feature and cell polygons are densified to 0.01 degree in lon/lat and projected to GDA94 Australian Albers, which is equal-area, then intersected with GEOS through shapely. A feature that intersects more than 2,000 cells is skipped and listed. Zero-area touches are left out."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-pattern-sqlib-124bd32",
+      "title": "Run the ETL jobs on sqlib 124bd32, the commit before the mapping change",
+      "rationale": "sqlib b9608ea (#230, 2026-11-19) refuses nullPolicy skipRow and renamed columns, which every asgs-rdf job uses. 124bd32 is its parent, so the existing jobs run unchanged. The new jobs (mb, pattern-*) use only fields both versions accept."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-pattern-vocab-file",
+      "title": "Define asgs:MeshBlock and the pat: properties in pattern/build/vocab/pattern.ttl",
+      "rationale": "The vocab graph of asgs-pattern.nq.gz is vocab/asgs.ttl plus this file, so the asgs-rdf vocabulary stays as it is for its own build."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-pattern-cells-union-by-point",
+      "title": "Make cells-r<res> the union of the cells that hold a representative point",
+      "rationale": "The facet counts the client colours come from pat:cell5 to pat:cell8, which are representative-point cells. So the union of those cells over all layers is exactly the set a facet can name."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:esri-sdk-and-sop-first",
+      "title": "Build the first client on SOP and the ArcGIS SDK",
+      "rationale": "Owner decision, 2026-11-23; see pm/pending.jsonl."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-pattern-sop-no-covering",
+      "title": "Write SOP files without the bbox covering column",
+      "rationale": "sop 800b247 writes a bbox struct and GeoParquet covering metadata with --covering, but its own `sop validate` then fails every row with SOP-EXTENT-001 \"missing Arrow column bbox\" (measured on sa2, 4 errors shown). Without --covering the file validates with 0 errors. The client prunes by the XZ geokey page index, so the covering column is not needed."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-pattern-cells-xz-extent",
+      "title": "Write the cell overview SOP files with a fixed XZ extent 95.5,-46.5,170.5,-7.5",
+      "rationale": "With the writer default (each file its own extent), cells-gccsa-r5 and cells-gccsa-r6 failed sop validate: SOP-XZ-004, stored XZ code one more than the recomputed code (197568495621 against 197568495620). Small files whose extent is made of whole rHEALPix cells put cell edges at exact fractions of the extent, where the writer and validator round differently. A fixed extent that holds every cell (r4 union: 96.67,-44.46 to 168.89,-9.04) and is not built from cell edges avoids that, and gives every cell file the same XZ grid."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-pattern-cover-densify-0001",
+      "title": "Densify cover polygons to 0.001 degree, not 0.01",
+      "rationale": "At 0.01 degree, 7 small features (6 mb, 1 sa1) had cover fractions summing to 1.000001 to 1.000005. Polar rHEALPix cells (n=9 boundary points) and equatorial cells sample their shared edge at different points, so after projection to EPSG:3577 they overlap slightly. Chord error falls with the square of the step, so 0.001 degree cuts it about 100 times."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-pattern-jobs-in-sql",
+      "title": "Move skipRow and column renames into the job SQL, and run on current sqlib",
+      "rationale": "sqlib b9608ea (#230, 2026-11-19) removed nullPolicy skipRow and targetVariable renames from the column mapping. Each job's SQL now wraps its query: SELECT * EXCLUDE (old), old AS new FROM (query) WHERE col IS NOT NULL for each former skipRow column. On sqlib 0df65f9 all 25 jobs give the same sorted N-Triples as the old jobs on 124bd32. Supersedes dec-pattern-sqlib-124bd32 for builds after release ed4-pattern-1."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-pattern-prov-sidecar",
+      "title": "Keep provenance out of the KG: a sidecar N-Quads file and prov.json",
+      "rationale": "Owner request, chat 2026-11-23: keep the prov in a file, not in the main KG; a sidecar KG or on demand from blob. The build writes the prov graph to asgs-pattern-prov.nq.gz (any store can load it) and its rows by layer to prov.json, which the map popup reads from the release. asgs-pattern.nq.gz holds the data, vocab, geometry and pattern graphs, and pattern-feature returns no provenance. Provenance was 729 of 13.6 M quads, one set of runs per layer, never per feature."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-pattern-downloads-by-fid",
+      "title": "Serve full-resolution downloads as GeoParquet per layer in fid order",
+      "rationale": "The SOP files hold full geometry but order rows by their spatial key, in a few large row groups (Mesh Blocks: 3), so a filtered read would fetch most of the file. <layer>.parquet keeps fid order (row i is fid i) in row groups of 1,000, so a hit set read as fid runs touches only the groups that hold it. GeoParquet 1.1 with a bbox covering column, CRS EPSG:7844 as in the GeoPackage, snappy. 662 MB for all eight layers."
+    },
+    {
+      "iri": "urn:pm:spatial-kg-pattern:dec-pattern-download-hyparquet",
+      "title": "Read map downloads in the browser with hyparquet 1.33.1",
+      "rationale": "Owner choice, decision card 2026-11-23: add hyparquet 1.33.1. The map's Download button gets every hit's fid from pattern-viewport-fids, reads only the row groups of <layer>.parquet that hold a hit, and saves GeoJSON; hyparquet decodes the GeoParquet WKB column itself. No server or function app is needed. Measured in Chromium against the local release: 9 states, 51 MB, 4.0 s; all 2,552 SA2s, 123 MB, 13.9 s. A row group of SA2 is about 23 MB, so one scattered SA2 hit costs a 23 MB read."
+    }
+  ],
+  "jobs": {
+    "mb": [
+      "dec-pattern-mb-in-scope",
+      "dec-pattern-jobs-in-sql"
+    ],
+    "pattern": [
+      "dec-pattern-fid-no-geometry-last",
+      "dec-pattern-hilbert-bounds",
+      "dec-pattern-cells-gda2020-as-wgs84",
+      "dec-pattern-jobs-in-sql"
+    ]
+  }
+}

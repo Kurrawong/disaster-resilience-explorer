@@ -1,0 +1,8 @@
+{
+  "region": "qld",
+  "region_states": ["3"],
+  "region_buffer_deg": 0.05,
+  "land_states": ["3"],
+  "centre": [146.0, -18.0],
+  "facilities": 50
+}

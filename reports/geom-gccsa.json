@@ -1,0 +1,96 @@
+{
+  "command": "etl run",
+  "status": "ok",
+  "startedAt": "2026-10-25T13:13:17.143Z",
+  "finishedAt": "2026-10-25T13:13:21.698Z",
+  "durationMs": 4555,
+  "stagesMs": {
+    "duckdbInit": 111.3,
+    "extract": 1027.4,
+    "construct": 2543.1,
+    "write": 649.6
+  },
+  "job": {
+    "file": "jobs/geom-gccsa.json",
+    "textHash": "sha256-de97d14b6cec7d20fd5a917af82ee60d7188e83f58fbf47f9f969580060119c1",
+    "sqlHash": "sha256-85b5d88672c1fadd2e59da337294f23aa2a0b04a79efeaeaf4ccfbd6dcc89943"
+  },
+  "duckdb": {
+    "capabilities": {
+      "filesystem": true,
+      "http": false,
+      "extensionInstall": false,
+      "unrestricted": false
+    },
+    "limits": {
+      "interactiveTimeoutMs": 30000,
+      "queryTimeoutMs": 300000,
+      "memoryLimit": "1GB"
+    }
+  },
+  "chunkSize": 20,
+  "rows": 16,
+  "chunks": 1,
+  "output": {
+    "path": "out/geom-gccsa.nt",
+    "format": "application/n-triples",
+    "bytes": 51457234,
+    "sha256": "sha256-59a7384ac71987fc15bc53fd84f8db6895a9761372268dee9bbc87c14088877d"
+  },
+  "asgs": {
+    "runId": "20261025T131253Z",
+    "job": "geom-gccsa",
+    "source": {
+      "file": "ASGS_Ed4_2026_Main_Structure_GDA2020.gpkg",
+      "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/access-and-downloads/digital-boundary-files/ASGS_2026_MAIN_STRUCTURE_GPKG_GDA2020.zip",
+      "sha256": "596fd76a45eb05034329ca6c3631e262dd8f3ba95f0ef0086295e638daf15d1f",
+      "bytes": 912003072,
+      "retrievedAt": "2026-10-25T12:52:08Z"
+    },
+    "tool": {
+      "name": "sqlib cli",
+      "repository": "https://github.com/recalcitrantsupplant/sqlib",
+      "commit": "6f65c10a2a19d737cdd67836653b511bd812d081",
+      "node": "v22.22.0"
+    },
+    "pipeline": {
+      "repository": "https://github.com/recalcitrantsupplant/asgs-rdf",
+      "commit": "1440edff42787ae9c4620a599343ec6ef3690509"
+    },
+    "agent": "claude-code",
+    "package": "urn:pm:asgs-rdf:wp-map-geometry-hybrid",
+    "revision": "urn:pm:asgs-rdf:wp-map-geometry-hybrid-r1",
+    "decisions": [
+      {
+        "iri": "urn:pm:asgs-rdf:dec-geom-source-gpkg",
+        "txn": 38,
+        "title": "Take geometry from the ABS Edition 4 main structure GeoPackage (GDA2020), one file for all levels",
+        "rationale": "ABS publishes ASGS_2026_MAIN_STRUCTURE_GPKG_GDA2020.zip (499 MB zip, 912 MB GeoPackage) with one layer per level, AUS to MB. One download gives every level and one source hash for PROV. GDA2020 (EPSG:7844) is within about 1 m of WGS 84, so tiles and GeoJSON use the coordinates as they are."
+      },
+      {
+        "iri": "urn:pm:asgs-rdf:dec-geom-graph-from-gpkg",
+        "txn": 43,
+        "title": "Make the geometry graph with sqlib etl jobs that read the GeoPackage directly, not the GeoParquet",
+        "rationale": "Jena with Lucene needs typed WKT to index spatially (geo:asWKT, geo:wktLiteral, GDA2020 CRS IRI first), in its own named graph. The sqlib job reads the GeoPackage with ST_Read, like the level jobs read the XLSX, so the RDF and the GeoParquet come from the same source file and hash. Supersedes dec-geom-graph-sqlib, which read the GeoParquet: the sqlib CLI bundles DuckDB 1.5 and the build scripts use DuckDB 2.0."
+      },
+      {
+        "iri": "urn:pm:asgs-rdf:dec-model-geosparql-skos",
+        "txn": 17,
+        "title": "Model each region as a geo:Feature of a level class, with rdfs:label, dcterms:identifier and geo:sfWithin its direct parent",
+        "rationale": "GeoSPARQL is the common vocabulary for spatial features and gives sfWithin for containment. One class per level (asgs:StatisticalArea2 and so on) in a small local vocabulary keeps queries simple. Only the direct parent is stated; a SPARQL property path gives the full chain. Area is xsd:decimal square kilometres (Albers). The ABS change flag and label are kept as literals."
+      },
+      {
+        "iri": "urn:pm:asgs-rdf:dec-placeholder-base-iri",
+        "txn": 18,
+        "title": "Mint region IRIs as https://example.org/asgs/ed4/{level}/{code} until David names a real base",
+        "rationale": "This is a test project, and the ABS linked data namespace is not ours to mint in. The edition sits in the path, so a later edition gets new IRIs and both can coexist. Changing the base is one constant in the job files."
+      },
+      {
+        "iri": "urn:pm:asgs-rdf:dec-geom-wkt-lat-lon",
+        "txn": 45,
+        "title": "Write the geometry WKT in latitude, longitude order, as EPSG:7844 defines its axes",
+        "rationale": "GeoSPARQL reads a WKT literal in the axis order of its CRS, and EPSG:7844 (GDA2020) is latitude first. Kurrawong Jena's spatial indexer swaps EPSG:7844 axes, so longitude-first WKT matched no spatial filter. GeoJSON and GeoParquet stay longitude first, as their specifications require."
+      }
+    ]
+  }
+}

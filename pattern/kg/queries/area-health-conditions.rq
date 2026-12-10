@@ -1,0 +1,21 @@
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX stat: <https://example.org/asgs/stat/def#>
+PREFIX ds: <https://example.org/asgs/stat/dataset/>
+SELECT ?dataset ?item ?measure ?total ?estimate ?low ?high ?regions WHERE {
+  {
+    SELECT ?item ?measure ?total (SUM(?v * ?share) AS ?estimate) (SUM(?v * ?lo) AS ?low)
+      (SUM(?v * ?hi) AS ?high) (COUNT(DISTINCT ?sa1) AS ?regions) WHERE {
+      VALUES (?sa1 ?share ?shareLow ?shareHigh) { (UNDEF UNDEF UNDEF UNDEF) }
+      ?obs stat:region ?sa1 ;
+        qb:dataSet ds:census2021-health-conditions ;
+        stat:measure ?measure ;
+        stat:value ?v .
+      OPTIONAL { ?obs stat:item ?item }
+      BIND (EXISTS { ?obs a stat:TableTotal } AS ?total)
+      BIND (COALESCE(?shareLow, ?share) AS ?lo)
+      BIND (COALESCE(?shareHigh, ?share) AS ?hi)
+    } GROUP BY ?item ?measure ?total
+  }
+  BIND (ds:census2021-health-conditions AS ?dataset)
+}
+ORDER BY ?total DESC(?estimate)

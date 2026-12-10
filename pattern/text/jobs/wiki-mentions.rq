@@ -1,0 +1,4 @@
+PREFIX schema: <http://schema.org/>
+
+CONSTRUCT { ?article schema:mentions ?mentioned . }
+WHERE { VALUES (?article ?mentioned) { (UNDEF UNDEF) } }

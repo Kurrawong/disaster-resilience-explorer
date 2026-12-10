@@ -1,0 +1,330 @@
+{
+  "at": "2026-11-22T14:30:24+00:00",
+  "image": "ghcr.io/kurrawong/fuseki-lucene-shacl:sha-3928057",
+  "rows": [
+    {
+      "settings": "defaults",
+      "fieldSpec": "default",
+      "query": "braid*",
+      "totalHits": 1
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "default",
+      "query": "Braid*",
+      "totalHits": 1
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "default",
+      "query": "wagga wag*",
+      "totalHits": 9
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "default",
+      "query": "north syd*",
+      "totalHits": 239
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "default",
+      "query": "10102*",
+      "totalHits": 174
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "default",
+      "query": "E45/5326",
+      "totalHits": "PREFIX luc: <urn:jena:lucene:index#> SELECT ?t WHERE { (?h ?e ?s ?t) luc:query (\"features\" 'default' \"E45/5326\" \"\" \"\" 1 0) } "
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "default",
+      "query": "st kilda",
+      "totalHits": 24
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "default",
+      "query": "\"st kilda\"",
+      "totalHits": 3
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "default",
+      "query": "kil*",
+      "totalHits": 12
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]",
+      "query": "braid*",
+      "totalHits": 1
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]",
+      "query": "Braid*",
+      "totalHits": 1
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]",
+      "query": "wagga wag*",
+      "totalHits": 9
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]",
+      "query": "north syd*",
+      "totalHits": 254
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]",
+      "query": "10102*",
+      "totalHits": 182
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]",
+      "query": "E45/5326",
+      "totalHits": "PREFIX luc: <urn:jena:lucene:index#> SELECT ?t WHERE { (?h ?e ?s ?t) luc:query (\"features\" '[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]' \"E45/5326\" \"\" \"\" 1 0) } "
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]",
+      "query": "st kilda",
+      "totalHits": 65
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]",
+      "query": "\"st kilda\"",
+      "totalHits": 3
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]",
+      "query": "kil*",
+      "totalHits": 12
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "text:query",
+      "query": "braid*",
+      "totalHits": 1
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "text:query",
+      "query": "Braid*",
+      "totalHits": 1
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "text:query",
+      "query": "wagga wag*",
+      "totalHits": 9
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "text:query",
+      "query": "north syd*",
+      "totalHits": 239
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "text:query",
+      "query": "10102*",
+      "totalHits": 174
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "text:query",
+      "query": "E45/5326",
+      "totalHits": "PREFIX text: <http://jena.apache.org/text#> SELECT (COUNT(*) AS ?t) WHERE { (?e ?s) text:query \"E45/5326\" }"
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "text:query",
+      "query": "st kilda",
+      "totalHits": 24
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "text:query",
+      "query": "\"st kilda\"",
+      "totalHits": 3
+    },
+    {
+      "settings": "defaults",
+      "fieldSpec": "text:query",
+      "query": "kil*",
+      "totalHits": 12
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "default",
+      "query": "braid*",
+      "totalHits": 1
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "default",
+      "query": "Braid*",
+      "totalHits": 1
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "default",
+      "query": "wagga wag*",
+      "totalHits": 9
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "default",
+      "query": "north syd*",
+      "totalHits": 239
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "default",
+      "query": "10102*",
+      "totalHits": 174
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "default",
+      "query": "E45/5326",
+      "totalHits": "PREFIX luc: <urn:jena:lucene:index#> SELECT ?t WHERE { (?h ?e ?s ?t) luc:query (\"features\" 'default' \"E45/5326\" \"\" \"\" 1 0) } "
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "default",
+      "query": "st kilda",
+      "totalHits": 24
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "default",
+      "query": "\"st kilda\"",
+      "totalHits": 3
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "default",
+      "query": "kil*",
+      "totalHits": 12
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]",
+      "query": "braid*",
+      "totalHits": 1
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]",
+      "query": "Braid*",
+      "totalHits": 1
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]",
+      "query": "wagga wag*",
+      "totalHits": 9
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]",
+      "query": "north syd*",
+      "totalHits": 254
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]",
+      "query": "10102*",
+      "totalHits": 182
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]",
+      "query": "E45/5326",
+      "totalHits": "PREFIX luc: <urn:jena:lucene:index#> SELECT ?t WHERE { (?h ?e ?s ?t) luc:query (\"features\" '[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]' \"E45/5326\" \"\" \"\" 1 0) } "
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]",
+      "query": "st kilda",
+      "totalHits": 65
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]",
+      "query": "\"st kilda\"",
+      "totalHits": 3
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]",
+      "query": "kil*",
+      "totalHits": 12
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "text:query",
+      "query": "braid*",
+      "totalHits": 1
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "text:query",
+      "query": "Braid*",
+      "totalHits": 1
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "text:query",
+      "query": "wagga wag*",
+      "totalHits": 9
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "text:query",
+      "query": "north syd*",
+      "totalHits": 239
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "text:query",
+      "query": "10102*",
+      "totalHits": 174
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "text:query",
+      "query": "E45/5326",
+      "totalHits": "PREFIX text: <http://jena.apache.org/text#> SELECT (COUNT(*) AS ?t) WHERE { (?e ?s) text:query \"E45/5326\" }"
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "text:query",
+      "query": "st kilda",
+      "totalHits": 24
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "text:query",
+      "query": "\"st kilda\"",
+      "totalHits": 3
+    },
+    {
+      "settings": "flipped",
+      "fieldSpec": "text:query",
+      "query": "kil*",
+      "totalHits": 12
+    }
+  ]
+}

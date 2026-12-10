@@ -1,0 +1,37 @@
+{
+  "sqlFile": "fire-area.sql",
+  "templateFile": "fire-area.rq",
+  "columns": [
+    {
+      "columnName": "hazard",
+      "termType": "uri"
+    },
+    {
+      "columnName": "name",
+      "termType": "literal"
+    },
+    {
+      "columnName": "date",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#date"
+    },
+    {
+      "columnName": "source",
+      "termType": "uri"
+    },
+    {
+      "columnName": "km2",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    {
+      "columnName": "areaGeom",
+      "termType": "uri"
+    },
+    {
+      "columnName": "areaWkt",
+      "termType": "literal",
+      "datatypeIri": "http://www.opengis.net/ont/geosparql#wktLiteral"
+    }
+  ]
+}

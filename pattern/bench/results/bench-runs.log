@@ -1,0 +1,8 @@
+asgs-bench fuseki warm: 13 runs, 271 observations, 0 failed
+asgs-bench qlever warm: 13 runs, 368 observations, 0 failed
+asgs-bench qlever-plain warm: 6 runs, 188 observations, 8 failed
+asgs-bench fuseki hot: 13 runs, 315 observations, 0 failed
+asgs-bench qlever hot: 13 runs, 415 observations, 0 failed
+asgs-bench qlever-plain hot: 6 runs, 165 observations, 0 failed
+asgs-bench fuseki cold: 39 runs, 39 observations, 0 failed
+asgs-bench qlever cold: 39 runs, 51 observations, 0 failed

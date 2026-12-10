@@ -1,0 +1,4 @@
+# The predicates in the data graph, with their triple counts.
+SELECT ?p (COUNT(*) AS ?triples)
+WHERE { GRAPH <https://example.org/asgs/ed4/graph/data> { ?s ?p ?o } }
+GROUP BY ?p ORDER BY ?p

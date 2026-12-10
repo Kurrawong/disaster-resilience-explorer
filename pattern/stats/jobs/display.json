@@ -1,0 +1,10 @@
+{
+  "sqlFile": "display.sql",
+  "templateFile": "display.rq",
+  "chunkSize": 1000,
+  "columns": [
+    { "columnName": "file", "termType": "uri" },
+    { "columnName": "dataset", "termType": "uri" },
+    { "columnName": "level", "termType": "literal" }
+  ]
+}

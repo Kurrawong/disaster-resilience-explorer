@@ -1,0 +1,86 @@
+{
+  "sqlFile": "drfa-activations.sql",
+  "templateFile": "drfa-activations.rq",
+  "chunkSize": 2000,
+  "columns": [
+    {
+      "columnName": "activation",
+      "termType": "uri"
+    },
+    {
+      "columnName": "event",
+      "termType": "uri"
+    },
+    {
+      "columnName": "eventTitle",
+      "termType": "literal"
+    },
+    {
+      "columnName": "agrn",
+      "termType": "literal"
+    },
+    {
+      "columnName": "hazard",
+      "termType": "literal"
+    },
+    {
+      "columnName": "startDate",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#date"
+    },
+    {
+      "columnName": "title",
+      "termType": "literal"
+    },
+    {
+      "columnName": "placeName",
+      "termType": "literal"
+    },
+    {
+      "columnName": "placeCode",
+      "termType": "literal"
+    },
+    {
+      "columnName": "categoryA",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#boolean"
+    },
+    {
+      "columnName": "categoryB",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#boolean"
+    },
+    {
+      "columnName": "categoryC",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#boolean"
+    },
+    {
+      "columnName": "categoryD",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#boolean"
+    },
+    {
+      "columnName": "highestCategory",
+      "termType": "literal"
+    },
+    {
+      "columnName": "agdrp",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#boolean"
+    },
+    {
+      "columnName": "dra",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#boolean"
+    },
+    {
+      "columnName": "region",
+      "termType": "uri"
+    },
+    {
+      "columnName": "linkedBy",
+      "termType": "literal"
+    }
+  ]
+}

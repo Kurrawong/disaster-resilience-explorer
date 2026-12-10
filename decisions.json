@@ -1,0 +1,164 @@
+{
+  "project": "asgs-rdf",
+  "package": "urn:pm:asgs-rdf:wp-asgs-ed4-build",
+  "revision": "urn:pm:asgs-rdf:wp-asgs-ed4-build-r1",
+  "requirement": "urn:pm:asgs-rdf:req-asgs-rdf-viewer",
+  "decisions": [
+    {
+      "iri": "urn:pm:asgs-rdf:dec-source-edition-4",
+      "txn": 14,
+      "title": "Use ASGS Edition 4 (July 2026 to June 2031) allocation files as the source",
+      "rationale": "David asked for the latest edition, newer than Edition 3. ABS publishes Edition 4 with one XLSX allocation file per level at abs.gov.au. The allocation files hold codes, names, parents, change flags and areas, which is all the main structure needs. Boundary geometry is out of scope for r1."
+    },
+    {
+      "iri": "urn:pm:asgs-rdf:dec-scope-aus-to-sa1",
+      "txn": 15,
+      "title": "Convert the main structure from AUS down to SA1; leave Mesh Blocks and non-ABS structures out",
+      "rationale": "AUS, STE, GCCSA, SA4, SA3, SA2 and SA1 make about 64,000 regions, small enough for one self-contained HTML viewer. Mesh Blocks add about 370,000 rows and would make the viewer too large. Indigenous and non-ABS structures (LGA, POA, SAL) can be added later as more ETL jobs of the same shape."
+    },
+    {
+      "iri": "urn:pm:asgs-rdf:dec-etl-sqlib-xlsx",
+      "txn": 16,
+      "title": "Transform with sqlib etl run, one job per level, DuckDB reading the XLSX directly",
+      "rationale": "The sqlib CLI runs DuckDB SQL and fills a CONSTRUCT template per chunk. DuckDB's excel extension reads the ABS XLSX files with read_xlsx, so no hand conversion to CSV sits between source and RDF. A setup step installs the extension once; the level jobs only LOAD it under the default sandbox profile. One job per level keeps each SQL and template small and gives one run report per level."
+    },
+    {
+      "iri": "urn:pm:asgs-rdf:dec-model-geosparql-skos",
+      "txn": 17,
+      "title": "Model each region as a geo:Feature of a level class, with rdfs:label, dcterms:identifier and geo:sfWithin its direct parent",
+      "rationale": "GeoSPARQL is the common vocabulary for spatial features and gives sfWithin for containment. One class per level (asgs:StatisticalArea2 and so on) in a small local vocabulary keeps queries simple. Only the direct parent is stated; a SPARQL property path gives the full chain. Area is xsd:decimal square kilometres (Albers). The ABS change flag and label are kept as literals."
+    },
+    {
+      "iri": "urn:pm:asgs-rdf:dec-placeholder-base-iri",
+      "txn": 18,
+      "title": "Mint region IRIs as https://example.org/asgs/ed4/{level}/{code} until David names a real base",
+      "rationale": "This is a test project, and the ABS linked data namespace is not ours to mint in. The edition sits in the path, so a later edition gets new IRIs and both can coexist. Changing the base is one constant in the job files."
+    },
+    {
+      "iri": "urn:pm:asgs-rdf:dec-prov-from-run-reports",
+      "txn": 19,
+      "title": "Build PROV-O provenance from the sqlib run reports with a second sqlib ETL job, and link each run to the pm decisions",
+      "rationale": "sqlib etl run --report writes a JSON record per run: job and SQL hashes, rows, chunks, stage times and output SHA-256. The report does not hold the source file hash or the sqlib version, so the pipeline script adds those to each report. A provenance job reads the reports with DuckDB read_json and constructs prov:Activity, prov:used, prov:generated and prov:wasInfluencedBy the pm decision IRIs. So the provenance is made by the same tool as the data. Data and provenance go to separate named graphs in one N-Quads file."
+    },
+    {
+      "iri": "urn:pm:asgs-rdf:dec-viewer-static-html",
+      "txn": 20,
+      "title": "Make the viewer one static HTML page with the data embedded, built from sqlib SELECT queries over the RDF",
+      "rationale": "One file opens anywhere and publishes as an Artifact with no server. The page data comes from SPARQL SELECTs that sqlib query runs over the produced N-Quads, so the viewer shows the RDF and not the source rows. The page has a hierarchy browser and search, each region's triples, and a provenance panel with each run and the pm decisions that shaped it."
+    },
+    {
+      "iri": "urn:pm:asgs-rdf:dec-skos-to-sa2",
+      "txn": 30,
+      "title": "Also type AUS to SA2 regions as skos:Concept with skos:broader, skos:notation and skos:inScheme, so wrybill can draw them",
+      "rationale": "wrybill draws one SKOS concept scheme as nested cards. The ASGS levels are a strict hierarchy, so skos:broader mirrors geo:sfWithin. The scheme stops at SA2 (about 3,100 concepts): 63,485 SA1 cards is too many for one canvas, and leaving SA1 out of SKOS keeps the RDF smaller. SA1s stay geo:Features, shown under their SA2 in the region details. rdfs:label stays the label; wrybill reads it when there is no skos:prefLabel."
+    },
+    {
+      "iri": "urn:pm:asgs-rdf:dec-two-viewer-options",
+      "txn": 29,
+      "title": "Build two viewers and measure them: A, a static export; B, Oxigraph in the browser over the N-Quads",
+      "rationale": ""
+    },
+    {
+      "iri": "urn:pm:asgs-rdf:dec-viewer-vite-wrybill",
+      "txn": 31,
+      "title": "Build the viewers with Vite in asgs-rdf/web, importing wrybill core and canvas from a checkout beside the repo; option B uses wrybill's Runner interface over Oxigraph",
+      "rationale": ""
+    },
+    {
+      "iri": "urn:pm:asgs-rdf:dec-geom-source-gpkg",
+      "txn": 38,
+      "title": "Take geometry from the ABS Edition 4 main structure GeoPackage (GDA2020), one file for all levels",
+      "rationale": "ABS publishes ASGS_2026_MAIN_STRUCTURE_GPKG_GDA2020.zip (499 MB zip, 912 MB GeoPackage) with one layer per level, AUS to MB. One download gives every level and one source hash for PROV. GDA2020 (EPSG:7844) is within about 1 m of WGS 84, so tiles and GeoJSON use the coordinates as they are."
+    },
+    {
+      "iri": "urn:pm:asgs-rdf:dec-geom-files-per-level",
+      "txn": 39,
+      "title": "Write per-level geometry files in code order: GeoParquet, plus GeoJSONSeq and N-Triples with a code-to-byte-range offset index",
+      "rationale": "GeoParquet per level (full resolution, zstd, row groups sized by bytes) serves DuckDB reads. GeoJSONSeq (RFC 8142) and N-Triples are line formats, so any set of records concatenates into a valid file. The offset index (code, offset, length) lets the function app build a download with Azure Put Block From URL: the blob service copies byte ranges server side, and adjacent codes merge into one range. Code order is the default order, as David asked; it keeps hierarchy filters in few ranges because child codes share their parent's prefix."
+    },
+    {
+      "iri": "urn:pm:asgs-rdf:dec-geom-pmtiles-tippecanoe",
+      "txn": 40,
+      "title": "Make one PMTiles file per release with tippecanoe, one layer per level, properties code and label only",
+      "rationale": "The research report measured 25 MB for STE and SA2 to z12. tippecanoe simplifies per zoom and writes PMTiles directly. The code is the feature key (MapLibre promoteId), and the IRI comes from the code, so a base IRI change does not touch the tiles. tippecanoe 2.x and DuckDB spatial are new build tools; this decision is their record."
+    },
+    {
+      "iri": "urn:pm:asgs-rdf:dec-geom-release-upload",
+      "txn": 41,
+      "title": "Build each release under one release id and an immutable path, and upload it to Azure Blob with the az CLI from a .env",
+      "rationale": "One id (default ed4-YYYYMMDD) names the tiles, the parquet, the line files, the client copy, the N-Quads and the Jena dataset. manifest.json lists each file with its SHA-256. The upload puts files under asgs/ed4/<release>/ with long immutable cache headers and correct content types, and writes latest.json last, so a reader never sees a half release. The .env gives AZURE_STORAGE_ACCOUNT, AZURE_STORAGE_KEY and AZURE_STORAGE_CONTAINER. The az CLI is the common tool; the task falls back to its Docker image when az is not installed."
+    },
+    {
+      "iri": "urn:pm:asgs-rdf:dec-geom-graph-from-gpkg",
+      "txn": 43,
+      "title": "Make the geometry graph with sqlib etl jobs that read the GeoPackage directly, not the GeoParquet",
+      "rationale": "Jena with Lucene needs typed WKT to index spatially (geo:asWKT, geo:wktLiteral, GDA2020 CRS IRI first), in its own named graph. The sqlib job reads the GeoPackage with ST_Read, like the level jobs read the XLSX, so the RDF and the GeoParquet come from the same source file and hash. Supersedes dec-geom-graph-sqlib, which read the GeoParquet: the sqlib CLI bundles DuckDB 1.5 and the build scripts use DuckDB 2.0."
+    },
+    {
+      "iri": "urn:pm:asgs-rdf:dec-geom-wkt-lat-lon",
+      "txn": 45,
+      "title": "Write the geometry WKT in latitude, longitude order, as EPSG:7844 defines its axes",
+      "rationale": "GeoSPARQL reads a WKT literal in the axis order of its CRS, and EPSG:7844 (GDA2020) is latitude first. Kurrawong Jena's spatial indexer swaps EPSG:7844 axes, so longitude-first WKT matched no spatial filter. GeoJSON and GeoParquet stay longitude first, as their specifications require."
+    }
+  ],
+  "jobs": {
+    "level": [
+      "dec-source-edition-4",
+      "dec-scope-aus-to-sa1",
+      "dec-etl-sqlib-xlsx",
+      "dec-model-geosparql-skos",
+      "dec-placeholder-base-iri",
+      "dec-skos-to-sa2"
+    ],
+    "prov": [
+      "dec-prov-from-run-reports"
+    ],
+    "geometry": [
+      "dec-geom-source-gpkg",
+      "dec-geom-graph-from-gpkg",
+      "dec-model-geosparql-skos",
+      "dec-placeholder-base-iri",
+      "dec-geom-wkt-lat-lon"
+    ]
+  },
+  "questions": [
+    {
+      "iri": "urn:pm:asgs-rdf:q-real-base-iri",
+      "txn": 21,
+      "title": "Which base IRI should the ASGS regions use?",
+      "default": "Keep https://example.org/asgs/ed4/ for the test."
+    },
+    {
+      "iri": "urn:pm:asgs-rdf:q-include-edition-3",
+      "txn": 22,
+      "title": "Should Edition 3 be converted too, with links between the editions?",
+      "default": "Edition 4 only."
+    }
+  ],
+  "requirements": [
+    {
+      "iri": "urn:pm:asgs-rdf:req-asgs-rdf-viewer",
+      "title": "Publish ASGS Edition 4 as RDF with a viewer and provenance"
+    },
+    {
+      "iri": "urn:pm:asgs-rdf:req-asgs-as-rdf"
+    },
+    {
+      "iri": "urn:pm:asgs-rdf:req-sqlib-etl"
+    },
+    {
+      "iri": "urn:pm:asgs-rdf:req-html-viewer"
+    },
+    {
+      "iri": "urn:pm:asgs-rdf:req-etl-provenance"
+    },
+    {
+      "iri": "urn:pm:asgs-rdf:req-decision-provenance"
+    }
+  ],
+  "geometry": {
+    "package": "urn:pm:asgs-rdf:wp-map-geometry-hybrid",
+    "revision": "urn:pm:asgs-rdf:wp-map-geometry-hybrid-r1",
+    "requirement": "urn:pm:asgs-rdf:req-req-map-geometry"
+  }
+}

@@ -1,0 +1,8 @@
+# The catchment SA1s of each centre of a sitrep, from <sitrep>/inferred, for the map.
+PREFIX situation: <https://example.org/asgs/situation/def#>
+SELECT ?centre ?sa1 WHERE {
+  VALUES ?sitrep { UNDEF }
+  BIND (IRI(CONCAT(STR(?sitrep), "/inferred")) AS ?derived)
+  GRAPH ?derived { ?centre situation:catchment ?sa1 }
+}
+ORDER BY ?centre ?sa1

@@ -1,0 +1,28 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX pat: <https://example.org/pattern#>
+
+# The pattern fields of a region (package asgs-pattern-build): its feature id in the layer,
+# its rHEALPix cell at resolution 10 and the prefixes at 5 to 8, its bbox to four decimals
+# (rounded outward), its default geometry, and
+# every ancestor. A triple with an unbound variable is left out.
+CONSTRUCT {
+  ?region pat:fid ?fid ;
+    pat:layer ?layer ;
+    pat:cell ?cell ;
+    pat:cell5 ?cell5 ;
+    pat:cell6 ?cell6 ;
+    pat:cell7 ?cell7 ;
+    pat:cell8 ?cell8 ;
+    pat:minLon ?minLon ;
+    pat:minLat ?minLat ;
+    pat:maxLon ?maxLon ;
+    pat:maxLat ?maxLat ;
+    geo:hasDefaultGeometry ?geometry ;
+    skos:broaderTransitive ?a1, ?a2, ?a3, ?a4, ?a5, ?a6, ?a7 .
+}
+WHERE {
+  VALUES (?region ?layer ?fid ?cell ?cell5 ?cell6 ?cell7 ?cell8 ?minLon ?minLat ?maxLon ?maxLat ?geometry ?a1 ?a2 ?a3 ?a4 ?a5 ?a6 ?a7) {
+    (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF)
+  }
+}

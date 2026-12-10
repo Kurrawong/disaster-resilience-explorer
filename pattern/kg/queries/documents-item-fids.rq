@@ -1,0 +1,14 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX pat: <https://example.org/pattern#>
+SELECT DISTINCT ?fid WHERE {
+  VALUES ?item { UNDEF }
+  ?item dcterms:spatial ?region .
+  {
+    # A constant geo:sfWithin is a GeoSPARQL property function here, not a triple match.
+    ?mb ?within ?region FILTER (?within = geo:sfWithin)
+    ?mb pat:layer "mb" ; pat:fid ?fid .
+  } UNION {
+    ?region pat:layer "mb" ; pat:fid ?fid .
+  }
+} ORDER BY ?fid

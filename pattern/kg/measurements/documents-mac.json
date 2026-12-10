@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-24T08:14:14+00:00",
+  "where": "David's MacBook Air, Docker Desktop with 6.2 GB; LOAD_JAVA_OPTS=-Xmx3g (-Xmx8g was killed, exit 137)",
+  "image": "ghcr.io/kurrawong/fuseki-lucene-shacl:sha-ff15690 (Kurrawong/jena main ff15690b40d237fe55f3496ea2b5cb9911f7df86)",
+  "input": "ed4-text-1/asgs-text.nq.gz (45,665,195 bytes, 3,073,955 quads); no ed4-pattern-1",
+  "tdbloaderSeconds": 178,
+  "indexerSeconds": 22,
+  "indexedEntities": { "documents": 12400, "all": 45889 },
+  "tdb2Bytes": 1363076939,
+  "luceneBytes": 4567560,
+  "taxonomyBytes": 6502,
+  "documentsLuceneBytes": 21348399,
+  "documentsTaxonomyBytes": 4096,
+  "checks": {
+    "documents-search q=\"gold rush\" pageSize=3": { "total": 265, "top3": ["Canadian, Victoria (10.30)", "Maitland Bar (9.33)", "Barrys Reef (9.32)"] },
+    "documents-facets q=\"gold rush\"": { "rows": 275, "docSte": { "values": 7, "sum": 253, "2": 123, "1": 52 }, "docSa4Values": 50, "docSa2Values": 216, "docTypeSum": 530 }
+  }
+}

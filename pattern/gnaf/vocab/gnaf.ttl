@@ -1,0 +1,16 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <http://schema.org/> .
+@prefix addr: <https://example.org/asgs/gnaf/def#> .
+
+# Release ed4-gnaf-1 (package gnaf-build). The KG holds a stub of each principal G-NAF address
+# (decision gnaf-thin-stub-in-kg): rdfs:label (the Core ADDRESS_LABEL), skos:altLabel (the labels of
+# its aliases), pat:fid (its row in gnaf.parquet), dcterms:spatial (its Edition 4 Mesh Block) and
+# geo:hasDefaultGeometry (its default geocode point). The full record is in gnaf.parquet.
+addr:Address a owl:Class ; rdfs:subClassOf schema:Place ;
+  rdfs:label "principal address in G-NAF" .
+addr:addressCount a owl:DatatypeProperty ; rdfs:range xsd:integer ;
+  rdfs:label "G-NAF addresses in this Mesh Block, aliases included" .
+addr:principalAddressCount a owl:DatatypeProperty ; rdfs:range xsd:integer ;
+  rdfs:label "G-NAF principal addresses in this Mesh Block" .

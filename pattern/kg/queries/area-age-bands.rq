@@ -1,0 +1,26 @@
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX stat: <https://example.org/asgs/stat/def#>
+PREFIX age: <https://example.org/asgs/class/age/>
+SELECT ?band (SUM(?e) AS ?estimate) (SUM(?l) AS ?low) (SUM(?h) AS ?high) WHERE {
+  {
+    SELECT ?item (SUM(?v * ?share) AS ?e) (SUM(?v * ?lo) AS ?l) (SUM(?v * ?hi) AS ?h) WHERE {
+      VALUES (?sa1 ?share ?shareLow ?shareHigh) { (UNDEF UNDEF UNDEF UNDEF) }
+      ?obs stat:region ?sa1 ;
+        qb:dataSet <https://example.org/asgs/stat/dataset/census2021-age> ;
+        stat:item ?item ;
+        stat:value ?v .
+      BIND (COALESCE(?shareLow, ?share) AS ?lo)
+      BIND (COALESCE(?shareHigh, ?share) AS ?hi)
+    } GROUP BY ?item
+  }
+  # Fixed data, not a parameter: the G04 five-year groups in each band.
+  VALUES (?band ?item) {
+    ("65+" age:065_069) ("65+" age:070_074) ("65+" age:075_079) ("65+" age:080_084)
+    ("65+" age:085_089) ("65+" age:090_094) ("65+" age:095_099) ("65+" age:100_ov)
+    ("75+" age:075_079) ("75+" age:080_084) ("75+" age:085_089) ("75+" age:090_094)
+    ("75+" age:095_099) ("75+" age:100_ov)
+    ("85+" age:085_089) ("85+" age:090_094) ("85+" age:095_099) ("85+" age:100_ov)
+  }
+}
+GROUP BY ?band
+ORDER BY ?band

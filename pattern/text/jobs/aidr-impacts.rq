@@ -1,0 +1,13 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX plc: <https://example.org/asgs/places/def#>
+
+CONSTRUCT {
+  ?event plc:impact ?impact .
+  ?impact a plc:Impact ;
+    rdfs:label ?measure ;
+    schema:value ?amount .
+}
+WHERE {
+  VALUES (?event ?impact ?measure ?amount) { (UNDEF UNDEF UNDEF UNDEF) }
+}

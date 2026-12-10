@@ -1,0 +1,68 @@
+{
+  "sqlFile": "vhr-places.sql",
+  "templateFile": "vhr-places.rq",
+  "chunkSize": 1000,
+  "columns": [
+    {
+      "columnName": "place",
+      "termType": "uri"
+    },
+    {
+      "columnName": "title",
+      "termType": "literal",
+      "lang": "en"
+    },
+    {
+      "columnName": "description",
+      "termType": "literal",
+      "lang": "en"
+    },
+    {
+      "columnName": "historicalNotes",
+      "termType": "literal",
+      "lang": "en"
+    },
+    {
+      "columnName": "vhrNumber",
+      "termType": "literal"
+    },
+    {
+      "columnName": "address",
+      "termType": "literal"
+    },
+    {
+      "columnName": "status",
+      "termType": "literal"
+    },
+    {
+      "columnName": "registeredOn",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#date"
+    },
+    {
+      "columnName": "url",
+      "termType": "uri"
+    },
+    {
+      "columnName": "apiUrl",
+      "termType": "uri"
+    },
+    {
+      "columnName": "point",
+      "termType": "uri"
+    },
+    {
+      "columnName": "wkt",
+      "termType": "literal",
+      "datatypeIri": "http://www.opengis.net/ont/geosparql#wktLiteral"
+    },
+    {
+      "columnName": "region",
+      "termType": "uri"
+    },
+    {
+      "columnName": "linkedBy",
+      "termType": "literal"
+    }
+  ]
+}

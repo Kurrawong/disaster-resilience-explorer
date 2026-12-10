@@ -1,0 +1,387 @@
+# Fuseki for the spatial KG pattern (package kg-index-and-queries), on the
+# Kurrawong Jena fork, image ghcr.io/kurrawong/fuseki-lucene-shacl:sha-ff15690.
+#
+# One read-only TDB2 dataset, "pattern", whose default graph is the union of
+# the named graphs, and two SHACL indexes: "features", one Lucene document per
+# geo:Feature, and "documents", one per text item (release ed4-text-1). A
+# separate index keeps the BM25 statistics of article text apart from the
+# region names. Fields and why each is shaped the way it is: README.md.
+# Paths are under /data, the Docker volume. load.sh builds TDB2 with
+# tdb2.tdbloader and this index with shacltextindexer, with Fuseki stopped.
+
+PREFIX :        <#>
+PREFIX fuseki:  <http://jena.apache.org/fuseki#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX tdb2:    <http://jena.apache.org/2016/tdb#>
+PREFIX ja:      <http://jena.hpl.hp.com/2005/11/Assembler#>
+PREFIX text:    <http://jena.apache.org/text#>
+PREFIX idx:     <urn:jena:lucene:index#>
+PREFIX field:   <urn:jena:lucene:field#>
+PREFIX dim:     <urn:jena:lucene:dim#>
+PREFIX sh:      <http://www.w3.org/ns/shacl#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX geo:     <http://www.opengis.net/ont/geosparql#>
+PREFIX asgs:    <https://example.org/asgs/def#>
+PREFIX pat:     <https://example.org/pattern#>
+PREFIX schema:  <http://schema.org/>
+PREFIX txt:     <https://example.org/asgs/text/def#>
+PREFIX plc:     <https://example.org/asgs/places/def#>
+PREFIX stat:    <https://example.org/asgs/stat/def#>
+PREFIX addr:    <https://example.org/asgs/gnaf/def#>
+
+## A query that runs past 60 s is stopped (decision demo-hybrid-reads-server-writes-browser):
+## the slowest stored query, labels-export, took 16 s on monstera on 2026-12-08.
+[] rdf:type fuseki:Server ;
+    ja:context [ ja:cxtName "arq:queryTimeout" ; ja:cxtValue "60000" ] ;
+    fuseki:services ( :service ) .
+
+## Query only. sqlib is the one client; no update or graph-store endpoint.
+:service rdf:type fuseki:Service ;
+    fuseki:name "pattern" ;
+    fuseki:endpoint [ fuseki:operation fuseki:query ; fuseki:name "sparql" ] ;
+    fuseki:dataset :text_dataset .
+
+:text_dataset rdf:type text:TextDataset ;
+    text:dataset :tdb_dataset ;
+    text:indexes ( :features :documents :addresses ) .
+
+:tdb_dataset rdf:type tdb2:DatasetTDB2 ;
+    tdb2:location "/data/DB" ;
+    tdb2:unionDefaultGraph true .
+
+:features rdf:type text:TextIndexShacl ;
+    text:indexId "features" ;
+    text:directory <file:/data/Lucene-features> ;
+    text:taxonomyDirectory <file:/data/Taxonomy-features> ;
+    text:shapes ( :FeatureShape :SearchRegionShape ) ;
+    text:storeValues true ;
+    ## Facets count every hit: Mesh Blocks alone are about 370,000 documents.
+    text:maxFacetHits 2000000 ;
+    ## Query parser left at the fork's defaults: trailing wildcards work with
+    ## them on this image (README.md, "Wildcard settings").
+    text:exposeConfig true .
+
+## ---------------------------------------------------------------- Fields --
+
+## Only fidKey is stored (dec-index-ids-only): it is how a broad query returns many ids, from its
+## doc value through luc:fields, without a join to the graph (luc:fields refuses a field that is
+## not stored). A paged search reads the hit's label, code and the rest from the KG by IRI.
+
+## Name search, BM25. The only default field.
+field:label idx:fieldName "label" ; idx:fieldType idx:TextField ;
+    idx:stored false ; idx:defaultSearch true .
+
+## Typeahead on each word of the name: "bra" reaches Braidwood.
+field:labelPrefix idx:fieldName "labelPrefix" ; idx:fieldType idx:TextField ;
+    idx:stored false ;
+    idx:analyzer [ a text:EdgeNGramAnalyzer ; text:tokenized true ] .
+
+## Exact code; sortable, so luc:fields reads it from the doc value.
+field:code idx:fieldName "code" ; idx:fieldType idx:KeywordField ;
+    idx:stored false ; idx:sortable true .
+
+## Code typeahead on the whole value: "10102" reaches 101021007.
+field:codePrefix idx:fieldName "codePrefix" ; idx:fieldType idx:TextField ;
+    idx:stored false ;
+    idx:analyzer [ a text:EdgeNGramAnalyzer ] .
+
+field:entityType idx:fieldName "entityType" ; idx:fieldType idx:KeywordField ;
+    idx:stored false ; idx:facetable true ; idx:multiValued true .
+
+## "aus", "ste", "gccsa", "sa4", "sa3", "sa2", "sa1", "mb". Sortable for the
+## doc-value read in luc:fields.
+field:layer idx:fieldName "layer" ; idx:fieldType idx:KeywordField ;
+    idx:stored false ; idx:facetable true ; idx:sortable true .
+
+## The per-layer Hilbert rank: the id that crosses the border. fid filters
+## and sorts as a number; fidKey holds the same value as a sortable keyword,
+## which luc:fields reads from its doc value: 0.11-0.21 s for 63,451 fids,
+## against 0.43-0.57 s from fid's stored copy (README.md).
+field:fid idx:fieldName "fid" ; idx:fieldType idx:IntField ;
+    idx:stored false ; idx:sortable true .
+field:fidKey idx:fieldName "fidKey" ; idx:fieldType idx:KeywordField ;
+    idx:stored true ; idx:sortable true .
+
+## Every ancestor (skos:broaderTransitive, materialised by the build): filter
+## "inside this area" at any level.
+field:ancestor idx:fieldName "ancestor" ; idx:fieldType idx:KeywordField ;
+    idx:stored false ; idx:facetable true ; idx:multiValued true .
+
+## The ancestor at one level, one field per level, for "count by area" at
+## that level. Fed from the same path, kept by the IRI's level segment.
+field:ancSte   idx:fieldName "ancSte"   ; idx:fieldType idx:KeywordField ; idx:stored false ; idx:facetable true .
+field:ancGccsa idx:fieldName "ancGccsa" ; idx:fieldType idx:KeywordField ; idx:stored false ; idx:facetable true .
+field:ancSa4   idx:fieldName "ancSa4"   ; idx:fieldType idx:KeywordField ; idx:stored false ; idx:facetable true .
+field:ancSa3   idx:fieldName "ancSa3"   ; idx:fieldType idx:KeywordField ; idx:stored false ; idx:facetable true .
+field:ancSa2   idx:fieldName "ancSa2"   ; idx:fieldType idx:KeywordField ; idx:stored false ; idx:facetable true .
+field:ancSa1   idx:fieldName "ancSa1"   ; idx:fieldType idx:KeywordField ; idx:stored false ; idx:facetable true .
+
+## The direct parent in the main structure: "all SA2s in this SA3". A Mesh Block is also
+## geo:sfWithin its SAL and its LGA (text release); the pattern on the occurrence keeps those out.
+field:parent idx:fieldName "parent" ; idx:fieldType idx:KeywordField ;
+    idx:stored false ; idx:facetable true .
+
+field:area idx:fieldName "area" ; idx:fieldType idx:DoubleField ;
+    idx:stored false ; idx:facetable true ; idx:sortable true .
+
+field:changeLabel idx:fieldName "changeLabel" ; idx:fieldType idx:KeywordField ;
+    idx:stored false ; idx:facetable true .
+
+## rHEALPix resolution-10 cell of a point on the feature. Prefix search with
+## CQL2 "like" ("R785%"): one field answers "in this cell" at every coarser
+## resolution.
+field:cell idx:fieldName "cell" ; idx:fieldType idx:KeywordField ;
+    idx:stored false ; idx:sortable true .
+
+## The cell at resolutions 5 to 8, flat facets: counts per cell over a filter.
+field:cell5 idx:fieldName "cell5" ; idx:fieldType idx:KeywordField ; idx:stored false ; idx:facetable true .
+field:cell6 idx:fieldName "cell6" ; idx:fieldType idx:KeywordField ; idx:stored false ; idx:facetable true .
+field:cell7 idx:fieldName "cell7" ; idx:fieldType idx:KeywordField ; idx:stored false ; idx:facetable true .
+field:cell8 idx:fieldName "cell8" ; idx:fieldType idx:KeywordField ; idx:stored false ; idx:facetable true .
+
+## Full-resolution geometry for CQL2 spatial filters. Never stored.
+field:location idx:fieldName "location" ; idx:fieldType idx:LatLonField ;
+    idx:stored false .
+
+## ----------------------------------------------------------------- Shape --
+
+:FeatureShape a sh:NodeShape ;
+    ## The main structure only. The text release adds SAL and LGA features (and Ed3 ones) with
+    ## no layer or fid, which pattern-search counts in total but cannot return.
+    sh:targetClass asgs:Australia , asgs:State , asgs:GreaterCapitalCityStatisticalArea ,
+        asgs:StatisticalArea4 , asgs:StatisticalArea3 , asgs:StatisticalArea2 ,
+        asgs:StatisticalArea1 , asgs:MeshBlock ;
+    sh:property [ idx:field field:label       ; sh:path rdfs:label ] ;
+    sh:property [ idx:field field:labelPrefix ; sh:path rdfs:label ] ;
+    sh:property [ idx:field field:code        ; sh:path dcterms:identifier ] ;
+    sh:property [ idx:field field:codePrefix  ; sh:path dcterms:identifier ] ;
+    sh:property [ idx:field field:entityType  ; sh:path rdf:type ] ;
+    sh:property [ idx:field field:layer       ; sh:path pat:layer ] ;
+    sh:property [ idx:field field:fid         ; sh:path pat:fid ] ;
+    sh:property [ idx:field field:fidKey      ; sh:path pat:fid ] ;
+    sh:property [ idx:field field:ancestor    ; sh:path skos:broaderTransitive ] ;
+    sh:property [ idx:field field:ancSte   ; sh:path skos:broaderTransitive ; sh:pattern "/ste/" ] ;
+    sh:property [ idx:field field:ancGccsa ; sh:path skos:broaderTransitive ; sh:pattern "/gccsa/" ] ;
+    sh:property [ idx:field field:ancSa4   ; sh:path skos:broaderTransitive ; sh:pattern "/sa4/" ] ;
+    sh:property [ idx:field field:ancSa3   ; sh:path skos:broaderTransitive ; sh:pattern "/sa3/" ] ;
+    sh:property [ idx:field field:ancSa2   ; sh:path skos:broaderTransitive ; sh:pattern "/sa2/" ] ;
+    sh:property [ idx:field field:ancSa1   ; sh:path skos:broaderTransitive ; sh:pattern "/sa1/" ] ;
+    sh:property [ idx:field field:parent      ; sh:path geo:sfWithin ;
+                  sh:pattern "/ed4/(sa1|sa2|sa3|sa4|gccsa|ste|aus)/" ] ;
+    sh:property [ idx:field field:area        ; sh:path asgs:areaAlbersSqKm ] ;
+    sh:property [ idx:field field:changeLabel ; sh:path asgs:changeLabel ] ;
+    sh:property [ idx:field field:cell        ; sh:path pat:cell ] ;
+    sh:property [ idx:field field:cell5       ; sh:path pat:cell5 ] ;
+    sh:property [ idx:field field:cell6       ; sh:path pat:cell6 ] ;
+    sh:property [ idx:field field:cell7       ; sh:path pat:cell7 ] ;
+    sh:property [ idx:field field:cell8       ; sh:path pat:cell8 ] ;
+    sh:property [ idx:field field:location    ; sh:path ( geo:hasDefaultGeometry geo:asWKT ) ] ;
+    ## Counts per cell drilled from a coarser cell (test: README.md).
+    idx:facetHierarchy dim:cells .
+
+dim:cells idx:levels ( field:cell5 field:cell6 field:cell7 field:cell8 ) .
+
+## Suburbs and councils as name results (search-sal-lga-name-results). Release ed4-stats-1 types each
+## Ed4 SAL and LGA with a Mesh Block polygon as pat:SearchRegion with pat:layer "sal" or "lga"
+## (sal-lga-features-by-search-region-class); Ed3 SALs and LGAs share their classes, so the shape
+## targets pat:SearchRegion. Ancestors are the state (geo:sfWithin) and every SA that shares a Mesh
+## Block (asgs:overlaps). The geometry is a simplified union of the Mesh Blocks, for the map-view
+## filter. No fid: the page draws them by their Mesh Blocks.
+:SearchRegionShape a sh:NodeShape ;
+    sh:targetClass pat:SearchRegion ;
+    sh:property [ idx:field field:label       ; sh:path rdfs:label ] ;
+    sh:property [ idx:field field:labelPrefix ; sh:path rdfs:label ] ;
+    sh:property [ idx:field field:code        ; sh:path dcterms:identifier ] ;
+    sh:property [ idx:field field:codePrefix  ; sh:path dcterms:identifier ] ;
+    sh:property [ idx:field field:entityType  ; sh:path rdf:type ] ;
+    sh:property [ idx:field field:layer       ; sh:path pat:layer ] ;
+    sh:property [ idx:field field:ancestor    ; sh:path geo:sfWithin ; sh:pattern "/ed4/ste/" ] ;
+    sh:property [ idx:field field:ancestor    ; sh:path asgs:overlaps ] ;
+    sh:property [ idx:field field:ancSte   ; sh:path geo:sfWithin  ; sh:pattern "/ed4/ste/" ] ;
+    sh:property [ idx:field field:ancSa4   ; sh:path asgs:overlaps ; sh:pattern "/sa4/" ] ;
+    sh:property [ idx:field field:ancSa3   ; sh:path asgs:overlaps ; sh:pattern "/sa3/" ] ;
+    sh:property [ idx:field field:ancSa2   ; sh:path asgs:overlaps ; sh:pattern "/sa2/" ] ;
+    sh:property [ idx:field field:ancSa1   ; sh:path asgs:overlaps ; sh:pattern "/sa1/" ] ;
+    sh:property [ idx:field field:area        ; sh:path asgs:areaAlbersSqKm ] ;
+    sh:property [ idx:field field:location    ; sh:path ( geo:hasDefaultGeometry geo:asWKT ) ] .
+
+## ------------------------------------------------------------ Documents --
+## One Lucene document per text item. Ranked search over title, abstract and
+## body (BM25, positions kept, so phrases work); facets by type and by the
+## linked region and its state and SA overlaps.
+
+:documents rdf:type text:TextIndexShacl ;
+    text:indexId "documents" ;
+    text:directory <file:/data/Lucene-documents> ;
+    text:taxonomyDirectory <file:/data/Taxonomy-documents> ;
+    text:shapes ( :ArticleShape :HeritagePlaceShape :DisasterEventShape :ClassificationItemShape ) ;
+    text:storeValues true ;
+    text:maxFacetHits 2000000 ;
+    text:exposeConfig true .
+
+field:docTitle idx:fieldName "docTitle" ; idx:fieldType idx:TextField ;
+    idx:stored false ; idx:defaultSearch true .
+field:docAbstract idx:fieldName "docAbstract" ; idx:fieldType idx:TextField ;
+    idx:stored false ; idx:defaultSearch true .
+field:docBody idx:fieldName "docBody" ; idx:fieldType idx:TextField ;
+    idx:stored false ; idx:defaultSearch true .
+## Title, summary and body in one field (search-doc-all-field): a query must match it, so words AND-ed
+## across fields match one field, and the per-field clauses add score only.
+field:docAll idx:fieldName "docAll" ; idx:fieldType idx:TextField ;
+    idx:stored false ; idx:multiValued true .
+field:docType idx:fieldName "docType" ; idx:fieldType idx:KeywordField ;
+    idx:stored false ; idx:facetable true ; idx:multiValued true .
+field:docUrl idx:fieldName "docUrl" ; idx:fieldType idx:KeywordField ;
+    idx:stored false .
+field:docChars idx:fieldName "docChars" ; idx:fieldType idx:IntField ;
+    idx:stored false ; idx:sortable true .
+## The linked Ed4 SAL or LGA, and its state.
+field:docRegion idx:fieldName "docRegion" ; idx:fieldType idx:KeywordField ;
+    idx:stored false ; idx:facetable true ; idx:multiValued true .
+field:docSte idx:fieldName "docSte" ; idx:fieldType idx:KeywordField ;
+    idx:stored false ; idx:facetable true ; idx:multiValued true .
+## Every SA that shares a Mesh Block with the linked region, one field per level. docSa1 only for
+## classification items.
+field:docSa4 idx:fieldName "docSa4" ; idx:fieldType idx:KeywordField ; idx:stored false ; idx:facetable true ; idx:multiValued true .
+field:docSa3 idx:fieldName "docSa3" ; idx:fieldType idx:KeywordField ; idx:stored false ; idx:facetable true ; idx:multiValued true .
+field:docSa1 idx:fieldName "docSa1" ; idx:fieldType idx:KeywordField ; idx:stored false ; idx:facetable true ; idx:multiValued true .
+field:docSa2 idx:fieldName "docSa2" ; idx:fieldType idx:KeywordField ; idx:stored false ; idx:facetable true ; idx:multiValued true .
+
+:ArticleShape a sh:NodeShape ;
+    sh:targetClass txt:WikipediaArticle ;
+    sh:property [ idx:field field:docTitle    ; sh:path dcterms:title ] ;
+    sh:property [ idx:field field:docAll      ; sh:path dcterms:title ] ;
+    sh:property [ idx:field field:docAbstract ; sh:path dcterms:abstract ] ;
+    sh:property [ idx:field field:docAll      ; sh:path dcterms:abstract ] ;
+    sh:property [ idx:field field:docBody     ; sh:path schema:articleBody ] ;
+    sh:property [ idx:field field:docAll      ; sh:path schema:articleBody ] ;
+    sh:property [ idx:field field:docType     ; sh:path rdf:type ] ;
+    sh:property [ idx:field field:docUrl      ; sh:path schema:url ] ;
+    sh:property [ idx:field field:docChars    ; sh:path txt:characters ] ;
+    sh:property [ idx:field field:docRegion   ; sh:path dcterms:spatial ] ;
+    sh:property [ idx:field field:docSte ; sh:path ( dcterms:spatial geo:sfWithin ) ; sh:pattern "/ste/" ] ;
+    sh:property [ idx:field field:docSa4 ; sh:path ( dcterms:spatial asgs:overlaps ) ; sh:pattern "/sa4/" ] ;
+    sh:property [ idx:field field:docSa3 ; sh:path ( dcterms:spatial asgs:overlaps ) ; sh:pattern "/sa3/" ] ;
+    sh:property [ idx:field field:docSa2 ; sh:path ( dcterms:spatial asgs:overlaps ) ; sh:pattern "/sa2/" ] .
+
+## Point items of release ed4-places-1 (dec-places-documents-index). Each links to the Mesh Block
+## that holds its point, so its areas are that Mesh Block's skos:broaderTransitive; an item off the
+## coast links to a state, which docSte takes directly.
+:HeritagePlaceShape a sh:NodeShape ;
+    sh:targetClass plc:HeritagePlace ;
+    sh:property [ idx:field field:docBody     ; sh:path plc:physicalDescription ] ;
+    sh:property [ idx:field field:docAll      ; sh:path plc:physicalDescription ] ;
+    sh:property [ idx:field field:docTitle    ; sh:path dcterms:title ] ;
+    sh:property [ idx:field field:docAll      ; sh:path dcterms:title ] ;
+    sh:property [ idx:field field:docAbstract ; sh:path dcterms:description ] ;
+    sh:property [ idx:field field:docAll      ; sh:path dcterms:description ] ;
+    sh:property [ idx:field field:docBody     ; sh:path plc:historicalNotes ] ;
+    sh:property [ idx:field field:docAll      ; sh:path plc:historicalNotes ] ;
+    sh:property [ idx:field field:docType     ; sh:path rdf:type ] ;
+    sh:property [ idx:field field:docUrl      ; sh:path schema:url ] ;
+    sh:property [ idx:field field:docRegion   ; sh:path dcterms:spatial ] ;
+    sh:property [ idx:field field:docSte ; sh:path dcterms:spatial ; sh:pattern "/ste/" ] ;
+    sh:property [ idx:field field:docSte ; sh:path ( dcterms:spatial skos:broaderTransitive ) ; sh:pattern "/ste/" ] ;
+    sh:property [ idx:field field:docSa4 ; sh:path ( dcterms:spatial skos:broaderTransitive ) ; sh:pattern "/sa4/" ] ;
+    sh:property [ idx:field field:docSa3 ; sh:path ( dcterms:spatial skos:broaderTransitive ) ; sh:pattern "/sa3/" ] ;
+    sh:property [ idx:field field:docSa2 ; sh:path ( dcterms:spatial skos:broaderTransitive ) ; sh:pattern "/sa2/" ] ;
+    ## Queensland Heritage Register places link to a SAL or LGA (qhr-link-by-suburb-name): state and
+    ## SA overlaps as for articles.
+    sh:property [ idx:field field:docSte ; sh:path ( dcterms:spatial geo:sfWithin ) ; sh:pattern "/ste/" ] ;
+    sh:property [ idx:field field:docSa4 ; sh:path ( dcterms:spatial asgs:overlaps ) ; sh:pattern "/sa4/" ] ;
+    sh:property [ idx:field field:docSa3 ; sh:path ( dcterms:spatial asgs:overlaps ) ; sh:pattern "/sa3/" ] ;
+    sh:property [ idx:field field:docSa2 ; sh:path ( dcterms:spatial asgs:overlaps ) ; sh:pattern "/sa2/" ] .
+
+:DisasterEventShape a sh:NodeShape ;
+    sh:targetClass plc:DisasterEvent ;
+    sh:property [ idx:field field:docTitle    ; sh:path dcterms:title ] ;
+    sh:property [ idx:field field:docAll      ; sh:path dcterms:title ] ;
+    sh:property [ idx:field field:docAbstract ; sh:path dcterms:description ] ;
+    sh:property [ idx:field field:docAll      ; sh:path dcterms:description ] ;
+    sh:property [ idx:field field:docType     ; sh:path rdf:type ] ;
+    sh:property [ idx:field field:docUrl      ; sh:path schema:url ] ;
+    sh:property [ idx:field field:docRegion   ; sh:path dcterms:spatial ] ;
+    sh:property [ idx:field field:docSte ; sh:path dcterms:spatial ; sh:pattern "/ste/" ] ;
+    sh:property [ idx:field field:docSte ; sh:path ( dcterms:spatial skos:broaderTransitive ) ; sh:pattern "/ste/" ] ;
+    sh:property [ idx:field field:docSa4 ; sh:path ( dcterms:spatial skos:broaderTransitive ) ; sh:pattern "/sa4/" ] ;
+    sh:property [ idx:field field:docSa3 ; sh:path ( dcterms:spatial skos:broaderTransitive ) ; sh:pattern "/sa3/" ] ;
+    sh:property [ idx:field field:docSa2 ; sh:path ( dcterms:spatial skos:broaderTransitive ) ; sh:pattern "/sa2/" ] .
+
+## Classification items that the statistics of release ed4-stats-1 count
+## (stats-classification-items-as-documents): title, the publisher's definition, and the narrower
+## text that rolls up to the item. Areas are the Ed4 SA2s, SA3s and LGAs where an observation of the
+## item is non-zero (stat:occursIn), with their ancestors.
+:ClassificationItemShape a sh:NodeShape ;
+    sh:targetClass stat:ClassificationItem ;
+    sh:property [ idx:field field:docTitle    ; sh:path dcterms:title ] ;
+    sh:property [ idx:field field:docAll      ; sh:path dcterms:title ] ;
+    sh:property [ idx:field field:docAbstract ; sh:path dcterms:description ] ;
+    sh:property [ idx:field field:docAll      ; sh:path dcterms:description ] ;
+    sh:property [ idx:field field:docBody     ; sh:path schema:text ] ;
+    sh:property [ idx:field field:docAll      ; sh:path schema:text ] ;
+    sh:property [ idx:field field:docType     ; sh:path rdf:type ] ;
+    sh:property [ idx:field field:docRegion   ; sh:path stat:occursIn ; sh:pattern "/lga/" ] ;
+    sh:property [ idx:field field:docSte ; sh:path ( stat:occursIn skos:broaderTransitive ) ; sh:pattern "/ste/" ] ;
+    sh:property [ idx:field field:docSte ; sh:path ( stat:occursIn geo:sfWithin ) ; sh:pattern "/ed4/ste/" ] ;
+    sh:property [ idx:field field:docSa4 ; sh:path ( stat:occursIn skos:broaderTransitive ) ; sh:pattern "/sa4/" ] ;
+    sh:property [ idx:field field:docSa3 ; sh:path stat:occursIn ; sh:pattern "/sa3/" ] ;
+    sh:property [ idx:field field:docSa3 ; sh:path ( stat:occursIn skos:broaderTransitive ) ; sh:pattern "/sa3/" ] ;
+    sh:property [ idx:field field:docSa2 ; sh:path stat:occursIn ; sh:pattern "/sa2/" ] ;
+    sh:property [ idx:field field:docSa2 ; sh:path ( stat:occursIn skos:broaderTransitive ) ; sh:pattern "/sa2/" ] ;
+    ## Census tables are loaded at SA1 too (stats-census-sa1): a hit counts and draws down to SA1.
+    sh:property [ idx:field field:docSa1 ; sh:path stat:occursIn ; sh:pattern "/sa1/" ] .
+
+## ============================================================ Addresses --
+## One document per principal G-NAF address (release ed4-gnaf-1, decision gnaf-thin-stub-in-kg). Its
+## own index, so 15 million address labels do not change the BM25 statistics of region names.
+## Areas come from the address's Mesh Block (dcterms:spatial), so the KG needs no area triples per
+## address. No EdgeNGram field: typeahead uses trailing wildcards on addrLabel (dec 102 query shape).
+
+:addresses rdf:type text:TextIndexShacl ;
+    text:indexId "addresses" ;
+    text:directory <file:/data/Lucene-addresses> ;
+    text:taxonomyDirectory <file:/data/Taxonomy-addresses> ;
+    text:shapes ( :AddressShape ) ;
+    text:storeValues true ;
+    text:maxFacetHits 2000000 ;
+    text:exposeConfig true .
+
+## The Core ADDRESS_LABEL and the labels of its aliases.
+field:addrLabel idx:fieldName "addrLabel" ; idx:fieldType idx:TextField ;
+    idx:stored false ; idx:defaultSearch true ; idx:multiValued true .
+field:addrFid idx:fieldName "addrFid" ; idx:fieldType idx:IntField ;
+    idx:stored false ; idx:sortable true .
+## Stored, for luc:fields (dec-index-ids-only).
+field:addrFidKey idx:fieldName "addrFidKey" ; idx:fieldType idx:KeywordField ;
+    idx:stored true ; idx:sortable true .
+field:addrMb idx:fieldName "addrMb" ; idx:fieldType idx:KeywordField ;
+    idx:stored false ; idx:facetable true .
+field:addrSte  idx:fieldName "addrSte"  ; idx:fieldType idx:KeywordField ; idx:stored false ; idx:facetable true .
+field:addrSa4  idx:fieldName "addrSa4"  ; idx:fieldType idx:KeywordField ; idx:stored false ; idx:facetable true .
+field:addrSa3  idx:fieldName "addrSa3"  ; idx:fieldType idx:KeywordField ; idx:stored false ; idx:facetable true .
+field:addrSa2  idx:fieldName "addrSa2"  ; idx:fieldType idx:KeywordField ; idx:stored false ; idx:facetable true .
+field:addrSa1  idx:fieldName "addrSa1"  ; idx:fieldType idx:KeywordField ; idx:stored false ; idx:facetable true .
+field:addrSal  idx:fieldName "addrSal"  ; idx:fieldType idx:KeywordField ; idx:stored false ; idx:facetable true .
+field:addrLga  idx:fieldName "addrLga"  ; idx:fieldType idx:KeywordField ; idx:stored false ; idx:facetable true .
+## The default geocode point, for CQL2 s_intersects with a bbox.
+field:addrLocation idx:fieldName "addrLocation" ; idx:fieldType idx:LatLonField ;
+    idx:stored false .
+
+:AddressShape a sh:NodeShape ;
+    sh:targetClass addr:Address ;
+    sh:property [ idx:field field:addrLabel  ; sh:path rdfs:label ] ;
+    sh:property [ idx:field field:addrLabel  ; sh:path skos:altLabel ] ;
+    sh:property [ idx:field field:addrFid    ; sh:path pat:fid ] ;
+    sh:property [ idx:field field:addrFidKey ; sh:path pat:fid ] ;
+    sh:property [ idx:field field:addrMb     ; sh:path dcterms:spatial ] ;
+    sh:property [ idx:field field:addrSte ; sh:path ( dcterms:spatial skos:broaderTransitive ) ; sh:pattern "/ste/" ] ;
+    sh:property [ idx:field field:addrSa4 ; sh:path ( dcterms:spatial skos:broaderTransitive ) ; sh:pattern "/sa4/" ] ;
+    sh:property [ idx:field field:addrSa3 ; sh:path ( dcterms:spatial skos:broaderTransitive ) ; sh:pattern "/sa3/" ] ;
+    sh:property [ idx:field field:addrSa2 ; sh:path ( dcterms:spatial skos:broaderTransitive ) ; sh:pattern "/sa2/" ] ;
+    sh:property [ idx:field field:addrSa1 ; sh:path ( dcterms:spatial skos:broaderTransitive ) ; sh:pattern "/sa1/" ] ;
+    sh:property [ idx:field field:addrSal ; sh:path ( dcterms:spatial geo:sfWithin ) ; sh:pattern "/ed4/sal/" ] ;
+    sh:property [ idx:field field:addrLga ; sh:path ( dcterms:spatial geo:sfWithin ) ; sh:pattern "/ed4/lga/" ] ;
+    sh:property [ idx:field field:addrLocation ; sh:path ( geo:hasDefaultGeometry geo:asWKT ) ] .

@@ -1,0 +1,268 @@
+# The spatial KG pattern on one machine: build release ed4-pattern-1, load and index it in
+# Fuseki, publish the sqlib tools, and serve the map. From the repository root:
+#
+#   just pattern::all       everything, then the Area Brief at http://127.0.0.1:3070
+#   just pattern            the list of recipes
+#
+# Every step runs in Docker. The host needs bash, git, gzip, just and Docker (Linux, macOS or
+# WSL2), with at least 10 GB of memory for Docker. stacks::measure-gpu is the one exception: it
+# needs Node 22 or later on the host, because containers on Docker Desktop get no GPU.
+#
+# Settings (environment or the root .env):
+#   PATTERN_DATA     sources, work files and release (default ~/pattern-data, about 8 GB)
+#   PATTERN_RELEASE  release name (default ed4-pattern-1)
+#   SQLIB            sqlib checkout, absolute or relative to the repository root (default ../sqlib)
+#   TRAVEL_DATA      OSM extract and Valhalla tiles for the travel times (default ~/travel-data)
+
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+# The display stacks and the Area Brief page (stacks/justfile): `just pattern::stacks` lists them.
+mod stacks
+
+repo := clean(join(source_directory(), ".."))
+here := source_directory()
+data := env("PATTERN_DATA", join(home_directory(), "pattern-data"))
+# Names differ from the root justfile's (release, sqlib): some just versions resolved a module
+# variable's dependencies against the root's, so `rel` got the root release ed4-<date>.
+release_name := env("PATTERN_RELEASE", "ed4-pattern-1")
+rel := join(data, "release", release_name)
+text_rel := join(env("TEXT_DATA", join(home_directory(), "text-data")), "release", "ed4-text-1")
+places_data := env("PLACES_DATA", join(home_directory(), "places-data"))
+stats_data := env("STATS_DATA", join(home_directory(), "stats-data"))
+gnaf_data := env("GNAF_DATA", join(home_directory(), "gnaf-data"))
+gnaf_release := env("GNAF_RELEASE", "ed4-gnaf-1")
+travel_data := env("TRAVEL_DATA", join(home_directory(), "travel-data"))
+sqlib_dir := clean(join(repo, env("SQLIB", "../sqlib")))
+img := "asgs-pattern-tools:local"
+playwright := "1.63.0"
+front := "http://127.0.0.1:3080"
+
+# Run and build every image for this machine's CPU. A local image of another CPU type with the
+# same tag (for example arm64 alpine on an x86 machine) otherwise wins, and fails with
+# "exec format error". DOCKER_DEFAULT_PLATFORM overrides it.
+export DOCKER_DEFAULT_PLATFORM := env("DOCKER_DEFAULT_PLATFORM", `case $(uname -m) in x86_64|amd64) echo linux/amd64;; aarch64|arm64) echo linux/arm64;; *) echo linux/$(uname -m);; esac`)
+
+# Containers run as the host user, so the files they write belong to that user.
+uid := `id -u`
+gid := `id -g`
+run := "docker run --rm --init --user " + uid + ":" + gid + " -v " + repo + ":/repo -v " + data + ":/data"
+# The services' network: sqlib at http://sqlib:3000, Caddy at http://front, Fuseki at fuseki:3030.
+kgnet := "--network kg-pattern_default"
+# Only behind an HTTPS proxy (HTTPS_PROXY set): pass it and its CA (PROXY_CA) to the container.
+proxy := if env("HTTPS_PROXY", "") == "" { "" } else { "--network host -e HTTPS_PROXY -e NODE_USE_ENV_PROXY=1 -e SSL_CERT_FILE=/tmp/proxy-ca.crt -e NODE_EXTRA_CA_CERTS=/tmp/proxy-ca.crt -e npm_config_cafile=/tmp/proxy-ca.crt -v " + env("PROXY_CA", "/root/.ccr/ca-bundle.crt") + ":/tmp/proxy-ca.crt:ro" }
+
+default:
+    @just --justfile {{source_file()}} --list
+
+# Everything, then the Area Brief: images, release, index, services, stack files (Ctrl-C stops it).
+all: setup build index up
+    just --justfile {{source_file()}} stacks::build
+    just --justfile {{source_file()}} demo
+
+# Check Docker and the sqlib checkout.
+check:
+    @docker info >/dev/null 2>&1 || { echo "Docker is not running"; exit 1; }
+    @docker compose version >/dev/null 2>&1 || { echo "docker compose is missing"; exit 1; }
+    @test -d {{sqlib_dir}} || { echo "no sqlib checkout at {{sqlib_dir}}: git clone https://github.com/recalcitrantsupplant/sqlib {{sqlib_dir}}"; exit 1; }
+    @git -C {{sqlib_dir}} merge-base --is-ancestor b9608ea HEAD || { echo "{{sqlib_dir}} is older than b9608ea; pull it"; exit 1; }
+    @echo "ok"
+
+# Build the images (tool image and sqlib server) and the web page. Run again after a sqlib pull.
+setup: check tools-image image setup-web
+
+# The tool image: sqlib CLI, Esri sop 800b247 (plain and patched), Python, DuckDB extensions.
+tools-image:
+    cd {{here}} && docker/build-image.sh docker/tools.Dockerfile {{img}} . \
+      --build-context sqlib={{sqlib_dir}} --build-arg SQLIB_COMMIT=$(git -C {{sqlib_dir}} rev-parse HEAD)
+
+# The sqlib server image (sqlib-local:kg) from the SQLIB checkout.
+image:
+    cd {{here}}/kg && ./build-sqlib-image.sh {{sqlib_dir}}
+
+# Install the client modules (pattern/web) and build the Area Brief (pattern/stacks/web/dist).
+setup-web:
+    mkdir -p {{data}}
+    {{run}} {{proxy}} -w /repo/pattern/web {{img}} npm ci --no-audit --no-fund
+    just --justfile {{source_file()}} stacks::web
+
+# Steps: sources setup upper sop-upper ready-sa2 lower sop-lower downloads cells cover rdf manifest
+# verify.
+# Build the release into PATTERN_DATA/release, or only the steps named (about 25 min for all).
+build *steps:
+    mkdir -p {{data}}
+    {{run}} {{proxy}} -w /repo -e DATA=/data -e RELEASE={{release_name}} -e SQLIB=/opt/sqlib \
+      -e SOP=/opt/tools/sop-800b247 -e SOP_PATCHED=/opt/tools/sop-800b247-validate-hashset \
+      {{ if steps == "" { "" } else { "-e STEPS='" + steps + "'" } }} {{img}} pattern/build/build.sh
+
+# Check the built release again (writes READY when it passes).
+verify: (build "verify")
+
+# Build release ed4-text-1 (SAL, LGA and Wikipedia text; pattern/text/README.md) on the host,
+# without Docker: needs Node 22, Python 3, curl, jq and gzip. TEXT_DATA defaults to ~/text-data.
+text *steps:
+    DATA={{env("TEXT_DATA", join(home_directory(), "text-data"))}} SQLIB={{sqlib_dir}} \
+      {{ if steps == "" { "" } else { "STEPS='" + steps + "'" } }} {{here}}/text/build.sh
+
+# Release ed4-places-1 (VHR places and AIDR events) in the tool image: pattern/text/places.sh.
+# Needs the ed4-pattern-1 release. PLACES_DATA defaults to ~/places-data. Steps as for text.
+places *steps:
+    mkdir -p {{places_data}}/home
+    {{run}} {{proxy}} -v {{places_data}}:/places -e HOME=/places/home -e DATA=/places \
+      -e PATTERN_REL=/data/release/{{release_name}} -e SQLIB=/opt/sqlib \
+      -e PIPELINE_COMMIT=$(git -C {{repo}} rev-parse HEAD) -e PIPELINE_REPO=$(git -C {{repo}} remote get-url origin) \
+      -e ASGS_BLOB_ACCOUNT -e ASGS_BLOB_RAW_SAS -e ASGS_BLOB_DERIVED_SAS \
+      {{ if steps == "" { "" } else { "-e STEPS='" + steps + "'" } }} {{img}} /repo/pattern/text/places.sh
+
+# Release ed4-stats-1 (Ed3 to Ed4 crosswalk, ABS and AIHW statistics, classification text, the
+# Queensland Heritage Register, SAL and LGA geometry) in the tool image: pattern/stats/build.sh.
+# Needs the ed4-pattern-1 release. STATS_DATA defaults to ~/stats-data. Steps as for text.
+stats *steps:
+    mkdir -p {{stats_data}}/home
+    {{run}} {{proxy}} -v {{stats_data}}:/stats -e HOME=/stats/home -e DATA=/stats \
+      -e PATTERN_REL=/data/release/{{release_name}} -e SQLIB=/opt/sqlib -e ONLY \
+      -e PIPELINE_COMMIT=$(git -C {{repo}} rev-parse HEAD) -e PIPELINE_REPO=$(git -C {{repo}} remote get-url origin) \
+      -e ASGS_BLOB_ACCOUNT -e ASGS_BLOB_RAW_SAS -e ASGS_BLOB_DERIVED_SAS \
+      {{ if steps == "" { "" } else { "-e STEPS='" + steps + "'" } }} {{img}} /repo/pattern/stats/build.sh
+
+# Weights of one study area (pattern/study): the share of each Ed3 SA1's persons inside the polygon
+# in a GeoJSON file, with low and high bounds. Writes $PATTERN_DATA/study/<name>/; for a hazard area
+# (pattern/study/areas) also area.nq.gz, which index loads into the area's named graph. GNAF_SLICE names
+# the G-NAF release directory whose addresses weight edge Mesh Blocks (default ACT and Queensland).
+study-area file:
+    {{run}} -v {{stats_data}}:/stats -v ${GNAF_SLICE:-{{home_directory()}}/gnaf-qld/release/ed4-gnaf-1-act-qld}:/gnaf-slice:ro -v {{parent_directory(join(invocation_directory(), file))}}:/area:ro \
+      -e PATTERN_REL=/data/release/{{release_name}} -e STATS=/stats -e SQLIB=/opt/sqlib -e HOME=/stats/home \
+      -e GNAF=/gnaf-slice \
+      -e PIPELINE_COMMIT=$(git -C {{repo}} rev-parse HEAD) \
+      {{img}} /repo/pattern/study/study.sh /area/{{file_name(file)}} /data/study/{{file_stem(file)}}
+
+# Facts for the priority SA1 rules (pattern/study/priority.sh): SA1 shares, state percentiles and
+# SA1 adjacency, as N-Quads in $PATTERN_DATA/study/priority/ for index to load.
+priority:
+    {{run}} -v {{stats_data}}:/stats -e PATTERN_REL=/data/release/{{release_name}} -e STATS=/stats \
+      -e SQLIB=/opt/sqlib -e HOME=/stats/home -e PIPELINE_COMMIT=$(git -C {{repo}} rev-parse HEAD) \
+      {{img}} /repo/pattern/study/priority.sh /data/study/priority
+
+# A cyclone hazard area (pattern/study/hazard.sh): a BoM Tropical Cyclone Database track buffered by
+# km, written to pattern/study/areas/<stem>.geojson and .nt. The demo area is Yasi:
+#   just pattern::hazard AU201011_14U 100 "Cyclone Yasi 2011, 100 km" yasi-2011
+hazard id km name stem:
+    {{run}} {{proxy}} -v {{stats_data}}:/stats -e STATS=/stats -e SQLIB=/opt/sqlib -e HOME=/stats/home \
+      -e PIPELINE_COMMIT=$(git -C {{repo}} rev-parse HEAD) \
+      {{img}} /repo/pattern/study/hazard.sh {{id}} {{km}} "{{name}}" /repo/pattern/study/areas/{{stem}}
+
+# A bushfire hazard area (pattern/study/fire.sh): the ACT's 18 January 2003 burn area from
+# data.act.gov.au, written to pattern/study/areas/<stem>.geojson and .nt:
+#   just pattern::fire canberra-2003
+fire stem:
+    {{run}} {{proxy}} -v {{stats_data}}:/stats -e STATS=/stats -e SQLIB=/opt/sqlib -e HOME=/stats/home \
+      -e PIPELINE_COMMIT=$(git -C {{repo}} rev-parse HEAD) \
+      {{img}} /repo/pattern/study/fire.sh /repo/pattern/study/areas/{{stem}}
+
+# The 2003 Canberra property damage matched to today's addresses (pattern/study/fire-damage.sh):
+# $PATTERN_DATA/study/canberra-2003/damage.nq.gz for index, and the map file
+# pattern/study/areas/damage/canberra-2003.geojson.
+fire-damage:
+    {{run}} {{proxy}} -v {{stats_data}}:/stats -v ${GNAF_SLICE:-{{home_directory()}}/gnaf-qld/release/ed4-gnaf-1-act-qld}:/gnaf-slice:ro \
+      -e PATTERN_REL=/data/release/{{release_name}} -e STATS=/stats -e GNAF=/gnaf-slice -e SQLIB=/opt/sqlib -e HOME=/stats/home \
+      -e PIPELINE_COMMIT=$(git -C {{repo}} rev-parse HEAD) \
+      {{img}} /repo/pattern/study/fire-damage.sh /data/study/canberra-2003 /repo/pattern/study/areas/damage/canberra-2003.geojson
+
+# Release ed4-gnaf-1 (G-NAF addresses on Edition 4 Mesh Blocks) in the tool image: pattern/gnaf/build.sh.
+gnaf *steps:
+    mkdir -p {{gnaf_data}}/home
+    {{run}} {{proxy}} -v {{gnaf_data}}:/gnaf -e HOME=/gnaf/home -e DATA=/gnaf -e RELEASE={{gnaf_release}} -e STATES \
+      -e MB_FIDS=/data/release/{{release_name}}/mb.sop.parquet -e STACKS_OUT=/data/stacks/{{release_name}} -e SQLIB=/opt/sqlib -e SOP=/opt/tools/sop-800b247 \
+      -e PIPELINE_COMMIT=$(git -C {{repo}} rev-parse HEAD) -e PIPELINE_REPO=$(git -C {{repo}} remote get-url origin) \
+      {{ if steps == "" { "" } else { "-e STEPS='" + steps + "'" } }} {{img}} /repo/pattern/gnaf/build.sh
+
+# Travel times of one hazard study (pattern/travel/README.md), TRAVEL_STUDY (default yasi-2011,
+# also canberra-2003): build or reuse the Valhalla tiles of its region in TRAVEL_DATA (default
+# ~/travel-data), start the service, write the travel-time files to travel/<stem>/ in the stacks
+# directory, where the Area Brief reads them, then stop the service. parts: any of hospital (nearest
+# hospital), exit (time to get out of the study polygon) and rings (SA1 to Mesh Block), default all;
+# rings-sample times 50 SA1s of the rings matrix and writes nothing. Runs on the host: needs uv,
+# Docker and systemd-run, release ed4-pattern-1 with its sources, and $STATS_DATA (job mb-counts,
+# CG_MB_2021_MB_2026). The containers and the precompute are each held to 8 GiB and 4 CPUs.
+travel_study := env("TRAVEL_STUDY", "yasi-2011")
+travel *parts:
+    TRAVEL_DATA={{travel_data}} TRAVEL_STUDY={{travel_study}} {{here}}/travel/tiles.sh
+    PATTERN_DATA={{data}} PATTERN_RELEASE={{release_name}} STATS_DATA={{stats_data}} TRAVEL_DATA={{travel_data}} TRAVEL_STUDY={{travel_study}} \
+      systemd-run --user --scope --quiet -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=400% uv run --script {{here}}/travel/precompute.py {{data}}/stacks/{{release_name}}/travel/{{travel_study}} {{parts}}
+    {{here}}/travel/tiles.sh stop
+
+# Load N-Quads into TDB2 with xloader and build the Lucene indexes, offline (about 7 min). Starts
+# Fuseki. Default: the release and its prov sidecar, and the text release under TEXT_DATA when it is
+# there. For the AUS to SA2 slice that the ready-sa2 step writes, pass
+# nq=$PATTERN_DATA/stage/ed4-pattern-1-sa2/asgs-pattern.nq.gz. LOADER=phased uses tdb2.tdbloader.
+index nq="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ -n "{{nq}}" ]]; then files=("{{nq}}"); else
+      test -f {{rel}}/READY || { echo "no finished release in {{rel}}; run just pattern::build"; exit 1; }
+      files=({{rel}}/asgs-pattern.nq.gz {{rel}}/asgs-pattern-prov.nq.gz)
+      txt={{text_rel}}
+      [[ -f $txt/asgs-text.nq.gz ]] && files+=("$txt/asgs-text.nq.gz" "$txt/asgs-text-prov.nq.gz")
+      plc={{places_data}}/release/ed4-places-1
+      [[ -f $plc/asgs-places.nq.gz ]] && files+=("$plc/asgs-places.nq.gz" "$plc/asgs-places-prov.nq.gz")
+      sts={{stats_data}}/release/ed4-stats-1
+      [[ -f $sts/asgs-stats.nq.gz ]] && files+=("$sts/asgs-stats.nq.gz" "$sts/asgs-stats-prov.nq.gz")
+      gn={{gnaf_data}}/release/{{gnaf_release}}
+      [[ -f $gn/asgs-gnaf.nq.gz ]] && files+=("$gn/asgs-gnaf.nq.gz" "$gn/asgs-gnaf-prov.nq.gz")
+      pri={{data}}/study/priority/asgs-priority.nq.gz
+      [[ -f $pri ]] && files+=("$pri")
+      for a in {{data}}/study/*/area.nq.gz {{data}}/study/*/damage.nq.gz; do [[ -f $a ]] && files+=("$a"); done
+    fi
+    cd {{here}}/kg && LOADER=${LOADER:-xloader} XLOADER_THREADS=${XLOADER_THREADS:-4} ./load.sh "${files[@]}"
+
+# AUS to SA2 only: the build steps up to the ready-sa2 check (about 10 min), then its index.
+slice:
+    just --justfile {{source_file()}} build sources setup upper sop-upper ready-sa2
+    just --justfile {{source_file()}} index {{data}}/stage/{{release_name}}-sa2/asgs-pattern.nq.gz
+
+# The label cache the page reads names from (rdf-label-cache, decision kg-labels-from-label-cache):
+# the KG's names (stored query labels-export, through the tools) and the vocabularies in */vocab,
+# served on port 8787 by rdf-label-cache's local Worker in the foreground (stacks/labels.sh).
+# Needs `just pattern::up`. LABEL_CACHE_REPO is the rdf-label-cache checkout (default ../label-cdn);
+# LABEL_CACHE_PM its package manager (default npm).
+labels:
+    rm -rf {{data}}/labels && mkdir -p {{data}}/labels/in
+    curl -sf "{{front}}/tools/asgs-pattern/labels-export" -H 'accept: application/n-triples' > {{data}}/labels/kg.nt
+    # The ingest reads each file into one call's arguments, so the names go in files of 50,000.
+    split -l 50000 -d --additional-suffix=.nt {{data}}/labels/kg.nt {{data}}/labels/in/kg-
+    for f in {{here}}/*/vocab/*.ttl; do cp "$f" "{{data}}/labels/in/vocab-$(basename "$(dirname "$(dirname "$f")")")-$(basename "$f")"; done
+    PM=${LABEL_CACHE_PM:-npm} {{here}}/stacks/labels.sh {{data}}/labels/in ${LABEL_CACHE_REPO:-{{parent_directory(repo)}}/label-cdn}
+
+# Start Fuseki, sqlib and the front door, then publish the stored queries as tools.
+up:
+    docker image inspect sqlib-local:kg >/dev/null 2>&1 || just --justfile {{source_file()}} image
+    cd {{here}}/kg && docker compose up -d --wait
+    {{run}} {{kgnet}} -w /repo/pattern/kg -e SQLIB_URL=http://sqlib:3000 {{img}} node bootstrap.mjs
+    cd {{here}}/kg && docker compose restart sqlib
+    {{run}} {{kgnet}} -w /repo/pattern {{img}} node docker/wait-tools.mjs
+    printf '{\n  "front": "%s",\n  "tools": "%s/tools/asgs-pattern",\n  "openapi": "%s/tools/asgs-pattern/openapi.json",\n  "sqlib": "http://127.0.0.1:3035",\n  "fusekiSparql": "http://127.0.0.1:3330/pattern/sparql",\n  "release": "%s"\n}\n' \
+      '{{front}}' '{{front}}' '{{front}}' '{{rel}}' > {{data}}/kg-endpoints.json
+    @echo "tools at {{front}}/tools/asgs-pattern (OpenAPI: {{front}}/tools/asgs-pattern/openapi.json)"
+
+# Stop the services. The index stays in the kg-fuseki volume.
+down:
+    cd {{here}}/kg && docker compose down
+
+# The Area Brief at http://127.0.0.1:<port>; blob is a base URL from stacks::azure-urls.
+demo port="3070" blob="":
+    just --justfile {{source_file()}} stacks::demo {{port}} {{blob}}
+
+# sqlib tests of the published tools (and with bench=1 a benchmark run), against the running KG.
+kg-suite bench="0":
+    cd {{here}}/kg && SQLIB_URL=http://127.0.0.1:3035 node sqlib-suite.mjs {{ if bench == "1" { "--bench" } else { "" } }}
+
+# KG timings (S3, S4, S13 and others) into pattern/kg/measurements.
+measure-kg:
+    {{run}} {{kgnet}} -w /repo/pattern/kg -e FRONT=http://front -e FUSEKI=http://fuseki:3030/pattern/sparql \
+      {{img}} bash -c 'node measure.mjs collect && node measure.mjs render'
+
+# What exists so far.
+status:
+    @for i in {{img}} sqlib-local:kg; do docker image inspect $i >/dev/null 2>&1 && echo "ok       image $i" || echo "missing  image $i"; done
+    @for f in {{here}}/stacks/web/dist/index.html {{rel}}/READY; do [[ -e $f ]] && echo "ok       $f" || echo "missing  $f"; done
+    @docker volume inspect kg-fuseki >/dev/null 2>&1 && echo "ok       index (volume kg-fuseki)" || echo "missing  index (volume kg-fuseki)"
+    @cd {{here}}/kg && docker compose ps --format '{{"{{"}}.Service{{"}}"}} {{"{{"}}.State{{"}}"}}' 2>/dev/null || true

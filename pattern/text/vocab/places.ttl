@@ -1,0 +1,54 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <http://schema.org/> .
+@prefix plc: <https://example.org/asgs/places/def#> .
+
+# Point items of release ed4-places-1 (dec-places-release). Each links by dcterms:spatial to the
+# Mesh Block that contains its point, or to the nearest state (dec-places-point-in-mb).
+plc:linkedBy a owl:DatatypeProperty ; rdfs:label "how dcterms:spatial was found: meshBlock or nearestState for a point; ed4Code or ed3Correspondence for a DRFA place" .
+
+# Victorian Heritage Register places (dec-places-vhr-from-api).
+plc:HeritagePlace a owl:Class ; rdfs:subClassOf schema:Place ; rdfs:label "place on the Victorian Heritage Register" .
+plc:vhrNumber a owl:DatatypeProperty ; rdfs:label "VHR number" .
+plc:historicalNotes a owl:DatatypeProperty ; rdfs:label "historical notes, as text" .
+plc:status a owl:DatatypeProperty ; rdfs:label "registration status" .
+plc:registeredOn a owl:DatatypeProperty ; rdfs:range xsd:date ; rdfs:label "date registered" .
+plc:theme a owl:DatatypeProperty ; rdfs:label "Victoria's Framework of Historical Themes, primary or secondary" .
+plc:category a owl:DatatypeProperty ; rdfs:label "heritage category, primary or secondary" .
+plc:architect a owl:DatatypeProperty ; rdfs:label "architect or designer" .
+plc:municipality a owl:DatatypeProperty ; rdfs:label "municipality named by the Heritage Council" .
+
+# AIDR disaster events (dec-places-aidr-csv).
+plc:DisasterEvent a owl:Class ; rdfs:subClassOf schema:Event ; rdfs:label "AIDR Knowledge Hub disaster event" .
+plc:eventType a owl:DatatypeProperty ; rdfs:label "event type, the title's prefix before ' - '" .
+plc:impact a owl:ObjectProperty ; rdfs:range plc:Impact ; rdfs:label "a reported impact" .
+plc:Impact a owl:Class ; rdfs:label "one impact count of an event; rdfs:label names the measure, schema:value is the amount" .
+
+# Facilities and history (package dr-facilities-history-data, decision dr-wp5-licences).
+plc:AgedCareService a owl:Class ; rdfs:subClassOf schema:Place ; rdfs:label "aged care service on the GEN Aged Care Service List" .
+plc:careType a owl:DatatypeProperty ; rdfs:label "care type: Residential, Home Care, Multi-Purpose Service and others" .
+plc:residentialPlaces a owl:DatatypeProperty ; rdfs:range xsd:integer ; rdfs:label "residential places" .
+plc:homeCarePlaces a owl:DatatypeProperty ; rdfs:range xsd:integer ; rdfs:label "home care places" .
+plc:restorativeCarePlaces a owl:DatatypeProperty ; rdfs:range xsd:integer ; rdfs:label "restorative care places" .
+plc:provider a owl:DatatypeProperty ; rdfs:label "approved provider's name" .
+plc:organisationType a owl:DatatypeProperty ; rdfs:label "provider's organisation type" .
+plc:School a owl:Class ; rdfs:subClassOf schema:School ; rdfs:label "Queensland school or campus" .
+plc:schoolType a owl:DatatypeProperty ; rdfs:label "centre type: State School, Non-State School and others" .
+plc:sector a owl:DatatypeProperty ; rdfs:label "State or Non-State" .
+plc:lowYear a owl:DatatypeProperty ; rdfs:label "lowest year level" .
+plc:highYear a owl:DatatypeProperty ; rdfs:label "highest year level" .
+plc:students a owl:DatatypeProperty ; rdfs:range xsd:integer ; rdfs:label "students enrolled at the campus, else at the school" .
+plc:DrfaEvent a owl:Class ; rdfs:subClassOf schema:Event ; rdfs:label "disaster with activations under the Disaster Recovery Funding Arrangements; dcterms:identifier is its AGRN" .
+plc:DrfaActivation a owl:Class ; rdfs:label "one council or locality activated for one DRFA event" .
+plc:event a owl:ObjectProperty ; rdfs:range plc:DrfaEvent ; rdfs:label "the event activated" .
+plc:hazard a owl:DatatypeProperty ; rdfs:label "hazard type" .
+plc:placeName a owl:DatatypeProperty ; rdfs:label "place name as published" .
+plc:placeCode a owl:DatatypeProperty ; rdfs:label "LGA or SAL code as published, of no stated edition" .
+plc:categoryA a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:label "DRFA category A activated" .
+plc:categoryB a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:label "DRFA category B activated" .
+plc:categoryC a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:label "DRFA category C activated" .
+plc:categoryD a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:label "DRFA category D activated" .
+plc:highestCategory a owl:DatatypeProperty ; rdfs:label "highest DRFA category group activated" .
+plc:agdrp a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:label "Australian Government Disaster Recovery Payment activated" .
+plc:dra a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:label "Disaster Recovery Allowance activated" .

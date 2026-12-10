@@ -1,0 +1,1110 @@
+{
+ "system": "fuseki",
+ "load": "cold",
+ "experiment": "urn:sqlib:benchmark-experiment:e7886bfb127e41518a65d1007ef828bb",
+ "at": "2026-11-26T10:14:42+00:00",
+ "settings": {
+  "executionStrategy": "sequential",
+  "timeoutMs": 120000,
+  "abortOnError": false,
+  "repeats": 1,
+  "warmupRuns": 0,
+  "randomizeOrder": false
+ },
+ "runs": [
+  {
+   "run": "urn:sqlib:benchmark-run:3fb19171caab412c987d831aae5c4d25",
+   "version": 40,
+   "seconds": 0.4,
+   "machine": {
+    "load1": 2.21,
+    "load5": 2.37,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:1a8f0d5e7f244f858226160cb5e4da3b",
+     "durationMs": 170.89667700231075,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:9bb8d8fd8fb04ee89c220bb74bc7910c",
+   "version": 41,
+   "seconds": 0.4,
+   "machine": {
+    "load1": 2.35,
+    "load5": 2.39,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:c0ad1e091a5e40fb97e5e41c39f3455b",
+     "durationMs": 183.37104599922895,
+     "success": true,
+     "run": 1,
+     "rows": 7,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:958154eba6aa4149aa6d3a2e82114848",
+   "version": 42,
+   "seconds": 0.5,
+   "machine": {
+    "load1": 2.57,
+    "load5": 2.44,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2a6c6c1b70c34c1da9afcb239347cdaf",
+     "durationMs": 260.0793519988656,
+     "success": true,
+     "run": 1,
+     "rows": 50,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:6fedd2a1818e4f9e905a7c235dc1afe9",
+   "version": 43,
+   "seconds": 0.7,
+   "machine": {
+    "load1": 2.52,
+    "load5": 2.43,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a34f6f3fb97f4e3fb1a8d67ea0389908",
+     "durationMs": 461.5853279978037,
+     "success": true,
+     "run": 1,
+     "rows": 130,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:884b6d9ab82b48d3a7d4544c1b4c80ff",
+   "version": 44,
+   "seconds": 0.5,
+   "machine": {
+    "load1": 2.4,
+    "load5": 2.41,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:007dd7d22c8243b2a7a0f269c849c574",
+     "durationMs": 345.2187229990959,
+     "success": true,
+     "run": 1,
+     "rows": 6,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:dac754670a784366b0a047fee2751812",
+   "version": 45,
+   "seconds": 0.6,
+   "machine": {
+    "load1": 2.37,
+    "load5": 2.4,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:3006d279a95a45e99369485e1af35a4c",
+     "durationMs": 357.9300139993429,
+     "success": true,
+     "run": 1,
+     "rows": 9,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:1d73db54f5804ee89d96ecaeaf9d6369",
+   "version": 46,
+   "seconds": 1.2,
+   "machine": {
+    "load1": 2.26,
+    "load5": 2.38,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:6f37c647692740759838a580a86da5ed",
+     "durationMs": 959.6892669945955,
+     "success": true,
+     "run": 1,
+     "rows": 1000,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:f4a3c959d2634ba389edfdb4ea4bb3ff",
+   "version": 47,
+   "seconds": 0.9,
+   "machine": {
+    "load1": 2.16,
+    "load5": 2.35,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:6c2302ea5fa449c389f77ace6fa52c8a",
+     "durationMs": 747.2609670013189,
+     "success": true,
+     "run": 1,
+     "rows": 10000,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:9a42a2455caa436bbfd223ecc9269b17",
+   "version": 48,
+   "seconds": 1.6,
+   "machine": {
+    "load1": 2.06,
+    "load5": 2.33,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:5095d214a6fb47c69d168453dda45423",
+     "durationMs": 1450.7561000064015,
+     "success": true,
+     "run": 1,
+     "rows": 100000,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:ddddd4ec5e924c5b9345515d822ddfa1",
+   "version": 49,
+   "seconds": 0.8,
+   "machine": {
+    "load1": 1.98,
+    "load5": 2.31,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:f1d13b845de54ba8bb0c500af32968c2",
+     "durationMs": 557.2313099950552,
+     "success": true,
+     "run": 1,
+     "rows": 11114,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:e3a3e6cf7d2743a1bcd9ab12c6f33a44",
+   "version": 50,
+   "seconds": 1.0,
+   "machine": {
+    "load1": 2.06,
+    "load5": 2.32,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:818cb3e434c141a7b3d11d52c658ce5f",
+     "durationMs": 766.7520890012383,
+     "success": true,
+     "run": 1,
+     "rows": 31878,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:b23af1c277a0427bb42f448e7eb3d564",
+   "version": 51,
+   "seconds": 1.2,
+   "machine": {
+    "load1": 2.06,
+    "load5": 2.31,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:533bd390ce384e79b5f4e2a64089e9ac",
+     "durationMs": 998.7655469998717,
+     "success": true,
+     "run": 1,
+     "rows": 62621,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:4f8f2e8da6f947ef8cba3bc2b76ad44c",
+   "version": 52,
+   "seconds": 0.7,
+   "machine": {
+    "load1": 1.97,
+    "load5": 2.29,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d780409c70294c4a99dfb644bed9b32e",
+     "durationMs": 483.3545409962535,
+     "success": true,
+     "run": 1,
+     "rows": 108,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:ade6cf8daf6e455389533af37ef7793a",
+   "version": 53,
+   "seconds": 0.7,
+   "machine": {
+    "load1": 1.97,
+    "load5": 2.29,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:2a7aeae7afe1495aa8862e056f17275b",
+     "durationMs": 487.96755500137806,
+     "success": true,
+     "run": 1,
+     "rows": 367,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:61aa65b5d9624a008c70e4142b83a01e",
+   "version": 54,
+   "seconds": 0.7,
+   "machine": {
+    "load1": 2.14,
+    "load5": 2.32,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:1a7adad0a9b34d25aa06b95cc0438e16",
+     "durationMs": 515.5095730051398,
+     "success": true,
+     "run": 1,
+     "rows": 2571,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:d7687ffe5e4d47efa269a187258e1eeb",
+   "version": 55,
+   "seconds": 0.6,
+   "machine": {
+    "load1": 2.36,
+    "load5": 2.36,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ced42f698ca444f3b3326778a0fbd81f",
+     "durationMs": 424.2328879982233,
+     "success": true,
+     "run": 1,
+     "rows": 130,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:410a6fbb84544164849963b1421056ad",
+   "version": 56,
+   "seconds": 0.6,
+   "machine": {
+    "load1": 2.34,
+    "load5": 2.35,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:65270ffb45734fb8be6c99d0afcd0563",
+     "durationMs": 442.78628700226545,
+     "success": true,
+     "run": 1,
+     "rows": 32,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:976f8eb6b5d14082a5908f578842976e",
+   "version": 57,
+   "seconds": 0.7,
+   "machine": {
+    "load1": 2.23,
+    "load5": 2.33,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:533ba5650c9c4fc7969a29b416381066",
+     "durationMs": 499.5790710002184,
+     "success": true,
+     "run": 1,
+     "rows": 2593,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:e443c860c9c342b085ad4450c252d8be",
+   "version": 58,
+   "seconds": 0.4,
+   "machine": {
+    "load1": 2.13,
+    "load5": 2.31,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:5e637824ec544eeca46d8769fb483437",
+     "durationMs": 163.9175149947405,
+     "success": true,
+     "run": 1,
+     "rows": 16,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:9b82406052534511ad87980313c4aa69",
+   "version": 59,
+   "seconds": 0.4,
+   "machine": {
+    "load1": 2.12,
+    "load5": 2.3,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:e49c09a70e544dada9c17529f27df065",
+     "durationMs": 170.51617100089788,
+     "success": true,
+     "run": 1,
+     "rows": 11,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:2ff35355d7884c6a915d5ab5c7bc8727",
+   "version": 60,
+   "seconds": 0.4,
+   "machine": {
+    "load1": 2.11,
+    "load5": 2.3,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:147d0e26b89d4a058012edae0983fa9e",
+     "durationMs": 174.12859399616718,
+     "success": true,
+     "run": 1,
+     "rows": 17,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:22f3c315d1344c6da4656fc99cb093b1",
+   "version": 61,
+   "seconds": 0.3,
+   "machine": {
+    "load1": 2.18,
+    "load5": 2.31,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ac8cdcb1e514493c8cb8205b0d2421f5",
+     "durationMs": 117.09699499607086,
+     "success": true,
+     "run": 1,
+     "rows": 30,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:5dad92708f6f4a07af96c6715b4015a6",
+   "version": 62,
+   "seconds": 0.3,
+   "machine": {
+    "load1": 2.49,
+    "load5": 2.37,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:12a12788d37c440cacdfbe478c439a28",
+     "durationMs": 66.73544899374247,
+     "success": true,
+     "run": 1,
+     "rows": 16,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:b75064ebf1db4b0d865a3d3c2b3adb4d",
+   "version": 63,
+   "seconds": 0.3,
+   "machine": {
+    "load1": 2.45,
+    "load5": 2.36,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ef6d185b5b57458eb9f3442f3a13d793",
+     "durationMs": 80.15285599976778,
+     "success": true,
+     "run": 1,
+     "rows": 31,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:016bec6c407b4cd0917cd54d90813c8d",
+   "version": 64,
+   "seconds": 0.4,
+   "machine": {
+    "load1": 2.45,
+    "load5": 2.36,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a7fde697312443dda19813229d945dd4",
+     "durationMs": 168.28866500407457,
+     "success": true,
+     "run": 1,
+     "rows": 10,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:7d0d00eb754e4751b3262d03290b494b",
+   "version": 65,
+   "seconds": 0.4,
+   "machine": {
+    "load1": 2.25,
+    "load5": 2.33,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9d9f0d29d35d452ba2ae567f3293586e",
+     "durationMs": 160.04240799695253,
+     "success": true,
+     "run": 1,
+     "rows": 10,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:6e4991c22cea44d299db26dd9d219712",
+   "version": 66,
+   "seconds": 0.4,
+   "machine": {
+    "load1": 2.15,
+    "load5": 2.3,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:80edf38a7e114cc7b022486ffa13e8ba",
+     "durationMs": 148.60185600072145,
+     "success": true,
+     "run": 1,
+     "rows": 5,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:8f7c026f2c6f40a8996fe6d58e0b1ced",
+   "version": 67,
+   "seconds": 0.3,
+   "machine": {
+    "load1": 2.14,
+    "load5": 2.3,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:a3bce8febbe249e19303af53fe472ea8",
+     "durationMs": 139.4469200000167,
+     "success": true,
+     "run": 1,
+     "rows": 19,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:fb1b0861f6384e088cceb2302927539a",
+   "version": 68,
+   "seconds": 0.3,
+   "machine": {
+    "load1": 2.13,
+    "load5": 2.29,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:d205f9bce2f34e10bc90a6420298a3cb",
+     "durationMs": 147.32757200300694,
+     "success": true,
+     "run": 1,
+     "rows": 12,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:d40f45a43e2745ff9a2b046359a4d785",
+   "version": 69,
+   "seconds": 0.3,
+   "machine": {
+    "load1": 2.12,
+    "load5": 2.29,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ec1575c7ce28465a9c1a1551ba3fc415",
+     "durationMs": 132.27916900068521,
+     "success": true,
+     "run": 1,
+     "rows": 12,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:889b0c63267848e28e8247c786f5aa12",
+   "version": 70,
+   "seconds": 0.4,
+   "machine": {
+    "load1": 2.83,
+    "load5": 2.43,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:91a337977bf8420ba27298a12c47d0f1",
+     "durationMs": 177.64209300279617,
+     "success": true,
+     "run": 1,
+     "rows": 7,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:097cd5641e0944b185ff8d3a81cb14b8",
+   "version": 71,
+   "seconds": 0.4,
+   "machine": {
+    "load1": 2.84,
+    "load5": 2.44,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:223aff8b70ab496588712b26a4f49b23",
+     "durationMs": 178.16674400120974,
+     "success": true,
+     "run": 1,
+     "rows": 10,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:b74ad3a0b86b4f9b9e0bd69e5701ed43",
+   "version": 72,
+   "seconds": 0.4,
+   "machine": {
+    "load1": 2.77,
+    "load5": 2.43,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:51703da41597426c9ff4b17629d64c09",
+     "durationMs": 153.76561300456524,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:f3d01e02fdae45d1918c545389edcbd1",
+   "version": 73,
+   "seconds": 0.4,
+   "machine": {
+    "load1": 2.77,
+    "load5": 2.43,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:843777535d41430c80190098dca93720",
+     "durationMs": 167.09047300368547,
+     "success": true,
+     "run": 1,
+     "rows": 8,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:b2ee16c5c8c8487aa198471b9cb3236c",
+   "version": 74,
+   "seconds": 0.4,
+   "machine": {
+    "load1": 3.11,
+    "load5": 2.51,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:01447c4b2ffc48fcb0d4b09230ba1875",
+     "durationMs": 190.23774100095034,
+     "success": true,
+     "run": 1,
+     "rows": 10,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:cb80080fc78f45db8e8a98a376847ee1",
+   "version": 75,
+   "seconds": 0.4,
+   "machine": {
+    "load1": 3.02,
+    "load5": 2.5,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:fca976ceee584fae834c4443ee238905",
+     "durationMs": 170.65274900197983,
+     "success": true,
+     "run": 1,
+     "rows": 10,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:e0d94cb0820644a49259d0e5d55cf038",
+   "version": 76,
+   "seconds": 0.3,
+   "machine": {
+    "load1": 3.34,
+    "load5": 2.58,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:9e4401eca85d46aab0fda0e272d7b3e3",
+     "durationMs": 68.68014300614595,
+     "success": true,
+     "run": 1,
+     "rows": 5,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:797904910d5b41ff866aca0bb2fb1568",
+   "version": 77,
+   "seconds": 0.3,
+   "machine": {
+    "load1": 3.15,
+    "load5": 2.55,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:54010db713ec4856a52f8af2be6a6c46",
+     "durationMs": 65.88217999786139,
+     "success": true,
+     "run": 1,
+     "rows": 2,
+     "error": null
+    }
+   ]
+  },
+  {
+   "run": "urn:sqlib:benchmark-run:6c5a9cf1aac24e70a8dcbc4734b0aec2",
+   "version": 78,
+   "seconds": 0.3,
+   "machine": {
+    "load1": 3.22,
+    "load5": 2.57,
+    "containers": 62
+   },
+   "observations": [
+    {
+     "argumentSetVersion": "urn:sqlib:argument-set-version:ea82025fb46c4577916c57beb11814ac",
+     "durationMs": 63.544105999171734,
+     "success": true,
+     "run": 1,
+     "rows": 1,
+     "error": null
+    }
+   ]
+  }
+ ],
+ "steps": {
+  "urn:sqlib:argument-set-version:1a8f0d5e7f244f858226160cb5e4da3b": {
+   "task": "K1",
+   "case": "text-braid",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/features-query"
+  },
+  "urn:sqlib:argument-set-version:c0ad1e091a5e40fb97e5e41c39f3455b": {
+   "task": "K1",
+   "case": "text-wagga",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/features-query"
+  },
+  "urn:sqlib:argument-set-version:2a6c6c1b70c34c1da9afcb239347cdaf": {
+   "task": "K1",
+   "case": "text-north",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/features-query"
+  },
+  "urn:sqlib:argument-set-version:a34f6f3fb97f4e3fb1a8d67ea0389908": {
+   "task": "K2",
+   "case": "all",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/features-facet"
+  },
+  "urn:sqlib:argument-set-version:007dd7d22c8243b2a7a0f269c849c574": {
+   "task": "K2",
+   "case": "text-braid",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/features-facet"
+  },
+  "urn:sqlib:argument-set-version:3006d279a95a45e99369485e1af35a4c": {
+   "task": "K2",
+   "case": "text-wagga",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/features-facet"
+  },
+  "urn:sqlib:argument-set-version:6f37c647692740759838a580a86da5ed": {
+   "task": "K3",
+   "case": "mb-aus-1000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fuseki/features-fids"
+  },
+  "urn:sqlib:argument-set-version:6c2302ea5fa449c389f77ace6fa52c8a": {
+   "task": "K3",
+   "case": "mb-aus-10000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fuseki/features-fids"
+  },
+  "urn:sqlib:argument-set-version:5095d214a6fb47c69d168453dda45423": {
+   "task": "K3",
+   "case": "mb-aus-100000",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fuseki/features-fids"
+  },
+  "urn:sqlib:argument-set-version:f1d13b845de54ba8bb0c500af32968c2": {
+   "task": "K4",
+   "case": "all-mb-cell6",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "fuseki/features-facet-drilldown"
+  },
+  "urn:sqlib:argument-set-version:818cb3e434c141a7b3d11d52c658ce5f": {
+   "task": "K4",
+   "case": "all-mb-cell7",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "fuseki/features-facet-drilldown"
+  },
+  "urn:sqlib:argument-set-version:533bd390ce384e79b5f4e2a64089e9ac": {
+   "task": "K4",
+   "case": "all-mb-cell8",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "fuseki/features-facet-drilldown"
+  },
+  "urn:sqlib:argument-set-version:d780409c70294c4a99dfb644bed9b32e": {
+   "task": "K5",
+   "case": "all-mb-ancSa4",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "fuseki/features-facet-drilldown"
+  },
+  "urn:sqlib:argument-set-version:2a7aeae7afe1495aa8862e056f17275b": {
+   "task": "K5",
+   "case": "all-mb-ancSa3",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "fuseki/features-facet-drilldown"
+  },
+  "urn:sqlib:argument-set-version:1a7adad0a9b34d25aa06b95cc0438e16": {
+   "task": "K5",
+   "case": "all-mb-ancSa2",
+   "step": 0,
+   "steps": 1,
+   "role": "counts",
+   "query": "fuseki/features-facet-drilldown"
+  },
+  "urn:sqlib:argument-set-version:ced42f698ca444f3b3326778a0fbd81f": {
+   "task": "K6",
+   "case": "facets-sa4",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/features-facet"
+  },
+  "urn:sqlib:argument-set-version:65270ffb45734fb8be6c99d0afcd0563": {
+   "task": "K6",
+   "case": "facets-ste",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/features-facet"
+  },
+  "urn:sqlib:argument-set-version:533ba5650c9c4fc7969a29b416381066": {
+   "task": "K6",
+   "case": "facets-sa2",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/features-facet"
+  },
+  "urn:sqlib:argument-set-version:5e637824ec544eeca46d8769fb483437": {
+   "task": "K7",
+   "case": "ste-6",
+   "step": 0,
+   "steps": 1,
+   "role": "detail",
+   "query": "fuseki/pattern-feature"
+  },
+  "urn:sqlib:argument-set-version:e49c09a70e544dada9c17529f27df065": {
+   "task": "K7",
+   "case": "ste-9",
+   "step": 0,
+   "steps": 1,
+   "role": "detail",
+   "query": "fuseki/pattern-feature"
+  },
+  "urn:sqlib:argument-set-version:147d0e26b89d4a058012edae0983fa9e": {
+   "task": "K7",
+   "case": "gccsa-6",
+   "step": 0,
+   "steps": 1,
+   "role": "detail",
+   "query": "fuseki/pattern-feature"
+  },
+  "urn:sqlib:argument-set-version:ac8cdcb1e514493c8cb8205b0d2421f5": {
+   "task": "K8",
+   "case": "gccsa-6",
+   "step": 0,
+   "steps": 1,
+   "role": "export",
+   "query": "fuseki/pattern-export-rdf"
+  },
+  "urn:sqlib:argument-set-version:12a12788d37c440cacdfbe478c439a28": {
+   "task": "K8",
+   "case": "gccsa-19",
+   "step": 0,
+   "steps": 1,
+   "role": "export",
+   "query": "fuseki/pattern-export-rdf"
+  },
+  "urn:sqlib:argument-set-version:ef6d185b5b57458eb9f3442f3a13d793": {
+   "task": "K8",
+   "case": "sa4-70",
+   "step": 0,
+   "steps": 1,
+   "role": "export",
+   "query": "fuseki/pattern-export-rdf"
+  },
+  "urn:sqlib:argument-set-version:a7fde697312443dda19813229d945dd4": {
+   "task": "W1",
+   "case": "rare-humanitarian",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:9d9f0d29d35d452ba2ae567f3293586e": {
+   "task": "W1",
+   "case": "rare-rochedale",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:80edf38a7e114cc7b022486ffa13e8ba": {
+   "task": "W1",
+   "case": "rare-harassed",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:a3bce8febbe249e19303af53fe472ea8": {
+   "task": "W2",
+   "case": "rare-humanitarian",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/documents-facet"
+  },
+  "urn:sqlib:argument-set-version:d205f9bce2f34e10bc90a6420298a3cb": {
+   "task": "W2",
+   "case": "rare-rochedale",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/documents-facet"
+  },
+  "urn:sqlib:argument-set-version:ec1575c7ce28465a9c1a1551ba3fc415": {
+   "task": "W2",
+   "case": "rare-harassed",
+   "step": 0,
+   "steps": 1,
+   "role": "facets",
+   "query": "fuseki/documents-facet"
+  },
+  "urn:sqlib:argument-set-version:91a337977bf8420ba27298a12c47d0f1": {
+   "task": "W3",
+   "case": "medium-rubble-ste-1",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:223aff8b70ab496588712b26a4f49b23": {
+   "task": "W3",
+   "case": "medium-rubble-ste-2",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:51703da41597426c9ff4b17629d64c09": {
+   "task": "W3",
+   "case": "medium-rubble-sa4-101",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:843777535d41430c80190098dca93720": {
+   "task": "W5",
+   "case": "and-highway-rubble",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:01447c4b2ffc48fcb0d4b09230ba1875": {
+   "task": "W5",
+   "case": "and-highway-runs",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:fca976ceee584fae834c4443ee238905": {
+   "task": "W5",
+   "case": "and-runs-wreck",
+   "step": 0,
+   "steps": 1,
+   "role": "page",
+   "query": "fuseki/documents-query"
+  },
+  "urn:sqlib:argument-set-version:9e4401eca85d46aab0fda0e272d7b3e3": {
+   "task": "W4",
+   "case": "Q2740519",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fuseki/documents-item-fids"
+  },
+  "urn:sqlib:argument-set-version:54010db713ec4856a52f8af2be6a6c46": {
+   "task": "W4",
+   "case": "Q55224579",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fuseki/documents-item-fids"
+  },
+  "urn:sqlib:argument-set-version:ea82025fb46c4577916c57beb11814ac": {
+   "task": "W4",
+   "case": "Q4837165",
+   "step": 0,
+   "steps": 1,
+   "role": "fids",
+   "query": "fuseki/documents-item-fids"
+  }
+ }
+}

@@ -1,0 +1,3 @@
+PREFIX addr: <https://example.org/asgs/gnaf/def#>
+CONSTRUCT { ?mb addr:addressCount ?addresses ; addr:principalAddressCount ?principals }
+WHERE { VALUES (?mb ?addresses ?principals) { (UNDEF UNDEF UNDEF) } }

@@ -1,0 +1,2 @@
+# Every triple of the provenance graph.
+SELECT ?s ?p ?o WHERE { GRAPH <https://example.org/asgs/ed4/graph/prov> { ?s ?p ?o } }

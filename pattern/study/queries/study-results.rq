@@ -1,0 +1,32 @@
+# The workbook steps of a study area and their result rows, in step and row order, for the brief.
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX study: <https://example.org/asgs/study/def#>
+SELECT ?step ?title ?stepOrder ?plan ?planHash ?started ?ended ?row ?order ?dataset ?item ?measure ?band ?index ?decile
+       ?total ?estimate ?low ?high ?regions WHERE {
+  VALUES ?area { UNDEF }
+  GRAPH ?area {
+    ?step a study:Step ;
+      study:order ?stepOrder ;
+      dcterms:title ?title .
+    OPTIONAL { ?step study:plan ?plan }
+    OPTIONAL { ?step study:planHash ?planHash }
+    OPTIONAL { ?step prov:startedAtTime ?started }
+    OPTIONAL { ?step prov:endedAtTime ?ended }
+    OPTIONAL {
+      ?row prov:wasGeneratedBy ?step ;
+        study:order ?order ;
+        study:estimate ?estimate .
+      OPTIONAL { ?row study:dataset ?dataset }
+      OPTIONAL { ?row study:item ?item }
+      OPTIONAL { ?row study:measure ?measure }
+      OPTIONAL { ?row study:band ?band }
+      OPTIONAL { ?row study:index ?index }
+      OPTIONAL { ?row study:decile ?decile }
+      OPTIONAL { ?row study:tableTotal ?total }
+      OPTIONAL { ?row study:low ?low }
+      OPTIONAL { ?row study:high ?high }
+      OPTIONAL { ?row study:regions ?regions }
+    }
+  }
+} ORDER BY ?stepOrder ?order

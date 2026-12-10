@@ -1,0 +1,60 @@
+{
+  "sqlFile": "cyclone-area.sql",
+  "templateFile": "cyclone-area.rq",
+  "columns": [
+    {
+      "columnName": "hazard",
+      "termType": "uri"
+    },
+    {
+      "columnName": "name",
+      "termType": "literal"
+    },
+    {
+      "columnName": "cyclone",
+      "termType": "literal"
+    },
+    {
+      "columnName": "disturbance",
+      "termType": "literal"
+    },
+    {
+      "columnName": "km",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    {
+      "columnName": "fixes",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#integer"
+    },
+    {
+      "columnName": "t0",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    {
+      "columnName": "t1",
+      "termType": "literal",
+      "datatypeIri": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    {
+      "columnName": "trackGeom",
+      "termType": "uri"
+    },
+    {
+      "columnName": "trackWkt",
+      "termType": "literal",
+      "datatypeIri": "http://www.opengis.net/ont/geosparql#wktLiteral"
+    },
+    {
+      "columnName": "areaGeom",
+      "termType": "uri"
+    },
+    {
+      "columnName": "areaWkt",
+      "termType": "literal",
+      "datatypeIri": "http://www.opengis.net/ont/geosparql#wktLiteral"
+    }
+  ]
+}

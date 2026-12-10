@@ -1,0 +1,41 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX schema: <http://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX asgs: <https://example.org/asgs/def#>
+PREFIX pat: <https://example.org/pattern#>
+PREFIX txt: <https://example.org/asgs/text/def#>
+PREFIX plc: <https://example.org/asgs/places/def#>
+SELECT ?p ?value ?class ?fid ?measure WHERE {
+  VALUES ?item { UNDEF }
+  ?item a ?itemClass
+  VALUES ?itemClass { txt:WikipediaArticle plc:HeritagePlace plc:DisasterEvent }
+  {
+    ?item a ?value
+    VALUES ?value { txt:WikipediaArticle plc:HeritagePlace plc:DisasterEvent }
+    BIND (rdf:type AS ?p)
+  } UNION {
+    ?item ?p ?value
+    VALUES ?p {
+      dcterms:title schema:url prov:wasDerivedFrom dcterms:license schema:dateModified dcterms:abstract
+      dcterms:description txt:characters dcterms:source txt:matchedBy plc:historicalNotes plc:vhrNumber
+      schema:address plc:status plc:registeredOn plc:eventType schema:startDate schema:endDate plc:linkedBy
+      plc:theme plc:category plc:architect plc:municipality
+    }
+  } UNION {
+    ?item dcterms:spatial ?value .
+    ?value a ?class
+    VALUES ?class { asgs:SuburbAndLocality asgs:LocalGovernmentArea asgs:MeshBlock asgs:State }
+    BIND (dcterms:spatial AS ?p)
+  } UNION {
+    SELECT DISTINCT ?item ?value ?fid WHERE {
+      { ?item dcterms:spatial/asgs:overlaps ?value } UNION { ?item dcterms:spatial/skos:broaderTransitive ?value }
+      ?value pat:layer "sa2" ; pat:fid ?fid .
+    }
+  } UNION {
+    ?item plc:impact ?i . ?i rdfs:label ?measure ; schema:value ?value .
+    BIND (plc:impact AS ?p)
+  }
+}

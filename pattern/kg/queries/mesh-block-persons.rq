@@ -1,0 +1,31 @@
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX stat: <https://example.org/asgs/stat/def#>
+PREFIX asgs: <https://example.org/asgs/def#>
+PREFIX pat: <https://example.org/pattern#>
+PREFIX ds: <https://example.org/asgs/stat/dataset/>
+PREFIX m: <https://example.org/asgs/stat/measure/>
+SELECT ?fid ?mb ?sa1 (SUM(COALESCE(?v * ?r, 0)) AS ?persons) (SAMPLE(?p) AS ?sa1Persons) WHERE {
+  VALUES ?fid { UNDEF }
+  ?mb pat:fid ?fid ;
+    a asgs:MeshBlock ;
+    skos:broaderTransitive ?ed4 .
+  ?ed4 a asgs:StatisticalArea1 .
+  BIND (IRI(REPLACE(STR(?ed4), "/ed4/sa1/", "/ed3/sa1/")) AS ?sa1)
+  OPTIONAL {
+    ?c asgs:correspondenceTo ?mb ;
+      asgs:correspondenceFrom ?mb3 ;
+      asgs:ratioFromTo ?r .
+    ?obs stat:region ?mb3 ;
+      qb:dataSet ds:census2021-mesh-blocks ;
+      stat:measure m:persons ;
+      stat:value ?v .
+  }
+  OPTIONAL {
+    ?t stat:region ?sa1 ;
+      qb:dataSet ds:census2021-persons ;
+      stat:value ?p .
+  }
+}
+GROUP BY ?fid ?mb ?sa1
+ORDER BY ?fid

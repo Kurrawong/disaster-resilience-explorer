@@ -1,0 +1,7 @@
+duckdb==2.0.1
+numpy==2.5.3
+openpyxl==3.1.5
+pyarrow==26.0.1
+pyproj==3.8.0
+rhealpixdggs==1.0.0
+shapely==2.2.0

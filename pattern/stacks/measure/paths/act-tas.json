@@ -1,0 +1,143 @@
+{
+  "about": "The measure.mjs path for a release built from the ACT and Tasmania only (measure/slice-sources.py 6 8): region to street views, searches and G-NAF address views. Budget 2,000 so the Mesh Block search over Canberra draws cells, as the national Sydney search does at 20,000.",
+  "start": {
+    "xmin": 143.5,
+    "ymin": -44.0,
+    "xmax": 150.5,
+    "ymax": -34.8
+  },
+  "budget": 2000,
+  "views": [
+    {
+      "id": "canberra-region",
+      "bbox": {
+        "xmin": 148.9,
+        "ymin": -35.55,
+        "xmax": 149.3,
+        "ymax": -35.15
+      }
+    },
+    {
+      "id": "canberra-pan-east",
+      "bbox": {
+        "xmin": 149.0,
+        "ymin": -35.55,
+        "xmax": 149.4,
+        "ymax": -35.15
+      }
+    },
+    {
+      "id": "belconnen-mb",
+      "bbox": {
+        "xmin": 149.04,
+        "ymin": -35.25,
+        "xmax": 149.09,
+        "ymax": -35.22
+      }
+    },
+    {
+      "id": "belconnen-pan",
+      "bbox": {
+        "xmin": 149.05,
+        "ymin": -35.25,
+        "xmax": 149.1,
+        "ymax": -35.22
+      }
+    },
+    {
+      "id": "hobart-sa1",
+      "bbox": {
+        "xmin": 147.1,
+        "ymin": -43.0,
+        "xmax": 147.5,
+        "ymax": -42.7
+      }
+    },
+    {
+      "id": "launceston-jump",
+      "bbox": {
+        "xmin": 147.0,
+        "ymin": -41.55,
+        "xmax": 147.3,
+        "ymax": -41.35
+      }
+    }
+  ],
+  "searches": [
+    {
+      "id": "text-north, both states",
+      "at": {
+        "xmin": 143.5,
+        "ymin": -44.0,
+        "xmax": 150.5,
+        "ymax": -34.8
+      },
+      "q": "north",
+      "types": []
+    },
+    {
+      "id": "mb, Belconnen",
+      "at": {
+        "xmin": 149.04,
+        "ymin": -35.25,
+        "xmax": 149.09,
+        "ymax": -35.22
+      },
+      "q": "",
+      "types": [
+        "mb"
+      ]
+    },
+    {
+      "id": "mb, Canberra region",
+      "at": {
+        "xmin": 148.9,
+        "ymin": -35.55,
+        "xmax": 149.3,
+        "ymax": -35.15
+      },
+      "q": "",
+      "types": [
+        "mb"
+      ]
+    }
+  ],
+  "addresses": [
+    {
+      "id": "civic-z15",
+      "bbox": {
+        "xmin": 149.12,
+        "ymin": -35.29,
+        "xmax": 149.14,
+        "ymax": -35.275
+      }
+    },
+    {
+      "id": "civic-pan",
+      "bbox": {
+        "xmin": 149.125,
+        "ymin": -35.29,
+        "xmax": 149.145,
+        "ymax": -35.275
+      }
+    },
+    {
+      "id": "inner-north-z14",
+      "bbox": {
+        "xmin": 149.12,
+        "ymin": -35.272,
+        "xmax": 149.148,
+        "ymax": -35.252
+      }
+    },
+    {
+      "id": "inner-north-pan",
+      "bbox": {
+        "xmin": 149.128,
+        "ymin": -35.272,
+        "xmax": 149.156,
+        "ymax": -35.252
+      }
+    }
+  ]
+}

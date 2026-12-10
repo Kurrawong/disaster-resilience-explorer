@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-08T00:57:05+00:00",
+  "image": "ghcr.io/kurrawong/fuseki-lucene-shacl:sha-ff15690",
+  "loader": "xloader",
+  "input": "/home/david/pattern-data/release/ed4-pattern-1/asgs-pattern.nq.gz /home/david/pattern-data/release/ed4-pattern-1/asgs-pattern-prov.nq.gz /home/david/text-data/release/ed4-text-1/asgs-text.nq.gz /home/david/text-data/release/ed4-text-1/asgs-text-prov.nq.gz /home/david/places-data/release/ed4-places-1/asgs-places.nq.gz /home/david/places-data/release/ed4-places-1/asgs-places-prov.nq.gz /home/david/stats-data/release/ed4-stats-1/asgs-stats.nq.gz /home/david/stats-data/release/ed4-stats-1/asgs-stats-prov.nq.gz /home/david/gnaf-qld/release/ed4-gnaf-1-act-qld/asgs-gnaf.nq.gz /home/david/gnaf-qld/release/ed4-gnaf-1-act-qld/asgs-gnaf-prov.nq.gz /home/david/pattern-data/study/priority/asgs-priority.nq.gz /home/david/pattern-data/study/yasi-2011/area.nq.gz",
+  "inputBytes": 871352721,
+  "quads": 90029035,
+  "tdbloaderSeconds": 1081,
+  "indexerSeconds": 1053,
+  "tdb2Bytes": 20997587991,
+  "luceneBytes": 985712447,
+  "taxonomyBytes": 7735848,
+  "documentsLuceneBytes": 77912278,
+  "documentsTaxonomyBytes": 4096,
+  "addressesLuceneBytes": 564608720,
+  "addressesTaxonomyBytes": 4096
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "stem": "canberra-2003",
+    "name": "Canberra bushfires 2003, burn area",
+    "hazard": "https://example.org/asgs/hazard/act-bushfire/2003-01-18",
+    "damage": "damage/canberra-2003.geojson"
+  },
+  {
+    "stem": "yasi-2011",
+    "name": "Cyclone Yasi 2011, 100 km",
+    "hazard": "https://example.org/asgs/hazard/bom-tc/AU201011_14U",
+    "sitreps": "sitreps/yasi-2011.trig"
+  }
+]

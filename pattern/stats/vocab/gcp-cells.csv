@@ -1,0 +1,141 @@
+table,cell,scheme,code,label
+G08,Aust_Tot_resp,ancestry,Aust,Australian
+G08,Aust_Abor_Tot_resp,ancestry,Aust_Abor,Australian Aboriginal
+G08,Chinese_Tot_resp,ancestry,Chinese,Chinese
+G08,Croatian_Tot_resp,ancestry,Croatian,Croatian
+G08,Dutch_Tot_resp,ancestry,Dutch,Dutch
+G08,English_Tot_resp,ancestry,English,English
+G08,Filipino_Tot_resp,ancestry,Filipino,Filipino
+G08,French_Tot_resp,ancestry,French,French
+G08,German_Tot_resp,ancestry,German,German
+G08,Greek_Tot_resp,ancestry,Greek,Greek
+G08,Hungarian_Tot_resp,ancestry,Hungarian,Hungarian
+G08,Indian_Tot_resp,ancestry,Indian,Indian
+G08,Irish_Tot_resp,ancestry,Irish,Irish
+G08,Italian_Tot_resp,ancestry,Italian,Italian
+G08,Korean_Tot_resp,ancestry,Korean,Korean
+G08,Lebanese_Tot_resp,ancestry,Lebanese,Lebanese
+G08,Macedonian_Tot_resp,ancestry,Macedonian,Macedonian
+G08,Maltese_Tot_resp,ancestry,Maltese,Maltese
+G08,Maori_Tot_resp,ancestry,Maori,Maori
+G08,NZ_Tot_resp,ancestry,NZ,New Zealander
+G08,Polish_Tot_resp,ancestry,Polish,Polish
+G08,Russian_Tot_resp,ancestry,Russian,Russian
+G08,Samoan_Tot_resp,ancestry,Samoan,Samoan
+G08,Scottish_Tot_resp,ancestry,Scottish,Scottish
+G08,Serbian_Tot_resp,ancestry,Serbian,Serbian
+G08,Sth_African_Tot_resp,ancestry,Sth_African,South African
+G08,Spanish_Tot_resp,ancestry,Spanish,Spanish
+G08,Sri_Lankan_Tot_resp,ancestry,Sri_Lankan,Sri Lankan
+G08,Vietnamese_Tot_resp,ancestry,Vietnamese,Vietnamese
+G08,Welsh_Tot_resp,ancestry,Welsh,Welsh
+G13,POL_Afrikaans_Tot,language,Afrikaans,Afrikaans
+G13,POL_Arabic_Tot,language,Arabic,Arabic
+G13,POL_AIndLng_Tot,language,AIndLng,Australian Indigenous Languages
+G13,POL_CL_Canton_Tot,language,CL_Canton,Cantonese
+G13,POL_CL_Mandarin_Tot,language,CL_Mandarin,Mandarin
+G13,POL_CL_Oth_Tot,language,CL_Oth,Other Chinese languages
+G13,POL_Croatian_Tot,language,Croatian,Croatian
+G13,POL_French_Tot,language,French,French
+G13,POL_German_Tot,language,German,German
+G13,POL_Greek_Tot,language,Greek,Greek
+G13,POL_IAL_Bengali_Tot,language,IAL_Bengali,Bengali
+G13,POL_IAL_Guj_Tot,language,IAL_Guj,Gujarati
+G13,POL_IAL_Hindi_Tot,language,IAL_Hindi,Hindi
+G13,POL_IAL_Nepali_Tot,language,IAL_Nepali,Nepali
+G13,POL_IAL_Punjabi_Tot,language,IAL_Punjabi,Punjabi
+G13,POL_IAL_Sinhal_Tot,language,IAL_Sinhal,Sinhalese
+G13,POL_IAL_Urdu_Tot,language,IAL_Urdu,Urdu
+G13,POL_IAL_Oth_Tot,language,IAL_Oth,Other Indo Aryan languages
+G13,POL_Italian_Tot,language,Italian,Italian
+G13,POL_Japan_Tot,language,Japan,Japanese
+G13,POL_Khmer_Tot,language,Khmer,Khmer
+G13,POL_Korean_Tot,language,Korean,Korean
+G13,POL_Macedon_Tot,language,Macedon,Macedonian
+G13,POL_Malayalam_Tot,language,Malayalam,Malayalam
+G13,POL_Persian_ED_Tot,language,Persian_ED,Persian excluding Dari
+G13,POL_Polish_Tot,language,Polish,Polish
+G13,POL_Portuguese_Tot,language,Portuguese,Portuguese
+G13,POL_Russian_Tot,language,Russian,Russian
+G13,POL_Samoan_Tot,language,Samoan,Samoan
+G13,POL_Serbian_Tot,language,Serbian,Serbian
+G13,POL_SAL_Filipin_Tot,language,SAL_Filipin,Filipino
+G13,POL_SAL_Indon_Tot,language,SAL_Indon,Indonesian
+G13,POL_SAL_Tagalog_Tot,language,SAL_Tagalog,Tagalog
+G13,POL_SAL_Oth_Tot,language,SAL_Oth,Other Southeast Asian Austronesian languages
+G13,POL_Spanish_Tot,language,Spanish,Spanish
+G13,POL_Tamil_Tot,language,Tamil,Tamil
+G13,POL_Thai_Tot,language,Thai,Thai
+G13,POL_Turkish_Tot,language,Turkish,Turkish
+G13,POL_Vietnamese_Tot,language,Vietnamese,Vietnamese
+G54,P_Ag_For_Fshg_Tot,anzsic,A,Agriculture Forestry and Fishing
+G54,P_Mining_Tot,anzsic,B,Mining
+G54,P_Manufact_Tot,anzsic,C,Manufacturing
+G54,P_El_Gas_Wt_Waste_Tot,anzsic,D,Electricity Gas Water and Waste Services
+G54,P_Constru_Tot,anzsic,E,Construction
+G54,P_WhlesaleTde_Tot,anzsic,F,Wholesale Trade
+G54,P_RetTde_Tot,anzsic,G,Retail Trade
+G54,P_Accom_food_Tot,anzsic,H,Accommodation and Food Services
+G54,P_Trans_post_wrehsg_Tot,anzsic,I,Transport Postal and Warehousing
+G54,P_Info_media_teleco_Tot,anzsic,J,Information Media and Telecommunications
+G54,P_Fin_Insur_Tot,anzsic,K,Financial and Insurance Services
+G54,P_RtnHir_REst_Tot,anzsic,L,Rental Hiring and Real Estate Services
+G54,P_Pro_scien_tec_Tot,anzsic,M,Professional Scientific and Technical Services
+G54,P_Admin_supp_Tot,anzsic,N,Administrative and Support Services
+G54,P_Public_admin_sfty_Tot,anzsic,O,Public Administration and Safety
+G54,P_Educ_trng_Tot,anzsic,P,Education and Training
+G54,P_HlthCare_SocAs_Tot,anzsic,Q,Health Care and Social Assistance
+G54,P_Art_recn_Tot,anzsic,R,Arts and Recreation Services
+G54,P_Oth_scs_Tot,anzsic,S,Other Services
+G60,P_Tot_Managers,anzsco,1,Managers
+G60,P_Tot_Professionals,anzsco,2,Professionals
+G60,P_Tot_TechnicTrades_W,anzsco,3,Technicians and trades workers
+G60,P_Tot_CommunPersnlSvc_W,anzsco,4,Community and personal service workers
+G60,P_Tot_ClericalAdminis_W,anzsco,5,Clerical and administrative workers
+G60,P_Tot_Sales_W,anzsco,6,Sales workers
+G60,P_Tot_Mach_oper_drivers,anzsco,7,Machinery operators and drivers
+G60,P_Tot_Labourers,anzsco,8,Labourers
+G04,Age_yr_0_4_P,age,000_004,Aged 0-4 years
+G04,Age_yr_5_9_P,age,005_009,Aged 5-9 years
+G04,Age_yr_10_14_P,age,010_014,Aged 10-14 years
+G04,Age_yr_15_19_P,age,015_019,Aged 15-19 years
+G04,Age_yr_20_24_P,age,020_024,Aged 20-24 years
+G04,Age_yr_25_29_P,age,025_029,Aged 25-29 years
+G04,Age_yr_30_34_P,age,030_034,Aged 30-34 years
+G04,Age_yr_35_39_P,age,035_039,Aged 35-39 years
+G04,Age_yr_40_44_P,age,040_044,Aged 40-44 years
+G04,Age_yr_45_49_P,age,045_049,Aged 45-49 years
+G04,Age_yr_50_54_P,age,050_054,Aged 50-54 years
+G04,Age_yr_55_59_P,age,055_059,Aged 55-59 years
+G04,Age_yr_60_64_P,age,060_064,Aged 60-64 years
+G04,Age_yr_65_69_P,age,065_069,Aged 65-69 years
+G04,Age_yr_70_74_P,age,070_074,Aged 70-74 years
+G04,Age_yr_75_79_P,age,075_079,Aged 75-79 years
+G04,Age_yr_80_84_P,age,080_084,Aged 80-84 years
+G04,Age_yr_85_89_P,age,085_089,Aged 85-89 years
+G04,Age_yr_90_94_P,age,090_094,Aged 90-94 years
+G04,Age_yr_95_99_P,age,095_099,Aged 95-99 years
+G04,Age_yr_100_yr_over_P,age,100_ov,Aged 100 years and over
+G18,P_0_4_yrs_Need_for_assistance,assistance,000_004,"Needs assistance, aged 0-4 years"
+G18,P_5_14_Need_for_assistance,assistance,005_014,"Needs assistance, aged 5-14 years"
+G18,P_15_19_Need_for_assistance,assistance,015_019,"Needs assistance, aged 15-19 years"
+G18,P_20_24_Need_for_assistance,assistance,020_024,"Needs assistance, aged 20-24 years"
+G18,P_25_34_Need_for_assistance,assistance,025_034,"Needs assistance, aged 25-34 years"
+G18,P_35_44_Need_for_assistance,assistance,035_044,"Needs assistance, aged 35-44 years"
+G18,P_45_54_Need_for_assistance,assistance,045_054,"Needs assistance, aged 45-54 years"
+G18,P_55_64_Need_for_assistance,assistance,055_064,"Needs assistance, aged 55-64 years"
+G18,P_65_74_Need_for_assistance,assistance,065_074,"Needs assistance, aged 65-74 years"
+G18,P_75_84_Need_for_assistance,assistance,075_084,"Needs assistance, aged 75-84 years"
+G18,P_85_over_Need_for_assistance,assistance,085_ov,"Needs assistance, aged 85 years and over"
+G18,P_Tot_Need_for_assistance,assistance,all,"Needs assistance, all ages"
+G19,P_Arthritis_Tot,health,Arthritis,Arthritis
+G19,P_Asthma_Tot,health,Asthma,Asthma
+G19,P_Cancer_Tot,health,Cancer,Cancer (including remission)
+G19,P_Dementia_Tot,health,Dementia,Dementia (including Alzheimer's)
+G19,P_Diabetes_Tot,health,Diabetes,Diabetes (excluding gestational diabetes)
+G19,P_Heart_disease_Tot,health,Heart_disease,Heart disease (including heart attack or angina)
+G19,P_Kidney_disease_Tot,health,Kidney_disease,Kidney disease
+G19,P_Lung_cond_Tot,health,Lung_cond,Lung condition (including COPD or emphysema)
+G19,P_Mental_health_cond_Tot,health,Mental_health_cond,Mental health condition (including depression or anxiety)
+G19,P_Stroke_Tot,health,Stroke,Stroke
+G19,P_Other_Tot,health,Other,Any other long-term health condition(s)

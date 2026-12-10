@@ -1,0 +1,20 @@
+{
+  "sqlFile": "aged-care.sql",
+  "templateFile": "aged-care.rq",
+  "chunkSize": 2000,
+  "columns": [
+    { "columnName": "service", "termType": "uri" },
+    { "columnName": "title", "termType": "literal" },
+    { "columnName": "careType", "termType": "literal" },
+    { "columnName": "residentialPlaces", "termType": "literal", "datatypeIri": "http://www.w3.org/2001/XMLSchema#integer" },
+    { "columnName": "homeCarePlaces", "termType": "literal", "datatypeIri": "http://www.w3.org/2001/XMLSchema#integer" },
+    { "columnName": "restorativeCarePlaces", "termType": "literal", "datatypeIri": "http://www.w3.org/2001/XMLSchema#integer" },
+    { "columnName": "provider", "termType": "literal" },
+    { "columnName": "organisationType", "termType": "literal" },
+    { "columnName": "address", "termType": "literal" },
+    { "columnName": "point", "termType": "uri" },
+    { "columnName": "wkt", "termType": "literal", "datatypeIri": "http://www.opengis.net/ont/geosparql#wktLiteral" },
+    { "columnName": "region", "termType": "uri" },
+    { "columnName": "linkedBy", "termType": "literal" }
+  ]
+}
