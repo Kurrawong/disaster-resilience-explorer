@@ -81,8 +81,9 @@ export class ProvenancePanel {
 
   private idle() {
     this.root.hidden = !this.active;
-    this.root.classList.add("folded");
-    this.root.innerHTML = `<div class="phead"><span class="pill">Provenance</span><span class="porigin"></span><button class="ptog" disabled aria-expanded="false">▴</button></div>`;
+    this.root.classList.add("folded", "empty");
+    this.root.title = "Pick a figure, area or flag to see where it came from";
+    this.root.innerHTML = `<div class="phead" aria-disabled="true"><span class="pill">Provenance</span><span class="porigin"></span><button class="ptog" disabled aria-expanded="false">▴</button></div>`;
   }
 
   /** Show the lineage of a figure in the bar, folded unless the reader opened it; null empties it. */
@@ -92,6 +93,8 @@ export class ProvenancePanel {
     this.open = null;
     if (!t) return this.idle();
     this.root.hidden = false;
+    this.root.classList.remove("empty");
+    this.root.title = "";
     // The links of a study step: what it ran, in sqlib or on GitHub.
     const step = (x: TraceStep, id: string): Box => ({ id, title: x.title, sub: x.sub, kind: x.kind, iri: x.iri, record: x.record,
       links: x.record.filter(([, v]) => /^https?:\/\//.test(v) && !v.startsWith("https://example.org/")) });

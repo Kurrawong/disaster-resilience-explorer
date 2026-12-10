@@ -555,6 +555,7 @@ ul.tour-text li+li{margin-top:4px}
 
 /* Provenance: a bar at the bottom of the map while a study is open; the reader opens it. */
 .provp.folded .phead{cursor:pointer}
+.provp.empty{opacity:.55}.provp.empty .phead{cursor:default}
 .provp.folded{padding:4px 10px}
 .has-study .placecard{bottom:56px}
 /* Details under a picked item of the study panel. */
