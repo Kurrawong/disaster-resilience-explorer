@@ -95,10 +95,12 @@ trying a change. `KEEP=1` keeps the build VM after the build; delete it with
 
 `build.yml` signs in to Azure with OpenID Connect, as the user-assigned identity
 `dr-explorer-github` in the resource group `dr-explorer`. The identity has a federated credential
-for `repo:Kurrawong/disaster-resilience-explorer:ref:refs/heads/main` and Contributor on the
+for `main` and Contributor on the
 resource group, and no secret. The repository variables `AZURE_CLIENT_ID` (the identity's client
-ID), `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` and `DR_SSH_PUBLIC_KEY` hold the rest. The
-workflow is skipped while `AZURE_CLIENT_ID` is unset. `deploy.sh build` refuses to start while a
+ID), `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` and `DR_SSH_PUBLIC_KEY` hold the rest. GitHub
+names the repository by owner and repository IDs in the token's subject, so the credential's
+subject is `repo:Kurrawong@89917244/disaster-resilience-explorer@1490901572:ref:refs/heads/main`.
+The workflow is skipped while `AZURE_CLIENT_ID` is unset. `deploy.sh build` refuses to start while a
 build VM exists, so a push during a build starts nothing.
 
 ## How the VM finds its KG
