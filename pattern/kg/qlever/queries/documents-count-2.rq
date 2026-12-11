@@ -1,0 +1,17 @@
+PREFIX pat: <https://example.org/pattern#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>
+PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
+# documents-query's total, 2 search words.
+SELECT (COUNT(DISTINCT ?iri) AS ?total) WHERE {
+  VALUES ?000w1 { UNDEF }
+  VALUES ?000w2 { UNDEF }
+  VALUES ?type { UNDEF }
+  VALUES ?area { UNDEF }
+  # Lucene's default operator is OR: a document matches either word, and scores the sum.
+  { SERVICE ts: { ?t ts:contains [ ts:word "_doc_" ] ; ts:contains [ ts:word ?000w1 ] ; ts:contains [ ts:entity ?iri ; ts:score ?score ] } }
+  UNION
+  { SERVICE ts: { ?t ts:contains [ ts:word "_doc_" ] ; ts:contains [ ts:word ?000w2 ] ; ts:contains [ ts:entity ?iri ; ts:score ?score ] } }
+  SERVICE view:mv-doc { [ view:column-iri ?iri ; view:column-type ?type ] }
+  FILTER (!BOUND(?area) || EXISTS { SERVICE view:mv-doc-area { [ view:column-area ?area ; view:column-iri ?iri ] } })
+}

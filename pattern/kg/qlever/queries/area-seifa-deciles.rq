@@ -1,0 +1,20 @@
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX stat: <https://example.org/asgs/stat/def#>
+PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
+# area-seifa-deciles, with each SA1's SEIFA deciles (those of its SA2) from the view mv-sa1-seifa.
+SELECT ?index ?decile ?estimate ?low ?high ?regions WHERE {
+  {
+    SELECT ?index ?decile (SUM(?v * ?share) AS ?estimate) (SUM(?v * ?lo) AS ?low) (SUM(?v * ?hi) AS ?high)
+      (COUNT(DISTINCT ?sa1) AS ?regions) WHERE {
+      VALUES (?sa1 ?share ?shareLow ?shareHigh) { (UNDEF UNDEF UNDEF UNDEF) }
+      VALUES ?index { UNDEF }
+      ?obs stat:region ?sa1 ;
+        qb:dataSet <https://example.org/asgs/stat/dataset/census2021-persons> ;
+        stat:value ?v .
+      SERVICE view:mv-sa1-seifa { [ view:column-sa1 ?sa1 ; view:column-index ?index ; view:column-decile ?decile ] }
+      BIND (COALESCE(?shareLow, ?share) AS ?lo)
+      BIND (COALESCE(?shareHigh, ?share) AS ?hi)
+    } GROUP BY ?index ?decile
+  }
+}
+ORDER BY ?index ?decile

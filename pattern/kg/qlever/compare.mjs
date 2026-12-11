@@ -1,0 +1,193 @@
+// Run a recorded app session against Fuseki and QLever and compare the answers and times.
+//
+//   node compare.mjs CALLS.json [REPS]
+//
+// CALLS.json is the list of requests the app made (capture.cjs): each tool call names a query of
+// pattern/kg/queries and its arguments. For Fuseki the call runs that query; for QLever it runs
+// the queries of pattern/kg/qlever/queries that answer it (translate()), the page and, where
+// Fuseki's answer carries a total, the count. Both get their text from sqlib's /substitute, so
+// each store receives what sqlib would send it, and both are reached through the same kind of
+// connection (KEEPALIVE_FUSEKI, KEEPALIVE_QLEVER: 1 to reuse connections, 0 for a new one per
+// request).
+// Environment: SQLIB (http://127.0.0.1:3046, a sqlib with constant parameters), FUSEKI (http://127.0.0.1:3331/pattern/sparql),
+// QLEVER (http://127.0.0.1:7401/).
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import http from 'node:http';
+import { join } from 'node:path';
+
+const here = import.meta.dirname;
+const SQLIB = process.env.SQLIB ?? 'http://127.0.0.1:3046';
+const FUSEKI = process.env.FUSEKI ?? 'http://127.0.0.1:3331/pattern/sparql';
+const QLEVER = process.env.QLEVER ?? 'http://127.0.0.1:7401/';
+const F = 'urn:jena:lucene:field#';
+const agent = (on) => new http.Agent({ keepAlive: on === '1', maxSockets: 1 });
+const AGENTS = { fuseki: agent(process.env.KEEPALIVE_FUSEKI ?? '1'), qlever: agent(process.env.KEEPALIVE_QLEVER ?? '0') };
+
+function post(url, body, type, accept, store) {
+  return new Promise((resolve, reject) => {
+    const t0 = process.hrtime.bigint();
+    const req = http.request(url, { method: 'POST', agent: store && AGENTS[store], headers: { 'content-type': type, accept } }, (res) => {
+      const chunks = [];
+      res.on('data', (c) => chunks.push(c));
+      res.on('end', () => resolve({ status: res.statusCode, ms: Number(process.hrtime.bigint() - t0) / 1e6, body: Buffer.concat(chunks).toString() }));
+    });
+    req.on('error', reject);
+    req.end(body);
+  });
+}
+
+const lit = (v) => ({ type: 'literal', value: String(v) });
+const iri = (v) => ({ type: 'uri', value: v });
+const rows = (vars, list) => ({ head: { vars }, results: { bindings: list.map((r) => Object.fromEntries(vars.map((v, i) => [v, r[i]]).filter(([, x]) => x !== undefined))) } });
+
+async function substitute(query, args, limits) {
+  const r = await post(`${SQLIB}/substitute`, JSON.stringify({ query, arguments: args, limits }), 'application/json', 'application/json');
+  if (r.status !== 200) throw new Error(`substitute ${r.status}: ${r.body.slice(0, 200)}`);
+  return JSON.parse(r.body).query;
+}
+
+async function run(store, query) {
+  const url = store === 'fuseki' ? FUSEKI : QLEVER;
+  const graph = /^\s*(PREFIX[^\n]*\n\s*)*CONSTRUCT/i.test(query);
+  const r = await post(url, `query=${encodeURIComponent(query)}`, 'application/x-www-form-urlencoded', graph ? 'application/n-triples' : 'application/sparql-results+json', store);
+  if (r.status !== 200) throw new Error(`${store} ${r.status}: ${r.body.slice(0, 300)}`);
+  // A CONSTRUCT answers triples: one binding per distinct line.
+  if (graph) return { ms: r.ms, bindings: [...new Set(r.body.split('\n').filter(Boolean))].map((t) => ({ t: { value: t } })) };
+  return { ms: r.ms, bindings: JSON.parse(r.body).results.bindings };
+}
+
+// ------------------------------------------------------------- translate --
+
+/** The search words of a Lucene query string as QLever words. Field names (`docAll:`) and boosts
+ *  (`^4`) go; fuzzy terms (`belconnen~1`) have no QLever counterpart and go too. A word given
+ *  both plain and as a prefix (`10^4 OR 10*`) is kept as the prefix. At most two words. */
+function words(q) {
+  if (!q || q === '*') return [];
+  const terms = q.replace(/\b\w+:/g, ' ').replace(/[()]/g, ' ').split(/\s+/)
+    .filter((t) => t && t !== 'AND' && t !== 'OR' && !/~\d+$/.test(t)).map((t) => t.replace(/\^\d+$/, '').toLowerCase()).filter(Boolean);
+  const out = new Map();
+  for (const t of terms) {
+    const stem = t.replace(/\*$/, '');
+    if (!out.has(stem) || t.endsWith('*')) out.set(stem, t);
+  }
+  return [...out.values()].slice(0, 2);
+}
+
+/** The CQL2-JSON filter as QLever parameters. */
+function filters(f, p = {}) {
+  if (!f) return p;
+  if (f.op === 'and') { for (const x of f.args) filters(x, p); return p; }
+  const field = f.args[0].property?.replace(F, '');
+  const v = f.args[1];
+  if (f.op === 's_intersects') p.bbox = v.bbox;
+  else if (f.op === 'in') p[field] = v;
+  else if (f.op === '=') p[field] = [v];
+  else throw new Error(`filter ${f.op}`);
+  return p;
+}
+
+/** The QLever queries and arguments for one tool call: [{ file, args, limits, total? }]. */
+function translate(name, params) {
+  const get = (k) => params.get(k);
+  const w = words(get('query'));
+  const p = filters(get('filter') ? JSON.parse(get('filter')) : null);
+  const wordArgs = w.map((x, i) => rows([`000w${i + 1}`], [[lit(x)]]));
+  const bbox = p.bbox ?? p.location ?? p.addrLocation;
+  const dbl = (x) => ({ type: 'literal', value: String(x), datatype: 'http://www.w3.org/2001/XMLSchema#double' });
+  const int = (x) => ({ type: 'literal', value: String(x), datatype: 'http://www.w3.org/2001/XMLSchema#integer' });
+  const box = bbox ? [rows(['x0', 'y0', 'x1', 'y1'], [bbox.map(dbl)])] : [];
+  const fbox = box;
+  const one = (v, list, mk) => (list ? [rows([v], list.map((x) => [mk(x)]))] : []);
+  const n = w.length;
+  if (name.startsWith('features-')) {
+    const args = [...wordArgs, ...fbox, ...one('layer', p.layer, lit), ...one('fid', p.fid, int), ...one('anc', p.ancSte, iri)];
+    const sfx = bbox ? `${n}-box` : `${n}`;
+    if (name === 'features-query') return [{ file: `features-query-${sfx}`, args, limits: [{ name: '1', value: Number(get('limit') ?? 50) }] }, { file: `features-count-${sfx}`, args, total: true }];
+    if (name === 'features-facet') return [{ file: `features-facet-${sfx}`, args }];
+    if (name === 'features-fids') return [{ file: 'features-fids', args, limits: [{ name: '1', value: Number(get('limit') ?? 200000) }] }];
+  }
+  if (name === 'addresses-query') {
+    const args = [...wordArgs, ...box, ...one('ste', p.addrSte, iri)];
+    return [{ file: `addresses-query-${n}`, args, limits: [{ name: '1', value: Number(get('limit') ?? 50) }] }, { file: `addresses-count-${n}`, args, total: true }];
+  }
+  if (name.startsWith('documents-')) {
+    const args = [...wordArgs, ...one('type', p.docType, iri), ...one('area', p.docSa2, iri)];
+    if (name === 'documents-query') return [{ file: `documents-query-${n}`, args, limits: [{ name: '1', value: Number(get('limit') ?? 50) }] }, { file: `documents-count-${n}`, args, total: true }];
+    return [{ file: `documents-facet-${n}`, args }];
+  }
+  return null; // runs unchanged (queries/<name>.rq)
+}
+
+/** The Fuseki arguments of a tool call: each URL parameter fills the VALUES variable of its name.
+ *  A VALUES clause of several variables gets one row; one of a single variable a row per value. */
+async function jenaArgs(text, params) {
+  const r = await post(`${SQLIB}/detect-inputs`, JSON.stringify({ query: text }), 'application/json', 'application/json');
+  const groups = JSON.parse(r.body).valuesInputs;
+  const val = (v) => (/^https?:\/\//.test(v) ? iri(v) : lit(v));
+  const out = [];
+  for (const g of groups) {
+    const have = g.filter((v) => params.has(v));
+    if (!have.length) continue;
+    if (g.length === 1) out.push(rows(g, params.getAll(g[0]).map((v) => [val(v)])));
+    else out.push(rows(g, [g.map((v) => (params.has(v) ? val(params.get(v)) : undefined))]));
+  }
+  return out;
+}
+
+// ------------------------------------------------------------- compare --
+
+const key = (b) => JSON.stringify(Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v.value]).sort()));
+
+async function main() {
+  const calls = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+  const reps = Number(process.argv[3] ?? 3);
+  const results = [];
+  for (const c of calls) {
+    const u = new URL(c.url);
+    const m = u.pathname.match(/\/tools\/asgs-pattern\/([\w-]+)$/);
+    // An /api/execute call names a stored query and gives its sqlib arguments: both stores run it.
+    const ex = u.pathname.endsWith('/api/execute') && c.body ? JSON.parse(c.body) : null;
+    if (!m && !ex) continue;
+    const name = m ? m[1] : ex.targetId.split(':').pop();
+    const jena = readFileSync(join(here, '../queries', `${name}.rq`), 'utf8');
+    const fq = await substitute(jena, ex ? ex.arguments ?? [] : await jenaArgs(jena, u.searchParams), ex?.limits ?? []);
+    // A stored query with a QLever version of its own in queries/ runs that, with the same arguments.
+    const own = ex && existsSync(join(here, 'queries', `${name}.rq`)) ? [{ file: name, args: ex.arguments ?? [], same: false, rows: true }] : null;
+    const plan = own ?? (ex ? null : translate(name, u.searchParams)) ?? [{ file: null, same: true }];
+    const qq = [];
+    for (const s of plan) {
+      const text = s.same ? jena : readFileSync(join(here, 'queries', `${s.file}.rq`), 'utf8');
+      qq.push({ ...s, query: s.same ? fq : await substitute(text, s.args, s.limits ?? []) });
+    }
+    const r = { name, call: ex ? JSON.stringify(ex.arguments ?? []).slice(0, 160) : decodeURIComponent(u.search).slice(0, 160), qlever: plan.map((s) => s.file ?? name), fusekiMs: [], qleverMs: [] };
+    try {
+      let fz, ql;
+      for (let i = 0; i < reps; i++) {
+        fz = await run('fuseki', fq); r.fusekiMs.push(fz.ms);
+        let ms = 0; ql = [];
+        for (const q of qq) { const x = await run('qlever', q.query); ms += x.ms; ql.push(x); }
+        r.qleverMs.push(ms);
+      }
+      r.fusekiRows = fz.bindings.length;
+      r.qleverRows = ql[0].bindings.length;
+      const fTotal = fz.bindings[0]?.total?.value;
+      const qTotal = ql.find((_, i) => qq[i].total)?.bindings[0]?.total?.value;
+      if (fTotal !== undefined) r.total = { fuseki: Number(fTotal), qlever: Number(qTotal) };
+      if (plan[0].same || plan[0].rows) r.sameRows = new Set(fz.bindings.map(key)).size === new Set(ql[0].bindings.map(key)).size && fz.bindings.every((b) => ql[0].bindings.some((x) => key(x) === key(b)));
+      else if (name.endsWith('-facet')) {
+        const fc = Object.fromEntries(fz.bindings.map((b) => [b.value?.value, Number(b.count?.value)]));
+        const qc = Object.fromEntries(ql[0].bindings.map((b) => [b.value?.value ?? b.type?.value, Number(b.count?.value)]));
+        r.facet = { fuseki: fc, qlever: qc };
+      } else {
+        const fi = new Set(fz.bindings.map((b) => b.iri?.value ?? b.fid?.value));
+        const qi = ql[0].bindings.map((b) => b.iri?.value ?? b.fid?.value);
+        r.overlap = `${qi.filter((x) => fi.has(x)).length}/${fi.size}`;
+      }
+    } catch (e) { r.error = String(e.message ?? e).slice(0, 300); }
+    results.push(r);
+    console.log(JSON.stringify(r).slice(0, 400));
+  }
+  writeFileSync(process.env.OUT ?? 'compare.json', JSON.stringify(results, null, 1));
+}
+
+main();

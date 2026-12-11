@@ -1,0 +1,15 @@
+PREFIX pat: <https://example.org/pattern#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>
+PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
+# features-query's total, no search words, in a box.
+SELECT (COUNT(DISTINCT ?iri) AS ?total) WHERE {
+  VALUES ?layer { UNDEF }
+  VALUES ?fid { UNDEF }
+  VALUES ?anc { UNDEF }
+  VALUES (?x0 ?y0 ?x1 ?y1) { (UNDEF UNDEF UNDEF UNDEF) }
+  BIND (0 AS ?score)
+  SERVICE view:mv-feature { [ view:column-iri ?iri ; view:column-layer ?layer ; view:column-fid ?fid ; view:column-code ?code ; view:column-minX ?minX ; view:column-minY ?minY ; view:column-maxX ?maxX ; view:column-maxY ?maxY ] }
+  FILTER (!BOUND(?anc) || EXISTS { SERVICE view:mv-feature-anc { [ view:column-anc ?anc ; view:column-iri ?iri ] } })
+  FILTER (?maxX >= ?x0 && ?minX <= ?x1 && ?maxY >= ?y0 && ?minY <= ?y1)
+}
