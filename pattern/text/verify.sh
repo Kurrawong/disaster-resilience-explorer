@@ -51,7 +51,8 @@ with open(f'{rel}/wiki-missing.csv', 'w', newline='') as f:
     out.writerow(['qid', 'title', 'url', 'codes2021'])
     for q in missing:
         out.writerow([q, sel[q]['title'], sel[q]['url'], ' '.join(sorted(sel[q]['codes']))])
-check('12,459 articles selected', len(sel) == 12459, len(sel))
+# Wikidata is queried live: 12,459 on 2026-11-24, 12,465 on 2026-12-11. A drop of more than 2 % fails.
+check('at least 12,200 articles selected', len(sel) >= 12200, len(sel))
 check('selected articles found in the dataset (at least 99%), the rest in wiki-missing.csv',
       len(found & set(sel)) >= 0.99 * len(sel) and len(found - set(sel)) == 0,
       {'found': len(found & set(sel)), 'missing': len(missing), 'loaded': int(a['articles'])})
