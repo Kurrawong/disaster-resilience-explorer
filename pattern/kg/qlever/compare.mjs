@@ -103,19 +103,23 @@ function translate(name, params) {
   const n = w.length;
   if (name.startsWith('features-')) {
     const args = [...wordArgs, ...fbox, ...one('layer', p.layer, lit), ...one('fid', p.fid, int), ...one('anc', p.ancSte, iri)];
-    const sfx = bbox ? `${n}-box` : `${n}`;
+    const sfx = `${n}${bbox ? '-box' : ''}${p.ancSte ? '-anc' : ''}`;
     if (name === 'features-query') return [{ file: `features-query-${sfx}`, args, limits: [{ name: '1', value: Number(get('limit') ?? 50) }] }, { file: `features-count-${sfx}`, args, total: true }];
     if (name === 'features-facet') return [{ file: `features-facet-${sfx}`, args }];
     if (name === 'features-fids') return [{ file: 'features-fids', args, limits: [{ name: '1', value: Number(get('limit') ?? 200000) }] }];
   }
   if (name === 'addresses-query') {
-    const args = [...wordArgs, ...box, ...one('ste', p.addrSte, iri)];
-    return [{ file: `addresses-query-${n}`, args, limits: [{ name: '1', value: Number(get('limit') ?? 50) }] }, { file: `addresses-count-${n}`, args, total: true }];
+    // With no words, the box is four constant parameters (addresses-query-0-box).
+    const cbox = bbox && n === 0 ? ['x0', 'y0', 'x1', 'y1'].map((v, i) => rows([`000${v}`], [[dbl(bbox[i])]])) : box;
+    const args = [...wordArgs, ...cbox, ...one('ste', p.addrSte, iri)];
+    const sfx = `${n}${bbox ? '-box' : ''}`;
+    return [{ file: `addresses-query-${sfx}`, args, limits: [{ name: '1', value: Number(get('limit') ?? 50) }] }, { file: `addresses-count-${sfx}`, args, total: true }];
   }
   if (name.startsWith('documents-')) {
     const args = [...wordArgs, ...one('type', p.docType, iri), ...one('area', p.docSa2, iri)];
-    if (name === 'documents-query') return [{ file: `documents-query-${n}`, args, limits: [{ name: '1', value: Number(get('limit') ?? 50) }] }, { file: `documents-count-${n}`, args, total: true }];
-    return [{ file: `documents-facet-${n}`, args }];
+    const sfx = `${n}${p.docSa2 ? '-area' : ''}`;
+    if (name === 'documents-query') return [{ file: `documents-query-${sfx}`, args, limits: [{ name: '1', value: Number(get('limit') ?? 50) }] }, { file: `documents-count-${sfx}`, args, total: true }];
+    return [{ file: `documents-facet-${sfx}`, args }];
   }
   return null; // runs unchanged (queries/<name>.rq)
 }

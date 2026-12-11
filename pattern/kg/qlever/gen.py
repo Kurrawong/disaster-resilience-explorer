@@ -17,6 +17,7 @@ from pathlib import Path
 OUT = Path(__file__).parent / "queries"
 HEAD = """PREFIX pat: <https://example.org/pattern#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX qlv: <https://example.org/qlever#>
 PREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>
 PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
 """
@@ -42,8 +43,11 @@ def text(marker: str, n: int, any_word: bool = False) -> str:
 
 FEATURE_VIEW = ("  SERVICE view:mv-feature { [ view:column-iri ?iri ; view:column-layer ?layer ; view:column-fid ?fid ; "
                 "view:column-code ?code ; view:column-minX ?minX ; view:column-minY ?minY ; view:column-maxX ?maxX ; "
-                "view:column-maxY ?maxY ] }\n"
-                "  FILTER (!BOUND(?anc) || EXISTS { SERVICE view:mv-feature-anc { [ view:column-anc ?anc ; view:column-iri ?iri ] } })\n")
+                "view:column-maxY ?maxY ] }\n")
+# An optional filter is a variant of its own (-anc, -area), not `!BOUND(?x) || EXISTS {…}`: QLever
+# computes the EXISTS over the whole view (3.2 million rows of mv-feature-anc, 30 million of
+# mv-doc-area) before it tests BOUND, which made a facet without the filter take 0.6 to 1.2 s.
+ANC = "  SERVICE view:mv-feature-anc { [ view:column-anc ?anc ; view:column-iri ?iri ] }\n"
 # The box test is on bounding boxes. QLever's exact test (geof:sfIntersects) took 5.6 to 6.7 s for
 # each new box on the ACT slice, because it intersects every polygon in the index with the box;
 # the bounding-box test takes 1 to 4 ms and keeps up to 0.5 % more features than Fuseki's.
@@ -54,38 +58,56 @@ FEATURE_BOX = "  FILTER (?maxX >= ?x0 && ?minX <= ?x1 && ?maxY >= ?y0 && ?minY <
 # the layer facet lists every layer the other conditions allow. The facet queries do the same for
 # layer and ancSte, the two faceted fields a filter can name.
 FEATURE_FACET_VIEW = (FEATURE_VIEW.replace("view:column-layer ?layer", "view:column-layer ?flayer")
-                      .replace("FILTER (!BOUND(?anc) || ", "FILTER (!BOUND(?anc) || ?field = skos:broaderTransitive || ")
-                      + "  FILTER (!BOUND(?layer) || ?field = pat:layer || ?flayer = ?layer)\n"
-                      + "  SERVICE view:mv-feature-facet { [ view:column-iri ?iri ; view:column-field ?field ; view:column-value ?value ] }\n")
+                      + "  FILTER (!BOUND(?layer) || ?field = pat:layer || ?flayer = ?layer)\n")
+FACET = "  SERVICE view:mv-feature-facet { [ view:column-iri ?iri ; view:column-field ?field ; view:column-value ?value ] }\n"
 
 
-def features(n: int, box: bool, facet: bool = False) -> str:
-    p = word_params(n) + "  VALUES ?layer { UNDEF }\n  VALUES ?fid { UNDEF }\n  VALUES ?anc { UNDEF }\n"
+def features(n: int, box: bool, facet: bool = False, anc: bool = False) -> str:
+    p = word_params(n) + "  VALUES ?layer { UNDEF }\n  VALUES ?fid { UNDEF }\n" + ("  VALUES ?anc { UNDEF }\n" if anc else "")
     if box:
         p += "  VALUES (?x0 ?y0 ?x1 ?y1) { (UNDEF UNDEF UNDEF UNDEF) }\n"
-    return p + text("_feature_", n) + (FEATURE_FACET_VIEW if facet else FEATURE_VIEW) + (FEATURE_BOX if box else "")
+    body = text("_feature_", n) + (FEATURE_FACET_VIEW if facet else FEATURE_VIEW) + (FEATURE_BOX if box else "")
+    if not facet:
+        return p + body + (ANC if anc else "")
+    if not anc:
+        return p + body + FACET
+    # Sideways: the ancSte counts ignore the ancSte filter, every other field's counts keep it.
+    return (p + body + "  {\n    " + ANC.strip() + "\n    " + FACET.strip()
+            + "\n    FILTER (?field != skos:broaderTransitive)\n  }\n  UNION\n  {\n    "
+            + FACET.strip() + "\n    FILTER (?field = skos:broaderTransitive)\n  }\n")
 
 
 ADDRESS_VIEW = ("  SERVICE view:mv-address { [ view:column-iri ?iri ; view:column-fid ?fid ; view:column-ste ?ste ; "
-                "view:column-lon ?lon ; view:column-lat ?lat ] }\n"
-                "  FILTER (!BOUND(?x0) || (?lon >= ?x0 && ?lon <= ?x1 && ?lat >= ?y0 && ?lat <= ?y1))\n")
+                "view:column-lon ?lon ; view:column-lat ?lat ] }\n")
+ADDRESS_BOX = "  FILTER (?lon >= ?x0 && ?lon <= ?x1 && ?lat >= ?y0 && ?lat <= ?y1)\n"
+# With no words, the box comes first, as constant parameters on the bounding-box triples: QLever
+# keeps ?b qlv:minX ?lon sorted by ?lon, and skips the blocks outside a constant range. Filtering
+# the 15 million rows of mv-address instead took 6.3 s for a page and its total.
+ADDRESS_BOX_FIRST = ("  ?b qlv:minX ?lon .\n  FILTER (?lon >= ?000x0 && ?lon <= ?000x1)\n"
+                     "  ?b qlv:of ?iri ; qlv:minY ?lat .\n  FILTER (?lat >= ?000y0 && ?lat <= ?000y1)\n"
+                     "  SERVICE view:mv-address { [ view:column-iri ?iri ; view:column-fid ?fid ; view:column-ste ?ste ] }\n")
 
 
-def addresses(n: int) -> str:
-    return (word_params(n) + "  VALUES ?ste { UNDEF }\n  VALUES (?x0 ?y0 ?x1 ?y1) { (UNDEF UNDEF UNDEF UNDEF) }\n"
-            + text("_address_", n) + ADDRESS_VIEW)
+def addresses(n: int, box: bool) -> str:
+    if box and n == 0:
+        return ("  VALUES ?ste { UNDEF }\n" + "".join(f"  VALUES ?000{v} {{ UNDEF }}\n" for v in ("x0", "y0", "x1", "y1"))
+                + text("_address_", 0) + ADDRESS_BOX_FIRST)
+    return (word_params(n) + "  VALUES ?ste { UNDEF }\n"
+            + ("  VALUES (?x0 ?y0 ?x1 ?y1) { (UNDEF UNDEF UNDEF UNDEF) }\n" if box else "")
+            + text("_address_", n) + ADDRESS_VIEW + (ADDRESS_BOX if box else ""))
 
 
-DOC_VIEW = ("  SERVICE view:mv-doc { [ view:column-iri ?iri ; view:column-type ?type ] }\n"
-            "  FILTER (!BOUND(?area) || EXISTS { SERVICE view:mv-doc-area { [ view:column-area ?area ; view:column-iri ?iri ] } })\n")
+DOC_VIEW = "  SERVICE view:mv-doc { [ view:column-iri ?iri ; view:column-type ?type ] }\n"
+DOC_AREA = "  SERVICE view:mv-doc-area { [ view:column-area ?area ; view:column-iri ?iri ] }\n"
 
 
-def documents(n: int, facet: bool = False) -> str:
-    view = DOC_VIEW
+def documents(n: int, facet: bool = False, area: bool = False) -> str:
+    view = DOC_VIEW + (DOC_AREA if area else "")
     if facet:
         # Sideways, as in features: the type facet ignores the type filter, so ?type is unused.
-        view = DOC_VIEW.replace("view:column-type ?type", "view:column-type ?value")
-    return word_params(n) + "  VALUES ?type { UNDEF }\n  VALUES ?area { UNDEF }\n" + text("_doc_", n, any_word=True) + view
+        view = view.replace("view:column-type ?type", "view:column-type ?value")
+    return (word_params(n) + "  VALUES ?type { UNDEF }\n" + ("  VALUES ?area { UNDEF }\n" if area else "")
+            + text("_doc_", n, any_word=True) + view)
 
 
 # A stored query of pattern/kg/queries that QLever answers faster through a view. It takes the same
@@ -124,26 +146,32 @@ def main() -> None:
     for n in (0, 1, 2):
         w = f"{WORDS[n]} search words"
         for box in (False, True):
-            sfx = f"{n}-box" if box else f"{n}"
-            where = ", in a box" if box else ""
-            b = features(n, box)
+          for anc in (False, True):
+            sfx = f"{n}" + ("-box" if box else "") + ("-anc" if anc else "")
+            where = (", in a box" if box else "") + (", under an ancestor" if anc else "")
+            b = features(n, box, anc=anc)
             write(f"features-query-{sfx}", f"features-query, {w}{where}: a page of features, best score first.",
                   "SELECT DISTINCT ?iri ?layer ?fid ?code ?score", b, " ORDER BY DESC(?score) ?iri LIMIT 0001")
             write(f"features-count-{sfx}", f"features-query's total, {w}{where}.", "SELECT (COUNT(DISTINCT ?iri) AS ?total)", b, "")
             write(f"features-facet-{sfx}", f"features-facet, {w}{where}: features per value of layer (pat:layer), entityType\n"
                   "# (rdf:type), changeLabel (asgs:changeLabel) and ancSte (skos:broaderTransitive).",
-                  "SELECT ?field ?value (COUNT(DISTINCT ?iri) AS ?count)", features(n, box, facet=True),
+                  "SELECT ?field ?value (COUNT(DISTINCT ?iri) AS ?count)", features(n, box, facet=True, anc=anc),
                   " GROUP BY ?field ?value")
-        b = addresses(n)
-        write(f"addresses-query-{n}", f"addresses-query, {w}: a page of G-NAF addresses, best score first.",
-              "SELECT DISTINCT ?iri ?fid ?score", b, " ORDER BY DESC(?score) ?iri LIMIT 0001")
-        write(f"addresses-count-{n}", f"addresses-query's total, {w}.", "SELECT (COUNT(DISTINCT ?iri) AS ?total)", b, "")
-        b = documents(n)
-        write(f"documents-query-{n}", f"documents-query, {w}: a page of documents, best score first.",
-              "SELECT ?iri (SUM(?score) AS ?rank)", b, " GROUP BY ?iri ORDER BY DESC(?rank) ?iri LIMIT 0001")
-        write(f"documents-count-{n}", f"documents-query's total, {w}.", "SELECT (COUNT(DISTINCT ?iri) AS ?total)", b, "")
-        write(f"documents-facet-{n}", f"documents-facet, {w}: documents per type.",
-              "SELECT ?value (COUNT(DISTINCT ?iri) AS ?count)", documents(n, facet=True), " GROUP BY ?value")
+          sfx = f"{n}-box" if box else f"{n}"
+          where = ", in a box" if box else ""
+          b = addresses(n, box)
+          write(f"addresses-query-{sfx}", f"addresses-query, {w}{where}: a page of G-NAF addresses, best score first.",
+                "SELECT DISTINCT ?iri ?fid ?score", b, " ORDER BY DESC(?score) ?iri LIMIT 0001")
+          write(f"addresses-count-{sfx}", f"addresses-query's total, {w}{where}.", "SELECT (COUNT(DISTINCT ?iri) AS ?total)", b, "")
+        for area in (False, True):
+          sfx = f"{n}-area" if area else f"{n}"
+          where = ", in an SA2" if area else ""
+          b = documents(n, area=area)
+          write(f"documents-query-{sfx}", f"documents-query, {w}{where}: a page of documents, best score first.",
+                "SELECT ?iri (SUM(?score) AS ?rank)", b, " GROUP BY ?iri ORDER BY DESC(?rank) ?iri LIMIT 0001")
+          write(f"documents-count-{sfx}", f"documents-query's total, {w}{where}.", "SELECT (COUNT(DISTINCT ?iri) AS ?total)", b, "")
+          write(f"documents-facet-{sfx}", f"documents-facet, {w}{where}: documents per type.",
+                "SELECT ?value (COUNT(DISTINCT ?iri) AS ?count)", documents(n, facet=True, area=area), " GROUP BY ?value")
     (OUT / "area-seifa-deciles.rq").write_text(SEIFA)
     b = features(0, True)
     write("features-fids", "features-fids: the fids of the features in a box.", "SELECT DISTINCT ?fid", b, " LIMIT 0001")

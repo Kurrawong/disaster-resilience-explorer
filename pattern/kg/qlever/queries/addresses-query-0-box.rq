@@ -1,0 +1,19 @@
+PREFIX pat: <https://example.org/pattern#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX qlv: <https://example.org/qlever#>
+PREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>
+PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
+# addresses-query, no search words, in a box: a page of G-NAF addresses, best score first.
+SELECT DISTINCT ?iri ?fid ?score WHERE {
+  VALUES ?ste { UNDEF }
+  VALUES ?000x0 { UNDEF }
+  VALUES ?000y0 { UNDEF }
+  VALUES ?000x1 { UNDEF }
+  VALUES ?000y1 { UNDEF }
+  BIND (0 AS ?score)
+  ?b qlv:minX ?lon .
+  FILTER (?lon >= ?000x0 && ?lon <= ?000x1)
+  ?b qlv:of ?iri ; qlv:minY ?lat .
+  FILTER (?lat >= ?000y0 && ?lat <= ?000y1)
+  SERVICE view:mv-address { [ view:column-iri ?iri ; view:column-fid ?fid ; view:column-ste ?ste ] }
+} ORDER BY DESC(?score) ?iri LIMIT 0001

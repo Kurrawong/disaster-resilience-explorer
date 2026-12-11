@@ -1,0 +1,18 @@
+PREFIX pat: <https://example.org/pattern#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX qlv: <https://example.org/qlever#>
+PREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>
+PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
+# features-query's total, 2 search words, in a box, under an ancestor.
+SELECT (COUNT(DISTINCT ?iri) AS ?total) WHERE {
+  VALUES ?000w1 { UNDEF }
+  VALUES ?000w2 { UNDEF }
+  VALUES ?layer { UNDEF }
+  VALUES ?fid { UNDEF }
+  VALUES ?anc { UNDEF }
+  VALUES (?x0 ?y0 ?x1 ?y1) { (UNDEF UNDEF UNDEF UNDEF) }
+  SERVICE ts: { ?t ts:contains [ ts:word "_feature_" ] ; ts:contains [ ts:word ?000w1 ] ; ts:contains [ ts:word ?000w2 ] ; ts:contains [ ts:entity ?iri ; ts:score ?score ] }
+  SERVICE view:mv-feature { [ view:column-iri ?iri ; view:column-layer ?layer ; view:column-fid ?fid ; view:column-code ?code ; view:column-minX ?minX ; view:column-minY ?minY ; view:column-maxX ?maxX ; view:column-maxY ?maxY ] }
+  FILTER (?maxX >= ?x0 && ?minX <= ?x1 && ?maxY >= ?y0 && ?minY <= ?y1)
+  SERVICE view:mv-feature-anc { [ view:column-anc ?anc ; view:column-iri ?iri ] }
+}

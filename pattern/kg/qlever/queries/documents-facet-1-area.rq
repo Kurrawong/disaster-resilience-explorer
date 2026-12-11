@@ -1,0 +1,14 @@
+PREFIX pat: <https://example.org/pattern#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX qlv: <https://example.org/qlever#>
+PREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>
+PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
+# documents-facet, 1 search words, in an SA2: documents per type.
+SELECT ?value (COUNT(DISTINCT ?iri) AS ?count) WHERE {
+  VALUES ?000w1 { UNDEF }
+  VALUES ?type { UNDEF }
+  VALUES ?area { UNDEF }
+  SERVICE ts: { ?t ts:contains [ ts:word "_doc_" ] ; ts:contains [ ts:word ?000w1 ] ; ts:contains [ ts:entity ?iri ; ts:score ?score ] }
+  SERVICE view:mv-doc { [ view:column-iri ?iri ; view:column-type ?value ] }
+  SERVICE view:mv-doc-area { [ view:column-area ?area ; view:column-iri ?iri ] }
+} GROUP BY ?value

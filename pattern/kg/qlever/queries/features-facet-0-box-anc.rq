@@ -1,0 +1,27 @@
+PREFIX pat: <https://example.org/pattern#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX qlv: <https://example.org/qlever#>
+PREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>
+PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
+# features-facet, no search words, in a box, under an ancestor: features per value of layer (pat:layer), entityType
+# (rdf:type), changeLabel (asgs:changeLabel) and ancSte (skos:broaderTransitive).
+SELECT ?field ?value (COUNT(DISTINCT ?iri) AS ?count) WHERE {
+  VALUES ?layer { UNDEF }
+  VALUES ?fid { UNDEF }
+  VALUES ?anc { UNDEF }
+  VALUES (?x0 ?y0 ?x1 ?y1) { (UNDEF UNDEF UNDEF UNDEF) }
+  BIND (0 AS ?score)
+  SERVICE view:mv-feature { [ view:column-iri ?iri ; view:column-layer ?flayer ; view:column-fid ?fid ; view:column-code ?code ; view:column-minX ?minX ; view:column-minY ?minY ; view:column-maxX ?maxX ; view:column-maxY ?maxY ] }
+  FILTER (!BOUND(?layer) || ?field = pat:layer || ?flayer = ?layer)
+  FILTER (?maxX >= ?x0 && ?minX <= ?x1 && ?maxY >= ?y0 && ?minY <= ?y1)
+  {
+    SERVICE view:mv-feature-anc { [ view:column-anc ?anc ; view:column-iri ?iri ] }
+    SERVICE view:mv-feature-facet { [ view:column-iri ?iri ; view:column-field ?field ; view:column-value ?value ] }
+    FILTER (?field != skos:broaderTransitive)
+  }
+  UNION
+  {
+    SERVICE view:mv-feature-facet { [ view:column-iri ?iri ; view:column-field ?field ; view:column-value ?value ] }
+    FILTER (?field = skos:broaderTransitive)
+  }
+} GROUP BY ?field ?value
