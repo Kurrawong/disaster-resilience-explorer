@@ -233,12 +233,14 @@ labels:
     PM=${LABEL_CACHE_PM:-npm} {{here}}/stacks/labels.sh {{data}}/labels/in ${LABEL_CACHE_REPO:-{{parent_directory(repo)}}/label-cdn}
 
 # Start Fuseki, sqlib and the front door, publish the stored queries as tools, and register the
-# study library (pattern/study/bootstrap.mjs) that the Area Brief exports and runs in the page.
+# study library (pattern/study/bootstrap.mjs) that the Area Brief exports and runs in the page, and
+# the QLever benchmark's queries (pattern/kg/qlever/library.mjs), kept for reading.
 up:
     docker image inspect sqlib-local:kg >/dev/null 2>&1 || just --justfile {{source_file()}} image
     cd {{here}}/kg && docker compose up -d --wait
     {{run}} {{kgnet}} -w /repo/pattern/kg -e SQLIB_URL=http://sqlib:3000 {{img}} node bootstrap.mjs
     {{run}} {{kgnet}} -w /repo/pattern/study -e SQLIB_URL=http://sqlib:3000 {{img}} node bootstrap.mjs
+    {{run}} {{kgnet}} -w /repo/pattern/kg/qlever -e SQLIB_URL=http://sqlib:3000 {{img}} node library.mjs
     cd {{here}}/kg && docker compose restart sqlib
     {{run}} {{kgnet}} -w /repo/pattern {{img}} node docker/wait-tools.mjs
     printf '{\n  "front": "%s",\n  "tools": "%s/tools/asgs-pattern",\n  "openapi": "%s/tools/asgs-pattern/openapi.json",\n  "sqlib": "http://127.0.0.1:3035",\n  "fusekiSparql": "http://127.0.0.1:3330/pattern/sparql",\n  "release": "%s"\n}\n' \
