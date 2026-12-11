@@ -3,10 +3,10 @@
 # deletes itself. Runs on a push to main that changes the pipeline, or by hand with stages to limit
 # the run or to build again for new source data.
 #
-# Needs the repository variables AZURE_CLIENT_ID, AZURE_TENANT_ID and AZURE_SUBSCRIPTION_ID (an
-# Entra app with a federated credential for this repository and Contributor on the resource group
-# dr-explorer) and DR_SSH_PUBLIC_KEY (the key that may SSH to the build VM). Skipped while
-# AZURE_CLIENT_ID is unset.
+# Needs the repository variables AZURE_CLIENT_ID, AZURE_TENANT_ID and AZURE_SUBSCRIPTION_ID (the
+# user-assigned identity dr-explorer-github, with a federated credential for this repository's main
+# and Contributor on the resource group dr-explorer) and DR_SSH_PUBLIC_KEY (the key that may SSH to
+# the build VM). Skipped while AZURE_CLIENT_ID is unset.
 name: Build data and KG
 
 on:

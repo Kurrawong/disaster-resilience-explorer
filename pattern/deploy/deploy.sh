@@ -49,6 +49,10 @@ build() {
   local run commit
   run=${RUN:-$(date -u +%Y%m%d-%H%M%S)}
   commit=${COMMIT:-$(git ls-remote "https://github.com/$REPO.git" refs/heads/main | cut -f1)}
+  # One build at a time: two would write the same cache and publish over each other.
+  local running
+  running=$(azs vm list -g "$RG" --query "[?starts_with(name, 'dr-build-')].name" -o tsv)
+  [[ -z $running ]] || { echo "a build VM is still there: $running; delete it or wait (deploy.sh status)" >&2; exit 1; }
   azs deployment group create -g "$RG" -n "build-$run" -f "$here/build.bicep" -o none --no-wait -p \
     run="$run" commit="$commit" repo="https://github.com/$REPO.git" stages="${STAGES:-}" refresh="${REFRESH:-}" keep="${KEEP:-0}" \
     storageAccount="$(out storageAccount)" builderId="$(out builderId)" builderClientId="$(out builderClientId)" \
