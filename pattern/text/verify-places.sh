@@ -22,8 +22,9 @@ def check(name, ok, value):
     checks.append({'check': name, 'ok': bool(ok), 'value': value})
     print(('ok    ' if ok else 'FAIL  ') + name + ': ' + json.dumps(value))
 vhr, ev = rows.get('HeritagePlace', {}), rows.get('DisasterEvent', {})
-check('2,429 VHR places', vhr.get('items') == 2429, vhr.get('items'))
-check('673 AIDR events', ev.get('items') == 673, ev.get('items'))
+# VHR and AIDR are fetched live: 2,429 and 673 on 2026-11-24, 2,430 and 673 on 2026-12-11.
+check('at least 2,380 VHR places', vhr.get('items', 0) >= 2380, vhr.get('items'))
+check('at least 660 AIDR events', ev.get('items', 0) >= 660, ev.get('items'))
 aged, sch = rows.get('AgedCareService', {}), rows.get('School', {})
 check('aged care services from the GEN list', aged.get('items', 0) > 5000, aged.get('items'))
 check('Queensland schools', sch.get('items', 0) > 1500, sch.get('items'))
