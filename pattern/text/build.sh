@@ -103,6 +103,12 @@ do_p1() {
 # About 37 GB read over HTTP; 12,459 rows kept in out/wiki/articles.parquet.
 do_extract() {
   rm -f out/wiki/articles.parquet
+  # The shards (37 GB), one at a time, resuming and retrying: a burst of range requests gets 429.
+  mkdir -p data/hf
+  python3 -I -c 'import json,sys; [print(s["url"]) for s in json.load(open(sys.argv[1]))["shards"]]' \
+    data/hf-structured-wikipedia-enwiki-shards.json | while read -r u; do
+    curl -fsSL --retry 10 --retry-delay 30 --retry-all-errors -C - -o "data/hf/$(basename "$u")" "$u"
+  done
   run wiki-extract data/hf-structured-wikipedia-enwiki-shards.json \
     --allow-http --allow-extension-install --query-timeout 0 --memory-limit 8GB
 }
