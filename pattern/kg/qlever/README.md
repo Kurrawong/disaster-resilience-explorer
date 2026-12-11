@@ -101,14 +101,23 @@ Throughput, with QLever's result cache off because the test repeats its calls: F
 93 calls per second with 1, 4 and 16 clients; QLever 0.5, 1.9 and 1.5. The results are in
 `pattern/kg/measurements/qlever-bench/`.
 
-Under the warm load QLever was faster on 35 of 89 comparable calls, mostly the census and area
-statistics queries. Three kinds of call were slow on QLever:
+Under the warm load QLever was faster on 35 of 89 comparable calls. These calls had the largest
+gaps:
 
-- `pattern-export-rdf`, a CONSTRUCT over the geometries and statements of many SA1s, ran unchanged
-  and took 25 to 30 s.
-- An address page with no search words over a box that covers Australia took about 10 s: the count
-  reads all 15 million addresses, where Lucene counts its matches from the index.
-- Feature facets with no search words took about 2.5 s.
+| What the user did | Call | Fuseki | QLever |
+| --- | --- | --- | --- |
+| Showed a study's priority clusters: the map draws the outlines of their SA1s, 15 to a call | `pattern-export-rdf` (7 calls) | 3 to 5 ms | 25 to 30 s |
+| Opened Explore with Australia in view and no search text: the Addresses tab shows the count in view (`limit=1`) | `addresses-query`, 15.1 million matches | 462 ms | 10.7 s |
+| The same with the map on north Queensland | `addresses-query`, 437,000 matches | 86 ms | 2.5 s |
+| Opened Explore with no search text: the facet counts in view | `features-facet` | 75 ms | 2.7 s |
+| Opened a study area's statistics | `area-seifa-deciles` | 146 ms | 28 ms |
+| The same | `area-health-conditions` | 92 ms | 33 ms |
+
+Lucene counts the matches of a query from its index; QLever produces each match to count it, so
+its time grows with the number of addresses in view. The export query copies its subjects with
+`BIND (?iris AS ?s)` and joins a property path; why QLever takes 25 s on it has not been measured.
+The area statistics join census observations by region, which QLever answers from its sorted
+indexes.
 
 `study-area-of-source` ran out of QLever's query memory in every load, with 97 MB left beside the
 preloaded views.
