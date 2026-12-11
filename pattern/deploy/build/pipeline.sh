@@ -38,7 +38,7 @@ cd "$repo" # the root justfile, which has the pattern module
 
 log() { echo "pipeline $(date -u +%T): $*"; }
 put() { azcopy copy "$@" --overwrite=true --log-level=ERROR --output-level=essential; }
-exists() { azcopy list "$1" --output-type=text 2>/dev/null | grep -q .; }
+exists() { azcopy list "$1" --output-type=text 2>/dev/null | grep -q 'Content Length'; } # a blob lists with its length
 
 # ---- measurement: a sampler writes one line every 5 s (memory used, CPU busy, disk used).
 sampler() {

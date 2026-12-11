@@ -1,5 +1,12 @@
 LOAD httpfs;
 LOAD json;
+-- Hugging Face answers 429 (Too Many Requests) to bursts of anonymous range requests, as from a
+-- new Azure VM on 2026-12-11. Retry each request up to 12 times, waiting 2 s and doubling, and
+-- read with 4 threads.
+SET http_retries = 12;
+SET http_retry_wait_ms = 2000;
+SET http_retry_backoff = 2;
+SET threads = 4;
 CREATE TEMP TABLE selected AS
 SELECT DISTINCT replace(b.item.value, 'http://www.wikidata.org/entity/', '') AS qid, b.title.value AS title
 FROM (SELECT unnest(results.bindings) AS b
