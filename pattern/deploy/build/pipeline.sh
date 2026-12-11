@@ -125,11 +125,11 @@ travel() {
 t0=$(date +%s); log "setup"; setup 2>&1 | sed -u 's/^/[setup] /'; record setup - false "$t0" "$(date +%s)"
 mkdir -p "$HOME/pattern-data/stacks/$REL"
 stage pattern "pattern/build pattern/vocab" "" "pattern-data/release pattern-data/sources" -- just pattern::build
-stage text    "pattern/text" "" "text-data/release" -- env STEPS="sources setup p1 extract wiki prov rdf verify" just pattern::text
-stage places  "pattern/text" "pattern" "places-data/release" -- env STEPS="sources setup jobs prov rdf verify" just pattern::places
+stage text    "pattern/text" "" "text-data/release" -- just pattern::text sources setup p1 extract wiki prov rdf verify
+stage places  "pattern/text" "pattern" "places-data/release" -- just pattern::places sources setup jobs prov rdf verify
 stage stats   "pattern/stats" "pattern" \
   "stats-data/release stats-data/sources stats-data/work/out/mb-2021.parquet stats-data/work/out/long/mb-counts.parquet pattern-data/stacks/$REL/stats" \
-  -- env STEPS="sources setup jobs prov rdf display verify" just pattern::stats
+  -- just pattern::stats sources setup jobs prov rdf display verify
 stage gnaf    "pattern/gnaf" "pattern" "gnaf-data/release pattern-data/stacks/$REL/gnaf" -- just pattern::gnaf
 stage studies "pattern/study" "pattern stats gnaf" "pattern-data/study" -- studies
 stage travel  "pattern/travel" "pattern stats" "pattern-data/stacks/$REL/travel" -- travel
