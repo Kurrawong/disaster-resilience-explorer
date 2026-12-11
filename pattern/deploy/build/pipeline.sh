@@ -128,7 +128,7 @@ stage pattern "pattern/build pattern/vocab" "" "pattern-data/release pattern-dat
 stage text    "pattern/text" "" "text-data/release" -- just pattern::text sources setup p1 extract wiki prov rdf verify
 stage places  "pattern/text" "pattern" "places-data/release" -- just pattern::places sources setup jobs prov rdf verify
 stage stats   "pattern/stats" "pattern" \
-  "stats-data/release stats-data/sources stats-data/work/out/mb-2021.parquet stats-data/work/out/long/mb-counts.parquet pattern-data/stacks/$REL/stats" \
+  "stats-data/release stats-data/sources stats-data/work/out/long/mb-counts.parquet pattern-data/stacks/$REL/stats" \
   -- just pattern::stats sources setup jobs prov rdf display verify
 stage gnaf    "pattern/gnaf" "pattern" "gnaf-data/release pattern-data/stacks/$REL/gnaf" -- just pattern::gnaf
 stage studies "pattern/study" "pattern stats gnaf" "pattern-data/study" -- studies
