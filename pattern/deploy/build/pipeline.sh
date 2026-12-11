@@ -161,8 +161,18 @@ if exists "$KG/snapshots/$snap/state.json"; then
 else
   log "kg: loading snapshot $snap"
   mapfile -t files < <(awk -v d="$W/in" '{print d "/" $2}' "$W/SHA256SUMS")
-  (cd "$repo/pattern/kg" && FUSEKI_IMAGE=$FUSEKI_IMAGE LOADER=xloader XLOADER_THREADS=$(nproc) \
-     XLOADER_JAVA_OPTS=-Xmx8g LOAD_LIMITS="--memory 48g --memory-swap 48g --cpus $(nproc)" ./load.sh "${files[@]}") 2>&1 | sed -u 's/^/[kg] /'
+  # A rerun on the same VM after the load finished (the marker holds its load.json) skips the load.
+  loaded=$HOME/kg-loaded/$snap.json
+  if [[ -f $loaded ]]; then
+    log "kg: $snap already loaded in the kg-fuseki volume on this VM"
+    cp "$loaded" "$repo/pattern/kg/measurements/load.json"
+  else
+    # The Lucene indexer ran out of a 4 GB heap while listing the national G-NAF addresses to index
+    # (2026-12-11).
+    (cd "$repo/pattern/kg" && FUSEKI_IMAGE=$FUSEKI_IMAGE LOADER=xloader XLOADER_THREADS=$(nproc) \
+       XLOADER_JAVA_OPTS=-Xmx8g LOAD_JAVA_OPTS=-Xmx32g LOAD_LIMITS="--memory 48g --memory-swap 48g --cpus $(nproc)" ./load.sh "${files[@]}") 2>&1 | sed -u 's/^/[kg] /'
+    mkdir -p "$HOME/kg-loaded" && cp "$repo/pattern/kg/measurements/load.json" "$loaded"
+  fi
   (cd "$repo/pattern/kg" && docker compose stop fuseki)
   # The volume belongs to root: copy it out through a container, then upload the copy.
   docker run --rm -v kg-fuseki:/data:ro -v "$W:/o" alpine:3.22 sh -c "cp -a /data /o/fuseki && chown -R $(id -u):$(id -g) /o/fuseki"
