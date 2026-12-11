@@ -212,7 +212,7 @@ put "$repo/pattern/deploy/vm/start.sh" "$KG/vm/start.sh"
 cc='public, max-age=300'
 put "$HOME/pattern-data/release/$REL/*" "$DATA/$REL/data/" --include-pattern '*.sop.parquet;manifest.json;prov.json' --cache-control "$cc"
 put "$HOME/pattern-data/stacks/$REL/stacks.json" "$DATA/$REL/stacks/stacks.json" --cache-control "$cc"
-for d in gnaf stats travel; do put "$HOME/pattern-data/stacks/$REL/$d" "$DATA/$REL/stacks/" --recursive --cache-control "$cc"; done
+for d in gnaf stats tiles travel; do put "$HOME/pattern-data/stacks/$REL/$d" "$DATA/$REL/stacks/" --recursive --cache-control "$cc"; done
 record publish - false "$t0" "$(date +%s)"
 
 jq -s --arg run "$RUN" --arg commit "$(git -C "$repo" rev-parse HEAD)" --arg sqlib "$SQLIB_COMMIT" --arg snap "$snap" \

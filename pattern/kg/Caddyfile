@@ -20,9 +20,10 @@
 
 	# The published tools, over HTTP and MCP: the asgs-pattern queries and the asgs-study rule set.
 	@tools path /tools/asgs-pattern /tools/asgs-pattern/* /mcp/asgs-pattern /mcp/asgs-pattern/* /tools/asgs-study /tools/asgs-study/* /mcp/asgs-study /mcp/asgs-study/*
-	# Stored queries and rule sets run by id; the request names a target, never text.
+	# Stored queries and rule sets run by id; the request names a target, never text. OPTIONS is the
+	# browser's CORS preflight for the JSON POST from the Pages site.
 	@run {
-		method POST
+		method POST OPTIONS
 		path /execute /rule-sets/*/execute
 	}
 	# What the page reads to link a figure to its version and to load the study library.
