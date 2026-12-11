@@ -71,6 +71,28 @@ memory and a 2 GB result cache. The loads follow the ts-benchmarking repository:
 | warm, without `pattern-export-rdf` | 9 ms | 86 ms | 18 ms | 403 ms |
 | hot | 7 ms | 84 ms | 5 ms | 45 ms |
 
+Median per kind of call, in ms unless marked s (n is the number of distinct calls of that kind):
+
+| Call | n | Cold Fuseki | Cold QLever | Warm Fuseki | Warm QLever | Hot Fuseki | Hot QLever |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| pattern-export-rdf | 7 | 19 | 26.0 s | 4 | 25.6 s | 2 | 3 |
+| features-facet | 6 | 34 | 1.2 s | 13 | 1.2 s | 11 | 4 |
+| mesh-block-persons | 1 | 33 | 115 | 6 | 117 | 4 | 7 |
+| area-priority-facts | 2 | 47 | 79 | 9 | 73 | 9 | 29 |
+| area-counts | 13 | 41 | 32 | 33 | 31 | 30 | 9 |
+| places-points | 2 | 1.5 s | 35 | 59 | 28 | 58 | 24 |
+| area-sa1-centroids | 2 | 134 | 33 | 33 | 24 | 32 | 7 |
+| addresses-query | 14 | 43 | 28 | 12 | 23 | 11 | 7 |
+| area-health-conditions | 9 | 29 | 21 | 22 | 20 | 19 | 5 |
+| area-age-bands | 9 | 23 | 19 | 21 | 19 | 18 | 5 |
+| area-seifa-deciles | 8 | 41 | 15 | 35 | 15 | 33 | 5 |
+| features-query | 26 | 13 | 12 | 6 | 11 | 4 | 5 |
+| stats-catalogue | 1 | 105 | 16 | 5 | 9 | 3 | 3 |
+| documents-facet | 6 | 25 | 9 | 19 | 9 | 18 | 3 |
+| documents-query | 4 | 13 | 9 | 5 | 7 | 3 | 4 |
+| labels | 17 | 8 | 10 | 3 | 6 | 2 | 2 |
+| features-fids | 2 | 15 | 4 | 5 | 3 | 4 | 1 |
+
 Throughput, with QLever's result cache off because the test repeats its calls: Fuseki 37, 134 and
 93 calls per second with 1, 4 and 16 clients; QLever 0.5, 1.9 and 1.5. The results are in
 `pattern/kg/measurements/qlever-bench/`.
