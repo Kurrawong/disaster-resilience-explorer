@@ -34,6 +34,7 @@ export AZCOPY_AUTO_LOGIN_TYPE=${AZCOPY_AUTO_LOGIN_TYPE:-MSI}
 export GNAF_SLICE=$HOME/gnaf-data/release/ed4-gnaf-1
 mkdir -p "$W"
 : > "$STATS"
+cd "$repo" # the root justfile, which has the pattern module
 
 log() { echo "pipeline $(date -u +%T): $*"; }
 put() { azcopy copy "$@" --overwrite=true --log-level=ERROR --output-level=essential; }
@@ -106,7 +107,7 @@ stage() {
 TOOLS_KEY=$(git -C "$repo" rev-parse HEAD:pattern/docker)
 setup() {
   git -C "$HOME/sqlib" checkout -q "$SQLIB_COMMIT"
-  (cd "$HOME/sqlib" && npm ci --no-audit --no-fund --silent && npm run build --silent) # for text, on the host
+  (cd "$HOME/sqlib" && pnpm install --frozen-lockfile --silent && pnpm build) # for text, on the host
   just pattern::tools-image pattern::image pattern::stacks::image
 }
 

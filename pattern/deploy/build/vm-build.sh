@@ -52,6 +52,7 @@ echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.d
   > /etc/apt/sources.list.d/docker.list
 curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
 apt-get install -y nodejs
+npm install --global pnpm@11.1.2
 curl -fsSL https://aka.ms/InstallAzureCLIDeb | bash
 curl -fsSL https://aka.ms/downloadazcopy-v10-linux | tar -xz --strip-components=1 -C /usr/local/bin --wildcards '*/azcopy'
 curl -fsSL https://just.systems/install.sh | bash -s -- --tag 1.50.0 --to /usr/local/bin
