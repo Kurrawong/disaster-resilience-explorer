@@ -12,6 +12,9 @@ two stores can be compared on the same data and the same calls. The app itself r
 | `serve.sh DIR [PORT]` | Serves the index on 127.0.0.1 (port 7401), with the views kept in memory. |
 | `gen.py` | Writes `queries/`, the parameterised QLever queries that answer the app's search, facet and SEIFA calls. |
 | `compare.mjs CALLS.json [REPS]` | Runs a recorded app session against both stores through sqlib's `/substitute`, and writes the answers' agreement and the times. |
+| `throughput.mjs DUMP.json STORE CLIENTS SECONDS` | Sends the queries `compare.mjs` dumped to one store from several clients, and prints calls per second and latency. |
+| `bench.sh QLEVER_DIR FUSEKI_VOLUME CALLS.json OUT` | Runs the cold, warm and hot loads and the throughput test on both stores, and writes `OUT/summary.json`. |
+| `library.mjs` | Registers `queries/` in sqlib as the library `urn:asgs-pattern:library:qlever-bench`, so the queries that ran can be read after the index is gone. `just up` runs it. |
 
 ## Build and serve the ACT slice
 
@@ -47,6 +50,49 @@ answer on both stores. The rest differ in these ways:
 - QLever writes integers as `xsd:int` where Fuseki writes `xsd:integer`, and rewrites point WKT
   with six decimals.
 - Pages ordered by tied scores can list different items.
+
+## National benchmark of 2026-12-11
+
+`bench.sh` ran a recorded session of 185 app calls (129 distinct calls that both stores could
+run) on the national KG: 169 million quads in Fuseki, 247 million triples in QLever. The build VM
+had 8 vCPUs and 64 GB. Each store had 4 CPUs and 16 GB: Fuseki a 6 GB heap, QLever 12 GB of query
+memory and a 2 GB result cache. The loads follow the ts-benchmarking repository:
+
+- **cold:** both stores restarted with an empty page cache, then each call once, in session order.
+- **warm:** each store's files read into the page cache and similar calls (other search words,
+  boxes moved 0.013°) run five times, then each call once in a random order. No measured call has
+  run before. This is the load closest to a running service.
+- **hot:** each call five times back to back, which QLever answers from its result cache.
+
+| Load | Fuseki p50 | Fuseki p95 | QLever p50 | QLever p95 |
+| --- | --- | --- | --- | --- |
+| cold | 20 ms | 474 ms | 19 ms | 25.7 s |
+| warm | 9 ms | 86 ms | 18 ms | 25.3 s |
+| warm, without `pattern-export-rdf` | 9 ms | 86 ms | 18 ms | 403 ms |
+| hot | 7 ms | 84 ms | 5 ms | 45 ms |
+
+Throughput, with QLever's result cache off because the test repeats its calls: Fuseki 37, 134 and
+93 calls per second with 1, 4 and 16 clients; QLever 0.5, 1.9 and 1.5. The results are in
+`pattern/kg/measurements/qlever-bench/`.
+
+Under the warm load QLever was faster on 35 of 89 comparable calls, mostly the census and area
+statistics queries. Three kinds of call were slow on QLever:
+
+- `pattern-export-rdf`, a CONSTRUCT over the geometries and statements of many SA1s, ran unchanged
+  and took 25 to 30 s.
+- An address page with no search words over a box that covers Australia took about 10 s: the count
+  reads all 15 million addresses, where Lucene counts its matches from the index.
+- Feature facets with no search words took about 2.5 s.
+
+`study-area-of-source` ran out of QLever's query memory in every load, with 97 MB left beside the
+preloaded views.
+
+To answer the app's calls at all, QLever needed 68 generated queries (one per call shape, number of
+search words and optional filter), 7 materialised views, a BM25 text index built from records that
+`extras.py` writes, and sqlib constant parameters, which only an unreleased sqlib build has. Fuseki
+answers each call with one stored query. The first version of the generated queries wrote each
+optional filter as `!BOUND(?x) || EXISTS {…}`; QLever read the whole view for it even when the
+filter was unset, and a facet took 1.2 s that now takes 1 ms.
 
 ## Connections
 
