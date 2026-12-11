@@ -2,7 +2,8 @@
 # dcat:theme. Each distribution is the KG's PROV entity for that download
 # (https://example.org/asgs/ed4/source/...), with the byte size the KG records for it
 # (asgs:bytes). Files the KG has no record of were measured on monstera on 2026-12-10.
-# cat:inDemo counts what the KG and the travel files hold, read on 2026-12-10.
+# cat:inDemo counts what the KG and the travel files hold, read on 2026-12-10; the G-NAF count is
+# the national load of 2026-12-11 (the addresses the Lucene index holds).
 # Publishers and licences were checked against each landing page on 2026-12-10.
 PREFIX cat:     <https://example.org/asgs/catalog/def#>
 PREFIX dcat:    <http://www.w3.org/ns/dcat#>
@@ -109,9 +110,9 @@ ds:gnaf a dcat:Dataset ; dcat:theme th:addresses ;
   dcterms:publisher <https://geoscape.com.au/> ;
   dcterms:license <https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf/resource/09f74802-08b1-4214-a6ea-3591b2753d30> ;
   dcat:landingPage <https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf> ;
-  dcterms:temporal "November 2026" ; dcterms:spatial "Australia; ACT and Queensland loaded" ;
+  dcterms:temporal "November 2026" ; dcterms:spatial "Australia" ;
   dcat:distribution src:g-naf_nov26_allstates_gda2020_psv_121.zip ;
-  cat:inDemo "3,354,648 addresses (ACT and Queensland) of 15.1 million" ;
+  cat:inDemo "15,133,268 addresses" ;
   cat:usedFor "Address search, what is here, property damage today" .
 
 # ---- Population and economy
