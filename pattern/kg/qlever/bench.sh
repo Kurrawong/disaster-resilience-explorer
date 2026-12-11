@@ -8,8 +8,10 @@
 #   sudo pattern/kg/qlever/bench.sh QLEVER_DIR FUSEKI_VOLUME CALLS.json OUT
 #
 # Run as root: it drops the page cache. Each store gets BENCH_CPUS (4) and BENCH_MEMORY (16g);
-# Fuseki has a 6 GB heap, as on the site VM. QLever keeps its result cache (2 GB), so a warm call
-# that repeats a query can be answered from it; Fuseki has no result cache. The QLever queries use
+# Fuseki has a 6 GB heap, as on the site VM, and QLever 12 GB of query memory. QLever runs with its
+# result cache off (QLEVER_CACHE 0 B): with it on, a warm call that repeats a query is answered from
+# the cache, which measures repetition, and an app rarely sends the same query twice in a row.
+# Fuseki has no result cache. Warm here means the page cache holds what the cold run read. The QLever queries use
 # sqlib constant parameters (?000w1), which need a sqlib build that has them (SQLIB_BENCH_IMAGE).
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
@@ -26,7 +28,8 @@ start() {
   docker run -d --name drx-sqlib-bench --network host -e HTTP_PORT=3046 -e HTTP_HOST=127.0.0.1 -e SQLIB_AUTH_MODE=disabled "$sqlib_image" >/dev/null
   docker run -d --name drx-fuseki -p 127.0.0.1:3331:3030 --memory "$mem" --cpus "$cpus" -e JAVA_TOOL_OPTIONS=-Xmx6g \
     -v "$vol:/data" -v "$here/../config.ttl:/config.ttl:ro" "$fuseki_image" >/dev/null
-  QLEVER_CPUS=$cpus QLEVER_MEMORY=$mem "$here/serve.sh" "$idx" 7401
+  QLEVER_CPUS=$cpus QLEVER_MEMORY=$mem QLEVER_QUERY_MEMORY=${QLEVER_QUERY_MEMORY:-12G} \
+    QLEVER_CACHE=${QLEVER_CACHE:-0 B} "$here/serve.sh" "$idx" 7401
   for _ in $(seq 1 300); do
     curl -sf -m 2 http://127.0.0.1:3331/pattern/sparql --data-urlencode 'query=ASK{}' >/dev/null &&
       curl -sf -m 2 http://127.0.0.1:3046/health >/dev/null && return 0
