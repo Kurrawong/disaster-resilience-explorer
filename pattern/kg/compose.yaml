@@ -51,6 +51,9 @@ services:
       INTERNAL_BACKEND_TYPE: "sqlite"
       LIBRARY_STORAGE_DIR: "/store"
       SQLIB_CORS_ORIGINS: "${SQLIB_CORS_ORIGINS:-*}"
+      # The priority rule set runs on the study's data graph, sent with the request. A drawn area of
+      # about 25 km around Perth sent 5.3 MB, over sqlib's 1 MB default for one data graph.
+      DATA_GRAPH_MAX_VERSION_BYTES: "33554432"
       # The environment that tools, MCP and /execute resolve stored queries in. Empty: each
       # query's current version. The demo VM sets SQLIB_ENVIRONMENT=prod, and the page is built
       # with SQLIB_ENV=prod, so both run the versions promoted to prod.
