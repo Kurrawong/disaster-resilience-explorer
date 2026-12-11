@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Build a QLever index of the KG with its views and BM25 text index, and write build.json.
 #   pattern/kg/qlever/build.sh DIR QUADS...    QUADS: .nq or .nq.gz files; DIR: the index folder
-# Settings: QLEVER_IMAGE, QLEVER_CPUS (4), QLEVER_MEMORY (12g).
+# Settings: QLEVER_IMAGE, QLEVER_CPUS (4), QLEVER_MEMORY (12g), QLEVER_INDEX_MEMORY (qlever-index -m,
+# its memory for sorting and for the views' queries; unset keeps QLever's default, which was too small
+# for the view mv-doc-area on national data).
 set -euo pipefail
 trap 'echo "build failed; see the logs in $dir" >&2' ERR
 here=$(cd "$(dirname "$0")" && pwd)
@@ -17,7 +19,7 @@ t=$(now); python3 "$here/extras.py" index -i "$@" > extras.log; extras_s=$(since
 echo '{"ascii-prefixes-only": false, "num-triples-per-batch": 1000000}' > settings.json
 t=$(now)
 { for f in "$@"; do case $f in *.gz) zcat "$f" ;; *) cat "$f" ;; esac; done; cat index.bbox.nt; } |
-  run -i index -F nq -f - -p true --parser-buffer-size 256MB -s settings.json \
+  run -i index ${QLEVER_INDEX_MEMORY:+-m "$QLEVER_INDEX_MEMORY"} -F nq -f - -p true --parser-buffer-size 256MB -s settings.json \
     --vocabulary-type on-disk-compressed-geo-split --materialized-views "$(cat "$here/views.json")" > index-build.log 2>&1
 index_s=$(since "$t")
 t=$(now)
