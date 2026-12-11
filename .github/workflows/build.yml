@@ -1,0 +1,79 @@
+# Build the data and the KG in Azure: start a build VM for this commit (pattern/deploy/build.bicep),
+# which builds every release that changed, loads the KG, publishes, restarts the site VM and
+# deletes itself. Runs on a push to main that changes the pipeline, or by hand with stages to limit
+# the run or to build again for new source data.
+#
+# Needs the repository variables AZURE_CLIENT_ID, AZURE_TENANT_ID and AZURE_SUBSCRIPTION_ID (an
+# Entra app with a federated credential for this repository and Contributor on the resource group
+# dr-explorer) and DR_SSH_PUBLIC_KEY (the key that may SSH to the build VM). Skipped while
+# AZURE_CLIENT_ID is unset.
+name: Build data and KG
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'pattern/build/**'
+      - 'pattern/docker/**'
+      - 'pattern/gnaf/**'
+      - 'pattern/kg/compose.yaml'
+      - 'pattern/kg/config.ttl'
+      - 'pattern/kg/Caddyfile'
+      - 'pattern/kg/load.sh'
+      - 'pattern/kg/xload.sh'
+      - 'pattern/kg/bootstrap.mjs'
+      - 'pattern/kg/queries/**'
+      - 'pattern/stacks/build/**'
+      - 'pattern/stats/**'
+      - 'pattern/study/**'
+      - 'pattern/text/**'
+      - 'pattern/travel/**'
+      - 'pattern/vocab/**'
+      - 'pattern/deploy/build/**'
+      - 'pattern/deploy/vm/**'
+      - 'pattern/deploy/kg-inputs.txt'
+      - 'pattern/deploy/build.bicep'
+  workflow_dispatch:
+    inputs:
+      stages:
+        description: 'Only these stages, space-separated, without publishing (empty: all, then publish)'
+        default: ''
+      refresh:
+        description: 'Stages to build again for new source data, such as "stats gnaf"'
+        default: ''
+      keep:
+        description: 'Keep the build VM afterwards (1)'
+        default: '0'
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: vars.AZURE_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Start the build VM
+        env:
+          DR_SUBSCRIPTION: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          COMMIT: ${{ github.sha }}
+          STAGES: ${{ inputs.stages }}
+          REFRESH: ${{ inputs.refresh }}
+          KEEP: ${{ inputs.keep || '0' }}
+          SSH_KEY: ${{ vars.DR_SSH_PUBLIC_KEY }}
+        run: |
+          az deployment group show -g dr-explorer -n main --subscription "$DR_SUBSCRIPTION" \
+            --query properties.outputs -o json > pattern/deploy/.outputs.json
+          echo "$SSH_KEY" > "$RUNNER_TEMP/build.pub"
+          DR_SSH_KEY="$RUNNER_TEMP/build.pub" RUN="${GITHUB_RUN_ID}" pattern/deploy/deploy.sh build

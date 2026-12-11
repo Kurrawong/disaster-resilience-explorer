@@ -1,6 +1,6 @@
-# The N-Quads the Azure VM loads into its KG, in load order: the inputs of the 9 December load on
-# Monstera (pattern/kg/measurements/load.json). `deploy.sh kg` uploads them to kg-store/inputs/ as
-# <parent folder>-<file name>. For national G-NAF, replace the two ed4-gnaf-1-act-qld lines.
+# The N-Quads the KG is loaded from, in load order, as paths on the build VM (build/pipeline.sh),
+# where each data folder is in the builder's home. The pipeline uploads them to kg-store/inputs/ as
+# <parent folder>-<file name>, with SHA256SUMS, and loads Fuseki from them.
 ~/pattern-data/release/ed4-pattern-1/asgs-pattern.nq.gz
 ~/pattern-data/release/ed4-pattern-1/asgs-pattern-prov.nq.gz
 ~/text-data/release/ed4-text-1/asgs-text.nq.gz
@@ -9,8 +9,8 @@
 ~/places-data/release/ed4-places-1/asgs-places-prov.nq.gz
 ~/stats-data/release/ed4-stats-1/asgs-stats.nq.gz
 ~/stats-data/release/ed4-stats-1/asgs-stats-prov.nq.gz
-~/gnaf-qld/release/ed4-gnaf-1-act-qld/asgs-gnaf.nq.gz
-~/gnaf-qld/release/ed4-gnaf-1-act-qld/asgs-gnaf-prov.nq.gz
+~/gnaf-data/release/ed4-gnaf-1/asgs-gnaf.nq.gz
+~/gnaf-data/release/ed4-gnaf-1/asgs-gnaf-prov.nq.gz
 ~/pattern-data/study/priority/asgs-priority.nq.gz
 ~/pattern-data/study/canberra-2003/area.nq.gz
 ~/pattern-data/study/yasi-2011/area.nq.gz

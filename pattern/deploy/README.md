@@ -1,7 +1,8 @@
 # Azure deployment of the Disaster Resilience Explorer
 
 These files deploy the Disaster Resilience Explorer's data and API to one Azure resource group, and
-the app to the repository's GitHub Pages site. The architecture
+the app to the repository's GitHub Pages site. The data and the KG are built in Azure from a git
+commit, by a build VM that exists only while it builds. The architecture
 and its costs are on the deployment architecture page:
 https://claude.ai/artifact/Nnvd7FgrSYudgnB4Pj5TLK
 
@@ -11,27 +12,31 @@ https://claude.ai/artifact/Nnvd7FgrSYudgnB4Pj5TLK
 | `vm/bootstrap.sh` | The VM's custom data, run once at first boot: Docker, azcopy, mdadm, jq, `/etc/kg/env`, and `kg-start.service` |
 | `vm/start.sh` | Run at every boot: mounts the local NVMe (RAID 0 over several drives), restores or builds the KG, starts the services |
 | `vm/compose.azure.yaml` | Overlay on `pattern/kg/compose.yaml`: read-only sqlib, Caddy on 80 and 443 with its certificate kept, no restart at boot before the NVMe is mounted |
+| `build.bicep` | One build VM, `Standard_E8ads_v7` (8 vCPU, 64 GB, 440 GB local NVMe), running as the identity `dr-explorer-builder` that `main.bicep` creates |
+| `build/vm-build.sh` | The build VM's custom data: installs the tools, checks out the commit, runs `pipeline.sh`, uploads the log, restarts the site VM and deletes the build VM |
+| `build/pipeline.sh` | Builds every release with the `just pattern::*` recipes, loads the KG, publishes the sqlib catalogue, and uploads everything; writes `stats.json` |
+| `build/pins.env` | The sqlib commit the build uses |
 | `kg-inputs.txt` | The N-Quads the KG is built from, in load order |
-| `deploy.sh` | Runs the template, uploads the files, and starts the Pages workflow |
+| `deploy.sh` | Runs the templates, shows the build runs, and starts the Pages workflow |
+| `../../.github/workflows/build.yml` | Starts a build VM on a push to `main` that changes the pipeline, or by hand |
 | `../../.github/workflows/pages.yml` | Builds `pattern/stacks/web` and publishes it to GitHub Pages, with `origins.json` written from the repository variables `DR_DATA`, `DR_STACKS` and `DR_API` |
 
 ## Deploy
 
 Sign in with `az login` on an account that can create resource groups in the Kurrawong Azure
 Subscription. `deploy.sh` passes `--subscription` on every call and does not change the CLI's
-default subscription. It also needs azcopy, jq, Docker (to copy the sqlib catalogue out of its
-volume), and the GitHub CLI signed in as an admin of
+default subscription. It also needs jq and the GitHub CLI signed in as an admin of
 [Kurrawong/disaster-resilience-explorer](https://github.com/Kurrawong/disaster-resilience-explorer).
 
 ```sh
 pattern/deploy/deploy.sh what-if   # what main.bicep would change in resource group dr-explorer
 pattern/deploy/deploy.sh infra     # creates or updates the resources; writes pattern/deploy/.outputs.json
-pattern/deploy/deploy.sh kg        # the N-Quads (871 MB today), the sqlib catalogue and the VM's files
-pattern/deploy/deploy.sh data      # the map files (about 400 MB)
+pattern/deploy/deploy.sh build     # a build VM for origin/main: data, KG, publish, then the site VM restarts
+pattern/deploy/deploy.sh status    # the build runs in kg-store/build-runs/ and any build VM still running
 pattern/deploy/deploy.sh site      # sets DR_DATA, DR_STACKS and DR_API on the repository and runs the Pages workflow
 ```
 
-`deploy.sh all` runs the last four in order. `infra` prints the outputs, among them the API
+`deploy.sh all` runs `infra`, `build` and `site` in order. `infra` prints the outputs, among them the API
 address (`apiBase`) and the SSH target (`sshTarget`).
 
 `deploy.sh site` turns on GitHub Pages for the repository the first time, with GitHub Actions as
@@ -41,13 +46,58 @@ name. GitHub Pages sends `cache-control: max-age=600` on every file, so a new ve
 to 10 minutes to reach a browser that had the page open; the page fetches `origins.json` with
 `cache: no-store`.
 
-The VM waits up to an hour after its first boot for `kg-store/vm/start.sh`, which `deploy.sh kg`
-uploads last. With no snapshot in `kg-store/snapshots/`, the first start builds the KG. On
-Monstera the same inputs took 41 minutes with 4 CPUs; the VM has 2. Follow it with:
+The site VM waits up to an hour after its first boot for `kg-store/vm/start.sh`, which the build
+uploads near its end. A first build takes longer than that, so the site VM gives up; the build
+restarts it when it finishes, and it then restores the snapshot. Follow the site VM with:
 
 ```sh
 ssh <sshTarget> journalctl -fu kg-start
 ```
+
+## Build
+
+`deploy.sh build`, or the workflow `build.yml`, deploys `build.bicep` for one commit. The build VM
+runs `build/pipeline.sh`, which does the stages below in order with the `just pattern::*` recipes,
+on the VM's local NVMe:
+
+| Stage | Recipe | Reads |
+| --- | --- | --- |
+| `pattern` | `build`: release ed4-pattern-1 | |
+| `text` | `text`: release ed4-text-1 | |
+| `places` | `places`: release ed4-places-1 | `pattern` |
+| `stats` | `stats`: release ed4-stats-1 and its map files | `pattern` |
+| `gnaf` | `gnaf`: release ed4-gnaf-1, every state, and its map files | `pattern` |
+| `studies` | `study-area` for each area in `pattern/study/areas/`, `priority`, `fire-damage` | `pattern`, `stats`, `gnaf` |
+| `travel` | `travel` for each study in `pattern/travel/studies/` | `pattern`, `stats` |
+| `stacks` | `stacks::build`: cell tiles and `stacks.json` | `pattern`, `stats`, `gnaf`, `travel` |
+
+Each stage's outputs are cached in `kg-store/build-cache/<stage>/<key>.tar.zst`. The key hashes
+the git trees of the stage's code, the keys of the stages it reads, the sqlib commit in
+`build/pins.env` and the tool image's `pattern/docker`. A commit that changes one stage's code
+builds that stage and the stages that read it; the others come from the cache. Source data is
+fetched when a stage builds, so to take new source data without a code change, name the stages in
+`REFRESH`, as in `REFRESH="stats gnaf" deploy.sh build`, or in the workflow's `refresh` input.
+
+After the stages, the pipeline loads Fuseki from `kg-inputs.txt` and uploads the store as
+`kg-store/snapshots/<key>/` with the key the site VM computes, publishes the stored queries into a
+new sqlib catalogue, and uploads the inputs, the catalogue, the site VM's files and the map files.
+It writes `kg-store/build-runs/<run>/stats.json`: for each stage the seconds, the peak memory used
+on the VM, the mean CPU use, the disk used, the quads written and quads per second, and whether it
+came from the cache; and Fuseki's load timings. `build.log` and `done.json` go beside it. Then the
+build VM restarts the site VM, which restores the new snapshot, and deletes itself with its disk,
+network interface and public IP.
+
+`STAGES="pattern text" deploy.sh build` builds only the stages named and publishes nothing, for
+trying a change. `KEEP=1` keeps the build VM after the build; delete it with
+`az vm delete -g dr-explorer -n dr-build-<run>`.
+
+### Start builds from GitHub
+
+`build.yml` signs in to Azure with OpenID Connect. It needs an Entra app with a federated
+credential for `repo:Kurrawong/disaster-resilience-explorer:ref:refs/heads/main` and Contributor
+on the resource group `dr-explorer`, and these repository variables: `AZURE_CLIENT_ID`,
+`AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, and `DR_SSH_PUBLIC_KEY`. The workflow is skipped
+while `AZURE_CLIENT_ID` is unset.
 
 ## How the VM finds its KG
 
@@ -60,8 +110,8 @@ into a snapshot key. It then does the first of these that applies:
    store to `kg-store/snapshots/<key>/fuseki/`, and upload `state.json` last.
 
 A change to `kg-inputs.txt`, `config.ttl`, `load.sh` or the Fuseki image therefore gives a new
-key, and the next start builds a new snapshot. To apply one, run `deploy.sh kg`, then restart
-the VM or run `sudo systemctl restart kg-start` on it. The demo is down while the KG builds.
+key. The build VM loads and uploads the snapshot for it before it restarts the site VM, so the
+site VM restores it; it builds one itself only when the build stopped before the upload.
 Old snapshots stay in `kg-store/snapshots/` until they are deleted.
 
 ## Use the kurrawong.ai host names
@@ -71,9 +121,9 @@ The planned names are `dr-explorer.app.dev.kurrawong.ai` for the app and
 
 1. Point `dr-explorer-api.app.dev.kurrawong.ai` at the VM: a CNAME to the `vmFqdn` output.
 2. Add `apiHostName=dr-explorer-api.app.dev.kurrawong.ai` to the `P` array in `deploy.sh`, then
-   run `deploy.sh infra`, `deploy.sh kg` (which uploads `site.env`), and `deploy.sh site`
-   (which sets `DR_API` and rebuilds the page). Then restart `kg-start` on the VM;
-   Caddy gets the certificate for the new name.
+   run `deploy.sh infra`, `deploy.sh build` (which uploads `site.env`), and `deploy.sh site`
+   (which sets `DR_API` and rebuilds the page). Caddy gets the certificate for the new name when
+   the build restarts the site VM.
 3. Point `dr-explorer.app.dev.kurrawong.ai` at `kurrawong.github.io` with a CNAME, then set it as
    the Pages site's custom domain: `gh api -X PUT repos/Kurrawong/disaster-resilience-explorer/pages
    -f cname=dr-explorer.app.dev.kurrawong.ai`. GitHub gets the certificate; turn on "Enforce
@@ -87,8 +137,6 @@ deallocates the VM to resize it, which wipes the NVMe; the next start restores t
 
 ## Not in this deployment
 
-- The release ETL as a Container Apps job. The releases are built on Monstera and uploaded by
-  `deploy.sh kg` and `deploy.sh data`.
 - Study weights for a newly drawn area (decision `demo-deploy-precomputed-studies-only`). "Draw
   an area" in the app has nothing to call.
 - The label cache. The app names IRIs with its labels query.

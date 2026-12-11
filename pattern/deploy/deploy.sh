@@ -1,39 +1,30 @@
 #!/usr/bin/env bash
 # Deploy the Disaster Resilience Explorer to Azure (README.md in this folder). Run from anywhere,
-# signed in with `az login`; it never changes the CLI's default subscription.
+# signed in with `az login`; it never changes the CLI's default subscription. The data and the KG
+# are built in Azure by a build VM (README.md, Build); this machine only starts things.
 #   pattern/deploy/deploy.sh infra   resource group and main.bicep; writes .outputs.json here
-#   pattern/deploy/deploy.sh kg      kg-inputs.txt, the sqlib catalogue and the VM's files to kg-store/
-#   pattern/deploy/deploy.sh data    the map files to data/<release>/
+#   pattern/deploy/deploy.sh build   a build VM for the commit at origin/main (COMMIT), which builds
+#                                    every release, loads the KG, publishes, restarts the site VM
+#                                    and deletes itself (STAGES, REFRESH, KEEP=1: build.bicep)
+#   pattern/deploy/deploy.sh status  the last build runs and their stats
 #   pattern/deploy/deploy.sh site    sets the GitHub repository's DR_* variables and runs its Pages workflow
-#   pattern/deploy/deploy.sh all     the four, in that order
+#   pattern/deploy/deploy.sh all     infra, build, site
 #   pattern/deploy/deploy.sh what-if what main.bicep would change, without changing it
 # Settings: DR_SUBSCRIPTION (default "Kurrawong Azure Subscription"), DR_RG (dr-explorer),
 # DR_LOCATION (australiaeast), DR_SSH_KEY (~/.ssh/id_ed25519.pub, else id_rsa.pub), DR_SSH_SOURCE (this machine's
-# public IP), RELEASE (~/pattern-data/release/ed4-pattern-1), STACKS (~/pattern-data/stacks/ed4-pattern-1),
-# SQLIB_VOLUME (kg-pattern_kg-sqlib, the Monstera catalogue), DR_REPO (Kurrawong/disaster-resilience-explorer).
+# public IP), DR_REPO (Kurrawong/disaster-resilience-explorer).
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../.." && pwd)
 SUB=${DR_SUBSCRIPTION:-Kurrawong Azure Subscription}
 RG=${DR_RG:-dr-explorer}
 LOC=${DR_LOCATION:-australiaeast}
-RELEASE=${RELEASE:-$HOME/pattern-data/release/ed4-pattern-1}
-STACKS=${STACKS:-$HOME/pattern-data/stacks/ed4-pattern-1}
-SQLIB_VOLUME=${SQLIB_VOLUME:-kg-pattern_kg-sqlib}
+RELEASE=ed4-pattern-1
 REPO=${DR_REPO:-Kurrawong/disaster-resilience-explorer}
 OUT=$here/.outputs.json
-tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 
 azs() { az "$@" --subscription "$SUB"; }
 out() { jq -er ".$1.value" "$OUT"; }
-sas() { # <container>: a SAS for 8 hours, from the account key
-  local key
-  key=$(azs storage account keys list -g "$RG" -n "$(out storageAccount)" --query '[0].value' -o tsv)
-  azs storage container generate-sas --account-name "$(out storageAccount)" --account-key "$key" -n "$1" \
-    --permissions racwdl --expiry "$(date -u -d '+8 hours' +%FT%TZ)" --https-only -o tsv
-}
-put() { azcopy copy "$@" --overwrite=true --log-level=ERROR --output-level=essential; }
-
 params() { # fills the array P with main.bicep's required parameters
   local key=${DR_SSH_KEY:-$(ls ~/.ssh/id_ed25519.pub ~/.ssh/id_rsa.pub 2>/dev/null | head -1)} src=${DR_SSH_SOURCE:-}
   [[ -f $key ]] || { echo "no SSH public key at $key (DR_SSH_KEY)" >&2; exit 1; }
@@ -54,56 +45,30 @@ what_if() {
   azs deployment group what-if -g "$RG" -f "$here/main.bicep" -p "${P[@]}"
 }
 
-kg() {
-  local base s n name f
-  base="https://$(out storageAccount).blob.core.windows.net/kg-store"
-  s=$(sas kg-store)
-  # The inputs, in load order. SHA256SUMS lists them; the VM's snapshot key starts from it.
-  mkdir "$tmp/in"
-  while read -r f; do
-    [[ -z $f || $f == \#* ]] && continue
-    f=${f/#\~/$HOME}
-    name="$(basename "$(dirname "$f")")-$(basename "$f")"
-    ln -s "$f" "$tmp/in/$name"
-    (cd "$tmp/in" && sha256sum "$name") >> "$tmp/SHA256SUMS"
-  done < "$here/kg-inputs.txt"
-  azcopy rm "$base/inputs?$s" --recursive --log-level=ERROR --output-level=essential 2>/dev/null || true
-  put "$tmp/in/*" "$base/inputs/?$s" --follow-symlinks
-  put "$tmp/SHA256SUMS" "$base/inputs/SHA256SUMS?$s"
-  # The sqlib catalogue: a copy out of the Monstera volume, then one consistent SQLite file.
-  mkdir "$tmp/sqlib"
-  docker run --rm -v "$SQLIB_VOLUME:/s:ro" -v "$tmp/sqlib:/o" alpine:3.22 sh -c "cp /s/library.sqlite* /o/ && chown -R $(id -u):$(id -g) /o"
-  python3 -c 'import sqlite3,sys; s=sqlite3.connect(sys.argv[1]); d=sqlite3.connect(sys.argv[2]); s.backup(d); d.close()' \
-    "$tmp/sqlib/library.sqlite" "$tmp/library.sqlite"
-  put "$tmp/library.sqlite" "$base/sqlib/library.sqlite?$s"
-  # The VM's files. site.env names the API host Caddy serves. start.sh goes last: the VM waits for it.
-  echo "SITE_ADDRESS=$(out apiBase | sed 's|^https://||')" > "$tmp/site.env"
-  put "$tmp/site.env" "$base/vm/site.env?$s"
-  for f in pattern/kg/compose.yaml pattern/kg/config.ttl pattern/kg/Caddyfile pattern/kg/load.sh pattern/deploy/vm/compose.azure.yaml; do
-    put "$repo/$f" "$base/vm/$(basename "$f")?$s"
-  done
-  put "$repo/pattern/deploy/vm/start.sh" "$base/vm/start.sh?$s"
-  echo "kg: $(grep -c . "$tmp/SHA256SUMS") inputs, the sqlib catalogue and the VM's files" >&2
+build() {
+  local run commit
+  run=${RUN:-$(date -u +%Y%m%d-%H%M%S)}
+  commit=${COMMIT:-$(git ls-remote "https://github.com/$REPO.git" refs/heads/main | cut -f1)}
+  azs deployment group create -g "$RG" -n "build-$run" -f "$here/build.bicep" -o none --no-wait -p \
+    run="$run" commit="$commit" repo="https://github.com/$REPO.git" stages="${STAGES:-}" refresh="${REFRESH:-}" keep="${KEEP:-0}" \
+    storageAccount="$(out storageAccount)" builderId="$(out builderId)" builderClientId="$(out builderClientId)" \
+    subnetId="$(out subnetId)" siteAddress="$(out siteAddress)" fusekiImage="$(out fusekiImage)" sqlibImage="$(out sqlibImage)" \
+    "adminPublicKey=$(cat "${DR_SSH_KEY:-$(ls ~/.ssh/id_ed25519.pub ~/.ssh/id_rsa.pub 2>/dev/null | head -1)}")"
+  echo "build $run of $commit: VM dr-build-$run; results in kg-store/build-runs/$run/ (deploy.sh status)" >&2
 }
 
-data() {
-  local base s rel cc='public, max-age=300'
-  rel=$(basename "$RELEASE")
-  [[ -f $RELEASE/READY && -f $STACKS/stacks.json ]] || { echo "need a finished release ($RELEASE) and stack files ($STACKS)" >&2; exit 1; }
-  base="https://$(out storageAccount).blob.core.windows.net/data/$rel"
-  s=$(sas data)
-  # What the app reads (decision lock-maplibre-sop): the SOP files, the manifest, the provenance,
-  # stacks.json, and the G-NAF, statistics and travel files. Not the PMTiles or display files.
-  put "$RELEASE/*" "$base/data/?$s" --include-pattern '*.sop.parquet;manifest.json;prov.json' --cache-control "$cc"
-  put "$STACKS/stacks.json" "$base/stacks/stacks.json?$s" --cache-control "$cc"
-  for d in gnaf stats travel; do put "$STACKS/$d" "$base/stacks/?$s" --recursive --cache-control "$cc"; done
-  echo "data: $base/" >&2
+status() {
+  local acct
+  acct=$(out storageAccount)
+  azs storage blob list --account-name "$acct" -c kg-store --prefix build-runs/ \
+    --query "[?ends_with(name, 'done.json') || ends_with(name, 'stats.json')].[name, properties.lastModified]" -o tsv | sort -k2 | tail -10
+  azs vm list -g "$RG" --query "[?starts_with(name, 'dr-build-')].name" -o tsv | sed 's/^/running: /'
 }
 
 site() {
   # .github/workflows/pages.yml builds the app and writes origins.json from these variables.
   local rel
-  rel=$(basename "$RELEASE")
+  rel=$RELEASE
   gh variable set DR_DATA -R "$REPO" -b "$(out dataBase)$rel/data/"
   gh variable set DR_STACKS -R "$REPO" -b "$(out dataBase)$rel/stacks/"
   gh variable set DR_API -R "$REPO" -b "$(out apiBase)"
@@ -115,9 +80,9 @@ site() {
 case ${1:-} in
   infra) infra ;;
   what-if) what_if ;;
-  kg) kg ;;
-  data) data ;;
+  build) build ;;
+  status) status ;;
   site) site ;;
-  all) infra; kg; data; site ;;
-  *) sed -n '2,14p' "$0" >&2; exit 1 ;;
+  all) infra; build; site ;;
+  *) sed -n '2,17p' "$0" >&2; exit 1 ;;
 esac

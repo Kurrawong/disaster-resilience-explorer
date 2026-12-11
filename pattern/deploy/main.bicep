@@ -3,6 +3,8 @@
 //     and container `kg-store` (private: the KG's N-Quads, KG snapshots, the sqlib catalogue, the VM's files)
 //   - one VM (Standard_L2as_v4 by default: 2 vCPU, 16 GB, local NVMe) running Fuseki, read-only
 //     sqlib and Caddy, which restores or builds its KG at every start (vm/start.sh)
+//   - the identity `dr-explorer-builder`, which build.bicep's build VM runs as: it writes both
+//     containers, restarts the site VM and deletes the build VM when the build ends (README.md, Build)
 // The app itself is on GitHub Pages (.github/workflows/pages.yml). deploy.sh runs this template, then
 // uploads the files.
 
@@ -245,3 +247,42 @@ output apiBase string = 'https://${apiHost}'
 output vmFqdn string = ip.properties.dnsSettings.fqdn
 output vmName string = vm.name
 output sshTarget string = '${adminUser}@${ip.properties.dnsSettings.fqdn}'
+
+// ---- Builder --------------------------------------------------------------------------------
+
+// The build VM (build.bicep) runs as this identity. It writes the KG inputs, snapshots, build cache
+// and map files to the storage account, restarts the site VM to restore the new snapshot, and
+// deletes itself when the build ends, which needs Contributor on this resource group.
+resource builder 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
+  name: 'dr-explorer-builder'
+  location: location
+  tags: tags
+}
+
+resource builderOnStorage 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  scope: storage
+  name: guid(storage.id, builder.id, blobDataContributor)
+  properties: {
+    roleDefinitionId: blobDataContributor
+    principalId: builder.properties.principalId
+    principalType: 'ServicePrincipal'
+  }
+}
+
+var contributor = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'b24988ac-6180-42a0-ab88-20f7382dd24c')
+
+resource builderOnGroup 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(resourceGroup().id, builder.id, contributor)
+  properties: {
+    roleDefinitionId: contributor
+    principalId: builder.properties.principalId
+    principalType: 'ServicePrincipal'
+  }
+}
+
+output builderId string = builder.id
+output builderClientId string = builder.properties.clientId
+output subnetId string = vnet.properties.subnets[0].id
+output siteAddress string = apiHost
+output fusekiImage string = fusekiImage
+output sqlibImage string = sqlibImage
