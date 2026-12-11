@@ -170,7 +170,7 @@ fire-damage:
 # Release ed4-gnaf-1 (G-NAF addresses on Edition 4 Mesh Blocks) in the tool image: pattern/gnaf/build.sh.
 gnaf *steps:
     mkdir -p {{gnaf_data}}/home
-    {{run}} {{proxy}} -v {{gnaf_data}}:/gnaf -e HOME=/gnaf/home -e DATA=/gnaf -e RELEASE={{gnaf_release}} -e STATES \
+    {{run}} {{proxy}} -v {{gnaf_data}}:/gnaf -e HOME=/gnaf/home -e DATA=/gnaf -e RELEASE={{gnaf_release}} -e STATES -e MEMORY_LIMIT \
       -e MB_FIDS=/data/release/{{release_name}}/mb.sop.parquet -e STACKS_OUT=/data/stacks/{{release_name}} -e SQLIB=/opt/sqlib -e SOP=/opt/tools/sop-800b247 \
       -e PIPELINE_COMMIT=$(git -C {{repo}} rev-parse HEAD) -e PIPELINE_REPO=$(git -C {{repo}} remote get-url origin) \
       {{ if steps == "" { "" } else { "-e STEPS='" + steps + "'" } }} {{img}} /repo/pattern/gnaf/build.sh

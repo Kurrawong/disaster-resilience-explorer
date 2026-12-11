@@ -9,7 +9,7 @@
 # checkout, default ../sqlib beside this repository), SOP (Esri sop binary at 800b247), DAY (the raw
 # blob date, default today, UTC), STATES (the G-NAF state prefixes to build, default all; "ACT" builds
 # a slice, best with its own RELEASE and DATA), MB_FIDS (where the Mesh Block fids of ed4-pattern-1 are read: the
-# release's mb.sop.parquet, a local path or a URL), STACKS_OUT (the ed4-pattern-1 stack files directory
+# release's mb.sop.parquet, a local path or a URL), STACKS_OUT (the ed4-pattern-1 stack files directory MEMORY_LIMIT (DuckDB memory per job, default 8GB; the cloud build uses 40GB).
 # that the Area Brief server serves; step display writes the records and points to its gnaf/).
 set -euo pipefail
 
