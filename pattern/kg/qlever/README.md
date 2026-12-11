@@ -125,7 +125,8 @@ preloaded views.
 To answer the app's calls at all, QLever needed 68 generated queries (one per call shape, number of
 search words and optional filter), 7 materialised views, a BM25 text index built from records that
 `extras.py` writes, and sqlib constant parameters, which only an unreleased sqlib build has. Fuseki
-answers each call with one stored query. The first version of the generated queries wrote each
+answers every call of a kind with one stored query and different arguments: all 26 feature searches
+ran `features-query`, where QLever has 36 feature queries. The first version of the generated queries wrote each
 optional filter as `!BOUND(?x) || EXISTS {…}`; QLever read the whole view for it even when the
 filter was unset, and a facet took 1.2 s that now takes 1 ms.
 
