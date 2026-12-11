@@ -2,6 +2,8 @@
 //
 //   node compare.mjs CALLS.json [REPS]
 //
+// With DUMP=FILE it also writes each call's query text for each store, for throughput.mjs.
+//
 // CALLS.json is the list of requests the app made (capture.cjs): each tool call names a query of
 // pattern/kg/queries and its arguments. For Fuseki the call runs that query; for QLever it runs
 // the queries of pattern/kg/qlever/queries that answer it (translate()), the page and, where
@@ -141,7 +143,7 @@ const key = (b) => JSON.stringify(Object.fromEntries(Object.entries(b).map(([k, 
 async function main() {
   const calls = JSON.parse(readFileSync(process.argv[2], 'utf8'));
   const reps = Number(process.argv[3] ?? 3);
-  const results = [];
+  const results = [], dump = [];
   for (const c of calls) {
     const u = new URL(c.url);
     const m = u.pathname.match(/\/tools\/asgs-pattern\/([\w-]+)$/);
@@ -159,6 +161,7 @@ async function main() {
       const text = s.same ? jena : readFileSync(join(here, 'queries', `${s.file}.rq`), 'utf8');
       qq.push({ ...s, query: s.same ? fq : await substitute(text, s.args, s.limits ?? []) });
     }
+    dump.push({ name, fuseki: fq, qlever: qq.map((q) => q.query) });
     const r = { name, call: ex ? JSON.stringify(ex.arguments ?? []).slice(0, 160) : decodeURIComponent(u.search).slice(0, 160), qlever: plan.map((s) => s.file ?? name), fusekiMs: [], qleverMs: [] };
     try {
       let fz, ql;
@@ -188,6 +191,7 @@ async function main() {
     console.log(JSON.stringify(r).slice(0, 400));
   }
   writeFileSync(process.env.OUT ?? 'compare.json', JSON.stringify(results, null, 1));
+  if (process.env.DUMP) writeFileSync(process.env.DUMP, JSON.stringify(dump));
 }
 
 main();
