@@ -1,0 +1,6 @@
+{"store":"fuseki","clients":1,"seconds":60.461,"calls":2239,"errors":0,"callsPerSecond":37.03,"p50":8,"p95":86,"p99":483}
+{"store":"fuseki","clients":4,"seconds":60.33,"calls":8087,"errors":0,"callsPerSecond":134.05,"p50":7,"p95":103,"p99":548}
+{"store":"fuseki","clients":16,"seconds":60.536,"calls":5659,"errors":0,"callsPerSecond":93.48,"p50":56,"p95":688,"p99":2293}
+{"store":"qlever","clients":1,"seconds":69.8,"calls":36,"errors":1,"callsPerSecond":0.52,"p50":32,"p95":10553,"p99":30112}
+{"store":"qlever","clients":4,"seconds":62.639,"calls":119,"errors":8,"callsPerSecond":1.9,"p50":108,"p95":7886,"p99":12277}
+{"store":"qlever","clients":16,"seconds":79.253,"calls":120,"errors":9,"callsPerSecond":1.51,"p50":5010,"p95":19008,"p99":32184}

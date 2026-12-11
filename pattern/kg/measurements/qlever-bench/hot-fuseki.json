@@ -1,0 +1,3691 @@
+[
+ {
+  "name": "stats-catalogue",
+  "call": "?f=json",
+  "qlever": [
+   "stats-catalogue"
+  ],
+  "fusekiMs": [
+   4.415036,
+   3.029351,
+   2.229973,
+   2.626422,
+   2.105244
+  ],
+  "qleverMs": [
+   9.385013,
+   2.895689,
+   2.713824,
+   2.593102,
+   2.485769
+  ],
+  "fusekiRows": 60,
+  "qleverRows": 60,
+  "sameRows": true
+ },
+ {
+  "name": "documents-query",
+  "call": "?filter={\"op\":\"=\",\"args\":[{\"property\":\"urn:jena:lucene:field#docType\"},\"https://example.org/asgs/stat/def#ClassificationItem\"]}&limit=1000&f=json",
+  "qlever": [
+   "documents-query-0",
+   "documents-count-0"
+  ],
+  "fusekiMs": [
+   9.279969,
+   8.733638,
+   8.147662,
+   8.354645,
+   7.776972
+  ],
+  "qleverMs": [
+   5.503613,
+   2.909611,
+   2.9180539999999997,
+   2.659122,
+   2.9255639999999996
+  ],
+  "fusekiRows": 271,
+  "qleverRows": 271,
+  "total": {
+   "fuseki": 271,
+   "qlever": 271
+  },
+  "overlap": "271/271"
+ },
+ {
+  "name": "labels",
+  "call": "?iri=https://example.org/asgs/stat/dataset/building-approvals-2025-26&iri=https://example.org/asgs/stat/dataset/cabee-2025&iri=https://example.org/asgs/stat/dat",
+  "qlever": [
+   "labels"
+  ],
+  "fusekiMs": [
+   2.253047,
+   2.057041,
+   1.873373,
+   1.804719,
+   1.71956
+  ],
+  "qleverMs": [
+   5.620119,
+   1.649335,
+   1.615132,
+   1.561461,
+   1.673381
+  ],
+  "fusekiRows": 40,
+  "qleverRows": 40,
+  "sameRows": true
+ },
+ {
+  "name": "labels",
+  "call": "?iri=https://example.org/asgs/class/anzsco/4&iri=https://example.org/asgs/class/building/200&iri=https://example.org/asgs/class/cause/LCOD0101&iri=https://examp",
+  "qlever": [
+   "labels"
+  ],
+  "fusekiMs": [
+   3.837219,
+   3.872988,
+   2.829669,
+   2.576907,
+   2.413811
+  ],
+  "qleverMs": [
+   29.046478,
+   2.597658,
+   2.276974,
+   2.117922,
+   2.019815
+  ],
+  "fusekiRows": 99,
+  "qleverRows": 99,
+  "sameRows": true
+ },
+ {
+  "name": "labels",
+  "call": "?iri=https://example.org/asgs/class/anzsic/R&iri=https://example.org/asgs/class/cause/LCOD0107&iri=https://example.org/asgs/class/seifa/IER&iri=https://example.",
+  "qlever": [
+   "labels"
+  ],
+  "fusekiMs": [
+   3.589919,
+   3.94106,
+   2.820606,
+   2.626522,
+   2.454442
+  ],
+  "qleverMs": [
+   27.683466,
+   2.547373,
+   2.24123,
+   2.030641,
+   2.157794
+  ],
+  "fusekiRows": 99,
+  "qleverRows": 99,
+  "sameRows": true
+ },
+ {
+  "name": "labels",
+  "call": "?iri=https://example.org/asgs/class/cause/LCOD0104&iri=https://example.org/asgs/class/ancestry/English&iri=https://example.org/asgs/class/building/999&iri=https",
+  "qlever": [
+   "labels"
+  ],
+  "fusekiMs": [
+   3.599057,
+   3.94707,
+   2.881368,
+   2.635636,
+   2.560833
+  ],
+  "qleverMs": [
+   21.758592,
+   2.688656,
+   2.059855,
+   2.094798,
+   2.118364
+  ],
+  "fusekiRows": 99,
+  "qleverRows": 99,
+  "sameRows": true
+ },
+ {
+  "name": "labels",
+  "call": "?iri=https://example.org/asgs/class/language/Malayalam&iri=https://example.org/asgs/class/building/130&iri=https://example.org/asgs/class/cause/LCOD1201&iri=htt",
+  "qlever": [
+   "labels"
+  ],
+  "fusekiMs": [
+   3.361914,
+   3.892507,
+   4.057576,
+   2.674084,
+   2.597649
+  ],
+  "qleverMs": [
+   21.140652,
+   3.040609,
+   2.236613,
+   2.121148,
+   2.088608
+  ],
+  "fusekiRows": 100,
+  "qleverRows": 100,
+  "sameRows": true
+ },
+ {
+  "name": "labels",
+  "call": "?iri=https://example.org/asgs/class/cause/LCOD0908&iri=https://example.org/asgs/class/age/085_089&iri=https://example.org/asgs/class/assistance/005_014&iri=http",
+  "qlever": [
+   "labels"
+  ],
+  "fusekiMs": [
+   3.506393,
+   3.954871,
+   2.932855,
+   2.685271,
+   2.486941
+  ],
+  "qleverMs": [
+   29.96015,
+   2.5983,
+   2.209271,
+   2.183692,
+   2.20174
+  ],
+  "fusekiRows": 99,
+  "qleverRows": 99,
+  "sameRows": true
+ },
+ {
+  "name": "labels",
+  "call": "?iri=https://example.org/asgs/class/cause/LCOD1004&iri=https://example.org/asgs/class/anzsic/N&iri=https://example.org/asgs/class/cause/LCOD0603&iri=https://exa",
+  "qlever": [
+   "labels"
+  ],
+  "fusekiMs": [
+   2.12964,
+   1.91783,
+   1.395861,
+   1.277401,
+   1.26268
+  ],
+  "qleverMs": [
+   8.441817,
+   1.511155,
+   1.340647,
+   1.513934,
+   1.343628
+  ],
+  "fusekiRows": 20,
+  "qleverRows": 20,
+  "sameRows": true
+ },
+ {
+  "name": "features-facet",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=*&filter={\"op\":\"and\",\"args\":[{\"op\":\"in\",\"ar",
+  "qlever": [
+   "features-facet-0-box"
+  ],
+  "fusekiMs": [
+   77.792248,
+   76.277377,
+   76.670821,
+   76.083374,
+   75.538749
+  ],
+  "qleverMs": [
+   2765.096122,
+   2.90546,
+   2.866305,
+   2.786794,
+   2.94904
+  ],
+  "fusekiRows": 35,
+  "qleverRows": 35,
+  "facet": {
+   "fuseki": {
+    "http://www.opengis.net/ont/geosparql#Feature": 82338,
+    "http://www.w3.org/2004/02/skos/core#Concept": 3009,
+    "https://example.org/asgs/def#Australia": 1,
+    "https://example.org/asgs/def#GreaterCapitalCityStatisticalArea": 16,
+    "https://example.org/asgs/def#LocalGovernmentArea": 546,
+    "https://example.org/asgs/def#State": 9,
+    "https://example.org/asgs/def#StatisticalArea1": 63432,
+    "https://example.org/asgs/def#StatisticalArea2": 2549,
+    "https://example.org/asgs/def#StatisticalArea3": 345,
+    "https://example.org/asgs/def#StatisticalArea4": 89,
+    "https://example.org/asgs/def#SuburbAndLocality": 15351,
+    "https://example.org/pattern#SearchRegion": 15897,
+    "Code change": 5602,
+    "Name change": 28,
+    "New": 2622,
+    "No change": 58189,
+    "https://example.org/asgs/ed4/ste/1": 25648,
+    "https://example.org/asgs/ed4/ste/2": 19773,
+    "https://example.org/asgs/ed4/ste/3": 16823,
+    "https://example.org/asgs/ed4/ste/4": 6362,
+    "https://example.org/asgs/ed4/ste/5": 8708,
+    "https://example.org/asgs/ed4/ste/6": 2406,
+    "https://example.org/asgs/ed4/ste/7": 1049,
+    "https://example.org/asgs/ed4/ste/8": 1549,
+    "https://example.org/asgs/ed4/ste/9": 10,
+    "aus": 1,
+    "gccsa": 16,
+    "lga": 546,
+    "mb": 374661,
+    "sa1": 63432,
+    "sa2": 2549,
+    "sa3": 345,
+    "sa4": 89,
+    "sal": 15351,
+    "ste": 9
+   },
+   "qlever": {
+    "http://www.opengis.net/ont/geosparql#Feature": 82338,
+    "http://www.w3.org/2004/02/skos/core#Concept": 3009,
+    "https://example.org/asgs/def#Australia": 1,
+    "https://example.org/asgs/def#GreaterCapitalCityStatisticalArea": 16,
+    "https://example.org/asgs/def#LocalGovernmentArea": 546,
+    "https://example.org/asgs/def#State": 9,
+    "https://example.org/asgs/def#StatisticalArea1": 63432,
+    "https://example.org/asgs/def#StatisticalArea2": 2549,
+    "https://example.org/asgs/def#StatisticalArea3": 345,
+    "https://example.org/asgs/def#StatisticalArea4": 89,
+    "https://example.org/asgs/def#SuburbAndLocality": 15351,
+    "https://example.org/pattern#SearchRegion": 15897,
+    "https://example.org/asgs/ed4/ste/1": 25648,
+    "https://example.org/asgs/ed4/ste/2": 19773,
+    "https://example.org/asgs/ed4/ste/3": 16823,
+    "https://example.org/asgs/ed4/ste/4": 6362,
+    "https://example.org/asgs/ed4/ste/5": 8708,
+    "https://example.org/asgs/ed4/ste/6": 2406,
+    "https://example.org/asgs/ed4/ste/7": 1049,
+    "https://example.org/asgs/ed4/ste/8": 1549,
+    "https://example.org/asgs/ed4/ste/9": 10,
+    "Code change": 5602,
+    "Name change": 28,
+    "New": 2622,
+    "No change": 58189,
+    "aus": 1,
+    "gccsa": 16,
+    "lga": 546,
+    "mb": 374661,
+    "sa1": 63432,
+    "sa2": 2549,
+    "sa3": 345,
+    "sa4": 89,
+    "sal": 15351,
+    "ste": 9
+   }
+  }
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=*&filter={\"op\":\"and\",\"args\":[{\"op\":\"in\",\"ar",
+  "qlever": [
+   "features-query-0-box",
+   "features-count-0-box"
+  ],
+  "fusekiMs": [
+   59.175937,
+   59.562568,
+   58.897843,
+   59.004575,
+   58.966287
+  ],
+  "qleverMs": [
+   24.693880999999998,
+   4.500957,
+   4.362748,
+   4.593788,
+   4.423458999999999
+  ],
+  "fusekiRows": 40,
+  "qleverRows": 40,
+  "total": {
+   "fuseki": 82338,
+   "qlever": 82338
+  },
+  "overlap": "40/40"
+ },
+ {
+  "name": "addresses-query",
+  "call": "?fields=[\"urn:jena:lucene:field#addrLabel\"]&query=*&filter={\"op\":\"s_intersects\",\"args\":[{\"property\":\"urn:jena:lucene:field#addrLocation\"},{\"bbox\":[107.017873,-4",
+  "qlever": [
+   "addresses-query-0-box",
+   "addresses-count-0-box"
+  ],
+  "fusekiMs": [
+   458.619795,
+   467.563634,
+   462.080764,
+   463.382238,
+   465.989685
+  ],
+  "qleverMs": [
+   10818.662939000002,
+   9240.390331999999,
+   9029.950609,
+   9205.582431,
+   9147.013003
+  ],
+  "fusekiRows": 1,
+  "qleverRows": 1,
+  "total": {
+   "fuseki": 15129387,
+   "qlever": 15129387
+  },
+  "overlap": "1/1"
+ },
+ {
+  "name": "documents-facet",
+  "call": "?fields=[\"urn:jena:lucene:field#docAll\"]&query=*&facets=[\"urn:jena:lucene:field#docType\"]&f=json",
+  "qlever": [
+   "documents-facet-0"
+  ],
+  "fusekiMs": [
+   31.72921,
+   31.377569,
+   31.34516,
+   30.650602,
+   31.456909
+  ],
+  "qleverMs": [
+   3.495527,
+   1.556269,
+   1.411691,
+   1.452593,
+   2.406723
+  ],
+  "fusekiRows": 9,
+  "qleverRows": 9,
+  "facet": {
+   "fuseki": {
+    "http://schema.org/Article": 12400,
+    "http://schema.org/Event": 673,
+    "http://schema.org/Place": 4227,
+    "http://www.w3.org/2004/02/skos/core#Concept": 267,
+    "https://example.org/asgs/places/def#DisasterEvent": 673,
+    "https://example.org/asgs/places/def#HeritagePlace": 4227,
+    "https://example.org/asgs/places/def#QueenslandHeritagePlace": 1797,
+    "https://example.org/asgs/stat/def#ClassificationItem": 271,
+    "https://example.org/asgs/text/def#WikipediaArticle": 12400
+   },
+   "qlever": {
+    "http://schema.org/Article": 12400,
+    "http://schema.org/Event": 673,
+    "http://schema.org/Place": 4227,
+    "http://www.w3.org/2004/02/skos/core#Concept": 267,
+    "https://example.org/asgs/places/def#DisasterEvent": 673,
+    "https://example.org/asgs/places/def#HeritagePlace": 4227,
+    "https://example.org/asgs/places/def#QueenslandHeritagePlace": 1797,
+    "https://example.org/asgs/stat/def#ClassificationItem": 271,
+    "https://example.org/asgs/text/def#WikipediaArticle": 12400
+   }
+  }
+ },
+ {
+  "name": "features-facet",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=*&filter={\"op\":\"and\",\"args\":[{\"op\":\"in\",\"ar",
+  "qlever": [
+   "features-facet-0-box"
+  ],
+  "fusekiMs": [
+   75.693381,
+   75.94402,
+   75.969668,
+   77.986002,
+   75.680702
+  ],
+  "qleverMs": [
+   2581.211047,
+   2.745064,
+   3.16611,
+   2.798145,
+   2.673987
+  ],
+  "fusekiRows": 35,
+  "qleverRows": 35,
+  "facet": {
+   "fuseki": {
+    "http://www.opengis.net/ont/geosparql#Feature": 82338,
+    "http://www.w3.org/2004/02/skos/core#Concept": 3009,
+    "https://example.org/asgs/def#Australia": 1,
+    "https://example.org/asgs/def#GreaterCapitalCityStatisticalArea": 16,
+    "https://example.org/asgs/def#LocalGovernmentArea": 546,
+    "https://example.org/asgs/def#State": 9,
+    "https://example.org/asgs/def#StatisticalArea1": 63432,
+    "https://example.org/asgs/def#StatisticalArea2": 2549,
+    "https://example.org/asgs/def#StatisticalArea3": 345,
+    "https://example.org/asgs/def#StatisticalArea4": 89,
+    "https://example.org/asgs/def#SuburbAndLocality": 15351,
+    "https://example.org/pattern#SearchRegion": 15897,
+    "Code change": 5602,
+    "Name change": 28,
+    "New": 2622,
+    "No change": 58189,
+    "https://example.org/asgs/ed4/ste/1": 25648,
+    "https://example.org/asgs/ed4/ste/2": 19773,
+    "https://example.org/asgs/ed4/ste/3": 16823,
+    "https://example.org/asgs/ed4/ste/4": 6362,
+    "https://example.org/asgs/ed4/ste/5": 8708,
+    "https://example.org/asgs/ed4/ste/6": 2406,
+    "https://example.org/asgs/ed4/ste/7": 1049,
+    "https://example.org/asgs/ed4/ste/8": 1549,
+    "https://example.org/asgs/ed4/ste/9": 10,
+    "aus": 1,
+    "gccsa": 16,
+    "lga": 546,
+    "mb": 374661,
+    "sa1": 63432,
+    "sa2": 2549,
+    "sa3": 345,
+    "sa4": 89,
+    "sal": 15351,
+    "ste": 9
+   },
+   "qlever": {
+    "http://www.opengis.net/ont/geosparql#Feature": 82338,
+    "http://www.w3.org/2004/02/skos/core#Concept": 3009,
+    "https://example.org/asgs/def#Australia": 1,
+    "https://example.org/asgs/def#GreaterCapitalCityStatisticalArea": 16,
+    "https://example.org/asgs/def#LocalGovernmentArea": 546,
+    "https://example.org/asgs/def#State": 9,
+    "https://example.org/asgs/def#StatisticalArea1": 63432,
+    "https://example.org/asgs/def#StatisticalArea2": 2549,
+    "https://example.org/asgs/def#StatisticalArea3": 345,
+    "https://example.org/asgs/def#StatisticalArea4": 89,
+    "https://example.org/asgs/def#SuburbAndLocality": 15351,
+    "https://example.org/pattern#SearchRegion": 15897,
+    "https://example.org/asgs/ed4/ste/1": 25648,
+    "https://example.org/asgs/ed4/ste/2": 19773,
+    "https://example.org/asgs/ed4/ste/3": 16823,
+    "https://example.org/asgs/ed4/ste/4": 6362,
+    "https://example.org/asgs/ed4/ste/5": 8708,
+    "https://example.org/asgs/ed4/ste/6": 2406,
+    "https://example.org/asgs/ed4/ste/7": 1049,
+    "https://example.org/asgs/ed4/ste/8": 1549,
+    "https://example.org/asgs/ed4/ste/9": 10,
+    "Code change": 5602,
+    "Name change": 28,
+    "New": 2622,
+    "No change": 58189,
+    "aus": 1,
+    "gccsa": 16,
+    "lga": 546,
+    "mb": 374661,
+    "sa1": 63432,
+    "sa2": 2549,
+    "sa3": 345,
+    "sa4": 89,
+    "sal": 15351,
+    "ste": 9
+   }
+  }
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=*&filter={\"op\":\"and\",\"args\":[{\"op\":\"in\",\"ar",
+  "qlever": [
+   "features-query-0-box",
+   "features-count-0-box"
+  ],
+  "fusekiMs": [
+   59.378812,
+   59.86809,
+   61.068993,
+   61.994239,
+   61.175244
+  ],
+  "qleverMs": [
+   34.80252,
+   4.326222,
+   4.411179,
+   4.916171,
+   4.389957
+  ],
+  "fusekiRows": 40,
+  "qleverRows": 40,
+  "total": {
+   "fuseki": 82338,
+   "qlever": 82338
+  },
+  "overlap": "40/40"
+ },
+ {
+  "name": "addresses-query",
+  "call": "?fields=[\"urn:jena:lucene:field#addrLabel\"]&query=*&filter={\"op\":\"s_intersects\",\"args\":[{\"property\":\"urn:jena:lucene:field#addrLocation\"},{\"bbox\":[107.017873,-4",
+  "qlever": [
+   "addresses-query-0-box",
+   "addresses-count-0-box"
+  ],
+  "fusekiMs": [
+   466.03331,
+   462.081416,
+   461.534879,
+   469.550561,
+   461.726098
+  ],
+  "qleverMs": [
+   9217.958124,
+   9121.661449,
+   9154.722892000002,
+   9147.458811,
+   9153.45944
+  ],
+  "fusekiRows": 1,
+  "qleverRows": 1,
+  "total": {
+   "fuseki": 15129387,
+   "qlever": 15129387
+  },
+  "overlap": "1/1"
+ },
+ {
+  "name": "documents-facet",
+  "call": "?fields=[\"urn:jena:lucene:field#docAll\"]&query=*&facets=[\"urn:jena:lucene:field#docType\"]&f=json",
+  "qlever": [
+   "documents-facet-0"
+  ],
+  "fusekiMs": [
+   31.837609,
+   31.30952,
+   30.84007,
+   30.255845,
+   31.476512
+  ],
+  "qleverMs": [
+   3.542661,
+   1.657368,
+   1.289681,
+   1.166475,
+   1.603967
+  ],
+  "fusekiRows": 9,
+  "qleverRows": 9,
+  "facet": {
+   "fuseki": {
+    "http://schema.org/Article": 12400,
+    "http://schema.org/Event": 673,
+    "http://schema.org/Place": 4227,
+    "http://www.w3.org/2004/02/skos/core#Concept": 267,
+    "https://example.org/asgs/places/def#DisasterEvent": 673,
+    "https://example.org/asgs/places/def#HeritagePlace": 4227,
+    "https://example.org/asgs/places/def#QueenslandHeritagePlace": 1797,
+    "https://example.org/asgs/stat/def#ClassificationItem": 271,
+    "https://example.org/asgs/text/def#WikipediaArticle": 12400
+   },
+   "qlever": {
+    "http://schema.org/Article": 12400,
+    "http://schema.org/Event": 673,
+    "http://schema.org/Place": 4227,
+    "http://www.w3.org/2004/02/skos/core#Concept": 267,
+    "https://example.org/asgs/places/def#DisasterEvent": 673,
+    "https://example.org/asgs/places/def#HeritagePlace": 4227,
+    "https://example.org/asgs/places/def#QueenslandHeritagePlace": 1797,
+    "https://example.org/asgs/stat/def#ClassificationItem": 271,
+    "https://example.org/asgs/text/def#WikipediaArticle": 12400
+   }
+  }
+ },
+ {
+  "name": "labels",
+  "call": "?iri=https://example.org/asgs/ed4/aus/AUS&iri=https://example.org/asgs/ed4/gccsa/1GSYD&iri=https://example.org/asgs/ed4/gccsa/1RNSW&iri=https://example.org/asgs",
+  "qlever": [
+   "labels"
+  ],
+  "fusekiMs": [
+   2.139398,
+   1.862759,
+   1.578179,
+   1.611609,
+   1.578459
+  ],
+  "qleverMs": [
+   5.024423,
+   1.557157,
+   1.575284,
+   1.702136,
+   1.544557
+  ],
+  "fusekiRows": 40,
+  "qleverRows": 40,
+  "sameRows": true
+ },
+ {
+  "name": "places-points",
+  "call": "?class=https://example.org/asgs/places/def#AgedCareService&f=json",
+  "qlever": [
+   "places-points"
+  ],
+  "fusekiMs": [
+   88.39216,
+   88.757111,
+   87.335799,
+   86.48344,
+   86.348906
+  ],
+  "qleverMs": [
+   38.51321,
+   37.021342,
+   29.507522,
+   33.893058,
+   31.172967
+  ],
+  "fusekiRows": 5287,
+  "qleverRows": 5287,
+  "sameRows": false
+ },
+ {
+  "name": "places-points",
+  "call": "?class=https://example.org/asgs/places/def#School&f=json",
+  "qlever": [
+   "places-points"
+  ],
+  "fusekiMs": [
+   29.453225,
+   29.161108,
+   27.099808,
+   28.08545,
+   27.128783
+  ],
+  "qleverMs": [
+   16.686921,
+   10.539018,
+   10.341659,
+   10.304793,
+   10.55071
+  ],
+  "fusekiRows": 1772,
+  "qleverRows": 1772,
+  "sameRows": false
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=*&filter={\"op\":\"and\",\"args\":[{\"op\":\"=\",\"arg",
+  "qlever": [
+   "features-query-0-box",
+   "features-count-0-box"
+  ],
+  "fusekiMs": [
+   8.344467,
+   8.800026,
+   10.067504,
+   7.538938,
+   6.977459
+  ],
+  "qleverMs": [
+   50.095726,
+   4.579626,
+   4.065311,
+   3.9461459999999997,
+   3.7190779999999997
+  ],
+  "fusekiRows": 100,
+  "qleverRows": 100,
+  "total": {
+   "fuseki": 100,
+   "qlever": 100
+  },
+  "overlap": "100/100"
+ },
+ {
+  "name": "features-facet",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=*&filter={\"op\":\"and\",\"args\":[{\"op\":\"in\",\"ar",
+  "qlever": [
+   "features-facet-0-box"
+  ],
+  "fusekiMs": [
+   15.396469,
+   16.26298,
+   13.860093,
+   13.812923,
+   12.940672
+  ],
+  "qleverMs": [
+   2403.376369,
+   2.925357,
+   2.201411,
+   2.268783,
+   1.888879
+  ],
+  "fusekiRows": 26,
+  "qleverRows": 27,
+  "facet": {
+   "fuseki": {
+    "http://www.opengis.net/ont/geosparql#Feature": 2738,
+    "http://www.w3.org/2004/02/skos/core#Concept": 120,
+    "https://example.org/asgs/def#Australia": 1,
+    "https://example.org/asgs/def#GreaterCapitalCityStatisticalArea": 1,
+    "https://example.org/asgs/def#LocalGovernmentArea": 34,
+    "https://example.org/asgs/def#State": 1,
+    "https://example.org/asgs/def#StatisticalArea1": 1811,
+    "https://example.org/asgs/def#StatisticalArea2": 100,
+    "https://example.org/asgs/def#StatisticalArea3": 13,
+    "https://example.org/asgs/def#StatisticalArea4": 4,
+    "https://example.org/asgs/def#SuburbAndLocality": 773,
+    "https://example.org/pattern#SearchRegion": 807,
+    "Code change": 34,
+    "New": 23,
+    "No change": 1874,
+    "https://example.org/asgs/ed4/ste/3": 2736,
+    "aus": 1,
+    "gccsa": 1,
+    "lga": 34,
+    "mb": 11515,
+    "sa1": 1811,
+    "sa2": 100,
+    "sa3": 13,
+    "sa4": 4,
+    "sal": 773,
+    "ste": 1
+   },
+   "qlever": {
+    "http://www.opengis.net/ont/geosparql#Feature": 2744,
+    "http://www.w3.org/2004/02/skos/core#Concept": 123,
+    "https://example.org/asgs/def#Australia": 1,
+    "https://example.org/asgs/def#GreaterCapitalCityStatisticalArea": 2,
+    "https://example.org/asgs/def#LocalGovernmentArea": 35,
+    "https://example.org/asgs/def#State": 2,
+    "https://example.org/asgs/def#StatisticalArea1": 1812,
+    "https://example.org/asgs/def#StatisticalArea2": 100,
+    "https://example.org/asgs/def#StatisticalArea3": 13,
+    "https://example.org/asgs/def#StatisticalArea4": 5,
+    "https://example.org/asgs/def#SuburbAndLocality": 774,
+    "https://example.org/pattern#SearchRegion": 809,
+    "https://example.org/asgs/ed4/ste/3": 2739,
+    "https://example.org/asgs/ed4/ste/9": 2,
+    "Code change": 34,
+    "New": 23,
+    "No change": 1878,
+    "aus": 1,
+    "gccsa": 2,
+    "lga": 35,
+    "mb": 11516,
+    "sa1": 1812,
+    "sa2": 100,
+    "sa3": 13,
+    "sa4": 5,
+    "sal": 774,
+    "ste": 2
+   }
+  }
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=*&filter={\"op\":\"and\",\"args\":[{\"op\":\"in\",\"ar",
+  "qlever": [
+   "features-query-0-box",
+   "features-count-0-box"
+  ],
+  "fusekiMs": [
+   15.441817,
+   16.426583,
+   15.40414,
+   14.388423,
+   14.795483
+  ],
+  "qleverMs": [
+   14.526693,
+   3.799068,
+   3.669061,
+   3.362779,
+   3.787731
+  ],
+  "fusekiRows": 40,
+  "qleverRows": 40,
+  "total": {
+   "fuseki": 2738,
+   "qlever": 2744
+  },
+  "overlap": "38/40"
+ },
+ {
+  "name": "addresses-query",
+  "call": "?fields=[\"urn:jena:lucene:field#addrLabel\"]&query=*&filter={\"op\":\"s_intersects\",\"args\":[{\"property\":\"urn:jena:lucene:field#addrLocation\"},{\"bbox\":[139.63557,-21",
+  "qlever": [
+   "addresses-query-0-box",
+   "addresses-count-0-box"
+  ],
+  "fusekiMs": [
+   75.941968,
+   84.468007,
+   84.895221,
+   83.214327,
+   84.266844
+  ],
+  "qleverMs": [
+   2481.460242,
+   6.4296359999999995,
+   5.0279419999999995,
+   4.829692,
+   4.851216
+  ],
+  "fusekiRows": 1,
+  "qleverRows": 1,
+  "total": {
+   "fuseki": 437234,
+   "qlever": 437234
+  },
+  "overlap": "1/1"
+ },
+ {
+  "name": "labels",
+  "call": "?iri=https://example.org/asgs/ed4/lga/30250&iri=https://example.org/asgs/ed4/lga/31900&iri=https://example.org/asgs/ed4/lga/31950&iri=https://example.org/asgs/e",
+  "qlever": [
+   "labels"
+  ],
+  "fusekiMs": [
+   2.532028,
+   1.935048,
+   1.663999,
+   1.512641,
+   1.492711
+  ],
+  "qleverMs": [
+   5.44467,
+   1.45868,
+   1.439651,
+   1.409305,
+   1.404558
+  ],
+  "fusekiRows": 38,
+  "qleverRows": 38,
+  "sameRows": true
+ },
+ {
+  "name": "labels",
+  "call": "?iri=https://example.org/asgs/ed4/sa2/306011138&iri=https://example.org/asgs/ed4/sa2/306011139&iri=https://example.org/asgs/ed4/sa2/306011140&iri=https://exampl",
+  "qlever": [
+   "labels"
+  ],
+  "fusekiMs": [
+   2.030532,
+   1.872824,
+   1.818893,
+   1.736189,
+   1.828127
+  ],
+  "qleverMs": [
+   5.360974,
+   1.562356,
+   1.551209,
+   1.668946,
+   1.632251
+  ],
+  "fusekiRows": 50,
+  "qleverRows": 50,
+  "sameRows": true
+ },
+ {
+  "name": "labels",
+  "call": "?iri=https://example.org/asgs/ed4/sa2/312021355&iri=https://example.org/asgs/ed4/sa2/312021356&iri=https://example.org/asgs/ed4/sa2/312021357&iri=https://exampl",
+  "qlever": [
+   "labels"
+  ],
+  "fusekiMs": [
+   2.417796,
+   2.04277,
+   1.813645,
+   1.756158,
+   1.684971
+  ],
+  "qleverMs": [
+   5.870843,
+   1.653964,
+   1.586352,
+   1.482085,
+   1.600874
+  ],
+  "fusekiRows": 50,
+  "qleverRows": 50,
+  "sameRows": true
+ },
+ {
+  "name": "documents-facet",
+  "call": "?fields=[\"urn:jena:lucene:field#docAll\"]&query=*&filter={\"op\":\"in\",\"args\":[{\"property\":\"urn:jena:lucene:field#docSa2\"},[\"https://example.org/asgs/ed4/sa2/306011",
+  "qlever": [
+   "documents-facet-0-area"
+  ],
+  "fusekiMs": [
+   30.984694,
+   41.842779,
+   31.833555,
+   31.204977,
+   31.466241
+  ],
+  "qleverMs": [
+   27.57927,
+   2.766602,
+   2.354205,
+   2.520301,
+   2.373248
+  ],
+  "fusekiRows": 9,
+  "qleverRows": 9,
+  "facet": {
+   "fuseki": {
+    "http://schema.org/Article": 853,
+    "http://schema.org/Event": 33,
+    "http://schema.org/Place": 442,
+    "http://www.w3.org/2004/02/skos/core#Concept": 164,
+    "https://example.org/asgs/places/def#DisasterEvent": 33,
+    "https://example.org/asgs/places/def#HeritagePlace": 442,
+    "https://example.org/asgs/places/def#QueenslandHeritagePlace": 442,
+    "https://example.org/asgs/stat/def#ClassificationItem": 168,
+    "https://example.org/asgs/text/def#WikipediaArticle": 853
+   },
+   "qlever": {
+    "http://schema.org/Article": 853,
+    "http://schema.org/Event": 33,
+    "http://schema.org/Place": 442,
+    "http://www.w3.org/2004/02/skos/core#Concept": 164,
+    "https://example.org/asgs/places/def#DisasterEvent": 33,
+    "https://example.org/asgs/places/def#HeritagePlace": 442,
+    "https://example.org/asgs/places/def#QueenslandHeritagePlace": 442,
+    "https://example.org/asgs/stat/def#ClassificationItem": 168,
+    "https://example.org/asgs/text/def#WikipediaArticle": 853
+   }
+  }
+ },
+ {
+  "name": "study-area-of-source",
+  "call": "[{\"head\":{\"vars\":[\"source\"]},\"results\":{\"bindings\":[{\"source\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/hazard/bom-tc/AU201011_14U\"}}]}}]",
+  "qlever": [
+   "study-area-of-source"
+  ],
+  "fusekiMs": [
+   4.409099
+  ],
+  "qleverMs": [],
+  "error": "qlever 500: {\n    \"exception\": \"Tried to allocate 625 MB, but only 97.2 MB were available\",\n    \"query\": \"PREFIX prov: <http://www.w3.org/ns/prov#>\\nCONSTRUCT {\\n  ?s ?p ?o .\\n}\\nWHERE {\\n  VALUES ?source { <https://example.org/asgs/hazard/bom-tc/AU201011_14U> }\\n  GRAPH ?area {\\n    ?area prov:wasD"
+ },
+ {
+  "name": "area-counts",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/31502140408\"},\"sh",
+  "qlever": [
+   "area-counts"
+  ],
+  "fusekiMs": [
+   47.005894,
+   48.211478,
+   46.157661,
+   45.101634,
+   47.107829
+  ],
+  "qleverMs": [
+   52.178548,
+   15.240323,
+   15.366594,
+   15.174344,
+   15.937948
+  ],
+  "fusekiRows": 1,
+  "qleverRows": 1,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": true
+ },
+ {
+  "name": "area-age-bands",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/31502140408\"},\"sh",
+  "qlever": [
+   "area-age-bands"
+  ],
+  "fusekiMs": [
+   81.721727,
+   82.811921,
+   80.396212,
+   79.635722,
+   78.239019
+  ],
+  "qleverMs": [
+   29.476744,
+   10.226339,
+   11.236066,
+   11.066129,
+   11.280334
+  ],
+  "fusekiRows": 3,
+  "qleverRows": 3,
+  "sameRows": true
+ },
+ {
+  "name": "area-counts",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/31502140408\"},\"sh",
+  "qlever": [
+   "area-counts"
+  ],
+  "fusekiMs": [
+   72.676315,
+   71.787189,
+   70.091214,
+   70.150424,
+   69.674864
+  ],
+  "qleverMs": [
+   28.128008,
+   15.540538,
+   15.240434,
+   15.35657,
+   14.773728
+  ],
+  "fusekiRows": 13,
+  "qleverRows": 13,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": true
+ },
+ {
+  "name": "area-counts",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/31502140408\"},\"sh",
+  "qlever": [
+   "area-counts"
+  ],
+  "fusekiMs": [
+   48.981563,
+   47.470206,
+   45.263629,
+   48.055632,
+   48.044736
+  ],
+  "qleverMs": [
+   28.590424,
+   15.066901,
+   14.731163,
+   15.32417,
+   16.343081
+  ],
+  "fusekiRows": 9,
+  "qleverRows": 9,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": true
+ },
+ {
+  "name": "area-health-conditions",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/31502140408\"},\"sh",
+  "qlever": [
+   "area-health-conditions"
+  ],
+  "fusekiMs": [
+   90.609862,
+   90.03347,
+   87.513498,
+   86.892329,
+   87.253135
+  ],
+  "qleverMs": [
+   33.529569,
+   11.146992,
+   11.640147,
+   11.532174,
+   11.281005
+  ],
+  "fusekiRows": 12,
+  "qleverRows": 12,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": true
+ },
+ {
+  "name": "area-seifa-deciles",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/31502140408\"},\"sh",
+  "qlever": [
+   "area-seifa-deciles"
+  ],
+  "fusekiMs": [
+   143.61375,
+   144.06356,
+   142.518984,
+   141.833737,
+   141.585391
+  ],
+  "qleverMs": [
+   27.616945,
+   11.416099,
+   12.149281,
+   11.717965,
+   11.328196
+  ],
+  "fusekiRows": 5,
+  "qleverRows": 5,
+  "sameRows": true
+ },
+ {
+  "name": "area-priority-facts",
+  "call": "[{\"head\":{\"vars\":[\"sa1\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/31502140408\"}},{\"sa1\":{\"type\":\"uri\",\"value\":\"htt",
+  "qlever": [
+   "area-priority-facts"
+  ],
+  "fusekiMs": [
+   13.099676,
+   13.954098,
+   13.077071,
+   13.331867,
+   13.160077
+  ],
+  "qleverMs": [
+   77.176673,
+   34.11912,
+   30.796975,
+   29.481515,
+   29.838085
+  ],
+  "fusekiRows": 2667,
+  "qleverRows": 2667,
+  "sameRows": true
+ },
+ {
+  "name": "pattern-export-rdf",
+  "call": "?iris=https://example.org/asgs/ed4/sa1/30605116601&iris=https://example.org/asgs/ed4/sa1/30605116602&iris=https://example.org/asgs/ed4/sa1/30605116604&iris=http",
+  "qlever": [
+   "pattern-export-rdf"
+  ],
+  "fusekiMs": [
+   3.683462,
+   4.301486,
+   2.399319,
+   1.997731,
+   2.194379
+  ],
+  "qleverMs": [
+   30042.414994,
+   4.779629,
+   2.16827,
+   1.986745,
+   2.103131
+  ],
+  "fusekiRows": 450,
+  "qleverRows": 450,
+  "sameRows": false
+ },
+ {
+  "name": "pattern-export-rdf",
+  "call": "?iris=https://example.org/asgs/ed4/sa1/30603115910&iris=https://example.org/asgs/ed4/sa1/30603115913&iris=https://example.org/asgs/ed4/sa1/30603115914&iris=http",
+  "qlever": [
+   "pattern-export-rdf"
+  ],
+  "fusekiMs": [
+   2.261661,
+   4.515199,
+   3.026928,
+   1.908356,
+   1.913044
+  ],
+  "qleverMs": [
+   25474.943696,
+   2.719182,
+   2.077562,
+   2.028048,
+   1.981287
+  ],
+  "fusekiRows": 450,
+  "qleverRows": 450,
+  "sameRows": false
+ },
+ {
+  "name": "pattern-export-rdf",
+  "call": "?iris=https://example.org/asgs/ed4/sa1/30603116117&iris=https://example.org/asgs/ed4/sa1/30603116118&iris=https://example.org/asgs/ed4/sa1/30602114812&iris=http",
+  "qlever": [
+   "pattern-export-rdf"
+  ],
+  "fusekiMs": [
+   2.101188,
+   3.681377,
+   3.421264,
+   2.637108,
+   2.059544
+  ],
+  "qleverMs": [
+   26588.968975,
+   2.72422,
+   2.477817,
+   2.16187,
+   2.475744
+  ],
+  "fusekiRows": 450,
+  "qleverRows": 450,
+  "sameRows": false
+ },
+ {
+  "name": "pattern-export-rdf",
+  "call": "?iris=https://example.org/asgs/ed4/sa1/30605116925&iris=https://example.org/asgs/ed4/sa1/30603116126&iris=https://example.org/asgs/ed4/sa1/30605116625&iris=http",
+  "qlever": [
+   "pattern-export-rdf"
+  ],
+  "fusekiMs": [
+   3.08808,
+   3.957004,
+   2.210292,
+   2.3274,
+   2.248961
+  ],
+  "qleverMs": [
+   25547.128057,
+   2.855929,
+   2.731781,
+   2.811492,
+   2.768045
+  ],
+  "fusekiRows": 420,
+  "qleverRows": 420,
+  "sameRows": false
+ },
+ {
+  "name": "pattern-export-rdf",
+  "call": "?iris=https://example.org/asgs/ed4/sa1/30603115817&iris=https://example.org/asgs/ed4/sa1/30603116142&iris=https://example.org/asgs/ed4/sa1/30605116929&iris=http",
+  "qlever": [
+   "pattern-export-rdf"
+  ],
+  "fusekiMs": [
+   2.197533,
+   3.04245,
+   2.439488,
+   2.092905,
+   1.920945
+  ],
+  "qleverMs": [
+   26697.074388,
+   2.352687,
+   1.928546,
+   1.644927,
+   1.664137
+  ],
+  "fusekiRows": 150,
+  "qleverRows": 150,
+  "sameRows": false
+ },
+ {
+  "name": "mesh-block-persons",
+  "call": "[{\"head\":{\"vars\":[\"fid\"]},\"results\":{\"bindings\":[{\"fid\":{\"type\":\"literal\",\"value\":\"57438\",\"datatype\":\"http://www.w3.org/2001/XMLSchema#integer\"}},{\"fid\":{\"type\"",
+  "qlever": [
+   "mesh-block-persons"
+  ],
+  "fusekiMs": [
+   3.817812,
+   4.766287,
+   3.583388,
+   3.241842,
+   3.196603
+  ],
+  "qleverMs": [
+   113.274493,
+   6.953795,
+   6.32895,
+   6.171252,
+   6.147585
+  ],
+  "fusekiRows": 7,
+  "qleverRows": 7,
+  "sameRows": true
+ },
+ {
+  "name": "area-counts",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/31501139703\"},\"sh",
+  "qlever": [
+   "area-counts"
+  ],
+  "fusekiMs": [
+   3.911434,
+   4.716692,
+   4.379813,
+   3.865505,
+   4.760679
+  ],
+  "qleverMs": [
+   30.002647,
+   6.166284,
+   5.689603,
+   7.849089,
+   5.705347
+  ],
+  "fusekiRows": 8,
+  "qleverRows": 8,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": false
+ },
+ {
+  "name": "area-age-bands",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/31501139703\"},\"sh",
+  "qlever": [
+   "area-age-bands"
+  ],
+  "fusekiMs": [
+   4.092007,
+   4.368927,
+   3.726104,
+   3.533574,
+   4.081072
+  ],
+  "qleverMs": [
+   13.413392,
+   3.132797,
+   2.992815,
+   2.997032,
+   3.488455
+  ],
+  "fusekiRows": 3,
+  "qleverRows": 3,
+  "sameRows": false
+ },
+ {
+  "name": "area-health-conditions",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/31501139703\"},\"sh",
+  "qlever": [
+   "area-health-conditions"
+  ],
+  "fusekiMs": [
+   4.289286,
+   3.770983,
+   3.134871,
+   2.958774,
+   2.861587
+  ],
+  "qleverMs": [
+   14.732968,
+   2.913907,
+   2.702115,
+   2.766453,
+   2.637418
+  ],
+  "fusekiRows": 12,
+  "qleverRows": 12,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": false
+ },
+ {
+  "name": "area-sa1-centroids",
+  "call": "[{\"head\":{\"vars\":[\"sa1\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/31502140408\"}},{\"sa1\":{\"type\":\"uri\",\"value\":\"htt",
+  "qlever": [
+   "area-sa1-centroids"
+  ],
+  "fusekiMs": [
+   45.983603,
+   46.589678,
+   46.83546,
+   46.223455,
+   46.589108
+  ],
+  "qleverMs": [
+   25.757158,
+   7.83009,
+   7.495144,
+   7.21569,
+   7.165054
+  ],
+  "fusekiRows": 270,
+  "qleverRows": 270,
+  "sameRows": false
+ },
+ {
+  "name": "area-counts",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/31502140713\"},\"sh",
+  "qlever": [
+   "area-counts"
+  ],
+  "fusekiMs": [
+   38.287274,
+   39.136919,
+   37.21973,
+   37.548266,
+   36.456025
+  ],
+  "qleverMs": [
+   33.74133,
+   8.949223,
+   8.691322,
+   8.389435,
+   9.184478
+  ],
+  "fusekiRows": 18,
+  "qleverRows": 18,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": true
+ },
+ {
+  "name": "area-age-bands",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/31502140713\"},\"sh",
+  "qlever": [
+   "area-age-bands"
+  ],
+  "fusekiMs": [
+   23.18631,
+   22.236343,
+   20.856027,
+   20.780122,
+   20.162868
+  ],
+  "qleverMs": [
+   19.22527,
+   4.963215,
+   4.654558,
+   4.501296,
+   4.636822
+  ],
+  "fusekiRows": 3,
+  "qleverRows": 3,
+  "sameRows": true
+ },
+ {
+  "name": "area-seifa-deciles",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/31502140713\"},\"sh",
+  "qlever": [
+   "area-seifa-deciles"
+  ],
+  "fusekiMs": [
+   35.167056,
+   35.659661,
+   34.192913,
+   34.709414,
+   33.85361
+  ],
+  "qleverMs": [
+   16.065642,
+   6.012902,
+   6.015576,
+   5.188215,
+   5.596733
+  ],
+  "fusekiRows": 4,
+  "qleverRows": 4,
+  "sameRows": true
+ },
+ {
+  "name": "area-health-conditions",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/31502140713\"},\"sh",
+  "qlever": [
+   "area-health-conditions"
+  ],
+  "fusekiMs": [
+   25.247977,
+   24.764376,
+   22.781558,
+   23.84134,
+   24.057197
+  ],
+  "qleverMs": [
+   26.481693,
+   5.062966,
+   4.912067,
+   5.684986,
+   5.536602
+  ],
+  "fusekiRows": 12,
+  "qleverRows": 12,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": true
+ },
+ {
+  "name": "area-counts",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/30602114814\"},\"sh",
+  "qlever": [
+   "area-counts"
+  ],
+  "fusekiMs": [
+   89.659414,
+   88.408833,
+   87.550685,
+   89.959778,
+   88.450916
+  ],
+  "qleverMs": [
+   37.721199,
+   11.852492,
+   11.669956,
+   12.57175,
+   11.559049
+  ],
+  "fusekiRows": 22,
+  "qleverRows": 22,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": true
+ },
+ {
+  "name": "area-age-bands",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/30602114814\"},\"sh",
+  "qlever": [
+   "area-age-bands"
+  ],
+  "fusekiMs": [
+   50.181289,
+   49.330463,
+   47.012437,
+   48.143728,
+   51.176334
+  ],
+  "qleverMs": [
+   23.951457,
+   7.551599,
+   7.682828,
+   7.586531,
+   7.524087
+  ],
+  "fusekiRows": 3,
+  "qleverRows": 3,
+  "sameRows": true
+ },
+ {
+  "name": "area-seifa-deciles",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/30602114814\"},\"sh",
+  "qlever": [
+   "area-seifa-deciles"
+  ],
+  "fusekiMs": [
+   83.213267,
+   84.120869,
+   84.39253,
+   83.756719,
+   82.275589
+  ],
+  "qleverMs": [
+   14.878538,
+   8.659714,
+   8.87511,
+   8.275053,
+   8.751183
+  ],
+  "fusekiRows": 5,
+  "qleverRows": 5,
+  "sameRows": true
+ },
+ {
+  "name": "area-health-conditions",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/30602114814\"},\"sh",
+  "qlever": [
+   "area-health-conditions"
+  ],
+  "fusekiMs": [
+   55.903792,
+   55.232727,
+   54.004711,
+   55.540603,
+   53.790306
+  ],
+  "qleverMs": [
+   38.543592,
+   7.616728,
+   7.879124,
+   7.945824,
+   8.236635
+  ],
+  "fusekiRows": 12,
+  "qleverRows": 12,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": true
+ },
+ {
+  "name": "area-counts",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/31502140408\"},\"sh",
+  "qlever": [
+   "area-counts"
+  ],
+  "fusekiMs": [
+   31.601424,
+   31.987288,
+   29.7998,
+   31.979536,
+   30.183741
+  ],
+  "qleverMs": [
+   32.574726,
+   8.217776,
+   8.356255,
+   8.267912,
+   7.679573
+  ],
+  "fusekiRows": 18,
+  "qleverRows": 18,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": true
+ },
+ {
+  "name": "area-age-bands",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/31502140408\"},\"sh",
+  "qlever": [
+   "area-age-bands"
+  ],
+  "fusekiMs": [
+   17.799836,
+   18.516349,
+   17.281842,
+   17.731381,
+   17.047849
+  ],
+  "qleverMs": [
+   18.82149,
+   4.619835,
+   4.704253,
+   4.438662,
+   5.219403
+  ],
+  "fusekiRows": 3,
+  "qleverRows": 3,
+  "sameRows": true
+ },
+ {
+  "name": "area-seifa-deciles",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/31502140408\"},\"sh",
+  "qlever": [
+   "area-seifa-deciles"
+  ],
+  "fusekiMs": [
+   31.805954,
+   30.648523,
+   30.339397,
+   29.249128,
+   30.457605
+  ],
+  "qleverMs": [
+   15.532096,
+   5.630344,
+   4.928673,
+   4.913039,
+   5.245502
+  ],
+  "fusekiRows": 3,
+  "qleverRows": 3,
+  "sameRows": true
+ },
+ {
+  "name": "area-health-conditions",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/31502140408\"},\"sh",
+  "qlever": [
+   "area-health-conditions"
+  ],
+  "fusekiMs": [
+   20.172924,
+   20.357382,
+   18.090645,
+   19.009374,
+   18.866919
+  ],
+  "qleverMs": [
+   20.023187,
+   4.616931,
+   4.801231,
+   4.686857,
+   4.666406
+  ],
+  "fusekiRows": 12,
+  "qleverRows": 12,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": true
+ },
+ {
+  "name": "pattern-export-rdf",
+  "call": "?iris=https://example.org/asgs/ed4/sa1/30603116109&iris=https://example.org/asgs/ed4/sa1/30603116121&iris=https://example.org/asgs/ed4/sa1/31501139703&iris=http",
+  "qlever": [
+   "pattern-export-rdf"
+  ],
+  "fusekiMs": [
+   2.637908,
+   3.54471,
+   1.764308,
+   1.919773,
+   1.497284
+  ],
+  "qleverMs": [
+   25133.272984,
+   3.588957,
+   2.365486,
+   2.368351,
+   2.166235
+  ],
+  "fusekiRows": 120,
+  "qleverRows": 120,
+  "sameRows": false
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=(belconnen*+OR+belconnen~1)&limit=7&after=*",
+  "qlever": [
+   "features-query-1",
+   "features-count-1"
+  ],
+  "fusekiMs": [
+   4.777635,
+   5.292824,
+   4.183236,
+   3.51162,
+   3.15391
+  ],
+  "qleverMs": [
+   31.067988,
+   3.397487,
+   3.580674,
+   3.005325,
+   2.91561
+  ],
+  "fusekiRows": 5,
+  "qleverRows": 5,
+  "total": {
+   "fuseki": 5,
+   "qlever": 5
+  },
+  "overlap": "5/5"
+ },
+ {
+  "name": "addresses-query",
+  "call": "?fields=[\"urn:jena:lucene:field#addrLabel\"]&query=(belconnen*+OR+belconnen~1)&limit=3&f=json",
+  "qlever": [
+   "addresses-query-1",
+   "addresses-count-1"
+  ],
+  "fusekiMs": [
+   5.754296,
+   6.268108,
+   4.563861,
+   4.248635,
+   4.249906
+  ],
+  "qleverMs": [
+   376.142806,
+   3.733516,
+   3.52527,
+   3.444989,
+   3.1482200000000002
+  ],
+  "fusekiRows": 3,
+  "qleverRows": 3,
+  "total": {
+   "fuseki": 7685,
+   "qlever": 7685
+  },
+  "overlap": "0/3"
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=(belconnen*+OR+belconnen~1)&filter={\"op\":\"s",
+  "qlever": [
+   "features-query-1-box",
+   "features-count-1-box"
+  ],
+  "fusekiMs": [
+   8.615147,
+   7.661656,
+   7.352698,
+   7.181819,
+   7.251365
+  ],
+  "qleverMs": [
+   6.722894999999999,
+   4.1715480000000005,
+   3.774418,
+   3.9682009999999996,
+   4.116424
+  ],
+  "fusekiRows": 0,
+  "qleverRows": 0,
+  "overlap": "0/0"
+ },
+ {
+  "name": "addresses-query",
+  "call": "?fields=[\"urn:jena:lucene:field#addrLabel\"]&query=(belconnen*+OR+belconnen~1)&filter={\"op\":\"s_intersects\",\"args\":[{\"property\":\"urn:jena:lucene:field#addrLocatio",
+  "qlever": [
+   "addresses-query-1-box",
+   "addresses-count-1-box"
+  ],
+  "fusekiMs": [
+   10.457874,
+   9.155293,
+   8.878355,
+   8.717632,
+   8.623791
+  ],
+  "qleverMs": [
+   7.82697,
+   4.000603,
+   4.481392,
+   4.002086,
+   4.3550059999999995
+  ],
+  "fusekiRows": 0,
+  "qleverRows": 0,
+  "overlap": "0/0"
+ },
+ {
+  "name": "labels",
+  "call": "?iri=https://example.org/asgs/ed4/sa2/801011002&iri=https://example.org/asgs/ed4/sa3/80101&iri=https://example.org/asgs/ed4/sal/80024&iri=https://example.org/as",
+  "qlever": [
+   "labels"
+  ],
+  "fusekiMs": [
+   1.530364,
+   1.392085,
+   1.113604,
+   0.971049,
+   0.803135
+  ],
+  "qleverMs": [
+   4.602149,
+   1.470463,
+   1.099648,
+   1.089998,
+   1.11121
+  ],
+  "fusekiRows": 5,
+  "qleverRows": 5,
+  "sameRows": true
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=(10^4+OR+10*)+AND+(northbourne*+OR+northbou",
+  "qlever": [
+   "features-query-2",
+   "features-count-2"
+  ],
+  "fusekiMs": [
+   4.310778,
+   5.24424,
+   4.193101,
+   3.347572,
+   3.21366
+  ],
+  "qleverMs": [
+   72.293426,
+   5.560979,
+   5.405294,
+   5.329358,
+   6.056058
+  ],
+  "fusekiRows": 0,
+  "qleverRows": 0,
+  "overlap": "0/0"
+ },
+ {
+  "name": "addresses-query",
+  "call": "?fields=[\"urn:jena:lucene:field#addrLabel\"]&query=(10^4+OR+10*)+AND+(northbourne*+OR+northbourne~1)&limit=3&f=json",
+  "qlever": [
+   "addresses-query-2",
+   "addresses-count-2"
+  ],
+  "fusekiMs": [
+   9.135154,
+   10.19813,
+   8.136443,
+   7.510387,
+   7.544659
+  ],
+  "qleverMs": [
+   33.119881,
+   6.352766,
+   5.836565,
+   5.705968,
+   5.84337
+  ],
+  "fusekiRows": 3,
+  "qleverRows": 3,
+  "total": {
+   "fuseki": 598,
+   "qlever": 598
+  },
+  "overlap": "0/3"
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=(10^4+OR+10*)+AND+(northbourne*+OR+northbou",
+  "qlever": [
+   "features-query-2-box",
+   "features-count-2-box"
+  ],
+  "fusekiMs": [
+   4.548404,
+   4.041541,
+   4.152239,
+   3.231566,
+   3.371028
+  ],
+  "qleverMs": [
+   8.699856,
+   6.128671,
+   6.179444999999999,
+   6.048795999999999,
+   6.019890999999999
+  ],
+  "fusekiRows": 0,
+  "qleverRows": 0,
+  "overlap": "0/0"
+ },
+ {
+  "name": "addresses-query",
+  "call": "?fields=[\"urn:jena:lucene:field#addrLabel\"]&query=(10^4+OR+10*)+AND+(northbourne*+OR+northbourne~1)&filter={\"op\":\"s_intersects\",\"args\":[{\"property\":\"urn:jena:lu",
+  "qlever": [
+   "addresses-query-2-box",
+   "addresses-count-2-box"
+  ],
+  "fusekiMs": [
+   13.620666,
+   12.827987,
+   12.655126,
+   12.502655,
+   12.464738
+  ],
+  "qleverMs": [
+   9.865387,
+   6.849297,
+   6.656015,
+   6.863818,
+   6.714468999999999
+  ],
+  "fusekiRows": 0,
+  "qleverRows": 0,
+  "overlap": "0/0"
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=(10^4+OR+10*)+AND+(northbourne*+OR+northbou",
+  "qlever": [
+   "features-query-2-box",
+   "features-count-2-box"
+  ],
+  "fusekiMs": [
+   4.562684,
+   3.848059,
+   3.424087,
+   3.31304,
+   3.187249
+  ],
+  "qleverMs": [
+   11.866984,
+   8.711732999999999,
+   9.88065,
+   8.573263,
+   8.524671000000001
+  ],
+  "fusekiRows": 0,
+  "qleverRows": 0,
+  "overlap": "0/0"
+ },
+ {
+  "name": "study-area-of-source",
+  "call": "[{\"head\":{\"vars\":[\"source\"]},\"results\":{\"bindings\":[{\"source\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/hazard/act-bushfire/2003-01-18\"}}]}}]",
+  "qlever": [
+   "study-area-of-source"
+  ],
+  "fusekiMs": [
+   2.266357
+  ],
+  "qleverMs": [],
+  "error": "qlever 500: {\n    \"exception\": \"Tried to allocate 625 MB, but only 97.2 MB were available\",\n    \"query\": \"PREFIX prov: <http://www.w3.org/ns/prov#>\\nCONSTRUCT {\\n  ?s ?p ?o .\\n}\\nWHERE {\\n  VALUES ?source { <https://example.org/asgs/hazard/act-bushfire/2003-01-18> }\\n  GRAPH ?area {\\n    ?area prov:"
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=*&filter={\"op\":\"and\",\"args\":[{\"op\":\"=\",\"arg",
+  "qlever": [
+   "features-query-0-box",
+   "features-count-0-box"
+  ],
+  "fusekiMs": [
+   8.465551,
+   8.852516,
+   7.770099,
+   6.572158,
+   6.486328
+  ],
+  "qleverMs": [
+   41.4447,
+   8.104355,
+   3.751131,
+   4.040109,
+   3.554134
+  ],
+  "fusekiRows": 108,
+  "qleverRows": 109,
+  "total": {
+   "fuseki": 108,
+   "qlever": 109
+  },
+  "overlap": "108/108"
+ },
+ {
+  "name": "features-facet",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=(10^4+OR+10*)+AND+(northbourne*+OR+northbou",
+  "qlever": [
+   "features-facet-2-box"
+  ],
+  "fusekiMs": [
+   4.005147,
+   4.897866,
+   3.70354,
+   2.912444,
+   2.845627
+  ],
+  "qleverMs": [
+   88.65079,
+   6.643806,
+   5.757922,
+   5.488359,
+   5.567328
+  ],
+  "fusekiRows": 0,
+  "qleverRows": 0,
+  "facet": {
+   "fuseki": {},
+   "qlever": {}
+  }
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=(10^4+OR+10*)+AND+(northbourne*+OR+northbou",
+  "qlever": [
+   "features-query-2-box",
+   "features-count-2-box"
+  ],
+  "fusekiMs": [
+   4.616361,
+   3.989353,
+   3.358649,
+   3.143683,
+   3.155652
+  ],
+  "qleverMs": [
+   13.226690999999999,
+   8.790332,
+   8.607085000000001,
+   8.997634999999999,
+   8.601175
+  ],
+  "fusekiRows": 0,
+  "qleverRows": 0,
+  "overlap": "0/0"
+ },
+ {
+  "name": "documents-query",
+  "call": "?fields=[\"urn:jena:lucene:field#docAll\"]&query=docAll:(10+northbourne*)+AND+(docTitle:(10+northbourne*)^3+OR+docAbstract:(10+northbourne*)+OR+docBody:(10+northb",
+  "qlever": [
+   "documents-query-2",
+   "documents-count-2"
+  ],
+  "fusekiMs": [
+   4.217056,
+   4.612725,
+   3.441143,
+   3.145947,
+   3.003762
+  ],
+  "qleverMs": [
+   25.349851,
+   4.231229000000001,
+   4.125769,
+   3.8942879999999995,
+   3.816751
+  ],
+  "fusekiRows": 40,
+  "qleverRows": 40,
+  "total": {
+   "fuseki": 95,
+   "qlever": 95
+  },
+  "overlap": "30/40"
+ },
+ {
+  "name": "addresses-query",
+  "call": "?fields=[\"urn:jena:lucene:field#addrLabel\"]&query=(10^4+OR+10*)+AND+(northbourne*+OR+northbourne~1)&filter={\"op\":\"s_intersects\",\"args\":[{\"property\":\"urn:jena:lu",
+  "qlever": [
+   "addresses-query-2-box",
+   "addresses-count-2-box"
+  ],
+  "fusekiMs": [
+   12.502075,
+   13.36524,
+   11.944542,
+   11.578649,
+   11.757619
+  ],
+  "qleverMs": [
+   394.64938500000005,
+   7.216743,
+   6.572749,
+   6.792391,
+   6.595153
+  ],
+  "fusekiRows": 0,
+  "qleverRows": 0,
+  "overlap": "0/0"
+ },
+ {
+  "name": "labels",
+  "call": "?iri=https://example.org/asgs/ed4/sa2/101021611&iri=https://example.org/asgs/ed4/sa2/101031015&iri=https://example.org/asgs/ed4/sa2/101061542&iri=https://exampl",
+  "qlever": [
+   "labels"
+  ],
+  "fusekiMs": [
+   2.493941,
+   2.06384,
+   1.813843,
+   1.804278,
+   1.786892
+  ],
+  "qleverMs": [
+   6.125672,
+   1.662935,
+   1.71938,
+   1.594421,
+   1.806191
+  ],
+  "fusekiRows": 50,
+  "qleverRows": 50,
+  "sameRows": true
+ },
+ {
+  "name": "area-counts",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/80111114101\"},\"sh",
+  "qlever": [
+   "area-counts"
+  ],
+  "fusekiMs": [
+   16.371052,
+   16.571616,
+   14.713038,
+   14.26423,
+   15.744276
+  ],
+  "qleverMs": [
+   40.225662,
+   8.940076,
+   7.93646,
+   8.503657,
+   9.015311
+  ],
+  "fusekiRows": 1,
+  "qleverRows": 1,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": true
+ },
+ {
+  "name": "labels",
+  "call": "?iri=https://example.org/asgs/ed4/sa2/801061062&iri=https://example.org/asgs/ed4/sa2/801061063&iri=https://example.org/asgs/ed4/sa2/801061066&iri=https://exampl",
+  "qlever": [
+   "labels"
+  ],
+  "fusekiMs": [
+   2.689583,
+   2.397763,
+   2.070738,
+   1.897697,
+   1.900371
+  ],
+  "qleverMs": [
+   5.749166,
+   2.068505,
+   1.72132,
+   1.613057,
+   1.741652
+  ],
+  "fusekiRows": 50,
+  "qleverRows": 50,
+  "sameRows": true
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=(10^4+OR+10*)+AND+(northbourne*+OR+northbou",
+  "qlever": [
+   "features-query-2-box",
+   "features-count-2-box"
+  ],
+  "fusekiMs": [
+   5.169691,
+   4.601382,
+   5.450194,
+   4.528632,
+   4.096108
+  ],
+  "qleverMs": [
+   12.544160999999999,
+   9.540003,
+   9.179748,
+   8.973773000000001,
+   8.987703
+  ],
+  "fusekiRows": 0,
+  "qleverRows": 0,
+  "overlap": "0/0"
+ },
+ {
+  "name": "labels",
+  "call": "?iri=https://example.org/asgs/ed4/sa2/801101137&iri=https://example.org/asgs/ed4/sa2/801101139&iri=https://example.org/asgs/ed4/sa2/801101145&iri=https://exampl",
+  "qlever": [
+   "labels"
+  ],
+  "fusekiMs": [
+   1.696152,
+   1.557152,
+   1.374977,
+   1.222437,
+   1.12535
+  ],
+  "qleverMs": [
+   4.658027,
+   1.379724,
+   1.295006,
+   1.185392,
+   1.216518
+  ],
+  "fusekiRows": 6,
+  "qleverRows": 6,
+  "sameRows": true
+ },
+ {
+  "name": "area-age-bands",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/80111114101\"},\"sh",
+  "qlever": [
+   "area-age-bands"
+  ],
+  "fusekiMs": [
+   24.280563,
+   24.36532,
+   22.640294,
+   22.228432,
+   21.924669
+  ],
+  "qleverMs": [
+   22.51812,
+   4.990049,
+   4.662054,
+   5.027225,
+   4.949552
+  ],
+  "fusekiRows": 3,
+  "qleverRows": 3,
+  "sameRows": true
+ },
+ {
+  "name": "documents-facet",
+  "call": "?fields=[\"urn:jena:lucene:field#docAll\"]&query=10+northbourne*&filter={\"op\":\"in\",\"args\":[{\"property\":\"urn:jena:lucene:field#docSa2\"},[\"https://example.org/asgs/",
+  "qlever": [
+   "documents-facet-2-area"
+  ],
+  "fusekiMs": [
+   3.904078,
+   3.82212,
+   3.3029,
+   3.104651,
+   3.408629
+  ],
+  "qleverMs": [
+   15.141656,
+   3.756124,
+   3.471354,
+   3.597044,
+   3.647861
+  ],
+  "fusekiRows": 4,
+  "qleverRows": 4,
+  "facet": {
+   "fuseki": {
+    "http://schema.org/Article": 33,
+    "http://www.w3.org/2004/02/skos/core#Concept": 1,
+    "https://example.org/asgs/stat/def#ClassificationItem": 1,
+    "https://example.org/asgs/text/def#WikipediaArticle": 33
+   },
+   "qlever": {
+    "http://schema.org/Article": 33,
+    "http://www.w3.org/2004/02/skos/core#Concept": 1,
+    "https://example.org/asgs/stat/def#ClassificationItem": 1,
+    "https://example.org/asgs/text/def#WikipediaArticle": 33
+   }
+  }
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=(10^4+OR+10*)+AND+(northbourne*+OR+northbou",
+  "qlever": [
+   "features-query-2-box",
+   "features-count-2-box"
+  ],
+  "fusekiMs": [
+   5.065312,
+   4.405666,
+   4.511666,
+   4.13048,
+   4.370583
+  ],
+  "qleverMs": [
+   10.115532,
+   9.37665,
+   9.024864,
+   9.283655,
+   9.285368
+  ],
+  "fusekiRows": 0,
+  "qleverRows": 0,
+  "overlap": "0/0"
+ },
+ {
+  "name": "features-fids",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=*&filter={\"op\":\"and\",\"args\":[{\"op\":\"=\",\"arg",
+  "qlever": [
+   "features-fids"
+  ],
+  "fusekiMs": [
+   4.768754,
+   4.264142,
+   4.218283,
+   4.005251,
+   3.845811
+  ],
+  "qleverMs": [
+   3.709434,
+   1.834512,
+   1.867711,
+   1.888744,
+   1.7141
+  ],
+  "fusekiRows": 64,
+  "qleverRows": 65,
+  "overlap": "64/64"
+ },
+ {
+  "name": "features-fids",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=*&filter={\"op\":\"and\",\"args\":[{\"op\":\"=\",\"arg",
+  "qlever": [
+   "features-fids"
+  ],
+  "fusekiMs": [
+   3.718177,
+   3.48508,
+   3.271572,
+   3.167776,
+   2.937668
+  ],
+  "qleverMs": [
+   3.43828,
+   1.784566,
+   1.741121,
+   1.546517,
+   1.550718
+  ],
+  "fusekiRows": 10,
+  "qleverRows": 11,
+  "overlap": "10/10"
+ },
+ {
+  "name": "area-counts",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/80111114101\"},\"sh",
+  "qlever": [
+   "area-counts"
+  ],
+  "fusekiMs": [
+   22.651692,
+   21.739137,
+   21.205126,
+   20.062781,
+   20.051363
+  ],
+  "qleverMs": [
+   26.677915,
+   9.300406,
+   8.843526,
+   8.556557,
+   10.887414
+  ],
+  "fusekiRows": 12,
+  "qleverRows": 12,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": true
+ },
+ {
+  "name": "area-counts",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/80111114101\"},\"sh",
+  "qlever": [
+   "area-counts"
+  ],
+  "fusekiMs": [
+   18.087897,
+   18.925662,
+   18.265214,
+   17.577887,
+   18.066174
+  ],
+  "qleverMs": [
+   26.529765,
+   9.198597,
+   9.549558,
+   8.716549,
+   9.009872
+  ],
+  "fusekiRows": 22,
+  "qleverRows": 22,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": true
+ },
+ {
+  "name": "area-health-conditions",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/80111114101\"},\"sh",
+  "qlever": [
+   "area-health-conditions"
+  ],
+  "fusekiMs": [
+   26.475659,
+   26.905358,
+   25.112469,
+   25.909273,
+   26.880911
+  ],
+  "qleverMs": [
+   26.593116,
+   5.344625,
+   5.313657,
+   5.597257,
+   5.521101
+  ],
+  "fusekiRows": 12,
+  "qleverRows": 12,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": true
+ },
+ {
+  "name": "area-seifa-deciles",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/80111114101\"},\"sh",
+  "qlever": [
+   "area-seifa-deciles"
+  ],
+  "fusekiMs": [
+   40.325363,
+   41.021489,
+   38.638885,
+   38.49676,
+   38.634458
+  ],
+  "qleverMs": [
+   23.429383,
+   6.397782,
+   6.230623,
+   6.123145,
+   5.929698
+  ],
+  "fusekiRows": 6,
+  "qleverRows": 6,
+  "sameRows": true
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=(10^4+OR+10*)+AND+(northbourne*+OR+northbou",
+  "qlever": [
+   "features-query-2-box",
+   "features-count-2-box"
+  ],
+  "fusekiMs": [
+   4.868535,
+   5.01107,
+   4.971907,
+   5.388831,
+   4.749225
+  ],
+  "qleverMs": [
+   10.22312,
+   9.863647,
+   10.249863999999999,
+   9.730612,
+   9.607499
+  ],
+  "fusekiRows": 0,
+  "qleverRows": 0,
+  "overlap": "0/0"
+ },
+ {
+  "name": "area-priority-facts",
+  "call": "[{\"head\":{\"vars\":[\"sa1\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/80111114101\"}},{\"sa1\":{\"type\":\"uri\",\"value\":\"htt",
+  "qlever": [
+   "area-priority-facts"
+  ],
+  "fusekiMs": [
+   4.475932,
+   4.492146,
+   4.471064,
+   4.392006,
+   4.414309
+  ],
+  "qleverMs": [
+   74.09122,
+   25.292461,
+   25.635921,
+   26.424481,
+   24.09357
+  ],
+  "fusekiRows": 530,
+  "qleverRows": 530,
+  "sameRows": true
+ },
+ {
+  "name": "pattern-export-rdf",
+  "call": "?iris=https://example.org/asgs/ed4/sa1/80110113605&iris=https://example.org/asgs/ed4/sa1/80110113901&iris=https://example.org/asgs/ed4/sa1/80107108007&iris=http",
+  "qlever": [
+   "pattern-export-rdf"
+  ],
+  "fusekiMs": [
+   2.499025,
+   2.595774,
+   1.131942,
+   1.357061,
+   1.061375
+  ],
+  "qleverMs": [
+   29990.734043,
+   2.250463,
+   1.64642,
+   1.676796,
+   1.482271
+  ],
+  "fusekiRows": 90,
+  "qleverRows": 90,
+  "sameRows": false
+ },
+ {
+  "name": "area-sa1-centroids",
+  "call": "[{\"head\":{\"vars\":[\"sa1\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/80111114101\"}},{\"sa1\":{\"type\":\"uri\",\"value\":\"htt",
+  "qlever": [
+   "area-sa1-centroids"
+  ],
+  "fusekiMs": [
+   15.438833,
+   15.75419,
+   17.52045,
+   15.466555,
+   17.941056
+  ],
+  "qleverMs": [
+   20.503501,
+   4.861099,
+   5.518433,
+   5.147252,
+   4.104526
+  ],
+  "fusekiRows": 69,
+  "qleverRows": 69,
+  "sameRows": false
+ },
+ {
+  "name": "area-counts",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/80111114006\"},\"sh",
+  "qlever": [
+   "area-counts"
+  ],
+  "fusekiMs": [
+   4.237647,
+   4.693556,
+   3.849391,
+   3.415153,
+   3.2673
+  ],
+  "qleverMs": [
+   29.975512,
+   6.552687,
+   5.553927,
+   5.643924,
+   5.705421
+  ],
+  "fusekiRows": 4,
+  "qleverRows": 4,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": true
+ },
+ {
+  "name": "area-age-bands",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/80111114006\"},\"sh",
+  "qlever": [
+   "area-age-bands"
+  ],
+  "fusekiMs": [
+   2.828426,
+   2.915999,
+   2.531081,
+   2.270118,
+   3.100388
+  ],
+  "qleverMs": [
+   14.032092,
+   2.803826,
+   2.780927,
+   2.732744,
+   3.102427
+  ],
+  "fusekiRows": 2,
+  "qleverRows": 2,
+  "sameRows": true
+ },
+ {
+  "name": "area-seifa-deciles",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/80111114006\"},\"sh",
+  "qlever": [
+   "area-seifa-deciles"
+  ],
+  "fusekiMs": [
+   3.857273,
+   3.588774,
+   3.322683,
+   3.169758,
+   3.176172
+  ],
+  "qleverMs": [
+   11.550793,
+   3.135391,
+   3.133799,
+   2.981604,
+   3.132678
+  ],
+  "fusekiRows": 1,
+  "qleverRows": 1,
+  "sameRows": true
+ },
+ {
+  "name": "area-health-conditions",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/80111114006\"},\"sh",
+  "qlever": [
+   "area-health-conditions"
+  ],
+  "fusekiMs": [
+   2.900968,
+   3.098025,
+   2.695288,
+   2.587085,
+   2.452833
+  ],
+  "qleverMs": [
+   15.177254,
+   2.954318,
+   2.842531,
+   2.778784,
+   2.695959
+  ],
+  "fusekiRows": 10,
+  "qleverRows": 10,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": true
+ },
+ {
+  "name": "area-counts",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/80111114101\"},\"sh",
+  "qlever": [
+   "area-counts"
+  ],
+  "fusekiMs": [
+   12.926194,
+   13.737696,
+   12.771982,
+   12.575156,
+   12.322145
+  ],
+  "qleverMs": [
+   31.63152,
+   6.948092,
+   7.083316,
+   6.675452,
+   6.32892
+  ],
+  "fusekiRows": 18,
+  "qleverRows": 18,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": true
+ },
+ {
+  "name": "area-age-bands",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/80111114101\"},\"sh",
+  "qlever": [
+   "area-age-bands"
+  ],
+  "fusekiMs": [
+   7.653855,
+   7.981118,
+   7.196297,
+   6.759097,
+   6.498165
+  ],
+  "qleverMs": [
+   20.028128,
+   3.650767,
+   3.208712,
+   3.013878,
+   3.252418
+  ],
+  "fusekiRows": 3,
+  "qleverRows": 3,
+  "sameRows": true
+ },
+ {
+  "name": "area-seifa-deciles",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/80111114101\"},\"sh",
+  "qlever": [
+   "area-seifa-deciles"
+  ],
+  "fusekiMs": [
+   11.655832,
+   11.29679,
+   10.723007,
+   11.087276,
+   10.446069
+  ],
+  "qleverMs": [
+   12.172959,
+   3.767443,
+   3.646931,
+   3.757679,
+   3.47991
+  ],
+  "fusekiRows": 6,
+  "qleverRows": 6,
+  "sameRows": true
+ },
+ {
+  "name": "area-health-conditions",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/80111114101\"},\"sh",
+  "qlever": [
+   "area-health-conditions"
+  ],
+  "fusekiMs": [
+   8.132666,
+   7.924223,
+   7.672293,
+   7.289517,
+   7.184819
+  ],
+  "qleverMs": [
+   18.882773,
+   3.379779,
+   3.200789,
+   3.136804,
+   3.246038
+  ],
+  "fusekiRows": 12,
+  "qleverRows": 12,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": true
+ },
+ {
+  "name": "area-counts",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/80111114001\"},\"sh",
+  "qlever": [
+   "area-counts"
+  ],
+  "fusekiMs": [
+   30.867511,
+   32.07614,
+   30.1628,
+   33.083658,
+   29.44612
+  ],
+  "qleverMs": [
+   32.365252,
+   7.876234,
+   7.732003,
+   8.33404,
+   7.746665
+  ],
+  "fusekiRows": 34,
+  "qleverRows": 34,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": true
+ },
+ {
+  "name": "area-age-bands",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/80111114001\"},\"sh",
+  "qlever": [
+   "area-age-bands"
+  ],
+  "fusekiMs": [
+   16.798535,
+   16.229292,
+   15.195512,
+   14.452823,
+   14.171916
+  ],
+  "qleverMs": [
+   17.682632,
+   4.154556,
+   3.930589,
+   3.722806,
+   3.819402
+  ],
+  "fusekiRows": 3,
+  "qleverRows": 3,
+  "sameRows": true
+ },
+ {
+  "name": "area-seifa-deciles",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/80111114001\"},\"sh",
+  "qlever": [
+   "area-seifa-deciles"
+  ],
+  "fusekiMs": [
+   24.272089,
+   24.910751,
+   28.136327,
+   24.261383,
+   27.22097
+  ],
+  "qleverMs": [
+   13.618066,
+   4.607768,
+   4.589191,
+   5.079028,
+   4.48291
+  ],
+  "fusekiRows": 4,
+  "qleverRows": 4,
+  "sameRows": true
+ },
+ {
+  "name": "area-health-conditions",
+  "call": "[{\"head\":{\"vars\":[\"sa1\",\"share\",\"shareLow\",\"shareHigh\"]},\"results\":{\"bindings\":[{\"sa1\":{\"type\":\"uri\",\"value\":\"https://example.org/asgs/ed3/sa1/80111114001\"},\"sh",
+  "qlever": [
+   "area-health-conditions"
+  ],
+  "fusekiMs": [
+   17.626852,
+   17.391058,
+   17.017034,
+   15.892481,
+   15.358406
+  ],
+  "qleverMs": [
+   18.37948,
+   4.163829,
+   3.972452,
+   3.91768,
+   4.36989
+  ],
+  "fusekiRows": 12,
+  "qleverRows": 12,
+  "total": {
+   "fuseki": null,
+   "qlever": null
+  },
+  "sameRows": true
+ },
+ {
+  "name": "features-query",
+  "call": "?filter={\"op\":\"and\",\"args\":[{\"op\":\"=\",\"args\":[{\"property\":\"urn:jena:lucene:field#layer\"},\"sa2\"]},{\"op\":\"in\",\"args\":[{\"property\":\"urn:jena:lucene:field#fid\"},[18",
+  "qlever": [
+   "features-query-0",
+   "features-count-0"
+  ],
+  "fusekiMs": [
+   3.525639,
+   3.946102,
+   2.854088,
+   2.349067,
+   3.022381
+  ],
+  "qleverMs": [
+   151.190834,
+   3.075381,
+   2.8059149999999997,
+   2.5478319999999997,
+   2.934488
+  ],
+  "fusekiRows": 10,
+  "qleverRows": 10,
+  "total": {
+   "fuseki": 10,
+   "qlever": 10
+  },
+  "overlap": "10/10"
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=*&filter={\"op\":\"and\",\"args\":[{\"op\":\"=\",\"arg",
+  "qlever": [
+   "features-query-0-box",
+   "features-count-0-box"
+  ],
+  "fusekiMs": [
+   7.397549,
+   7.578051,
+   6.622663,
+   6.742423,
+   6.382901
+  ],
+  "qleverMs": [
+   4.92778,
+   3.736977,
+   3.519008,
+   4.112353,
+   4.494777
+  ],
+  "fusekiRows": 108,
+  "qleverRows": 109,
+  "total": {
+   "fuseki": 108,
+   "qlever": 109
+  },
+  "overlap": "108/108"
+ },
+ {
+  "name": "features-facet",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=(10^4+OR+10*)+AND+(northbourne*+OR+northbou",
+  "qlever": [
+   "features-facet-2-box"
+  ],
+  "fusekiMs": [
+   4.088727,
+   3.143073,
+   3.116873,
+   2.665855,
+   2.622178
+  ],
+  "qleverMs": [
+   6.055334,
+   5.510588,
+   5.467529,
+   5.41896,
+   5.379936
+  ],
+  "fusekiRows": 0,
+  "qleverRows": 0,
+  "facet": {
+   "fuseki": {},
+   "qlever": {}
+  }
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=(10^4+OR+10*)+AND+(northbourne*+OR+northbou",
+  "qlever": [
+   "features-query-2-box",
+   "features-count-2-box"
+  ],
+  "fusekiMs": [
+   3.716301,
+   3.186378,
+   3.072587,
+   2.967409,
+   3.533176
+  ],
+  "qleverMs": [
+   9.1707,
+   8.703756,
+   8.699639999999999,
+   8.670786,
+   9.472724
+  ],
+  "fusekiRows": 0,
+  "qleverRows": 0,
+  "overlap": "0/0"
+ },
+ {
+  "name": "documents-query",
+  "call": "?fields=[\"urn:jena:lucene:field#docAll\"]&query=docAll:(10+northbourne*)+AND+(docTitle:(10+northbourne*)^3+OR+docAbstract:(10+northbourne*)+OR+docBody:(10+northb",
+  "qlever": [
+   "documents-query-2",
+   "documents-count-2"
+  ],
+  "fusekiMs": [
+   4.01806,
+   3.34386,
+   3.353489,
+   3.187109,
+   2.93533
+  ],
+  "qleverMs": [
+   4.0509699999999995,
+   4.568329,
+   3.903278,
+   7.208374,
+   3.744178
+  ],
+  "fusekiRows": 40,
+  "qleverRows": 40,
+  "total": {
+   "fuseki": 95,
+   "qlever": 95
+  },
+  "overlap": "30/40"
+ },
+ {
+  "name": "addresses-query",
+  "call": "?fields=[\"urn:jena:lucene:field#addrLabel\"]&query=(10^4+OR+10*)+AND+(northbourne*+OR+northbourne~1)&filter={\"op\":\"s_intersects\",\"args\":[{\"property\":\"urn:jena:lu",
+  "qlever": [
+   "addresses-query-2-box",
+   "addresses-count-2-box"
+  ],
+  "fusekiMs": [
+   12.292971,
+   11.647078,
+   11.277972,
+   11.50197,
+   11.350051
+  ],
+  "qleverMs": [
+   6.875914,
+   6.478895,
+   6.4842949999999995,
+   7.369628,
+   6.978638
+  ],
+  "fusekiRows": 0,
+  "qleverRows": 0,
+  "overlap": "0/0"
+ },
+ {
+  "name": "documents-facet",
+  "call": "?fields=[\"urn:jena:lucene:field#docAll\"]&query=10+northbourne*&filter={\"op\":\"in\",\"args\":[{\"property\":\"urn:jena:lucene:field#docSa2\"},[\"https://example.org/asgs/",
+  "qlever": [
+   "documents-facet-2-area"
+  ],
+  "fusekiMs": [
+   3.684928,
+   3.050644,
+   2.951444,
+   2.90191,
+   2.793456
+  ],
+  "qleverMs": [
+   3.683197,
+   3.548784,
+   3.519679,
+   3.198516,
+   3.320971
+  ],
+  "fusekiRows": 4,
+  "qleverRows": 4,
+  "facet": {
+   "fuseki": {
+    "http://schema.org/Article": 33,
+    "http://www.w3.org/2004/02/skos/core#Concept": 1,
+    "https://example.org/asgs/stat/def#ClassificationItem": 1,
+    "https://example.org/asgs/text/def#WikipediaArticle": 33
+   },
+   "qlever": {
+    "http://schema.org/Article": 33,
+    "http://www.w3.org/2004/02/skos/core#Concept": 1,
+    "https://example.org/asgs/stat/def#ClassificationItem": 1,
+    "https://example.org/asgs/text/def#WikipediaArticle": 33
+   }
+  }
+ },
+ {
+  "name": "features-query",
+  "call": "?filter={\"op\":\"and\",\"args\":[{\"op\":\"=\",\"args\":[{\"property\":\"urn:jena:lucene:field#layer\"},\"sa2\"]},{\"op\":\"in\",\"args\":[{\"property\":\"urn:jena:lucene:field#fid\"},[18",
+  "qlever": [
+   "features-query-0",
+   "features-count-0"
+  ],
+  "fusekiMs": [
+   3.454532,
+   2.380525,
+   2.253753,
+   2.293534,
+   2.041044
+  ],
+  "qleverMs": [
+   2.816071,
+   2.541478,
+   2.46439,
+   2.448036,
+   2.329547
+  ],
+  "fusekiRows": 10,
+  "qleverRows": 10,
+  "total": {
+   "fuseki": 10,
+   "qlever": 10
+  },
+  "overlap": "10/10"
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=*&filter={\"op\":\"and\",\"args\":[{\"op\":\"=\",\"arg",
+  "qlever": [
+   "features-query-0-box",
+   "features-count-0-box"
+  ],
+  "fusekiMs": [
+   1.88572,
+   1.791247,
+   1.725859,
+   1.638707,
+   1.596084
+  ],
+  "qleverMs": [
+   5.678041,
+   2.779025,
+   2.7107020000000004,
+   2.770703,
+   2.6440409999999996
+  ],
+  "fusekiRows": 1,
+  "qleverRows": 1,
+  "total": {
+   "fuseki": 1,
+   "qlever": 3
+  },
+  "overlap": "0/1"
+ },
+ {
+  "name": "labels",
+  "call": "?iri=https://example.org/asgs/ed4/ste/8&f=json",
+  "qlever": [
+   "labels"
+  ],
+  "fusekiMs": [
+   0.862398,
+   0.88975,
+   0.806014,
+   0.742638,
+   0.768808
+  ],
+  "qleverMs": [
+   4.686467,
+   1.092696,
+   1.123411,
+   1.024703,
+   0.960707
+  ],
+  "fusekiRows": 1,
+  "qleverRows": 1,
+  "sameRows": true
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=(10^4+OR+10*)+AND+(northbourne*+OR+northbou",
+  "qlever": [
+   "features-query-2",
+   "features-count-2"
+  ],
+  "fusekiMs": [
+   3.502874,
+   3.133579,
+   3.004374,
+   2.943412,
+   2.849671
+  ],
+  "qleverMs": [
+   6.301919,
+   5.177075,
+   5.244248,
+   5.045717,
+   5.325519
+  ],
+  "fusekiRows": 0,
+  "qleverRows": 0,
+  "overlap": "0/0"
+ },
+ {
+  "name": "addresses-query",
+  "call": "?fields=[\"urn:jena:lucene:field#addrLabel\"]&query=(10^4+OR+10*)+AND+(northbourne*+OR+northbourne~1)&limit=3&f=json",
+  "qlever": [
+   "addresses-query-2",
+   "addresses-count-2"
+  ],
+  "fusekiMs": [
+   8.31413,
+   7.82961,
+   7.344389,
+   7.514305,
+   7.344168
+  ],
+  "qleverMs": [
+   8.915866000000001,
+   5.802477,
+   5.940225,
+   5.7706800000000005,
+   5.657068000000001
+  ],
+  "fusekiRows": 3,
+  "qleverRows": 3,
+  "total": {
+   "fuseki": 598,
+   "qlever": 598
+  },
+  "overlap": "0/3"
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=(10^4+OR+10*)+AND+(northbourne*+OR+northbou",
+  "qlever": [
+   "features-query-2-anc",
+   "features-count-2-anc"
+  ],
+  "fusekiMs": [
+   3.579756,
+   3.264806,
+   3.144836,
+   3.236383,
+   3.096202
+  ],
+  "qleverMs": [
+   19.022754,
+   17.477148,
+   17.443146,
+   17.599361000000002,
+   17.316885
+  ],
+  "fusekiRows": 0,
+  "qleverRows": 0,
+  "overlap": "0/0"
+ },
+ {
+  "name": "addresses-query",
+  "call": "?fields=[\"urn:jena:lucene:field#addrLabel\"]&query=(10^4+OR+10*)+AND+(northbourne*+OR+northbourne~1)&filter={\"op\":\"=\",\"args\":[{\"property\":\"urn:jena:lucene:field#",
+  "qlever": [
+   "addresses-query-2",
+   "addresses-count-2"
+  ],
+  "fusekiMs": [
+   8.650846,
+   8.118334,
+   7.965254,
+   8.04251,
+   8.059872
+  ],
+  "qleverMs": [
+   13.152545,
+   9.564964,
+   9.254379,
+   9.238551000000001,
+   9.147594999999999
+  ],
+  "fusekiRows": 3,
+  "qleverRows": 3,
+  "total": {
+   "fuseki": 586,
+   "qlever": 586
+  },
+  "overlap": "0/3"
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=(fire*+OR+fire~1)&limit=7&after=*&f=json",
+  "qlever": [
+   "features-query-1",
+   "features-count-1"
+  ],
+  "fusekiMs": [
+   3.874574,
+   3.445863,
+   3.470567,
+   3.216474,
+   3.140769
+  ],
+  "qleverMs": [
+   7.546925,
+   3.574788,
+   3.005159,
+   3.380777,
+   3.1536739999999996
+  ],
+  "fusekiRows": 7,
+  "qleverRows": 1,
+  "total": {
+   "fuseki": 140,
+   "qlever": 1
+  },
+  "overlap": "1/7"
+ },
+ {
+  "name": "addresses-query",
+  "call": "?fields=[\"urn:jena:lucene:field#addrLabel\"]&query=(fire*+OR+fire~1)&limit=3&f=json",
+  "qlever": [
+   "addresses-query-1",
+   "addresses-count-1"
+  ],
+  "fusekiMs": [
+   9.365382,
+   11.297872,
+   9.398532,
+   9.206504,
+   7.801077
+  ],
+  "qleverMs": [
+   105.52107,
+   3.9139229999999996,
+   4.349603,
+   3.7579089999999997,
+   3.5174770000000004
+  ],
+  "fusekiRows": 3,
+  "qleverRows": 3,
+  "total": {
+   "fuseki": 13338,
+   "qlever": 3839
+  },
+  "overlap": "0/3"
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=(fire*+OR+fire~1)&filter={\"op\":\"=\",\"args\":[",
+  "qlever": [
+   "features-query-1-anc",
+   "features-count-1-anc"
+  ],
+  "fusekiMs": [
+   3.69223,
+   3.100889,
+   3.119227,
+   2.82213,
+   2.649028
+  ],
+  "qleverMs": [
+   12.649236,
+   6.2865660000000005,
+   7.543656,
+   6.174798,
+   6.2010179999999995
+  ],
+  "fusekiRows": 0,
+  "qleverRows": 0,
+  "overlap": "0/0"
+ },
+ {
+  "name": "addresses-query",
+  "call": "?fields=[\"urn:jena:lucene:field#addrLabel\"]&query=(fire*+OR+fire~1)&filter={\"op\":\"=\",\"args\":[{\"property\":\"urn:jena:lucene:field#addrSte\"},\"https://example.org/a",
+  "qlever": [
+   "addresses-query-1",
+   "addresses-count-1"
+  ],
+  "fusekiMs": [
+   10.273911,
+   9.588314,
+   6.618265,
+   8.276066,
+   6.104081
+  ],
+  "qleverMs": [
+   11.673888,
+   4.4065639999999995,
+   4.268497,
+   4.0026969999999995,
+   4.279224
+  ],
+  "fusekiRows": 3,
+  "qleverRows": 3,
+  "total": {
+   "fuseki": 63,
+   "qlever": 20
+  },
+  "overlap": "2/3"
+ },
+ {
+  "name": "labels",
+  "call": "?iri=https://example.org/asgs/ed4/sal/40435&iri=https://example.org/asgs/ed4/sal/11528&iri=https://example.org/asgs/ed4/sal/11575&iri=https://example.org/asgs/e",
+  "qlever": [
+   "labels"
+  ],
+  "fusekiMs": [
+   1.641752,
+   1.229441,
+   0.937151,
+   0.885433,
+   0.868488
+  ],
+  "qleverMs": [
+   4.994722,
+   1.125315,
+   1.104012,
+   1.449443,
+   1.042289
+  ],
+  "fusekiRows": 7,
+  "qleverRows": 7,
+  "sameRows": true
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=*&filter={\"op\":\"and\",\"args\":[{\"op\":\"=\",\"arg",
+  "qlever": [
+   "features-query-0-box",
+   "features-count-0-box"
+  ],
+  "fusekiMs": [
+   7.213602,
+   6.672929,
+   6.483313,
+   6.40139,
+   6.657444
+  ],
+  "qleverMs": [
+   3.969938,
+   3.674962,
+   3.615895,
+   4.107694,
+   3.615765
+  ],
+  "fusekiRows": 108,
+  "qleverRows": 109,
+  "total": {
+   "fuseki": 108,
+   "qlever": 109
+  },
+  "overlap": "108/108"
+ },
+ {
+  "name": "features-facet",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=(fire*+OR+fire~1)&filter={\"op\":\"and\",\"args\"",
+  "qlever": [
+   "features-facet-1-box"
+  ],
+  "fusekiMs": [
+   8.767301,
+   8.142411,
+   7.798824,
+   7.517279,
+   9.141046
+  ],
+  "qleverMs": [
+   8.02953,
+   2.931324,
+   2.813086,
+   2.799626,
+   2.962595
+  ],
+  "fusekiRows": 0,
+  "qleverRows": 0,
+  "facet": {
+   "fuseki": {},
+   "qlever": {}
+  }
+ },
+ {
+  "name": "features-query",
+  "call": "?fields=[\"urn:jena:lucene:field#label\",\"urn:jena:lucene:field#labelPrefix\",\"urn:jena:lucene:field#codePrefix\"]&query=(fire*+OR+fire~1)&filter={\"op\":\"and\",\"args\"",
+  "qlever": [
+   "features-query-1-box",
+   "features-count-1-box"
+  ],
+  "fusekiMs": [
+   8.976982,
+   12.322515,
+   8.178214,
+   7.891453,
+   7.940597
+  ],
+  "qleverMs": [
+   8.939131,
+   4.895091,
+   4.599936,
+   4.526591,
+   4.872487
+  ],
+  "fusekiRows": 0,
+  "qleverRows": 0,
+  "overlap": "0/0"
+ },
+ {
+  "name": "documents-query",
+  "call": "?fields=[\"urn:jena:lucene:field#docAll\"]&query=docAll:(fire*)+AND+(docTitle:(fire*)^3+OR+docAbstract:(fire*)+OR+docBody:(fire*)+OR+docAll:(fire*))&filter={\"op\":",
+  "qlever": [
+   "documents-query-1",
+   "documents-count-1"
+  ],
+  "fusekiMs": [
+   2.773817,
+   3.389163,
+   2.478062,
+   2.455388,
+   2.150979
+  ],
+  "qleverMs": [
+   8.748708,
+   3.954209,
+   3.956067,
+   3.7461510000000002,
+   3.767763
+  ],
+  "fusekiRows": 9,
+  "qleverRows": 9,
+  "total": {
+   "fuseki": 9,
+   "qlever": 9
+  },
+  "overlap": "9/9"
+ },
+ {
+  "name": "addresses-query",
+  "call": "?fields=[\"urn:jena:lucene:field#addrLabel\"]&query=(fire*+OR+fire~1)&filter={\"op\":\"s_intersects\",\"args\":[{\"property\":\"urn:jena:lucene:field#addrLocation\"},{\"bbox",
+  "qlever": [
+   "addresses-query-1-box",
+   "addresses-count-1-box"
+  ],
+  "fusekiMs": [
+   14.059782,
+   13.802704,
+   13.518757,
+   12.680154,
+   13.471636
+  ],
+  "qleverMs": [
+   7.695863,
+   4.181015,
+   4.135242,
+   3.8348190000000004,
+   3.8677639999999998
+  ],
+  "fusekiRows": 1,
+  "qleverRows": 1,
+  "total": {
+   "fuseki": 8,
+   "qlever": 8
+  },
+  "overlap": "1/1"
+ },
+ {
+  "name": "documents-facet",
+  "call": "?fields=[\"urn:jena:lucene:field#docAll\"]&query=fire*&filter={\"op\":\"in\",\"args\":[{\"property\":\"urn:jena:lucene:field#docSa2\"},[\"https://example.org/asgs/ed4/sa2/10",
+  "qlever": [
+   "documents-facet-1-area"
+  ],
+  "fusekiMs": [
+   5.676518,
+   5.575115,
+   5.028362,
+   4.990935,
+   4.871045
+  ],
+  "qleverMs": [
+   12.037071,
+   4.067424,
+   4.092843,
+   3.786592,
+   3.748885
+  ],
+  "fusekiRows": 6,
+  "qleverRows": 6,
+  "facet": {
+   "fuseki": {
+    "http://schema.org/Article": 35,
+    "http://schema.org/Event": 1,
+    "http://www.w3.org/2004/02/skos/core#Concept": 8,
+    "https://example.org/asgs/places/def#DisasterEvent": 1,
+    "https://example.org/asgs/stat/def#ClassificationItem": 8,
+    "https://example.org/asgs/text/def#WikipediaArticle": 35
+   },
+   "qlever": {
+    "http://schema.org/Article": 35,
+    "http://schema.org/Event": 1,
+    "http://www.w3.org/2004/02/skos/core#Concept": 8,
+    "https://example.org/asgs/places/def#DisasterEvent": 1,
+    "https://example.org/asgs/stat/def#ClassificationItem": 8,
+    "https://example.org/asgs/text/def#WikipediaArticle": 35
+   }
+  }
+ },
+ {
+  "name": "features-query",
+  "call": "?filter={\"op\":\"and\",\"args\":[{\"op\":\"=\",\"args\":[{\"property\":\"urn:jena:lucene:field#layer\"},\"sa2\"]},{\"op\":\"in\",\"args\":[{\"property\":\"urn:jena:lucene:field#fid\"},[18",
+  "qlever": [
+   "features-query-0",
+   "features-count-0"
+  ],
+  "fusekiMs": [
+   2.54006,
+   2.148405,
+   2.003958,
+   2.471382,
+   2.088479
+  ],
+  "qleverMs": [
+   2.6106610000000003,
+   2.5603249999999997,
+   2.4105540000000003,
+   2.4062479999999997,
+   2.4859289999999996
+  ],
+  "fusekiRows": 10,
+  "qleverRows": 10,
+  "total": {
+   "fuseki": 10,
+   "qlever": 10
+  },
+  "overlap": "10/10"
+ }
+]
