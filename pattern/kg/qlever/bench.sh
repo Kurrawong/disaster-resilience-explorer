@@ -17,7 +17,7 @@ idx=$(cd "$1" && pwd); vol=$2; calls=$(cd "$(dirname "$3")" && pwd)/$(basename "
 cpus=${BENCH_CPUS:-4} mem=${BENCH_MEMORY:-16g}
 fuseki_image=${FUSEKI_IMAGE:-ghcr.io/kurrawong/fuseki-lucene-shacl:sha-ff15690}
 sqlib_image=${SQLIB_BENCH_IMAGE:-ghcr.io/recalcitrantsupplant/sqlib:sha-f9d30542a076}
-node() { docker run --rm --network host -v "$here/..:/kg:ro" -v "$calls:/calls.json:ro" -v "$out:/out" -w /kg/qlever node:22-alpine node "$@"; }
+node() { docker run --rm --network host -e OUT -e DUMP -v "$here/..:/kg:ro" -v "$calls:/calls.json:ro" -v "$out:/out" -w /kg/qlever node:22-alpine node "$@"; }
 
 stop() { docker rm -f drx-fuseki drx-qlever drx-sqlib-bench >/dev/null 2>&1 || true; }
 start() {
