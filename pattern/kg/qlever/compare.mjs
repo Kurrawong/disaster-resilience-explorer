@@ -3,6 +3,12 @@
 //   node compare.mjs CALLS.json [REPS]
 //
 // With DUMP=FILE it also writes each call's query text for each store, for throughput.mjs.
+// REPS runs are measured per call, after WARMUP_RUNS unmeasured ones (default 0). Further settings:
+//   DISTINCT=1   each distinct call once (the app repeats some, such as labels)
+//   SHUFFLE=SEED the calls in a random order, the same for the same seed
+//   VARIANT=1    each call with other search words (fire → flood, …) and its box moved 0.013° east
+//                and north: a similar call that has not run, for warm-up
+//   STORES       the stores to run, fuseki,qlever by default
 //
 // CALLS.json is the list of requests the app made (capture.cjs): each tool call names a query of
 // pattern/kg/queries and its arguments. For Fuseki the call runs that query; for QLever it runs
@@ -144,9 +150,34 @@ async function jenaArgs(text, params) {
 
 const key = (b) => JSON.stringify(Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v.value]).sort()));
 
+const OTHER = { fire: 'flood', belconnen: 'gungahlin', northbourne: 'ainslie', 10: '12' };
+/** A similar call: other search words, and every box moved 0.013° east and north. */
+function variant(url) {
+  const u = new URL(url);
+  const q = u.searchParams.get('query');
+  if (q && q !== '*') u.searchParams.set('query', q.replace(/[a-z0-9]+/g, (w) => OTHER[w] ?? w));
+  const f = u.searchParams.get('filter');
+  if (f) u.searchParams.set('filter', f.replace(/"bbox":\[([^\]]*)\]/g, (_, b) => `"bbox":[${b.split(',').map((x) => Number(x) + 0.013).join(',')}]`));
+  return u.toString();
+}
+/** A seeded shuffle (mulberry32), so a run can be repeated in the same order. */
+function shuffle(xs, seed) {
+  let a = seed >>> 0;
+  const rnd = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32; };
+  for (let i = xs.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [xs[i], xs[j]] = [xs[j], xs[i]]; }
+  return xs;
+}
+
 async function main() {
-  const calls = JSON.parse(readFileSync(process.argv[2], 'utf8'));
-  const reps = Number(process.argv[3] ?? 3);
+  let calls = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+  const reps = Number(process.argv[3] ?? 3), warmups = Number(process.env.WARMUP_RUNS ?? 0);
+  const stores = (process.env.STORES ?? 'fuseki,qlever').split(',');
+  if (process.env.DISTINCT === '1') {
+    const seen = new Set();
+    calls = calls.filter((c) => { const k = c.url + (c.body ?? ''); return !seen.has(k) && seen.add(k); });
+  }
+  if (process.env.VARIANT === '1') calls = calls.map((c) => ({ ...c, url: variant(c.url) }));
+  if (process.env.SHUFFLE) calls = shuffle([...calls], Number(process.env.SHUFFLE));
   const results = [], dump = [];
   for (const c of calls) {
     const u = new URL(c.url);
@@ -169,12 +200,15 @@ async function main() {
     const r = { name, call: ex ? JSON.stringify(ex.arguments ?? []).slice(0, 160) : decodeURIComponent(u.search).slice(0, 160), qlever: plan.map((s) => s.file ?? name), fusekiMs: [], qleverMs: [] };
     try {
       let fz, ql;
-      for (let i = 0; i < reps; i++) {
-        fz = await run('fuseki', fq); r.fusekiMs.push(fz.ms);
-        let ms = 0; ql = [];
-        for (const q of qq) { const x = await run('qlever', q.query); ms += x.ms; ql.push(x); }
-        r.qleverMs.push(ms);
+      for (let i = 0; i < warmups + reps; i++) {
+        if (stores.includes('fuseki')) { fz = await run('fuseki', fq); if (i >= warmups) r.fusekiMs.push(fz.ms); }
+        if (stores.includes('qlever')) {
+          let ms = 0; ql = [];
+          for (const q of qq) { const x = await run('qlever', q.query); ms += x.ms; ql.push(x); }
+          if (i >= warmups) r.qleverMs.push(ms);
+        }
       }
+      if (!fz || !ql) { results.push(r); continue; }
       r.fusekiRows = fz.bindings.length;
       r.qleverRows = ql[0].bindings.length;
       const fTotal = fz.bindings[0]?.total?.value;
