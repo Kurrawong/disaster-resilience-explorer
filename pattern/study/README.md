@@ -30,9 +30,10 @@ default is the ACT and Queensland slice, `~/gnaf-qld/release/ed4-gnaf-1-act-qld`
 
 ## In the Area Brief
 
-`just pattern::demo` serves the Area Brief with the route `POST /study/weights`, which runs `study.sh`
-on a posted GeoJSON area. It refuses an area over 2 million km² or 100,000 vertices, runs one area at
-a time with at most three waiting, and stops a run after 120 s. The page opens the Cyclone Yasi 2011
+The page gives a drawn area its weights with the stored query `area-weights`
+(`pattern/kg/queries/area-weights.rq`), which runs on the KG through sqlib, so the deployed site needs
+no service of its own for it. `just pattern::demo` also serves the route `POST /study/weights`, which
+runs `study.sh` on a posted GeoJSON area; the page no longer calls it. The page opens the Cyclone Yasi 2011
 study when it is loaded with no parameters. The left panel's **New study** tab starts a study area
 from one of:
 
@@ -44,7 +45,7 @@ from one of:
 
 The page:
 
-1. posts the shape to `/study/weights` and loads the returned N-Triples into a named graph, the
+1. runs `area-weights` with the shape as WKT and loads the returned N-Triples into a named graph, the
    area's IRI, of an Oxigraph store in the page;
 2. runs `area-counts`, `area-age-bands`, `area-health-conditions` and `area-seifa-deciles` through sqlib, with the area's SA1
    shares (`study-area-shares`) as their argument;
@@ -58,7 +59,7 @@ The page:
 
 Each step links to what it ran in the sqlib UI (default `http://127.0.0.1:3036`, `?sqlibUi=<url>` for
 another): the query at the version that ran, with the area's arguments filled in and the Fuseki backend
-picked, or the rule set. The Mesh Block weights link to the etl job on GitHub.
+picked, or the rule set. A hazard area's stored weights link to the etl job on GitHub.
 
 A cluster, centre or isolated SA1 picked in the study panel or clicked on the map is selected in its
 tab, which shows its details under it: a cluster's SA1s with their persons and measures, a centre's
@@ -251,8 +252,8 @@ For a GeoJSON whose feature names a `hazard`, `study.sh` also writes
 `$PATTERN_DATA/study/<stem>/area.nq.gz` with `store-area.mjs`. The file holds the job's N-Triples, the
 area `prov:wasDerivedFrom` the hazard, and the weights step, all in the named graph whose IRI is the
 study area. `just pattern::index` loads every such file. The page asks the stored query
-`study-area-of-source` for the hazard's area, and posts the shape to `/study/weights` only when the
-query returns nothing.
+`study-area-of-source` for the hazard's area, and runs `area-weights` only when the query returns
+nothing.
 
 ## Method
 
@@ -264,6 +265,19 @@ its Ed3 SA1 by the ABS Edition 3 allocation file `MB_2021_AUST.xlsx` (fetched by
 `pattern/stats/build.sh`, converted once to Parquet in the stats work directory). The share is persons inside over the SA1's Mesh
 Block persons. The low bound counts inside Mesh Blocks only, the high bound every Mesh Block the
 polygon touches.
+
+`area-weights` does the same in SPARQL, with two differences, both measured on a polygon over
+Braddon and Turner in Canberra on 2026-12-11 against the job:
+
+- Inside and outside use a tolerance of 0.00003° (about 3 m) on the polygon's edge, in place of the
+  0.1% area sliver. Both classified the 169 Mesh Blocks the polygon touches the same way.
+- An edge Mesh Block with no G-NAF address in the KG weighs 0, where the job takes the share of its
+  area inside: Jena's `geof:area` returns no value. Such a Mesh Block holds few or no persons; on the
+  test polygon the largest change to an SA1 share was 0.005.
+
+Its Ed3 SA1s come from `skos:broader` on each Ed3 Mesh Block, written by the stats job
+`ed3-hierarchy` from the same allocation file. The query takes about 3 s on that polygon on a
+national KG.
 
 Limits:
 

@@ -154,6 +154,11 @@ export const TOOLS = {
     description: 'The facts the priority SA1 rule set reads, for a list of Ed3 SA1s such as a study area\'s (CONSTRUCT): each SA1\'s share of persons aged 75 and over, needing assistance, and speaking English not well or not at all, its state, its state\'s 90th percentile of each share, and its adjacent SA1s. From the graph that pattern/study/jobs/sa1-priority.json writes. Package dr-srl-priority-clusters.',
     params: { sa1: { kind: 'iri', list: true, required: true, description: 'Ed3 SA1 IRIs, such as https://example.org/asgs/ed3/sa1/31801148401.' } },
   },
+  'area-weights': {
+    description: 'A drawn study area and the share of each Ed3 (2021) SA1\'s Census persons inside it, as N-Triples: a study:StudyArea with its title and geometry, and per SA1 a study:RegionShare with share, shareLow, shareHigh and meshBlockPersons. Ed4 Mesh Blocks inside the polygon weigh 1, those on its edge the share of their G-NAF addresses inside. The shares are the sa1, share, shareLow and shareHigh arguments of the area-* queries. About 3 s for a suburb.',
+    params: { wkt: s('The area as WKT POLYGON or MULTIPOLYGON, longitude then latitude, no CRS, such as POLYGON((149.12 -35.27, 149.14 -35.27, 149.13 -35.29, 149.12 -35.27)).', { required: true }),
+      name: s('The area\'s title.', { required: true }) },
+  },
   'ed3-sa2-sa1s': {
     description: 'The Ed3 (2021) SA1s of one Ed3 SA2, by skos:broader. For a study area that is a whole Ed3 SA2, and for the area-counts checks.',
     params: { sa2: { kind: 'iri', required: true, description: 'The Ed3 SA2 IRI, such as https://example.org/asgs/ed3/sa2/101021007.' } },

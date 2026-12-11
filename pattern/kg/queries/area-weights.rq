@@ -1,0 +1,108 @@
+# A drawn study area and the share of each Ed3 SA1's persons that lives inside it, with a low and a
+# high bound (package dr-polygon-mesh-block-weights): the SPARQL form of the sqlib etl job
+# pattern/study/jobs/area-weights.json, with the same output graph.
+#
+# 1. Candidate Ed4 Mesh Blocks: those whose stored bbox meets the polygon's bbox.
+# 2. Each is inside (weight 1), edge or outside by geof:sfWithin and geof:sfIntersects, with a
+#    tolerance of about 3 m. The DuckDB job's tolerance is a sliver of under 0.1% of the area.
+# 3. An edge Mesh Block's weight is the share of its G-NAF addresses inside the polygon, or 0 when
+#    the KG holds none for it. The DuckDB job falls back to the share of its area inside; Jena's
+#    geof:area returns no value, and a Mesh Block with no address holds few or no persons.
+# 4. Census 2021 persons are on Ed3 Mesh Blocks. Each is split over Ed4 Mesh Blocks by the ABS ratio
+#    (asgs:Correspondence), and each piece takes its Ed4 Mesh Block's weight.
+# 5. share = sum(persons × ratio × weight) / sum(persons × ratio) over the Ed3 Mesh Blocks of the SA1
+#    (skos:broader). shareLow counts inside Mesh Blocks only, shareHigh every Mesh Block the polygon
+#    touches.
+#
+# ?wkt is the polygon as a POLYGON or MULTIPOLYGON in longitude, latitude order with
+# no CRS, as GeoJSON gives it, typed geo:wktLiteral or plain; the query swaps each pair for the KG's EPSG:7844 latitude, longitude
+# geometries. ?name is the area's title. The area's IRI is the MD5 of ?wkt.
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX asgs: <https://example.org/asgs/def#>
+PREFIX gnaf: <https://example.org/asgs/gnaf/def#>
+PREFIX stat: <https://example.org/asgs/stat/def#>
+PREFIX study: <https://example.org/asgs/study/def#>
+PREFIX pat: <https://example.org/pattern#>
+PREFIX ds: <https://example.org/asgs/stat/dataset/>
+PREFIX m: <https://example.org/asgs/stat/measure/>
+CONSTRUCT {
+  ?area a study:StudyArea ;
+    dcterms:title ?name ;
+    geo:hasGeometry ?geom .
+  ?geom geo:asWKT ?wktLit .
+  ?row a study:RegionShare ;
+    study:area ?area ;
+    study:region ?sa1 ;
+    study:share ?share ;
+    study:shareLow ?shareLow ;
+    study:shareHigh ?shareHigh ;
+    study:meshBlockPersons ?persons .
+}
+WHERE {
+  {
+    SELECT ?wkt ?name ?sa1 (SUM(?p2 * ?r2) AS ?persons)
+      (ROUND(?in / SUM(?p2 * ?r2) * 1000000) / 1000000 AS ?share)
+      (ROUND(?inLow / SUM(?p2 * ?r2) * 1000000) / 1000000 AS ?shareLow)
+      (ROUND(?inHigh / SUM(?p2 * ?r2) * 1000000) / 1000000 AS ?shareHigh)
+    WHERE {
+      {
+        SELECT ?wkt ?name ?sa1 (SUM(?pr * ?w) AS ?in) (SUM(?pr * ?lo) AS ?inLow) (SUM(?pr * ?hi) AS ?inHigh) WHERE {
+          {
+            SELECT ?wkt ?name ?mb4 ?k (COUNT(?pt) AS ?n) (SUM(?ptIn) AS ?nIn) WHERE {
+              # The candidates in a subquery of their own, so Jena filters by bbox before it reads any
+              # Mesh Block geometry (18 s against 3 s on central Canberra).
+              {
+                SELECT ?wkt ?name ?poly ?polyOut ?polyIn ?mb4 WHERE {
+                  VALUES (?wkt ?name) { (UNDEF UNDEF) }
+                  BIND (STRDT(CONCAT("<http://www.opengis.net/def/crs/EPSG/0/7844> ",
+                    REPLACE(STR(?wkt), "(-?[0-9.]+(?:[eE]-?[0-9]+)?) (-?[0-9.]+(?:[eE]-?[0-9]+)?)", "$2 $1")), geo:wktLiteral) AS ?poly)
+                  # geof:minX of a latitude, longitude geometry is its least latitude.
+                  BIND (geof:envelope(?poly) AS ?env)
+                  BIND (geof:minX(?env) AS ?aMinLat) BIND (geof:maxX(?env) AS ?aMaxLat)
+                  BIND (geof:minY(?env) AS ?aMinLon) BIND (geof:maxY(?env) AS ?aMaxLon)
+                  # The polygon grown and shrunk by 0.00003° (about 3 m): a Mesh Block that only
+                  # shares a boundary with it, or crosses it by a rounding sliver, is outside or inside.
+                  BIND (geof:buffer(?poly, 0.00003, uom:degree) AS ?polyOut)
+                  BIND (geof:buffer(?poly, -0.00003, uom:degree) AS ?polyIn)
+                  ?mb4 a asgs:MeshBlock ;
+                    pat:minLat ?minLat ; pat:maxLat ?maxLat ; pat:minLon ?minLon ; pat:maxLon ?maxLon .
+                  FILTER (?minLat <= ?aMaxLat && ?maxLat >= ?aMinLat && ?minLon <= ?aMaxLon && ?maxLon >= ?aMinLon)
+                }
+              }
+              ?mb4 geo:hasDefaultGeometry/geo:asWKT ?g .
+              BIND (IF(geof:sfWithin(?g, ?polyOut), "inside", IF(geof:sfIntersects(?g, ?polyIn), "edge", "outside")) AS ?k)
+              FILTER (?k != "outside")
+              OPTIONAL {
+                FILTER (?k = "edge")
+                ?addr dcterms:spatial ?mb4 ; a gnaf:Address ; geo:hasDefaultGeometry/geo:asWKT ?pt .
+              }
+              BIND (IF(BOUND(?pt) && geof:sfWithin(?pt, ?poly), 1, 0) AS ?ptIn)
+            } GROUP BY ?wkt ?name ?mb4 ?k
+          }
+          BIND (IF(?k = "inside", 1, IF(?n > 0, ?nIn / ?n, 0)) AS ?w)
+          BIND (IF(?k = "inside", 1, 0) AS ?lo)
+          BIND (1 AS ?hi)
+          ?c asgs:correspondenceTo ?mb4 ; asgs:correspondenceFrom ?mb3 ; asgs:ratioFromTo ?r .
+          ?mb3 skos:broader ?sa1 .
+          ?obs stat:region ?mb3 ; qb:dataSet ds:census2021-mesh-blocks ; stat:measure m:persons ; stat:value ?p .
+          BIND (?p * ?r AS ?pr)
+        } GROUP BY ?wkt ?name ?sa1
+      }
+      # Every piece of each SA1 the polygon touches, for the SA1's persons.
+      ?mb3b skos:broader ?sa1 .
+      ?c2 asgs:correspondenceFrom ?mb3b ; asgs:ratioFromTo ?r2 .
+      ?obs2 stat:region ?mb3b ; qb:dataSet ds:census2021-mesh-blocks ; stat:measure m:persons ; stat:value ?p2 .
+    }
+    GROUP BY ?wkt ?name ?sa1 ?in ?inLow ?inHigh
+    HAVING (SUM(?p2 * ?r2) > 0)
+  }
+  BIND (IRI(CONCAT("https://example.org/asgs/study/area/", MD5(STR(?wkt)))) AS ?area)
+  BIND (IRI(CONCAT(STR(?area), "/geometry")) AS ?geom)
+  BIND (STRDT(STR(?wkt), geo:wktLiteral) AS ?wktLit)
+  BIND (IRI(CONCAT(STR(?area), "/sa1/", STRAFTER(STR(?sa1), "/ed3/sa1/"))) AS ?row)
+}

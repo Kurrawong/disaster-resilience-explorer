@@ -3,9 +3,10 @@
 // workbook steps run against it, and the area, its steps and their results are kept as RDF in an
 // Oxigraph store in the page (decision dr-study-graph-in-browser).
 //
-// - Weights: the page posts the shape to /study/weights, which runs the sqlib job
-//   pattern/study/jobs/area-weights.json; its N-Triples go into the area's named graph. A hazard area
-//   whose graph the KG stores (stored query study-area-of-source) skips the job.
+// - Weights: the stored query area-weights (pattern/kg/queries/area-weights.rq) runs on the KG with
+//   the shape as WKT; its N-Triples go into the area's named graph. A hazard area whose graph the KG
+//   stores (stored query study-area-of-source, written by the sqlib etl job
+//   pattern/study/jobs/area-weights.json at build time) skips it.
 // - Steps: the stored queries area-counts, area-age-bands and area-seifa-deciles of library
 //   asgs-pattern run on the KG through /api/execute, with the area's SA1 shares as their argument.
 // - Record: the stored updates of library asgs-study (pattern/study/queries) write each step as a
@@ -46,6 +47,9 @@ const SQLIB_ENV = new URLSearchParams(location.search).get("env") ?? __SQLIB_ENV
 const KG_BACKEND = "urn:asgs-pattern:backend:fuseki";
 const KG_QUERY = (name: string) => `urn:asgs-pattern:query:${name}`;
 const AREA = /^<([^>]+)> <http:\/\/www\.w3\.org\/1999\/02\/22-rdf-syntax-ns#type> <https:\/\/example\.org\/asgs\/study\/def#StudyArea> \.$/m;
+/** The KG query that gives a drawn area its SA1 shares (pattern/kg/queries/area-weights.rq). */
+const WEIGHTS = "area-weights";
+/** A hazard area's stored weights come from this sqlib etl job. */
 const JOB = "pattern/study/jobs/area-weights.json";
 const REPO = "https://github.com/Kurrawong/disaster-resilience-explorer";
 const IRSD = "https://example.org/asgs/class/seifa/IRSD";
@@ -182,6 +186,13 @@ export const fromPoint = (name: string, center: [number, number], radiusKm: numb
 
 /** A region's GeoSPARQL WKT as GeoJSON: POLYGON or MULTIPOLYGON, with the axes swapped where the CRS
  *  IRI names EPSG 7844, 4283 or 4326, whose axis order is latitude first. */
+/** GeoJSON Polygon or MultiPolygon as WKT, longitude first and with no CRS, as GeoJSON orders it. */
+export function toWkt(g: StudyInput["geometry"]): string {
+  const ring = (r: [number, number][]) => `(${r.map(([x, y]) => `${x} ${y}`).join(", ")})`;
+  const poly = (p: [number, number][][]) => `(${p.map(ring).join(", ")})`;
+  return g.type === "Polygon" ? `POLYGON${poly(g.coordinates)}` : `MULTIPOLYGON(${g.coordinates.map(poly).join(", ")})`;
+}
+
 export function fromWkt(name: string, wkt: string): StudyInput | null {
   const crs = /^\s*<([^>]+)>\s*/.exec(wkt);
   const latFirst = !!crs && /EPSG\/0\/(7844|4283|4326)$/.test(crs[1]);
@@ -470,13 +481,17 @@ export class StudyPanel {
       let nt: string, plan = "", planHash: string | undefined;
       if (stored) nt = stored.nt;
       else {
-        const geo = { type: "FeatureCollection", features: [{ type: "Feature", properties: { name: this.name }, geometry: this.input.geometry }] };
-        const wres = await fetch("./study/weights", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(geo) });
-        const w = await wres.json() as { nt?: string; report?: { job: { textHash: string } }; pipelineCommit?: string | null; error?: string };
-        if (!wres.ok || !w.nt) throw Object.assign(new Error(w.error || `weights: ${wres.status}`), { step: "weights" });
-        nt = w.nt;
-        plan = `${REPO}/blob/${w.pipelineCommit || "main"}/${JOB}`;
-        planHash = w.report?.job.textHash;
+        const args = [table(["wkt", "name"], [[lit(toWkt(this.input.geometry)), lit(this.name)]])];
+        const wres = await fetch(`${this.api}/execute`, {
+          method: "POST",
+          headers: { "content-type": "application/json", accept: "application/n-triples" },
+          body: JSON.stringify({ targetId: KG_QUERY(WEIGHTS), backendId: KG_BACKEND, arguments: args }),
+        });
+        nt = await wres.text();
+        if (!wres.ok) throw Object.assign(new Error(`${WEIGHTS}: ${wres.status} ${nt.slice(0, 160)}`), { step: "weights" });
+        plan = wres.headers.get("x-resolved-target") ?? KG_QUERY(WEIGHTS);
+        const version = await this.version(plan, KG_QUERY(WEIGHTS));
+        this.links.set("weights", { query: await queryLink(KG_QUERY(WEIGHTS), { version: version.number, backend: KG_BACKEND, arguments: args as Arg[] }) });
       }
       const area = AREA.exec(nt)?.[1];
       if (!area) throw Object.assign(new Error("weights: no study area in the result"), { step: "weights" });
@@ -942,7 +957,7 @@ export class StudyPanel {
     };
     const rules = stepBox(`${cur.sitrep}/step/rules`, "inferred");
     const w = this.stepInfo("weights");
-    const weights: TraceStep = { title: "Mesh Block weights", sub: w?.planHash ? "area-weights job" : "stored with the area", href: w?.href, kind: "calculated", iri: w?.step,
+    const weights: TraceStep = { title: "Mesh Block weights", sub: w?.planHash ? "area-weights job" : w?.plan?.startsWith(KG_QUERY(WEIGHTS)) ? "area-weights query" : "stored with the area", href: w?.href, kind: "calculated", iri: w?.step,
       record: [["Activity", w?.step ?? ""], ["Plan", w?.plan ?? ""]] };
     if (kind === "sit") {
       const f = v.figures.find((x) => x.figure === arg);
@@ -1109,7 +1124,7 @@ export class StudyPanel {
       ? [["Ran", `${x.started.replace("T", " ").slice(0, 19)} UTC, ${Math.max(0, Date.parse(x.ended ?? "") - Date.parse(x.started))} ms`]] : [];
     const w = this.stepInfo("weights"), si = this.stepInfo(key), l = this.links.get(key);
     const derivation: TraceStep[] = [{
-      title: "Mesh Block weights", sub: w?.planHash ? "area-weights job" : "stored with the area", href: w?.href, kind: "calculated", iri: w?.step,
+      title: "Mesh Block weights", sub: w?.planHash ? "area-weights job" : w?.plan?.startsWith(KG_QUERY(WEIGHTS)) ? "area-weights query" : "stored with the area", href: w?.href, kind: "calculated", iri: w?.step,
       record: [["Activity", w?.step ?? ""], ["Plan", w?.plan ?? ""], ...(w?.planHash ? [["Job hash", w.planHash] as [string, string]] : []), ...ran(w)],
     }];
     const step = STEPS.find((x) => x.key === key)!;
