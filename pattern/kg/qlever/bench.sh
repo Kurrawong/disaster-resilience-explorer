@@ -9,14 +9,15 @@
 #
 # Run as root: it drops the page cache. Each store gets BENCH_CPUS (4) and BENCH_MEMORY (16g);
 # Fuseki has a 6 GB heap, as on the site VM. QLever keeps its result cache (2 GB), so a warm call
-# that repeats a query can be answered from it; Fuseki has no result cache.
+# that repeats a query can be answered from it; Fuseki has no result cache. The QLever queries use
+# sqlib constant parameters (?000w1), which need a sqlib build that has them (SQLIB_BENCH_IMAGE).
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 idx=$(cd "$1" && pwd); vol=$2; calls=$(cd "$(dirname "$3")" && pwd)/$(basename "$3"); out=$(mkdir -p "$4" && cd "$4" && pwd)
 cpus=${BENCH_CPUS:-4} mem=${BENCH_MEMORY:-16g}
 fuseki_image=${FUSEKI_IMAGE:-ghcr.io/kurrawong/fuseki-lucene-shacl:sha-ff15690}
 sqlib_image=${SQLIB_BENCH_IMAGE:-ghcr.io/recalcitrantsupplant/sqlib:sha-f9d30542a076}
-node() { docker run --rm --network host -v "$here:/q:ro" -v "$calls:/calls.json:ro" -v "$out:/out" -w /q node:22-alpine node "$@"; }
+node() { docker run --rm --network host -v "$here/..:/kg:ro" -v "$calls:/calls.json:ro" -v "$out:/out" -w /kg/qlever node:22-alpine node "$@"; }
 
 stop() { docker rm -f drx-fuseki drx-qlever drx-sqlib-bench >/dev/null 2>&1 || true; }
 start() {
