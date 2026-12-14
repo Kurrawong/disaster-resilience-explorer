@@ -173,11 +173,13 @@ export class Kg {
 
   /** The luc:query values of a text search: the area scope, the item type and the advanced filter. */
   private docParams(text: string, scope: ArticleScope | null, type?: string, boost = false): Record<string, string> {
+    // With no words, "docAll:*" in place of the match-all "*": the same text items, and a facet over
+    // it costs what they hold, not what the index holds (pattern/bench/layout/README.md, "Empty text").
     const q = articleQuery(text);
     const field = { ste: "docSte", sa4: "docSa4", sa3: "docSa3", sa2: "docSa2" } as const;
     const filter = and([scope ? eqOrIn(field[scope.level], scope.iris) : null, type ? eqOrIn("docType", [type]) : null,
       this.docStates.length ? eqOrIn("docSte", this.docStates) : null, parsed(this.docFilter)]);
-    return { fields: DOC_FIELDS, query: boost && q !== "*" ? rankedDocQuery(q) : q, ...(filter ? { filter } : {}) };
+    return { fields: DOC_FIELDS, query: q === "*" ? "docAll:*" : boost ? rankedDocQuery(q) : q, ...(filter ? { filter } : {}) };
   }
 
   /** format null leaves the tool's own format, such as Turtle for a CONSTRUCT. */
