@@ -193,7 +193,7 @@ function lucPattern(p) {
   const cql = clauses.length ? JSON.stringify({ op: 'and', args: clauses }) : '';
   const fields = JSON.stringify([F + 'label', F + 'labelPrefix', F + 'codePrefix']);
   const lit = s => JSON.stringify(s);
-  return `(?h ?e) <urn:jena:lucene:index#query> ("features" ${lit(fields)} ${lit(p.q ?? '*')} ${lit(cql)} "" -1 0) .`;
+  return `(?h ?e) <urn:jena:lucene:index#query> ("reference" ${lit(fields)} ${lit(p.q ?? '*')} ${lit(cql)} "" -1 0) .`;
 }
 
 /** Reference counts per key for one filter: GROUP BY over TDB2. */
@@ -244,7 +244,7 @@ async function collect() {
   const started = new Date().toISOString();
   const load = existsSync(join(here, 'measurements/load.json')) ? JSON.parse(readFileSync(join(here, 'measurements/load.json'), 'utf8')) : null;
   const stats = Object.fromEntries((await sparql(
-    'PREFIX luc: <urn:jena:lucene:index#> SELECT ?p ?o WHERE { (?s ?p ?o) luc:stats ("features") FILTER (?s = <file:///config.ttl#features>) }'
+    'PREFIX luc: <urn:jena:lucene:index#> SELECT ?p ?o WHERE { (?s ?p ?o) luc:stats ("reference") FILTER (?s = <file:///config.ttl#reference>) }'
   ).catch(() => [])).map(b => [b.p.value.split('#').pop(), Number(b.o.value)]));
   const layerCounts = rows(await tool('pattern-facets', {}));
   const layers = Object.fromEntries(layerCounts.filter(r => r.field === F + 'layer').map(r => [r.value, Number(r.count)]));

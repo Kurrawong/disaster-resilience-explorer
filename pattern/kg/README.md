@@ -12,9 +12,9 @@ and measures them. Clients read [API.md](API.md).
 | --- | --- |
 | `compose.yaml` | Fuseki `ghcr.io/kurrawong/fuseki-lucene-shacl:sha-ff15690` (port 3330), sqlib `sqlib-local:kg` (3035), Caddy (3080, gzip and zstd) |
 | `build-sqlib-image.sh` | Builds `sqlib-local:kg` from a sqlib checkout (default `../sqlib` beside this repository), through the host proxy if one is set |
-| `config.ttl` | Fuseki dataset `pattern` and the SHACL index `features` |
+| `config.ttl` | Fuseki dataset `pattern` and the SHACL indexes `reference` and `instance` |
 | `load.sh` | `tdb2.tdbloader` (or Jena xloader with `LOADER=xloader`, through `xload.sh`), then `shacltextindexer`, offline; writes `measurements/load.json` |
-| `reindex.sh` | Rebuilds the Lucene index only, after a `config.ttl` change |
+| `reindex.sh` | Rebuilds the Lucene indexes only, after a `config.ttl` change |
 | `queries/*.rq` | The stored queries; they take the Lucene query string and CQL2-JSON filter as values ([API.md](API.md)) |
 | `bootstrap.mjs` | Registers the backend, the library (slug `asgs-pattern`) and the queries with their `tool` objects; idempotent |
 | `measure.mjs` | Collects the measurements and checks, and renders the table below |
@@ -72,6 +72,20 @@ From the repository root: `just pattern::image`, `just pattern::index`, `just pa
 4. `SQLIB_URL=http://127.0.0.1:3035 node bootstrap.mjs && docker compose restart sqlib`.
    sqlib publishes tools when it starts, so a new or changed query needs the restart.
 5. `node measure.mjs collect && node measure.mjs render`
+
+## Index layout
+
+Since 14 December 2026 the store has two Lucene indexes. The sections below were written for the
+three indexes before it (`features`, `documents`, `addresses`); their fields and shapes are unchanged.
+
+| Index | Holds | Stored queries |
+| --- | --- | --- |
+| `reference` | regions, suburbs and councils (`features` before); classification items | `features-*`, `pattern-feature`, `item-values`, `reference-documents-query` |
+| `instance` | text items, places and events (`documents` before); G-NAF addresses (`addresses` before) | `documents-query`, `documents-facet`, `addresses-query`, `addresses-fids` |
+
+An address also indexes its `rdf:type` as `docType`. A caller filters `docType` to the text types
+for a text search, and to `gnaf:Address` for an address search. The benchmark in
+`../bench/layout/README.md` compares the two layouts.
 
 ## The index
 

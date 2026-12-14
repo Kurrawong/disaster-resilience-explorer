@@ -2,10 +2,12 @@
 # Kurrawong Jena fork, image ghcr.io/kurrawong/fuseki-lucene-shacl:sha-ff15690.
 #
 # One read-only TDB2 dataset, "pattern", whose default graph is the union of
-# the named graphs, and two SHACL indexes: "features", one Lucene document per
-# geo:Feature, and "documents", one per text item (release ed4-text-1). A
-# separate index keeps the BM25 statistics of article text apart from the
-# region names. Fields and why each is shaped the way it is: README.md.
+# the named graphs, and two SHACL indexes: "reference", one Lucene document per
+# geo:Feature and per classification item, and "instance", one per text item
+# (release ed4-text-1), place, event and G-NAF address. A separate index keeps
+# the BM25 statistics of article text apart from the region names and the
+# classification items (pattern/bench/layout/README.md, layout B). Fields and
+# why each is shaped the way it is: README.md.
 # Paths are under /data, the Docker volume. load.sh builds TDB2 with
 # tdb2.tdbloader and this index with shacltextindexer, with Fuseki stopped.
 
@@ -46,17 +48,17 @@ PREFIX addr:    <https://example.org/asgs/gnaf/def#>
 
 :text_dataset rdf:type text:TextDataset ;
     text:dataset :tdb_dataset ;
-    text:indexes ( :features :documents :addresses ) .
+    text:indexes ( :reference :instance ) .
 
 :tdb_dataset rdf:type tdb2:DatasetTDB2 ;
     tdb2:location "/data/DB" ;
     tdb2:unionDefaultGraph true .
 
-:features rdf:type text:TextIndexShacl ;
-    text:indexId "features" ;
-    text:directory <file:/data/Lucene-features> ;
-    text:taxonomyDirectory <file:/data/Taxonomy-features> ;
-    text:shapes ( :FeatureShape :SearchRegionShape ) ;
+:reference rdf:type text:TextIndexShacl ;
+    text:indexId "reference" ;
+    text:directory <file:/data/Lucene-reference> ;
+    text:taxonomyDirectory <file:/data/Taxonomy-reference> ;
+    text:shapes ( :FeatureShape :SearchRegionShape :ClassificationItemShape ) ;
     text:storeValues true ;
     ## Facets count every hit: Mesh Blocks alone are about 370,000 documents.
     text:maxFacetHits 2000000 ;
@@ -213,11 +215,11 @@ dim:cells idx:levels ( field:cell5 field:cell6 field:cell7 field:cell8 ) .
 ## body (BM25, positions kept, so phrases work); facets by type and by the
 ## linked region and its state and SA overlaps.
 
-:documents rdf:type text:TextIndexShacl ;
-    text:indexId "documents" ;
-    text:directory <file:/data/Lucene-documents> ;
-    text:taxonomyDirectory <file:/data/Taxonomy-documents> ;
-    text:shapes ( :ArticleShape :HeritagePlaceShape :DisasterEventShape :ClassificationItemShape ) ;
+:instance rdf:type text:TextIndexShacl ;
+    text:indexId "instance" ;
+    text:directory <file:/data/Lucene-instance> ;
+    text:taxonomyDirectory <file:/data/Taxonomy-instance> ;
+    text:shapes ( :ArticleShape :HeritagePlaceShape :DisasterEventShape :AddressShape ) ;
     text:storeValues true ;
     text:maxFacetHits 2000000 ;
     text:exposeConfig true .
@@ -340,15 +342,6 @@ field:docSa2 idx:fieldName "docSa2" ; idx:fieldType idx:KeywordField ; idx:store
 ## Areas come from the address's Mesh Block (dcterms:spatial), so the KG needs no area triples per
 ## address. No EdgeNGram field: typeahead uses trailing wildcards on addrLabel (dec 102 query shape).
 
-:addresses rdf:type text:TextIndexShacl ;
-    text:indexId "addresses" ;
-    text:directory <file:/data/Lucene-addresses> ;
-    text:taxonomyDirectory <file:/data/Taxonomy-addresses> ;
-    text:shapes ( :AddressShape ) ;
-    text:storeValues true ;
-    text:maxFacetHits 2000000 ;
-    text:exposeConfig true .
-
 ## The Core ADDRESS_LABEL and the labels of its aliases.
 field:addrLabel idx:fieldName "addrLabel" ; idx:fieldType idx:TextField ;
     idx:stored false ; idx:defaultSearch true ; idx:multiValued true .
@@ -372,6 +365,8 @@ field:addrLocation idx:fieldName "addrLocation" ; idx:fieldType idx:LatLonField 
 
 :AddressShape a sh:NodeShape ;
     sh:targetClass addr:Address ;
+    ## The type, so a docType filter keeps text searches and address searches apart in the instance index.
+    sh:property [ idx:field field:docType    ; sh:path rdf:type ] ;
     sh:property [ idx:field field:addrLabel  ; sh:path rdfs:label ] ;
     sh:property [ idx:field field:addrLabel  ; sh:path skos:altLabel ] ;
     sh:property [ idx:field field:addrFid    ; sh:path pat:fid ] ;

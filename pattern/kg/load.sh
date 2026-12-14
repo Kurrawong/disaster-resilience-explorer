@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Load one or more N-Quads releases into the kg-fuseki volume and build the
-# Lucene indexes (features, documents) offline, with Fuseki stopped. Prints and
+# Lucene indexes (reference, instance) offline, with Fuseki stopped. Prints and
 # writes the timings and sizes to measurements/load.json. Run from pattern/kg/.
 #   ./load.sh ~/pattern-data/release/ed4-pattern-1/asgs-pattern.nq.gz [~/text-data/release/ed4-text-1/asgs-text.nq.gz]
 # KG_VOLUME (default kg-fuseki) is the Docker volume to build. Another name builds beside the running
@@ -28,7 +28,7 @@ OUT=measurements/load.json
 mkdir -p measurements
 docker volume create "$VOL" >/dev/null
 [[ $LIVE == 1 ]] && { docker compose stop fuseki 2>/dev/null || true; }
-docker run --rm -v "$VOL":/data alpine:3.22 sh -c 'rm -rf /data/DB /data/xload-tmp /data/Lucene-features /data/Taxonomy-features /data/Lucene-documents /data/Taxonomy-documents /data/Lucene-addresses /data/Taxonomy-addresses'
+docker run --rm -v "$VOL":/data alpine:3.22 sh -c 'rm -rf /data/DB /data/xload-tmp /data/Lucene-reference /data/Taxonomy-reference /data/Lucene-instance /data/Taxonomy-instance /data/Lucene-features /data/Taxonomy-features /data/Lucene-documents /data/Taxonomy-documents /data/Lucene-addresses /data/Taxonomy-addresses'
 LOADER=${LOADER:-phased}
 # Each loader and indexer container is held to 8 GiB with no swap and 4 CPUs (LOAD_LIMITS), so a run
 # beside the live store cannot take the machine's memory.
@@ -45,8 +45,8 @@ t1=$(date +%s)
 docker run --rm "${LIM[@]}" -e JAVA_TOOL_OPTIONS="$JOPTS" -v "$VOL":/data -v "$PWD/config.ttl:/config.ttl:ro" --entrypoint java "$IMG" \
   -cp /fuseki/jena-fuseki-server.jar org.apache.jena.query.text.cmd.shacltextindexer --desc=/config.ttl
 t2=$(date +%s)
-read -r db luc tax dluc dtax aluc atax < <(docker run --rm -v "$VOL":/data alpine:3.22 sh -c 'du -sb /data/DB /data/Lucene-features /data/Taxonomy-features /data/Lucene-documents /data/Taxonomy-documents /data/Lucene-addresses /data/Taxonomy-addresses 2>/dev/null' | awk '{print $1}' | paste -sd' ' -)
-printf '{\n  "at": "%s",\n  "image": "%s",\n  "loader": "%s",\n  "input": "%s",\n  "inputBytes": %s,\n  "quads": %s,\n  "tdbloaderSeconds": %s,\n  "indexerSeconds": %s,\n  "tdb2Bytes": %s,\n  "luceneBytes": %s,\n  "taxonomyBytes": %s,\n  "documentsLuceneBytes": %s,\n  "documentsTaxonomyBytes": %s,\n  "addressesLuceneBytes": %s,\n  "addressesTaxonomyBytes": %s\n}\n' \
-  "$(date -u +%Y-%m-%dT%H:%M:%S+00:00)" "$IMG" "$LOADER" "$*" "$BYTES" "$QUADS" $((t1 - t0)) $((t2 - t1)) "$db" "$luc" "$tax" "${dluc:-0}" "${dtax:-0}" "${aluc:-0}" "${atax:-0}" | tee "$OUT"
+read -r db luc tax iluc itax < <(docker run --rm -v "$VOL":/data alpine:3.22 sh -c 'du -sb /data/DB /data/Lucene-reference /data/Taxonomy-reference /data/Lucene-instance /data/Taxonomy-instance 2>/dev/null' | awk '{print $1}' | paste -sd' ' -)
+printf '{\n  "at": "%s",\n  "image": "%s",\n  "loader": "%s",\n  "input": "%s",\n  "inputBytes": %s,\n  "quads": %s,\n  "tdbloaderSeconds": %s,\n  "indexerSeconds": %s,\n  "tdb2Bytes": %s,\n  "luceneBytes": %s,\n  "taxonomyBytes": %s,\n  "instanceLuceneBytes": %s,\n  "instanceTaxonomyBytes": %s\n}\n' \
+  "$(date -u +%Y-%m-%dT%H:%M:%S+00:00)" "$IMG" "$LOADER" "$*" "$BYTES" "$QUADS" $((t1 - t0)) $((t2 - t1)) "$db" "$luc" "$tax" "${iluc:-0}" "${itax:-0}" | tee "$OUT"
 [[ $LIVE == 1 ]] && docker compose up -d fuseki
 true
