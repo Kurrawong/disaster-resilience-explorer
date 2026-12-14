@@ -60,8 +60,10 @@ memory and a 2 GB result cache. The loads follow the ts-benchmarking repository:
 
 - **cold:** both stores restarted with an empty page cache, then each call once, in session order.
 - **warm:** each store's files read into the page cache and similar calls (other search words,
-  boxes moved 0.013°) run five times, then each call once in a random order. No measured call has
-  run before. This is the load closest to a running service.
+  boxes moved 0.013°) run five times, then each call once in a random order. The variation only
+  changed search words and boxes, so 73 of the 131 calls (area statistics, labels, export, places,
+  study area, Mesh Block persons and the statistics list) ran five times with the same arguments
+  before they were measured.
 - **hot:** each call five times back to back, which QLever answers from its result cache.
 
 | Load | Fuseki p50 | Fuseki p95 | QLever p50 | QLever p95 |
@@ -98,8 +100,13 @@ one with a word a few hundred. Every call's time under each load is in
 | features-fids | 2 | 5 | 5 | 3 | 4 |
 
 Throughput, with QLever's result cache off because the test repeats its calls: Fuseki 37, 134 and
-93 calls per second with 1, 4 and 16 clients; QLever 0.5, 1.9 and 1.5. The results are in
-`pattern/kg/measurements/qlever-bench/`.
+93 calls per second with 1, 4 and 16 clients; QLever 0.5, 1.9 and 1.5. Each client looped over the
+same 129 calls, so Fuseki ran each about 17 times in a minute while QLever did not finish one pass.
+The results are in `pattern/kg/measurements/qlever-bench/`.
+
+This run is not like for like, and the method below replaces it: the warm load repeated arguments,
+the throughput test repeated calls, QLever's cache was off for throughput only, and both stores'
+files fitted in the build VM's 64 GB of page cache, where the site VM has 16 GB.
 
 Under the warm load QLever was faster on 35 of 89 comparable calls. These calls had the largest
 gaps:
