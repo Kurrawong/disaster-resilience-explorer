@@ -9,6 +9,7 @@
 //   VARIANT=1    each call with other search words (fire → flood, …) and its box moved 0.013° east
 //                and north: a similar call that has not run, for warm-up
 //   STORES       the stores to run, fuseki,qlever by default
+//   DRY=1        run nothing: only write DUMP (with each call's session and repeat from pool.py)
 //
 // CALLS.json is the list of requests the app made (capture.cjs): each tool call names a query of
 // pattern/kg/queries and its arguments. For Fuseki the call runs that query; for QLever it runs
@@ -196,7 +197,8 @@ async function main() {
       const text = s.same ? jena : readFileSync(join(here, 'queries', `${s.file}.rq`), 'utf8');
       qq.push({ ...s, query: s.same ? fq : await substitute(text, s.args, s.limits ?? []) });
     }
-    dump.push({ name, fuseki: fq, qlever: qq.map((q) => q.query) });
+    dump.push({ name, session: c.session, repeat: c.repeat, fuseki: fq, qlever: qq.map((q) => q.query) });
+    if (process.env.DRY === '1') continue;
     const r = { name, call: ex ? JSON.stringify(ex.arguments ?? []).slice(0, 160) : decodeURIComponent(u.search).slice(0, 160), qlever: plan.map((s) => s.file ?? name), fusekiMs: [], qleverMs: [] };
     try {
       let fz, ql;

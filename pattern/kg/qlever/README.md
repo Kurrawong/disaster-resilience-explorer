@@ -11,9 +11,10 @@ two stores can be compared on the same data and the same calls. The app itself r
 | `build.sh DIR QUADS…` | Builds the index with its views and text index, and writes `DIR/build.json`: times, triples per second, peak memory, view rows and size on disk. |
 | `serve.sh DIR [PORT]` | Serves the index on 127.0.0.1 (port 7401), with the views kept in memory. |
 | `gen.py` | Writes `queries/`, the parameterised QLever queries that answer the app's search, facet and SEIFA calls. |
-| `compare.mjs CALLS.json [REPS]` | Runs a recorded app session against both stores through sqlib's `/substitute`, and writes the answers' agreement and the times. |
-| `throughput.mjs DUMP.json STORE CLIENTS SECONDS` | Sends the queries `compare.mjs` dumped to one store from several clients, and prints calls per second and latency. |
-| `bench.sh QLEVER_DIR FUSEKI_VOLUME CALLS.json OUT` | Runs the cold, warm and hot loads and the throughput test on both stores, and writes `OUT/summary.json`. |
+| `compare.mjs CALLS.json [REPS]` | Runs a recorded app session against both stores through sqlib's `/substitute`, and writes the answers' agreement and the times. With `DRY=1 DUMP=FILE` it only writes each call's query text for each store. |
+| `pool.py CALLS.json OUT A B C QUADS…` | Writes visitor sessions with distinct arguments for `bench.sh`: the recorded session with its regions, words, fids and map boxes moved elsewhere in the KG, in three sets that share no call. |
+| `drive.mjs measure\|stream DUMP.json STORE …` | Sends dumped calls to one store: each call once from one client, or whole sessions from several clients for a time. |
+| `bench.sh QLEVER_DIR FUSEKI_VOLUME SETS OUT` | Runs the cold, warm, hot and throughput loads on each store in turn, held to the site VM's CPUs and memory, and writes `OUT/summary.json`. |
 | `library.mjs` | Registers `queries/` in sqlib as the library `urn:asgs-pattern:library:qlever-bench`, so the queries that ran can be read after the index is gone. `just up` runs it. |
 
 ## Build and serve the ACT slice
@@ -136,6 +137,46 @@ answers every call of a kind with one stored query and different arguments: all 
 ran `features-query`, where QLever has 36 feature queries. The first version of the generated queries wrote each
 optional filter as `!BOUND(?x) || EXISTS {…}`; QLever read the whole view for it even when the
 filter was unset, and a facet took 1.2 s that now takes 1 ms.
+
+## Benchmark method from 2026-12-14
+
+Warm means a store has served realistic traffic and the measured calls were not part of it (pm
+decision `bench-warm-disjoint-mixed-warmup`, project `spatial-kg-pattern`).
+
+`pool.py` makes visitor sessions from the recorded session (`capture.cjs`). Each session is the
+recorded one with its arguments moved to other places in the KG, so its calls take the same query
+paths with other values:
+
+| Argument | Moved to |
+| --- | --- |
+| Region IRI (Mesh Block, SA1 to SA4, SAL, LGA, Edition 3 or 4) | The IRI k places on in that layer's code-sorted list, so neighbouring codes stay neighbours |
+| Mesh Block or feature fid | The same, in that layer's sorted fids |
+| Search word | The word k places on in the sorted words of suburb and street names; a number to another number |
+| Map box narrower than 5° | Moved with the session's other narrow boxes, to centre on an address point |
+| Wider map box | Moved by up to 0.5° |
+
+k is different for every session, and a value moves the same way throughout its session, so the
+calls of one click agree. Classification codes, measures, datasets, states, place types, document
+types and the two hazard events stay as they are, because every visitor asks for the same ones;
+`pool.json` counts the calls that therefore repeat across sessions. The sessions form three sets
+that share no other call: A warms a store, B is measured, C is throughput traffic.
+
+`bench.sh` runs each store alone, with 2 CPUs and 16 GB (its page cache included), as on the site
+VM (`Standard_L2as_v4`). Fuseki has a 6 GB heap; QLever 12 GB of query memory with its own result
+cache inside it. Every load starts with the store restarted and the OS page cache dropped:
+
+- **cold:** each call of B once, in a random order.
+- **warm:** every session of A from 2 clients, the same traffic for both stores, then each call of B
+  once, in a random order.
+- **hot:** after warm, 100 calls of B once unmeasured and five times measured.
+- **throughput:** the warm-up again, then sessions of C from 1, 4 and 16 clients, a minute each,
+  each run taking the sessions after the last.
+
+The summary reports the calls repeated across sessions apart from the rest.
+
+A run on the ACT slice on 2026-12-14 checked the method, not the stores: 20 warm-up sessions, 4
+measured (387 distinct calls and 81 repeated across sessions) and 60 for throughput, 20 s for each
+number of clients. Its results are in `pattern/kg/measurements/qlever-bench-act-2026-12-14/`.
 
 ## Connections
 
