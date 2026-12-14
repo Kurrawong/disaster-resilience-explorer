@@ -205,6 +205,12 @@ export class Kg {
     return j.results.bindings.map((b) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v.value])));
   }
 
+  /** The total and the IRIs of the first page, with no names: a step that only needs the IRIs. */
+  async iris(f: BriefFilter, size: number, signal?: AbortSignal): Promise<{ total: number; iris: string[] }> {
+    const rows = await this.rows("features-query", this.params(f, { limit: String(size), after: "*" }), signal);
+    return { total: rows.length ? Number(rows[0].total) : 0, iris: rows.filter((r) => r.iri).map((r) => r.iri) };
+  }
+
   async search(f: BriefFilter, size: number, after?: string | null, signal?: AbortSignal): Promise<{ total: number; hits: BriefHit[]; next: string | null }> {
     const rows = await this.rows("features-query", this.params(f, { limit: String(size), after: after || "*" }), signal);
     const names = await this.names.many(rows.filter((r) => r.iri).map((r) => r.iri));

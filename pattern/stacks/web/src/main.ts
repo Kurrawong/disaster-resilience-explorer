@@ -484,15 +484,17 @@ async function refresh(): Promise<void> {
     try {
       const sc = articleScope(f);
       const isDoc = S.list !== "regions" && S.list !== "addresses";
-      const [fc, page, counts, arts, matched, addrs] = await Promise.all([
+      // The State facet counts what the list shows: regions, or the text type ticked. It runs beside
+      // the type counts (pattern/bench/layout/README.md, plan a-fix).
+      const [fc, page, counts, arts, matched, addrs, states] = await Promise.all([
         kg.facets(f, "ste"), kg.search(f, PAGE), sc.then((s) => kg.itemCounts(S.q, s)),
         isDoc ? sc.then((s) => kg.articles(S.q, s, artSize, DOC[S.list as DocKind].cls)) : null,
         S.q.trim() && named(S.q) && cat ? kg.matchingItems(S.q).catch(() => [] as string[]) : null,
         kg.addresses(S.q, addressScope(), S.list === "addresses" ? addrSize : 1).catch(() => null),
+        isDoc ? sc.then((s) => kg.textStateCounts(S.q, s, DOC[S.list as DocKind].cls)) : null,
       ]);
-      // The State facet counts what the list shows: regions, or the text type ticked.
-      textStates = isDoc ? await sc.then((s) => kg.textStateCounts(S.q, s, DOC[S.list as DocKind].cls)) : null;
       if (my !== seq) return;
+      textStates = states;
       facets = fc;
       docCounts = counts;
       articles = arts?.hits ?? [];
@@ -514,7 +516,10 @@ async function refresh(): Promise<void> {
     renderLeft();
   })();
   app.refreshing = p;
-  app.hitsDone = p.then(() => Promise.all([refreshHits(), countStats(), drawAddressPoints()]));
+  // The map's hits need only the filter, so they start with the list; the statistics counts read the
+  // list's matches and wait for it.
+  const mapHits = refreshHits();
+  app.hitsDone = Promise.all([mapHits, p.then(() => Promise.all([countStats(), drawAddressPoints()]))]);
   await app.hitsDone;
 }
 
@@ -1118,10 +1123,11 @@ async function articleScope(f: BriefFilter): Promise<ArticleScope | null> {
   if (!b || (both && ab(both) >= 0.9 * ab(AUSTRALIA))) return null;
   // The SA2s the box meets, or the SA4s when there are too many SA2s to send in one request.
   const box = { text: "", layers: ["sa2"], changeLabel: [], area: null, ancestor: [], bbox: b };
-  const sa2 = await kg.search(box, 150);
-  if (sa2.total <= 150) return { level: "sa2", iris: sa2.hits.map((h) => h.iri) };
-  const sa4 = await kg.search({ ...box, layers: ["sa4"] }, 120);
-  return { level: "sa4", iris: sa4.hits.map((h) => h.iri) };
+  // IRIs only: the scope step needs no names.
+  const sa2 = await kg.iris(box, 150);
+  if (sa2.total <= 150) return { level: "sa2", iris: sa2.iris };
+  const sa4 = await kg.iris({ ...box, layers: ["sa4"] }, 120);
+  return { level: "sa4", iris: sa4.iris };
 }
 
 async function selectArticle(iri: string | null, move = true) {
