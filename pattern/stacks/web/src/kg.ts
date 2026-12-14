@@ -389,9 +389,26 @@ export class Kg {
     return { fields: ADDRESS_FIELDS, query: words.length ? words.join(" AND ") : "*", ...(filter ? { filter } : {}) };
   }
 
+  /** The count of every address, the same for every visitor until the data changes: fetched once per page load. */
+  private allAddresses?: Promise<{ total: number; hits: AddressHit[] }>;
+
   /** G-NAF principal addresses: the total and the first page (addresses-query). */
   async addresses(text: string, scope: AddressScope, size: number, signal?: AbortSignal): Promise<{ total: number; hits: AddressHit[] }> {
-    const rows = await this.rows("addresses-query", { ...this.addressParams(text, scope), limit: String(size) }, signal);
+    const params = this.addressParams(text, scope);
+    if (size <= 1 && params.query === "*" && !scope.bbox && !(scope.layer && scope.iris?.length)) {
+      // No signal: a later caller shares the memo, so an abort of this caller must not end it.
+      if (!this.allAddresses) {
+        const p = this.addressPage(params, 1);
+        p.catch(() => { if (this.allAddresses === p) this.allAddresses = undefined; });
+        this.allAddresses = p;
+      }
+      return this.allAddresses;
+    }
+    return this.addressPage(params, size, signal);
+  }
+
+  private async addressPage(params: Record<string, string>, size: number, signal?: AbortSignal): Promise<{ total: number; hits: AddressHit[] }> {
+    const rows = await this.rows("addresses-query", { ...params, limit: String(size) }, signal);
     return {
       total: rows.length ? Number(rows[0].total) : 0,
       hits: rows.filter((r) => r.iri).map((r) => ({ iri: r.iri, fid: Number(r.fid), label: r.label ?? r.iri, mb: r.mb ?? "" })),
