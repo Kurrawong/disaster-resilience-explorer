@@ -11,7 +11,7 @@
 # Work goes to W (default ~/national), on the VM's local NVMe.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-: "${ACCOUNT:?storage account}" "${CLIENT_ID:?the VM identity's client id}" "${SNAPSHOT:?snapshot key in kg-store/snapshots}" "${RUN:?run name}"
+: "${ACCOUNT:?storage account}" "${CLIENT_ID:?client id of the VM identity}" "${SNAPSHOT:?snapshot key in kg-store/snapshots}" "${RUN:?run name}"
 calls=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 W=${W:-$HOME/national}
 KG=https://$ACCOUNT.blob.core.windows.net/kg-store
