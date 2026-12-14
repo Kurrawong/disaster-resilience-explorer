@@ -19,7 +19,7 @@ export interface BriefFilter {
   ancestor: string[];
   /** Box the features intersect (map view or drawn area). */
   bbox: BBox | null;
-  /** A CQL2-JSON expression over the features index, AND-ed with the rest (advanced search). */
+  /** A CQL2-JSON expression over the region fields of the reference index, AND-ed with the rest (advanced search). */
   cql?: string;
   /** Lucene clauses for luc:query's query slot, AND-ed with the text (advanced search). */
   query?: string;
@@ -85,10 +85,17 @@ const and = (xs: (Cql | null | undefined)[]): string => {
 const parsed = (s?: string): Cql | null => (s ? (JSON.parse(s) as Cql) : null);
 const isCode = (t: string) => /^\d+$/.test(t.trim());
 const ADDRESS_FIELDS = JSON.stringify([`${F}addrLabel`]);
-/** The addresses index field that holds the areas of a layer. */
+/** The instance index field that holds the areas of a layer. */
 const ADDRESS_AREA: Record<string, string> = {
   ste: "addrSte", sa4: "addrSa4", sa3: "addrSa3", sa2: "addrSa2", sa1: "addrSa1", sal: "addrSal", lga: "addrLga", mb: "addrMb",
 };
+/** The text item classes. Text items share the instance index with addresses, so a text search with no
+ *  type filters docType to these (pattern/kg/API.md, "Indexes"). */
+export const TEXT_TYPES = [
+  "https://example.org/asgs/text/def#WikipediaArticle", "https://example.org/asgs/places/def#HeritagePlace", "https://example.org/asgs/places/def#DisasterEvent",
+];
+const ADDRESS_TYPE = "https://example.org/asgs/gnaf/def#Address";
+const CLASSIFICATION_ITEM = "https://example.org/asgs/stat/def#ClassificationItem";
 const bboxArg = (b: BBox) => ({ bbox: [b.xmin, b.ymin, b.xmax, b.ymax].map((v) => Number(v.toFixed(6))) });
 
 /** A word as a Lucene prefix; the last word, when it is four letters or more, also as a fuzzy term
@@ -140,7 +147,7 @@ export class Kg {
   readonly calls: { tool: string; ms: number; bytes: number; params: Record<string, string | string[]>; at: number }[] = [];
   /** Names of IRIs: the label cache, then the labels query. */
   readonly names = new Labels((iris) => this.rows("labels", { iri: iris }));
-  /** A CQL2-JSON expression over the documents index, AND-ed into every text search (advanced search). */
+  /** A CQL2-JSON expression over the instance index's text fields, AND-ed into every text search (advanced search). */
   docFilter = "";
   /** State IRIs the text items' regions lie in (the State facet; any of them). */
   docStates: string[] = [];
@@ -177,7 +184,7 @@ export class Kg {
     // it costs what they hold, not what the index holds (pattern/bench/layout/README.md, "Empty text").
     const q = articleQuery(text);
     const field = { ste: "docSte", sa4: "docSa4", sa3: "docSa3", sa2: "docSa2" } as const;
-    const filter = and([scope ? eqOrIn(field[scope.level], scope.iris) : null, type ? eqOrIn("docType", [type]) : null,
+    const filter = and([scope ? eqOrIn(field[scope.level], scope.iris) : null, eqOrIn("docType", type ? [type] : TEXT_TYPES),
       this.docStates.length ? eqOrIn("docSte", this.docStates) : null, parsed(this.docFilter)]);
     return { fields: DOC_FIELDS, query: q === "*" ? "docAll:*" : boost ? rankedDocQuery(q) : q, ...(filter ? { filter } : {}) };
   }
@@ -298,7 +305,7 @@ export class Kg {
   async itemCounts(text: string, scope: ArticleScope | null, signal?: AbortSignal): Promise<Record<string, number>> {
     if (this.docFilter) {
       // The type facet counts sideways, so it ignores a type condition: count each type instead.
-      const types = ["https://example.org/asgs/text/def#WikipediaArticle", "https://example.org/asgs/places/def#HeritagePlace", "https://example.org/asgs/places/def#DisasterEvent"];
+      const types = TEXT_TYPES;
       const totals = await Promise.all(types.map((type) => this.articles(text, scope, 1, type, signal).then((r) => r.total)));
       return Object.fromEntries(types.map((type, i) => [type, totals[i]]));
     }
@@ -369,6 +376,7 @@ export class Kg {
     const words = split.map((w, i) => wordTerm(w, i === split.length - 1));
     const field = scope.layer ? ADDRESS_AREA[scope.layer] : undefined;
     const filter = and([
+      eqOrIn("docType", [ADDRESS_TYPE]),
       field && scope.iris?.length ? eqOrIn(field, scope.iris) : null,
       scope.bbox ? { op: "s_intersects", args: [prop("addrLocation"), bboxArg(scope.bbox)] } : null,
     ]);
@@ -391,7 +399,7 @@ export class Kg {
 
   /** The address with this fid (a click on its point). */
   async addressByFid(fid: number): Promise<AddressHit | null> {
-    const filter = and([eqOrIn("addrFid", [fid])]);
+    const filter = and([eqOrIn("docType", [ADDRESS_TYPE]), eqOrIn("addrFid", [fid])]);
     const rows = await this.rows("addresses-query", { fields: ADDRESS_FIELDS, filter, limit: "1" });
     const r = rows.find((x) => x.iri);
     return r ? { iri: r.iri, fid: Number(r.fid), label: r.label ?? r.iri, mb: r.mb ?? "" } : null;
@@ -425,17 +433,17 @@ export class Kg {
     return rows.map((r) => ({ ...r, title: names.get(r.iri) || r.iri.replace(/^.*[/#]/, "") }));
   }
 
-  /** Every classification item with its title, from the documents index. */
+  /** Every classification item with its title, from the reference index. */
   async classificationItems(): Promise<[string, string][]> {
-    const filter = and([eqOrIn("docType", ["https://example.org/asgs/stat/def#ClassificationItem"])]);
-    const rows = (await this.rows("documents-query", { filter, limit: "1000" })).filter((r) => r.iri);
+    const filter = and([eqOrIn("docType", [CLASSIFICATION_ITEM])]);
+    const rows = (await this.rows("reference-documents-query", { filter, limit: "1000" })).filter((r) => r.iri);
     const names = await this.names.many(rows.map((r) => r.iri));
     return rows.map((r) => [r.iri, names.get(r.iri) || r.iri]);
   }
 
   /** Classification items whose text matches, ranked (the Statistics group of the Results facet). */
   async matchingItems(text: string, signal?: AbortSignal): Promise<string[]> {
-    const rows = await this.rows("documents-query", { ...this.docParams(text, null, "https://example.org/asgs/stat/def#ClassificationItem", true), limit: "40" }, signal);
+    const rows = await this.rows("reference-documents-query", { ...this.docParams(text, null, CLASSIFICATION_ITEM, true), limit: "40" }, signal);
     return rows.filter((r) => r.iri).map((r) => r.iri);
   }
 
@@ -468,7 +476,7 @@ export class Kg {
     return new Map(rows.filter((r) => r.fid != null).map((r) => [Number(r.fid), { label: names.get(r.iri) || r.code, code: r.code, iri: r.iri }]));
   }
 
-  /** The Ed4 Mesh Block that holds this point (features index, s_intersects on its geometry). */
+  /** The Ed4 Mesh Block that holds this point (reference index, s_intersects on its geometry). */
   async meshBlockAt(at: [number, number]): Promise<{ layer: string; fid: number } | null> {
     const filter = and([eqOrIn("layer", ["mb"]), { op: "s_intersects", args: [prop("location"), { type: "Point", coordinates: at.map((v) => Number(v.toFixed(7))) }] }]);
     const rows = await this.rows("features-query", { fields: FEATURE_FIELDS, query: "*", ...(filter ? { filter } : {}), limit: "1", after: "*" });
