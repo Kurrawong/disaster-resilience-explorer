@@ -13,7 +13,7 @@ SELECT ?fid ?region ?estimate ?denominator ?rows ?quality WHERE {
       BIND (IF(BOUND(?query) && STR(?query) != "", STR(?query), "*") AS ?q)
       BIND (COALESCE(STR(?filter), "") AS ?c)
       BIND (COALESCE(xsd:integer(?limit), 20000) AS ?n)
-      (?hit ?region) luc:query ("features" ?f ?q ?c "" ?n 0) .
+      (?hit ?region) luc:query ("reference" ?f ?q ?c "" ?n 0) .
       ?region pat:fid ?fid .
       ?measure stat:kind ?k .
       ?row asgs:correspondenceTo ?region ;

@@ -12,7 +12,7 @@ SELECT ?total ?rank ?cursor ?iri ?fid ?label ?mb WHERE {
   BIND (COALESCE(xsd:integer(?limit), 20) AS ?n)
   BIND (COALESCE(xsd:integer(?offset), 0) AS ?o)
   BIND (IF(BOUND(?after) && STR(?after) != "", STR(?after), "*") AS ?cur)
-  (?hit ?iri ?score ?total ?rank ?cursor) luc:query ("addresses" ?f ?q ?c ?s ?n ?o ?cur) .
+  (?hit ?iri ?score ?total ?rank ?cursor) luc:query ("instance" ?f ?q ?c ?s ?n ?o ?cur) .
   ?iri rdfs:label ?label ; pat:fid ?fid .
   OPTIONAL { ?iri dcterms:spatial ?mb }
 } ORDER BY ?rank

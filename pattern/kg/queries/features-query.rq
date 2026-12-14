@@ -12,7 +12,7 @@ SELECT ?total ?rank ?cursor ?iri ?layer_ ?fid ?code WHERE {
   BIND (COALESCE(xsd:integer(?limit), 50) AS ?n)
   BIND (COALESCE(xsd:integer(?offset), 0) AS ?o)
   BIND (IF(BOUND(?after) && STR(?after) != "", STR(?after), "*") AS ?cur)
-  (?hit ?iri ?score ?total ?rank ?cursor) luc:query ("features" ?f ?q ?c ?s ?n ?o ?cur) .
+  (?hit ?iri ?score ?total ?rank ?cursor) luc:query ("reference" ?f ?q ?c ?s ?n ?o ?cur) .
   ?iri pat:layer ?layer_ .
   OPTIONAL { ?iri pat:fid ?fid }
   OPTIONAL { ?iri dcterms:identifier ?code }

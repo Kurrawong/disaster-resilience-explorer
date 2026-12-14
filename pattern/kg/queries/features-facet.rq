@@ -7,5 +7,5 @@ SELECT ?field ?value ?low ?high ?count WHERE {
   BIND (COALESCE(STR(?facets), '["urn:jena:lucene:field#layer"]') AS ?fc)
   BIND (COALESCE(STR(?filter), "") AS ?c)
   BIND (COALESCE(xsd:integer(?maxValues), 0) AS ?mx)
-  (?field ?value ?low ?high ?count) luc:facet ("features" ?f ?q ?fc ?c ?mx 1) .
+  (?field ?value ?low ?high ?count) luc:facet ("reference" ?f ?q ?fc ?c ?mx 1) .
 }

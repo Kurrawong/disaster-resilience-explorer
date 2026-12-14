@@ -11,7 +11,7 @@ SELECT ?total ?rank ?iri ?url ?score ?chars WHERE {
   BIND (COALESCE(STR(?sort), "") AS ?s)
   BIND (COALESCE(xsd:integer(?limit), 50) AS ?n)
   BIND (COALESCE(xsd:integer(?offset), 0) AS ?o)
-  (?hit ?iri ?score ?total ?rank) luc:query ("documents" ?f ?q ?c ?s ?n ?o) .
+  (?hit ?iri ?score ?total ?rank) luc:query ("instance" ?f ?q ?c ?s ?n ?o) .
   OPTIONAL { ?iri schema:url ?url }
   OPTIONAL { ?iri txt:characters ?chars }
 } ORDER BY ?rank

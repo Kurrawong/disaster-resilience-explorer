@@ -204,7 +204,7 @@ def document_queries() -> dict[str, tuple[str, str]]:
 def control_queries(kg_queries) -> dict[str, tuple[str, str]]:
     """K7, K8 and W4: the Fuseki stored queries, with K7's luc:query replaced by a triple pattern."""
     feature = (kg_queries / "pattern-feature.rq").read_text()
-    feature = feature.replace('  VALUES ?filter { UNDEF }\n  (?hit ?f) luc:query ("features" "default" "*" ?filter "" 1 0) .\n',
+    feature = feature.replace('  VALUES ?filter { UNDEF }\n  (?hit ?f) luc:query ("reference" "default" "*" ?filter "" 1 0) .\n',
                               '  VALUES (?layer ?fidv) { (UNDEF UNDEF) }\n  ?f pat:layer ?layer ; pat:fid ?fidv .\n')
     assert "luc:query" not in feature.split("WHERE", 1)[1], "pattern-feature.rq changed; update control_queries"
     return {

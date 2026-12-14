@@ -7,7 +7,7 @@ SELECT ?fid WHERE {
   BIND (IF(BOUND(?query) && STR(?query) != "", STR(?query), "*") AS ?q)
   BIND (COALESCE(STR(?filter), "") AS ?c)
   BIND (COALESCE(xsd:integer(?limit), 200000) AS ?n)
-  (?hit) luc:query ("addresses" ?f ?q ?c '{"field":"urn:jena:lucene:field#addrFid"}' ?n 0) .
+  (?hit) luc:query ("instance" ?f ?q ?c '{"field":"urn:jena:lucene:field#addrFid"}' ?n 0) .
   (?hit field:addrFidKey ?key) luc:fields () .
   BIND (xsd:integer(?key) AS ?fid)
 }

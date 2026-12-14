@@ -32,39 +32,44 @@ const DOC_FIELDS = `["${F}docTitle","${F}docAbstract","${F}docBody"]`;
 export const TOOLS = {
   'features-query': {
     description: 'Features by a Lucene query, every luc:query argument as one VALUES row: fields, query, filter, sort, limit, offset, after. Returns the total and one page of (iri, layer, fid, code); fid is empty for suburbs and councils (layers sal and lga), which have none. Names come from the label cache, or the labels query. Page by cursor: after "*" for the first page, then the last row\'s cursor. Defaults: fields "default", query "*", no filter, no sort, limit 50, offset 0.',
-    params: { fields: FIELDS(FEATURE_FIELDS), query: QUERY, filter: CQL('features'),
+    params: { fields: FIELDS(FEATURE_FIELDS), query: QUERY, filter: CQL('reference'),
       sort: s('Sort spec, as luc:query takes it. Default by score.'), limit: int('Rows, default 50.'),
       offset: int('Rows to skip, default 0.'), after: s('Cursor from the last row of the previous page, or "*".') },
   },
   'features-facet': {
-    description: 'Facet counts over the features index, every luc:facet argument as one VALUES row: fields, query, facets, filter, maxValues. Sideways: a field the filter selects on is counted without its own selection, as a filter panel wants; features-facet-drilldown counts under the whole filter. Defaults: facets the layer field, maxValues 0 (all).',
+    description: 'Facet counts over the reference index, every luc:facet argument as one VALUES row: fields, query, facets, filter, maxValues. Sideways: a field the filter selects on is counted without its own selection, as a filter panel wants; features-facet-drilldown counts under the whole filter. Defaults: facets the layer field, maxValues 0 (all).',
     params: { fields: FIELDS(FEATURE_FIELDS), query: QUERY,
       facets: s(`JSON list of the fields to count, or range objects, such as ["${F}layer",{"field":"${F}area","ranges":[null,1,10,null]}].`),
-      filter: CQL('features'), maxValues: int('Most values per facet, default 0 (all).') },
+      filter: CQL('reference'), maxValues: int('Most values per facet, default 0 (all).') },
   },
   'features-facet-drilldown': {
-    description: 'Facet counts over the features index under the whole filter (drill-down), every luc:facet argument as one VALUES row: fields, query, facets, filter, maxValues. Counts per area (an ancestor field such as ancSa3) or per cell (cell5 to cell8) for the map. luc:facet takes the count mode only as a constant, hence its own query.',
+    description: 'Facet counts over the reference index under the whole filter (drill-down), every luc:facet argument as one VALUES row: fields, query, facets, filter, maxValues. Counts per area (an ancestor field such as ancSa3) or per cell (cell5 to cell8) for the map. luc:facet takes the count mode only as a constant, hence its own query.',
     params: { fields: FIELDS(FEATURE_FIELDS), query: QUERY, facets: s(`JSON list of the fields to count, such as ["${F}ancSa3"] or ["${F}cell6"].`),
-      filter: CQL('features'), maxValues: int('Most values per facet, default 0 (all).') },
+      filter: CQL('reference'), maxValues: int('Most values per facet, default 0 (all).') },
   },
   'features-fids': {
     description: 'Every fid that matches a Lucene query and filter, ascending, up to a limit, read from the fidKey doc value with luc:fields and no join to the KG: the bulk id path for the map. Use f=tsv: a header line ?fid, then one integer per line. Default limit 200,000.',
-    params: { fields: FIELDS(FEATURE_FIELDS), query: QUERY, filter: CQL('features'), limit: int('Most fids, default 200000.') },
+    params: { fields: FIELDS(FEATURE_FIELDS), query: QUERY, filter: CQL('reference'), limit: int('Most fids, default 200000.') },
   },
   'pattern-feature': {
     description: 'One feature, chosen by a CQL2-JSON filter (layer and fid), as rows of (f, p, value, layer): its code, label, layer, fid, area, change label and types by predicate; its bbox as pat:minLon, pat:minLat, pat:maxLon and pat:maxLat (the build\'s stored bbox, else the WKT envelope); the areas it lies in by geo:sfWithin and skos:broaderTransitive, with each area\'s layer. Names of those areas come from the label cache. No geometry, and no provenance: the map reads that from prov.json in the release.',
-    params: { filter: { ...CQL('features'), required: true } },
+    params: { filter: { ...CQL('reference'), required: true } },
   },
   'documents-query': {
-    description: 'Text items (articles, heritage places, disaster events) by a Lucene query, every luc:query argument as one VALUES row: fields, query, filter, sort, limit, offset. Returns the total and one page of (iri, url, score, chars), ranked by BM25. Titles come from the label cache, or the labels query. Defaults: fields "default" (title, abstract and body), query "*", no filter, limit 50, offset 0.',
-    params: { fields: FIELDS(DOC_FIELDS), query: QUERY, filter: CQL('documents'),
+    description: 'Text items (articles, heritage places, disaster events) in the instance index by a Lucene query, every luc:query argument as one VALUES row: fields, query, filter, sort, limit, offset. The instance index also holds G-NAF addresses, so a caller that wants text items only filters docType to the text types. Returns the total and one page of (iri, url, score, chars), ranked by BM25. Titles come from the label cache, or the labels query. Defaults: fields "default" (title, abstract and body), query "*", no filter, limit 50, offset 0.',
+    params: { fields: FIELDS(DOC_FIELDS), query: QUERY, filter: CQL('instance'),
+      sort: s('Sort spec, as luc:query takes it. Default by score.'), limit: int('Rows, default 50.'), offset: int('Rows to skip, default 0.') },
+  },
+  'reference-documents-query': {
+    description: 'Classification items (stat:ClassificationItem, the items of the statistics datasets) in the reference index by a Lucene query over their text fields, every luc:query argument as one VALUES row: fields, query, filter, sort, limit, offset. The same query as documents-query, on the index that also holds the regions, so filter docType = https://example.org/asgs/stat/def#ClassificationItem. Returns the total and one page of (iri, url, score, chars), ranked by BM25. Titles come from the label cache, or the labels query. Defaults: fields "default", query "*", no filter, limit 50, offset 0.',
+    params: { fields: FIELDS(DOC_FIELDS), query: QUERY, filter: CQL('reference'),
       sort: s('Sort spec, as luc:query takes it. Default by score.'), limit: int('Rows, default 50.'), offset: int('Rows to skip, default 0.') },
   },
   'documents-facet': {
-    description: 'Facet counts over the documents index, every luc:facet argument as one VALUES row: fields, query, facets, filter, maxValues. An item counts once in each area its region touches. Sideways. Defaults: facets the docType field, maxValues 0 (all).',
+    description: 'Facet counts over the instance index, every luc:facet argument as one VALUES row: fields, query, facets, filter, maxValues. An item counts once in each area its region touches. The index also holds G-NAF addresses (docType https://example.org/asgs/gnaf/def#Address): filter docType to the text types to count text items only. Sideways. Defaults: facets the docType field, maxValues 0 (all).',
     params: { fields: FIELDS(DOC_FIELDS), query: QUERY,
       facets: s(`JSON list of the fields to count, such as ["${F}docType","${F}docSte"].`),
-      filter: CQL('documents'), maxValues: int('Most values per facet, default 0 (all).') },
+      filter: CQL('instance'), maxValues: int('Most values per facet, default 0 (all).') },
   },
   'documents-item': {
     description: 'One text item by IRI (article, heritage place or disaster event), as rows of (p, value, class, fid, measure): its type, title, url, revision, license, modified, abstract, chars, source and matchedBy by predicate; notes, vhrNumber, address, status, registeredOn, theme, category, architect and municipality for places; eventType, startDate, endDate and linkedBy for events; the suburb, council, Mesh Block or state it links to (dcterms:spatial, with class); the SA2s it touches (p empty, value the SA2, fid its fid); impacts (plc:impact, measure and amount). Names of linked regions come from the label cache. No body text.',
@@ -83,11 +88,11 @@ export const TOOLS = {
     params: { region: { kind: 'iri', description: 'The Ed4 region IRI, such as https://example.org/asgs/ed4/sa2/101021007.', required: true } },
   },
   'item-values': {
-    description: 'One statistic over many Ed4 regions, for the map (pattern/stacks/stats-viewer.md, choice C1). The regions are the features index hits of fields, query and filter (a layer and a bbox, or a fid list), up to limit. Per region: fid, region, estimate, denominator, rows, quality. estimate is the sum of value times asgs:ratioFromTo over the Ed3 rows into the region for a measure of stat:kind count (0 where no row has an observation), else the value of the Ed3 region whose asgs:mapsTo names it (empty where none). denominator is the sum of the stat:TableTotal of the dataset times the ratio (empty when the dataset has none). rows is the number of Ed3 rows, quality the worst individualQuality of them (Good, Acceptable, Poor). Defaults: fields "default", query "*", limit 20000.',
+    description: 'One statistic over many Ed4 regions, for the map (pattern/stacks/stats-viewer.md, choice C1). The regions are the reference index hits of fields, query and filter (a layer and a bbox, or a fid list), up to limit. Per region: fid, region, estimate, denominator, rows, quality. estimate is the sum of value times asgs:ratioFromTo over the Ed3 rows into the region for a measure of stat:kind count (0 where no row has an observation), else the value of the Ed3 region whose asgs:mapsTo names it (empty where none). denominator is the sum of the stat:TableTotal of the dataset times the ratio (empty when the dataset has none). rows is the number of Ed3 rows, quality the worst individualQuality of them (Good, Acceptable, Poor). Defaults: fields "default", query "*", limit 20000.',
     params: { dataset: { kind: 'iri', description: 'The qb:DataSet, such as https://example.org/asgs/stat/dataset/census2021-occupation.', required: true },
       item: { kind: 'iri', description: 'The classification item, such as https://example.org/asgs/class/anzsco/1.', required: true },
       measure: { kind: 'iri', description: 'The measure, such as https://example.org/asgs/stat/measure/persons.', required: true },
-      fields: FIELDS(FEATURE_FIELDS), query: QUERY, filter: CQL('features'), limit: int('Most regions, default 20000.') },
+      fields: FIELDS(FEATURE_FIELDS), query: QUERY, filter: CQL('reference'), limit: int('Most regions, default 20000.') },
   },
   'stats-catalogue': {
     description: 'The statistics vocabulary of release ed4-stats-1 for a viewer: each qb:DataSet (kind "dataset") with its source, stat:complete and one row per stat:level; each stat:Measure (kind "measure") with stat:kind (count, rate, score, decile, rank) as measureKind, and unit. Titles come from the label cache. No parameters.',
@@ -98,14 +103,14 @@ export const TOOLS = {
     params: { region: { kind: 'iri', description: 'The region IRI, such as https://example.org/asgs/ed4/sal/20001.', required: true } },
   },
   'addresses-query': {
-    description: 'G-NAF principal addresses by a Lucene query over the addresses index (label and alias labels), every luc:query argument as one VALUES row: fields, query, filter, sort, limit, offset, after. Returns the total and one page of (iri, fid, label, mb), the page read from the KG by IRI. The filter can use addrMb, addrSa1 to addrSte, addrSal, addrLga and s_intersects on addrLocation with a bbox. Defaults: fields "default", query "*", no filter, limit 20.',
-    params: { fields: FIELDS(`["${F}addrLabel"]`), query: QUERY, filter: CQL('addresses'),
+    description: 'G-NAF principal addresses by a Lucene query over the instance index (label and alias labels), which also holds text items, so filter docType = https://example.org/asgs/gnaf/def#Address; every luc:query argument as one VALUES row: fields, query, filter, sort, limit, offset, after. Returns the total and one page of (iri, fid, label, mb), the page read from the KG by IRI. The filter can use addrMb, addrSa1 to addrSte, addrSal, addrLga and s_intersects on addrLocation with a bbox. Defaults: fields "default", query "*", no filter, limit 20.',
+    params: { fields: FIELDS(`["${F}addrLabel"]`), query: QUERY, filter: CQL('instance'),
       sort: s('Sort spec, as luc:query takes it. Default by score.'), limit: int('Rows, default 20.'),
       offset: int('Rows to skip, default 0.'), after: s('Cursor from the last row of the previous page, or "*".') },
   },
   'addresses-fids': {
-    description: 'Every address fid (row of gnaf.parquet) that matches a Lucene query and filter over the addresses index, ascending, from the addrFidKey doc value with no join to the KG. Use f=tsv. Default limit 200,000.',
-    params: { fields: FIELDS(`["${F}addrLabel"]`), query: QUERY, filter: CQL('addresses'), limit: int('Most fids, default 200000.') },
+    description: 'Every address fid (row of gnaf.parquet) that matches a Lucene query and filter over the instance index (filter docType = https://example.org/asgs/gnaf/def#Address), ascending, from the addrFidKey doc value with no join to the KG. Use f=tsv. Default limit 200,000.',
+    params: { fields: FIELDS(`["${F}addrLabel"]`), query: QUERY, filter: CQL('instance'), limit: int('Most fids, default 200000.') },
   },
   'address': {
     description: 'One G-NAF address: its label, fid (row of gnaf.parquet, which holds the full record), point WKT, Edition 4 Mesh Block, and the areas that hold the Mesh Block (SA1 to state by skos:broaderTransitive; suburb and council by geo:sfWithin). Names of the areas come from the label cache.',
@@ -241,7 +246,7 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
   report.backend = await ensure('/backends', {
     id: BACKEND, name: 'ASGS pattern (Fuseki with Lucene)', backendType: 'http',
     endpoint: FUSEKI, queryMethod: 'post',
-    description: 'Jena Fuseki (Kurrawong fork) with the ASGS pattern release and its SHACL Lucene index "features".',
+    description: 'Jena Fuseki (Kurrawong fork) with the ASGS pattern release and its SHACL Lucene indexes "reference" and "instance".',
   });
   report.library = await ensure('/libraries', {
     id: LIBRARY, name: 'ASGS spatial KG pattern',
