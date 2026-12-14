@@ -15,6 +15,7 @@ two stores can be compared on the same data and the same calls. The app itself r
 | `pool.py CALLS.json OUT A B C QUADS…` | Writes visitor sessions with distinct arguments for `bench.sh`: the recorded session with its regions, words, fids and map boxes moved elsewhere in the KG, in three sets that share no call. |
 | `drive.mjs measure\|stream DUMP.json STORE …` | Sends dumped calls to one store: each call once from one client, or whole sessions from several clients for a time. |
 | `bench.sh QLEVER_DIR FUSEKI_VOLUME SETS OUT` | Runs the cold, warm, hot and throughput loads on each store in turn, held to the site VM's CPUs and memory, and writes `OUT/summary.json`. |
+| `national.sh CALLS.json` | Runs `bench.sh` on the national KG on a kept build VM: copies the inputs and the Fuseki snapshot from `kg-store`, builds the QLever index, writes the sessions and uploads the results. |
 | `library.mjs` | Registers `queries/` in sqlib as the library `urn:asgs-pattern:library:qlever-bench`, so the queries that ran can be read after the index is gone. `just up` runs it. |
 
 ## Build and serve the ACT slice
