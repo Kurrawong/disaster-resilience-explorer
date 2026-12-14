@@ -196,8 +196,16 @@ def feature_params(text, layers, bbox, **extra):
     return {**p, **extra}
 
 
+# With nothing to match, "*" is a match-all query, and the fork's luc:facet then costs as much as the
+# whole index holds, filter or not. "docAll:*" matches the same text items and costs what they hold.
+# The page sends "*" today, so plan a-now keeps it.
+EMPTY_DOC = "*"
+
+
 def doc_params(text, scope, doc_type=None, boost=False, layout="a", **extra):
     q = article_query(text)
+    if q == "*":
+        q = EMPTY_DOC
     field = {"ste": "docSte", "sa4": "docSa4", "sa3": "docSa3", "sa2": "docSa2"}
     types = [doc_type] if doc_type else (TEXT_TYPES if layout == "b" else None)
     c = cql([eq_or_in(field[scope[0]], scope[1]) if scope else None, eq_or_in("docType", types) if types else None])
@@ -246,6 +254,8 @@ def refresh(r: Runner, case: dict, plan: str) -> dict:
     plan "b": as "b-sep", but one facet call on the instance index counts every text type and the
       addresses, so the address count needs no call of its own.
     """
+    global EMPTY_DOC
+    EMPTY_DOC = "*" if plan == "a-now" else "docAll:*"
     L = "b" if plan.startswith("b") else "a"
     n = lambda tool: f"{L}-{tool}"  # noqa: E731
     text, view, z, lst = case["text"], case["bbox"], case["zoom"], case["list"]
@@ -315,7 +325,11 @@ def refresh(r: Runner, case: dict, plan: str) -> dict:
             # cannot say. Two calls, as in layout A, on the instance index.
             r.par(lambda: item_counts(sc), address_count)
             return
-        query = "*" if aq == "*" else f"(docAll:({dq}) OR addrLabel:({aq}))"
+        if aq == "*":
+            # Nothing typed: a match-all facet costs the whole index, so two calls, as in b-sep.
+            r.par(lambda: item_counts(sc), address_count)
+            return
+        query = f"(docAll:({dq}) OR addrLabel:({aq}))"
         p = {"fields": json.dumps([F + "docAll", F + "addrLabel"]), "query": query,
              "facets": json.dumps([F + "docType"]),
              "filter": json.dumps({"op": "or", "args": [json.loads(doc_side), json.loads(addr_side)]})}

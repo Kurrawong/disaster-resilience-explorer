@@ -41,22 +41,23 @@ Only warm runs are timed: a cold run would drop the OS page cache of a shared ma
 
 ## Results, 14 December 2026
 
-Run on monstera, Fuseki limited to 6 CPUs and a 6 GB heap, two rounds per layout, interleaved. Time to the list, in ms, p50/p95 over 6 runs of each case (`results/summary.json`; raw times in `results/times-*.json.gz`):
+Run on monstera, Fuseki limited to 6 CPUs and a 6 GB heap, two rounds per layout, interleaved. Time to the list, in ms, p50/p95 over 6 runs of each case. `results/` holds this run; `results/round1/` holds the first run, made before the empty-query change below.
 
 | View | `a-now` | `a-fix` | `b-sep` | `b` |
 | --- | --- | --- | --- | --- |
-| Canberra city | 14/49 | 13/47 | 11/15 | 11/15 |
-| ACT | 26/61 | 21/53 | 19/40 | 19/45 |
-| Brisbane CBD | 15/50 | 14/46 | 12/29 | 12/34 |
-| South-east Queensland | 34/95 | 27/90 | 27/109 | 29/112 |
-| Australia | 38/126 | 38/125 | 42/190 | 41/199 |
-| Everywhere, Brisbane CBD | 11/87 | 11/85 | 11/189 | 10/198 |
-| All cases | 23/68 | 18/58 | 15/113 | 17/115 |
+| Canberra city | 17/52 | 14/70 | 12/29 | 12/29 |
+| ACT | 29/67 | 23/77 | 21/41 | 21/52 |
+| Brisbane CBD | 18/53 | 16/72 | 14/32 | 14/35 |
+| South-east Queensland | 39/87 | 32/91 | 31/110 | 32/127 |
+| Australia | 40/123 | 41/117 | 45/150 | 44/150 |
+| Everywhere, Brisbane CBD | 13/90 | 13/91 | 12/132 | 11/134 |
+| All cases | 25/71 | 21/85 | 17/60 | 18/60 |
 
-- The order fixes alone (`a-now` to `a-fix`) take the list p50 from 23 to 18 ms and the map p50 from 28 to 18 ms, with 0.8 fewer calls.
-- Classification items in the text index are what make layout A's text counts slow in a small view. With nothing typed or a code typed, `documents-facet` takes 40 ms at p95 in Canberra city in layout A, and 4 ms in layout B, where those items are in `reference`.
-- Addresses beside the text items are what make layout B slow in a broad view with nothing typed, which is how the page opens. Across Australia, the text type counts take 42 ms in layout A and 114 ms in layout B, and the address count 109 ms against 147 ms. The merged count call (`b`) takes 132 ms and saves 0.9 calls, so it does not pay.
-- With a word typed, the layouts are within 2 ms of each other.
+- **Empty text.** With nothing typed, the page sends `*`, a match-all query. On the instance index, `documents-facet` with `*` took 91 to 93 ms whether or not it had a type filter, and 7 ms with the query `docAll:*`, which matches the same text items. So with `*` the fork's facet costs what the whole index holds, filter or not (inferred from those timings, not from the fork's code). Plans other than `a-now` send `docAll:*`; it changes no answer in either layout. In the first run, before this change, layout B's text counts across Australia took 114 ms against 42 ms in layout A; after it, 6 ms against 65 ms.
+- **Classification items** in the text index make layout A's text counts slow in a small view: they match nearly every area.
+- **Addresses.** With nothing typed across Australia, the address count is the slowest call in both layouts: 108 ms in layout A and 141 ms in layout B at p50. A query that names a field (`addrFidKey:*`, `addrMb:*`) was slower. That count is the same for every visitor until the data changes.
+- **Merged count.** One facet call for the text types and the addresses (`b`) saves 0.8 calls and no time.
+- **Order fixes** (`a-now` to `a-fix`): list p50 25 to 21 ms, map p50 30 to 21 ms.
 
 Answers (`results/differences.json`): every count, region page, State count, classification match and map hit agrees. In 8 of 144 cases, all searches of two words, the article page has the same total but a different order from the fifth to the 34th hit. The likely cause, not tested, is that the `docAll` field's BM25 statistics change when the classification items leave the index.
 
