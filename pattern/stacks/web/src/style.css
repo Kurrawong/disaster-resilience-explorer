@@ -263,7 +263,14 @@ details.prov summary{cursor:pointer;font-size:12px;font-weight:600;letter-spacin
 .legend .tb button:hover .nm{color:var(--accent)}
 .legend .tb .num{white-space:nowrap}
 .legend .tb .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.pblock h2 .pt{min-width:0}
 .pblock h2 .pill{margin-left:auto;text-transform:none;letter-spacing:0}
+.pblock h2 .psrc{flex:none;border:1px solid var(--border);background:none;border-radius:4px;padding:0 5px;font-size:10.5px;letter-spacing:.04em;color:var(--muted);text-transform:none;font-weight:500;line-height:16px}
+.pblock h2 .pill+.psrc{margin-left:0}.pblock h2 .pt+.psrc{margin-left:auto}
+.pblock h2 .psrc:hover{color:var(--accent);border-color:var(--accent)}
+.pblock .pmeas{font-size:11.5px;font-weight:500;color:var(--muted);margin:8px 0 2px}
+.pblock .pmore{border:0;background:none;padding:2px 0;font-size:12.5px;color:var(--accent)}
+.pcode{font-family:var(--mono,monospace);font-size:11.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word;background:var(--surface-2,var(--land));border:1px solid var(--border);border-radius:6px;padding:8px;margin:0 0 8px;max-height:320px;overflow:auto}
 .pill.q1{color:var(--b2)}.pill.q2{color:var(--warn)}.pill.q3{color:var(--accent)}
 .prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;width:100%;border:0;background:none;text-align:left;padding:3px 0 5px;font-size:13px}
 .prow:not([disabled]):hover .nm{color:var(--accent)}

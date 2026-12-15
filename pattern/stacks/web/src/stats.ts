@@ -159,6 +159,11 @@ export class StatsData {
 
   constructor(private base: string, private kg: Kg) {}
 
+  /** The address of a display file, for links. */
+  fileUrl(name: string): string {
+    return this.base + name;
+  }
+
   private file(name: string) {
     let f = this.files.get(name);
     if (!f) {

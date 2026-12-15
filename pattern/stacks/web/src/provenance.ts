@@ -11,7 +11,7 @@ import type { Trace, TraceStep } from "./study.ts";
 import { renderResource, type Term } from "./wrybill/resource.ts";
 
 type Kind = "ingested" | "observed" | "calculated" | "inferred";
-interface Box { id: string; title: string; sub?: string; kind: Kind; iri?: string; links: [string, string][]; record?: [string, string][] }
+interface Box { id: string; title: string; sub?: string; kind: Kind; iri?: string; links: [string, string][]; record?: [string, string][]; code?: string }
 type Describe = (iri: string) => Promise<{ p: Term; o: Term }[]>;
 
 const REPO = "https://github.com/Kurrawong/disaster-resilience-explorer";
@@ -87,8 +87,9 @@ export class ProvenancePanel {
   }
 
   /** Show the lineage of a figure in the bar, folded unless the reader opened it; null empties it. */
-  show(t: Trace | null) {
+  show(t: Trace | null, open = false) {
     const token = ++this.token;
+    if (open && t) this.collapsed = false;
     this.trace = t;
     this.open = null;
     if (!t) return this.idle();
@@ -96,14 +97,15 @@ export class ProvenancePanel {
     this.root.classList.remove("empty");
     this.root.title = "";
     // The links of a study step: what it ran, in sqlib or on GitHub.
-    const step = (x: TraceStep, id: string): Box => ({ id, title: x.title, sub: x.sub, kind: x.kind, iri: x.iri, record: x.record,
+    const step = (x: TraceStep, id: string): Box => ({ id, title: x.title, sub: x.sub, kind: x.kind, iri: x.iri, record: x.record, code: x.code,
       links: x.record.filter(([, v]) => /^https?:\/\//.test(v) && !v.startsWith("https://example.org/")) });
     const derivation = t.derivation.map((x, i) => step(x, `d${i}`));
     const result = [step(t.result, "r")];
     this.cols = [[], t.ingest.map((x, i) => step(x, `i${i}`)), [], derivation, result];
     this.edges = this.link([]);
     this.loading = t.entities.length > 0;
-    this.pickBox("r");
+    // Opened from a region panel block: the step that read the figures, with its query and links.
+    this.pickBox(open && derivation.length ? "d0" : "r");
     if (!this.loading) return;
     void this.lineage(t).then((c) => {
       if (token !== this.token) return;
@@ -199,7 +201,8 @@ export class ProvenancePanel {
         const links = box.links.length ? `<div class="plinks">${box.links.map(([k, v]) => `<a class="btn" href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("")}</div>` : "";
         // A box with no IRI (a query step, the priority job) shows what the study recorded for it.
         const plain = box.record?.filter(([, v]) => v) ?? [];
-        rec = links + (box.iri ? this.view || `<div class="pnone">…</div>`
+        const code = box.code ? `<pre class="pcode">${esc(box.code)}</pre>` : "";
+        rec = links + code + (box.iri ? this.view || `<div class="pnone">…</div>`
           : `<article class="wres"><header><div class="eyebrow">${esc(box.sub ?? "")}</div><h3>${esc(box.title)}</h3></header>${
             plain.length ? `<dl class="props">${plain.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${/^https?:\/\//.test(v) ? `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(v)}</dd>`).join("")}</dl>` : ""}</article>`);
       }

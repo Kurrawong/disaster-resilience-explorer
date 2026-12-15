@@ -1,7 +1,7 @@
 PREFIX qb: <http://purl.org/linked-data/cube#>
 PREFIX asgs: <https://example.org/asgs/def#>
 PREFIX stat: <https://example.org/asgs/stat/def#>
-SELECT ?dataset ?item ?measure ?period ?value ?source ?ratio WHERE {
+SELECT ?obs ?dataset ?item ?measure ?period ?value ?source ?ratio WHERE {
   VALUES ?region { UNDEF }
   {
     ?obs stat:region ?region

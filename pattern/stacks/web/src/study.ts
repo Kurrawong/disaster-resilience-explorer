@@ -218,7 +218,9 @@ export interface Cluster { n: number; id: string; sa1s: string[]; persons: numbe
 /** One box of the provenance panel's derivation or result column. */
 export interface TraceStep { title: string; sub?: string; href?: string; kind: "calculated" | "inferred" | "observed"; record: [string, string][];
   /** The IRI the record view describes, from the study store or the KG. */
-  iri?: string }
+  iri?: string;
+  /** Text the record shows as code, such as the SPARQL a query step ran. */
+  code?: string }
 /** Where a figure of the study panel comes from, for the provenance panel. */
 export interface Trace {
   /** The figure, such as "Aged 75+", and its value as shown. */

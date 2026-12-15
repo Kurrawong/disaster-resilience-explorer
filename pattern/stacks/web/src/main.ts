@@ -31,13 +31,13 @@ import { GnafFiles, columnLabel, type GnafRecord } from "./addresses.ts";
 import { IdSet } from "../../../web/src/id-set.ts";
 import type { Inspector } from "./inspector.ts";
 import { ProvenancePanel } from "./provenance.ts";
-import { StudyPanel, fromHazard, fromPoint, fromShape, fromWkt, type Cluster, type SituationMap, type StudyInput } from "./study.ts";
+import { StudyPanel, type TraceStep, fromHazard, fromPoint, fromShape, fromWkt, type Cluster, type SituationMap, type StudyInput } from "./study.ts";
 import { AREAS_FETCH, COLOUR_BY, DAMAGE, PLACE_KINDS, csv, forgetStudy, inside, keepStudy, loadStudies, pointOf, studyId, type HazardArea, type PlaceKind, type PlacePoint, type SavedStudy } from "./studyui.ts";
 import { STATES, at, cqlFor, newAdvanced, newCond, parentOf, parseAdvanced, pinnedLayer, renderAdvanced, stateIri, type Advanced, type Cond, type Group, type Op } from "./advanced.ts";
 import { startCounting } from "./metrics.ts";
 import { ENGINES, loadOrigins, stackLabel, type Origin, type Stack } from "./stacks.ts";
 import { Catalogue, SEQ, StatsData, STAT_LEVELS, TOO_FEW, classOf, classesFor, drawn, modesFor, sampleDots, smoothShares, type Mode, type RegionValue, type Series, type Source as StatSource, type StatLevel } from "./stats.ts";
-import { BINS, HIST_W, LEVEL_NAME, histogram, profile, profileOf, statsBar, statsGroup, type ProfileBlock, type StatRow } from "./statsui.ts";
+import { BINS, HIST_W, LEVEL_NAME, histogram, profile, profileOf, shortTitle, statsBar, statsGroup, type ProfileBlock, type StatRow } from "./statsui.ts";
 import { SourcesScreen } from "./sources.ts";
 import { wireTutorials } from "./tutorials.ts";
 import { MEASURES, TravelData, TravelLayer, type AreaTravel, type TravelMeasure } from "./travel.ts";
@@ -174,6 +174,8 @@ let statRows = new Map<string, StatRow[]>();
 let statMatched: string[] | null = null;
 /** The region panel's Statistics section: this region, its parent, and the sort. */
 let regionStats: { here: Map<string, ProfileBlock>; parent: Map<string, ProfileBlock> | null; parentLabel: string; quality: number } | null = null;
+/** Datasets whose region panel blocks show every row. */
+const expandedBlocks = new Set<string>();
 /** The statistic drawn now, for the histogram, the drag and the top and bottom lists. */
 let statView: { s: Series; level: StatLevel; mode: Mode; values: Map<number, RegionValue>; drawnX: Map<number, number>; labels: Map<number, string> } | null = null;
 /** Addresses (G-NAF): the count is null when the KG has no addresses tool. */
@@ -189,6 +191,9 @@ const ADDRESS_ZOOM = 14;
 /** The open suburb or council (no fid): its detail and its Mesh Blocks. */
 /** The study-area workbook beside the map (package dr-study-area-panel). */
 let study: StudyPanel;
+/** The provenance panel at the foot of the map: study figures and region panel blocks. */
+let prov: ProvenancePanel;
+const PROV_REPO = "https://github.com/Kurrawong/disaster-resilience-explorer";
 /** The data sources screen, made in wire(). */
 let sources: SourcesScreen | undefined;
 /** The focus map's measure (area-focus: aged75, assistance, english), or null when it is off. */
@@ -232,7 +237,7 @@ async function main() {
   ]);
   stacksManifest = sm;
   kg = app.kg = new Kg(api, data + (manifest.provenance?.json ?? "prov.json"));
-  const prov = new ProvenancePanel($("#prov"), kg, () => study.clearPick(), (iri) => study.describe(iri));
+  prov = new ProvenancePanel($("#prov"), kg, () => study.clearPick(), (iri) => study.describe(iri));
   // The place card and the legend keep above the provenance panel, open, collapsed or hidden.
   new ResizeObserver(() => {
     const h = $("#prov").offsetHeight;
@@ -1234,7 +1239,7 @@ async function loadRegionStats(f: FeatureRef, d: FeatureDetail): Promise<void> {
       const fill = (target: Map<string, ProfileBlock>, r: Record<string, number | null> | null) => {
         if (!r) return;
         const ds = `https://example.org/asgs/stat/dataset/${key}`;
-        const b: ProfileBlock = { dataset: ds, items: new Map(), den: r.den == null ? null : { value: Number(r.den), est: true, sources: [] } };
+        const b: ProfileBlock = { dataset: ds, items: new Map(), den: r.den == null ? null : { value: Number(r.den), est: true, sources: [] }, src: { kind: "file", file: `${key}-${target === prof ? lv : pl}.parquet` } };
         for (const x of c.series.filter((z) => z.dataset.key === key && z.levels.includes(lv))) {
           const v = r[x.col];
           if (v == null) continue;
@@ -1249,6 +1254,45 @@ async function loadRegionStats(f: FeatureRef, d: FeatureDetail): Promise<void> {
   if (S.sel !== f) return;
   regionStats = { here: prof, parent: pprof, parentLabel: par?.label || (up ? LEVEL_NAME[up][0] : ""), quality: w?.get(f.fid)?.q ?? 1 };
   renderDetail();
+}
+
+/** Open the provenance panel on one block of the region panel: the dataset's download, run and job
+ *  from provenance-of, then the step that read the figures (the stored query region-statistics, with
+ *  its text as run, its results and the observations as RDF, or the display file), then the block. */
+async function showBlockSource(ds: string): Promise<void> {
+  const b = regionStats?.here.get(ds);
+  const x = detail;
+  if (!b || !x || !cat) return;
+  const title = shortTitle(cat.datasets.get(ds)?.title ?? ds);
+  const record = (rows: [string, string | undefined][]) => rows.filter((r): r is [string, string] => !!r[1]);
+  let step: TraceStep;
+  let iri: string | undefined;
+  if (b.src.kind === "kg") {
+    const params = { region: x.iri };
+    // The text as stored, with the argument this call passed shown in its VALUES row.
+    const text = await kg.queryText("region-statistics").catch(() => "");
+    const shown = text.replace(/VALUES \?region \{ UNDEF \}/, `VALUES ?region { <${x.iri}> }`);
+    const obs = b.src.obs;
+    step = {
+      title: "region-statistics", sub: "Stored SPARQL query", kind: "calculated", code: shown || undefined,
+      record: record([
+        ["Results", kg.toolUrl("region-statistics", { ...params, f: "json" })],
+        [obs.length ? "Observations, RDF" : "Dataset, RDF", kg.exportRdfUrl(obs.length ? obs.slice(0, 200) : [ds])],
+        ["Region", x.iri],
+      ]),
+    };
+    iri = obs[0] ?? ds;
+  } else {
+    step = {
+      title: b.src.file, sub: "Display file, summed from the level below", kind: "calculated",
+      record: record([["File", statsData.fileUrl(b.src.file)], ["Built by", `${PROV_REPO}/blob/main/pattern/stats/jobs/display.sql`]]),
+    };
+    iri = ds;
+  }
+  prov.show({
+    label: title, value: x.label || x.code || "", entities: [ds], ingest: [], derivation: [step],
+    result: { title, sub: x.label || x.code, kind: "observed", record: [], iri },
+  }, true);
 }
 
 /** A hazard area from pattern/study/areas, named by ?study=<stem>, such as yasi-2011: shown and run at once. */
@@ -2135,7 +2179,7 @@ function renderDetailBody() {
     const rs = regionStats;
     h += `<div class="sec"><h2>Statistics<span class="tog"><button data-a="stat-sort" data-v="share" aria-pressed="${S.stat.sort === "share"}">Share</button><button data-a="stat-sort" data-v="lq" aria-pressed="${S.stat.sort === "lq"}" title="Share here over share in Australia, items with at least 10">vs Australia</button></span></h2>
       <div class="ptick">${rs.parent ? `<span><i style="background:var(--b0)"></i>${esc(rs.parentLabel)}</span>` : ""}<span><i style="background:var(--fg)"></i>Australia</span></div></div>`;
-    h += profile({ cat, level: x.layer, here: rs.here, parent: rs.parent, parentLabel: rs.parentLabel, quality: rs.quality, sort: S.stat.sort, on: S.stat.id });
+    h += profile({ cat, level: x.layer, here: rs.here, parent: rs.parent, parentLabel: rs.parentLabel, quality: rs.quality, sort: S.stat.sort, on: S.stat.id, expanded: expandedBlocks });
   }
   for (const ri of regionItems) {
     const dk = DOC[ri.kind];
@@ -2500,6 +2544,12 @@ function wire() {
     } else if (a === "stat-sort") {
       S.stat.sort = b.dataset.v === "lq" ? "lq" : "share";
       renderDetail();
+    } else if (a === "pblock-more") {
+      const ds = b.dataset.v!;
+      if (!expandedBlocks.delete(ds)) expandedBlocks.add(ds);
+      renderDetail();
+    } else if (a === "pblock-src") {
+      void showBlockSource(b.dataset.v!);
     } else if (b.dataset.art) {
       void selectArticle(b.dataset.art);
     } else if (b.dataset.addr) {

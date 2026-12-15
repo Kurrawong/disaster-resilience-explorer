@@ -481,9 +481,10 @@ export class Kg {
   }
 
   /** Every observation for one Ed4 region and the Ed3 regions that correspond to it (region-statistics). */
-  async regionStatistics(region: string): Promise<{ dataset: string; item: string; measure: string; period: string; value: number; source: string; ratio: number }[]> {
+  async regionStatistics(region: string): Promise<{ obs?: string; dataset: string; item: string; measure: string; period: string; value: number; source: string; ratio: number }[]> {
     const rows = await this.rows("region-statistics", { region });
-    return rows.map((r) => ({ dataset: r.dataset, item: r.item ?? "", measure: r.measure, period: r.period, value: Number(r.value), source: r.source, ratio: Number(r.ratio) }));
+    // obs is absent where the server still runs the version of the query without it.
+    return rows.map((r) => ({ obs: r.obs, dataset: r.dataset, item: r.item ?? "", measure: r.measure, period: r.period, value: Number(r.value), source: r.source, ratio: Number(r.ratio) }));
   }
 
   /** Mesh Block fids within a suburb or council (region-fids). */

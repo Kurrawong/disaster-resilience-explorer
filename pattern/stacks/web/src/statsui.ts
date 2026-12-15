@@ -133,9 +133,12 @@ export function histogram(h: HistInput): string {
 
 // ------------------------------------------------------------------ region panel
 
-export interface ProfileRow { dataset: string; item: string; measure: string; period: string; value: number; source: string; ratio: number }
+export interface ProfileRow { obs?: string; dataset: string; item: string; measure: string; period: string; value: number; source: string; ratio: number }
 interface Est { value: number; est: boolean; sources: [string, number][] }
-export interface ProfileBlock { dataset: string; items: Map<string, { item: string; measure: string; v: Est }>; den: Est | null }
+/** Where a block's figures were read: the KG's region-statistics rows (with their observation IRIs
+ *  where the server returns them), or a display file summed from the level below. */
+export type BlockSource = { kind: "kg"; obs: string[] } | { kind: "file"; file: string };
+export interface ProfileBlock { dataset: string; items: Map<string, { item: string; measure: string; v: Est }>; den: Est | null; src: BlockSource }
 
 /** Ed4 values of one region from region-statistics rows: counts apportioned, other kinds from the mapsTo region. */
 export function profileOf(cat: Catalogue, rows: ProfileRow[]): Map<string, ProfileBlock> {
@@ -157,7 +160,8 @@ export function profileOf(cat: Catalogue, rows: ProfileRow[]): Map<string, Profi
       if (!main) continue;
       v = { value: main.value, est: main.ratio < 1, sources: [[main.source, main.ratio]] };
     }
-    const b = out.get(ds) ?? out.set(ds, { dataset: ds, items: new Map(), den: null }).get(ds)!;
+    const b = out.get(ds) ?? out.set(ds, { dataset: ds, items: new Map(), den: null, src: { kind: "kg", obs: [] } }).get(ds)!;
+    if (b.src.kind === "kg") for (const r of rs) if (r.obs) b.src.obs.push(r.obs);
     if (!item && hasItems.has(ds)) b.den = v;
     else b.items.set(`${item}|${measure}`, { item, measure, v });
   }
@@ -167,6 +171,18 @@ export function profileOf(cat: Catalogue, rows: ProfileRow[]): Map<string, Profi
 export interface ProfileInput {
   cat: Catalogue; level: string; here: Map<string, ProfileBlock>; parent: Map<string, ProfileBlock> | null; parentLabel: string;
   quality: number; sort: "share" | "lq"; on: string | null;
+  /** Datasets whose blocks show every row. */
+  expanded: Set<string>;
+}
+
+/** ABS releases whose cells, totals included, are randomly adjusted, so parts need not add to the total. */
+const PERTURBED = /\/dataset\/(census2021-|cabee-)/;
+
+/** A count in a money unit as dollars: AUD thousand 27,904 is $27.9m. */
+function money(v: number, unit: string): string | null {
+  if (unit !== "AUD thousand") return null;
+  const d = v * 1000;
+  return d >= 1e9 ? `$${(d / 1e9).toFixed(1)}b` : d >= 1e6 ? `$${(d / 1e6).toFixed(1)}m` : d >= 1e3 ? `$${Math.round(d / 1e3)}k` : `$${Math.round(d)}`;
 }
 
 export function profile(p: ProfileInput): string {
@@ -179,7 +195,9 @@ export function profile(p: ProfileInput): string {
     const estimate = [...b.items.values()].some((x) => x.v.est) || !!b.den?.est;
     const srcTip = (v: Est) => v.sources.length ? `${v.sources.length} Ed3 ${v.sources.length === 1 ? "region" : "regions"}: ${v.sources.map(([s, r]) => `${s.replace(/^.*\/ed3\/\w+\//, "")} ${r.toFixed(2)}`).join(", ")}` : "";
     const pill = estimate ? `<span class="pill q${p.quality}" title="${esc(srcTip([...b.items.values()][0]?.v ?? b.den!))}">≈ ${QUALITY[p.quality] || "Good"}</span>` : "";
-    h += `<div class="sec pblock"><h2 title="${esc(d.title)}">${esc(shortTitle(d.title))}${pill}</h2>`;
+    const headTip = PERTURBED.test(b.dataset) ? `${d.title}. The ABS randomly adjusts every cell, totals included, so parts may not add to the total.` : d.title;
+    const src = `<button class="psrc" data-a="pblock-src" data-v="${esc(b.dataset)}" title="Where these figures come from: provenance, query and RDF">${b.src.kind === "kg" ? "Graph" : "File"}</button>`;
+    h += `<div class="sec pblock"><h2 title="${esc(headTip)}"><span class="pt">${esc(shortTitle(d.title))}</span>${pill}${src}</h2>`;
     const den = b.den?.value ?? null;
     const pb = p.parent?.get(b.dataset);
     const pden = pb?.den?.value ?? null;
@@ -191,27 +209,41 @@ export function profile(p: ProfileInput): string {
       const par = pb?.items.get(`${x.item}|${x.measure}`);
       const pshare = par && pden ? par.v.value / pden : null;
       return { x, s, m, share, aus, pshare, lq: share != null && aus ? share / aus : null };
-    }).filter((r) => r.m && r.m.kind !== "rank" || r.m?.kind === "rank");
+    }).filter((r) => r.m);
     if (den != null) {
       if (p.sort === "lq") items.sort((a, b) => (b.x.v.value >= 10 ? b.lq ?? 0 : 0) - (a.x.v.value >= 10 ? a.lq ?? 0 : 0));
       else items.sort((a, b) => (b.share ?? 0) - (a.share ?? 0));
     }
+    // An item with two measures, such as dwellings approved and their value, lists under one
+    // heading per measure, so the two numbers are never side by side under the same name.
+    const measures = [...new Set(items.map((r) => r.x.measure))];
+    const multi = measures.length > 1;
+    const open = p.expanded.has(b.dataset);
+    const cap = den != null ? 12 : 24;
+    const per = open ? Infinity : multi ? Math.max(4, Math.ceil(cap / measures.length)) : cap;
     const maxShare = Math.max(0.0001, ...items.map((r) => Math.max(r.share ?? 0, r.pshare ?? 0, r.aus ?? 0)));
-    const shown = items.slice(0, den != null ? 12 : 24);
-    for (const r of shown) {
-      const name = r.x.item ? c0(cat.items.get(r.x.item) ?? r.x.item.replace(/^.*\//, "")) : r.m?.label ?? r.x.measure;
-      const measureNote = r.x.item && b.items.size > shown.length / 1 && [...b.items.values()].some((o) => o.item === r.x.item && o.measure !== r.x.measure) ? ` · ${r.m?.label ?? ""}` : "";
-      const small = r.m?.kind === "count" && r.x.v.value > 0 && r.x.v.value < 5 && /census2021/.test(b.dataset);
-      const val = r.m?.kind === "count" ? fmt(Math.round(r.x.v.value)) : fmtValue(r.x.v.value, "value", r.s);
-      const right = r.share != null
-        ? `<span class="num">${p.sort === "lq" && r.lq != null ? `${r.lq.toFixed(1)}×` : `${(r.share * 100).toFixed(r.share < 0.1 ? 1 : 0)}%`}</span>`
-        : `<span class="num${small ? " small" : ""}"${small ? ' title="Small Census counts are randomly adjusted"' : ""}>${r.x.v.est ? "≈ " : ""}${esc(val)}${r.m?.unit && r.m.kind !== "count" ? ` <span class="u">${esc(r.m.unit)}</span>` : ""}</span>`;
-      const tip = `${r.x.v.est ? "≈ " : ""}${val}${den != null ? ` of ${fmt(Math.round(den))}` : ""}${r.pshare != null ? ` · ${p.parentLabel} ${(r.pshare * 100).toFixed(1)}%` : ""}${r.aus != null && r.share != null ? ` · Australia ${(r.aus * 100).toFixed(1)}%` : ""}`;
-      const bar = r.share != null ? `<span class="pbar"><i style="width:${((r.share / maxShare) * 100).toFixed(1)}%"></i>${r.pshare != null ? `<b class="tk par" style="left:${((r.pshare / maxShare) * 100).toFixed(1)}%"></b>` : ""}${r.aus != null ? `<b class="tk aus" style="left:${((r.aus / maxShare) * 100).toFixed(1)}%"></b>` : ""}</span>` : "";
-      const mappable = r.s && r.m?.kind !== "rank";
-      h += `<button class="prow${r.s && r.s.id === p.on ? " on" : ""}" ${mappable ? `data-stat="${esc(r.s!.id)}"` : "disabled"} title="${esc(tip)}"><span class="nm${small ? " small" : ""}">${esc(name)}${esc(measureNote)}</span>${right}${bar}</button>`;
+    let hidden = 0;
+    for (const mi of measures) {
+      const group = items.filter((r) => r.x.measure === mi);
+      const shown = group.slice(0, per);
+      hidden += group.length - shown.length;
+      const gm = cat.measures.get(mi);
+      if (multi) h += `<h3 class="pmeas">${esc(gm?.label ?? mi.replace(/^.*\//, ""))}</h3>`;
+      for (const r of shown) {
+        const name = r.x.item ? c0(cat.items.get(r.x.item) ?? r.x.item.replace(/^.*\//, "")) : r.m?.label ?? r.x.measure;
+        const small = r.m?.kind === "count" && r.x.v.value > 0 && r.x.v.value < 5 && /census2021/.test(b.dataset);
+        const val = money(r.x.v.value, r.m?.unit ?? "") ?? (r.m?.kind === "count" ? fmt(Math.round(r.x.v.value)) : fmtValue(r.x.v.value, "value", r.s));
+        const unit = r.m?.unit && r.m.kind !== "count" ? ` <span class="u">${esc(r.m.unit)}</span>` : "";
+        const right = r.share != null
+          ? `<span class="num">${p.sort === "lq" && r.lq != null ? `${r.lq.toFixed(1)}×` : `${(r.share * 100).toFixed(r.share < 0.1 ? 1 : 0)}%`}</span>`
+          : `<span class="num${small ? " small" : ""}"${small ? ' title="Small Census counts are randomly adjusted"' : ""}>${r.x.v.est ? "≈ " : ""}${esc(val)}${unit}</span>`;
+        const tip = `${r.x.v.est ? "≈ " : ""}${val}${r.m?.unit && r.m.kind === "count" && !money(0, r.m.unit) ? ` ${r.m.unit}` : ""}${den != null ? ` of ${fmt(Math.round(den))}` : ""}${r.pshare != null ? ` · ${p.parentLabel} ${(r.pshare * 100).toFixed(1)}%` : ""}${r.aus != null && r.share != null ? ` · Australia ${(r.aus * 100).toFixed(1)}%` : ""}`;
+        const bar = r.share != null ? `<span class="pbar"><i style="width:${((r.share / maxShare) * 100).toFixed(1)}%"></i>${r.pshare != null ? `<b class="tk par" style="left:${((r.pshare / maxShare) * 100).toFixed(1)}%"></b>` : ""}${r.aus != null ? `<b class="tk aus" style="left:${((r.aus / maxShare) * 100).toFixed(1)}%"></b>` : ""}</span>` : "";
+        const mappable = r.s && r.m?.kind !== "rank";
+        h += `<button class="prow${r.s && r.s.id === p.on ? " on" : ""}" ${mappable ? `data-stat="${esc(r.s!.id)}"` : "disabled"} title="${esc(tip)}"><span class="nm${small ? " small" : ""}">${esc(name)}</span>${right}${bar}</button>`;
+      }
     }
-    if (items.length > shown.length) h += `<div class="crumbs">${fmt(items.length - shown.length)} more</div>`;
+    if (hidden || open) h += `<button class="pmore" data-a="pblock-more" data-v="${esc(b.dataset)}" aria-expanded="${open}">${open ? "Fewer" : `${fmt(hidden)} more`}</button>`;
     h += `</div>`;
   }
   return h;
