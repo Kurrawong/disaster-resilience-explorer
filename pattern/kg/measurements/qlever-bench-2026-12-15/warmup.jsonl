@@ -1,0 +1,4 @@
+{"load":"warm","store":"fuseki","clients":2,"seconds":30.72,"calls":1030,"errors":0,"callsPerSecond":33.53,"p50":9,"p95":260,"p99":711,"freshP50":13,"freshP95":278,"sessionsStarted":10,"sessionsFinished":10,"next":10,"exhausted":true}
+{"load":"throughput","store":"fuseki","clients":2,"seconds":31.049,"calls":1030,"errors":0,"callsPerSecond":33.17,"p50":9,"p95":262,"p99":718,"freshP50":12,"freshP95":276,"sessionsStarted":10,"sessionsFinished":10,"next":10,"exhausted":true}
+{"load":"warm","store":"qlever","clients":2,"seconds":399.07,"calls":1000,"errors":30,"callsPerSecond":2.51,"p50":22,"p95":3154,"p99":10989,"freshP50":26,"freshP95":3249,"sessionsStarted":10,"sessionsFinished":10,"next":10,"exhausted":true}
+{"load":"throughput","store":"qlever","clients":2,"seconds":402.17,"calls":999,"errors":31,"callsPerSecond":2.48,"p50":23,"p95":3176,"p99":10968,"freshP50":29,"freshP95":3255,"sessionsStarted":10,"sessionsFinished":10,"next":10,"exhausted":true}

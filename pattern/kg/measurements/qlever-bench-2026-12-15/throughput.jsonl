@@ -1,0 +1,6 @@
+{"store":"fuseki","clients":1,"seconds":60.036,"calls":2190,"errors":0,"callsPerSecond":36.48,"p50":4,"p95":129,"p99":534,"freshP50":7,"freshP95":149,"sessionsStarted":22,"sessionsFinished":21,"next":36,"exhausted":false}
+{"store":"fuseki","clients":4,"seconds":60.097,"calls":3851,"errors":0,"callsPerSecond":64.08,"p50":6,"p95":284,"p99":1128,"freshP50":11,"freshP95":316,"sessionsStarted":40,"sessionsFinished":36,"next":76,"exhausted":false}
+{"store":"fuseki","clients":16,"seconds":60.541,"calls":2468,"errors":0,"callsPerSecond":40.77,"p50":88,"p95":1585,"p99":6000,"freshP50":103,"freshP95":1997,"sessionsStarted":33,"sessionsFinished":17,"next":109,"exhausted":false}
+{"store":"qlever","clients":1,"seconds":63.101,"calls":62,"errors":3,"callsPerSecond":0.98,"p50":28,"p95":2509,"p99":13546,"freshP50":30,"freshP95":2509,"sessionsStarted":1,"sessionsFinished":0,"next":15,"exhausted":false}
+{"store":"qlever","clients":4,"seconds":88.89,"calls":81,"errors":4,"callsPerSecond":0.91,"p50":69,"p95":15073,"p99":27670,"freshP50":4053,"freshP95":23809,"sessionsStarted":4,"sessionsFinished":0,"next":19,"exhausted":false}
+{"store":"qlever","clients":16,"seconds":90.971,"calls":191,"errors":0,"callsPerSecond":2.1,"p50":40,"p95":65973,"p99":66316,"freshP50":21629,"freshP95":65977,"sessionsStarted":16,"sessionsFinished":0,"next":35,"exhausted":false}

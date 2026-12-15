@@ -179,6 +179,33 @@ A run on the ACT slice on 2026-12-14 checked the method, not the stores: 20 warm
 measured (387 distinct calls and 81 repeated across sessions) and 60 for throughput, 20 s for each
 number of clients. Its results are in `pattern/kg/measurements/qlever-bench-act-2026-12-14/`.
 
+## National benchmark of 2026-12-15
+
+The method above, on the national KG of build 49473444746 (169 million quads, Fuseki with the
+`reference` and `instance` Lucene indexes), on the build VM (`Standard_E8ads_v7`) with each store
+held to 2 CPUs and 16 GB. The session was recorded from the app with the docType filters and
+`reference-documents-query`: 103 calls a session, 10 sessions to warm, 4 measured (304 distinct
+calls and 60 repeated across sessions) and 150 for throughput. Results are in
+`pattern/kg/measurements/qlever-bench-2026-12-15/`.
+
+| Load, distinct calls | Fuseki p50 | Fuseki p95 | QLever p50 | QLever p95 |
+| --- | --- | --- | --- | --- |
+| cold | 14 ms | 291 ms | 23 ms | 2,264 ms |
+| warm | 9 ms | 151 ms | 22 ms | 2,196 ms |
+| hot | 9 ms | 90 ms | 5 ms | 14 ms |
+
+| Throughput | 1 client | 4 clients | 16 clients |
+| --- | --- | --- | --- |
+| Fuseki, calls/s | 36 | 64 | 41 |
+| QLever, calls/s | 1.0 | 0.9 | 2.1 |
+
+QLever answers the area statistics two to four times sooner than Fuseki (warm p50 20 to 40 ms
+against 34 to 87 ms), and is slower on every search and facet call: `features-facet` 2.2 s against
+20 ms, `addresses-query` p95 9.3 s against 0.5 s, `documents-facet` up to 13 s. Its own
+`pattern-export-rdf` takes 1 s nationally against Fuseki's 9 ms. Twelve QLever calls failed, all
+on memory: `study-area-of-source` asked for 625 MB with 97 MB of the 12 GB left, the rest held by
+its result cache, which keeps its default size here.
+
 ## Connections
 
 QLever answers about 40 ms later on a reused HTTP connection (`compare.mjs` with

@@ -1,0 +1,371 @@
+Unable to find image 'node:22-alpine' locally
+22-alpine: Pulling from library/node
+46f952fc30ff: Pulling fs layer
+7f77bbae202f: Pulling fs layer
+0de6aaa42d02: Pulling fs layer
+916b0eb93fde: Pulling fs layer
+7f77bbae202f: Download complete
+46f952fc30ff: Download complete
+0de6aaa42d02: Download complete
+916b0eb93fde: Download complete
+916b0eb93fde: Pull complete
+151016e769eb: Download complete
+6b74c971b8b4: Download complete
+7f77bbae202f: Pull complete
+46f952fc30ff: Pull complete
+0de6aaa42d02: Pull complete
+Digest: sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+Status: Downloaded newer image for node:22-alpine
+{"store":"fuseki","calls":364,"errors":0,"p50":13,"p95":291}
+{"store":"fuseki","calls":364,"errors":0,"p50":7,"p95":146}
+{"store":"fuseki","calls":100,"errors":0,"p50":7,"p95":90}
+{"store":"qlever","calls":364,"errors":12,"p50":22,"p95":2295}
+{"store":"qlever","calls":364,"errors":12,"p50":20,"p95":2196}
+{"store":"qlever","calls":100,"errors":4,"p50":5,"p95":29}
+{
+ "pool": {
+  "recordedCalls": 103,
+  "sessions": {
+   "A": 10,
+   "B": 4,
+   "C": 150
+  },
+  "callsPerSet": {
+   "A": 1030,
+   "B": 412,
+   "C": 15450
+  },
+  "quadsRead": 169223565,
+  "poolSizes": {
+   "ed4/mb": 374917,
+   "ed4/sa4": 108,
+   "ed4/sa3": 367,
+   "ed4/sa2": 2571,
+   "ed4/sa1": 63485,
+   "ed3/mb": 368286,
+   "ed3/sa1": 61845,
+   "ed3/sa2": 2473,
+   "ed3/sa3": 359,
+   "ed3/sa4": 108,
+   "ed4/sal": 15377,
+   "ed4/lga": 567,
+   "ed3/sal": 15353,
+   "ed3/lga": 566,
+   "fid aus": 2,
+   "fid ste": 10,
+   "fid gccsa": 35,
+   "fid sa4": 108,
+   "fid sa3": 367,
+   "fid sa2": 2571,
+   "fid sa1": 63485,
+   "fid mb": 374917,
+   "words": 125543,
+   "points": 302665
+  },
+  "distinctCalls": 12479,
+  "allCalls": 16892,
+  "repeatsWithinASession": {
+   "features-query": 7,
+   "features-facet": 1,
+   "reference-documents-query": 1,
+   "addresses-query": 2,
+   "documents-facet": 1
+  },
+  "sharedWithOtherSessionsByKind": {
+   "stats-catalogue": 1,
+   "reference-documents-query": 1,
+   "labels": 8,
+   "documents-facet": 1,
+   "places-points": 2,
+   "study-area-of-source": 2
+  }
+ },
+ "loads": {
+  "cold-fuseki": {
+   "distinct": {
+    "calls": 304,
+    "errors": 0,
+    "p50": 14,
+    "p95": 291,
+    "max": 1358,
+    "mean": 64
+   },
+   "shared": {
+    "calls": 60,
+    "errors": 0,
+    "p50": 4,
+    "p95": 457,
+    "max": 2024,
+    "mean": 66
+   }
+  },
+  "cold-qlever": {
+   "distinct": {
+    "calls": 304,
+    "errors": 4,
+    "p50": 23,
+    "p95": 2264,
+    "max": 9356,
+    "mean": 357
+   },
+   "shared": {
+    "calls": 60,
+    "errors": 8,
+    "p50": 16,
+    "p95": 12667,
+    "max": 13098,
+    "mean": 998
+   }
+  },
+  "warm-fuseki": {
+   "distinct": {
+    "calls": 304,
+    "errors": 0,
+    "p50": 9,
+    "p95": 151,
+    "max": 519,
+    "mean": 37
+   },
+   "shared": {
+    "calls": 60,
+    "errors": 0,
+    "p50": 3,
+    "p95": 87,
+    "max": 96,
+    "mean": 10
+   }
+  },
+  "warm-qlever": {
+   "distinct": {
+    "calls": 304,
+    "errors": 4,
+    "p50": 22,
+    "p95": 2196,
+    "max": 9473,
+    "mean": 358
+   },
+   "shared": {
+    "calls": 60,
+    "errors": 8,
+    "p50": 16,
+    "p95": 12770,
+    "max": 13372,
+    "mean": 774
+   }
+  },
+  "hot-fuseki": {
+   "distinct": {
+    "calls": 87,
+    "errors": 0,
+    "p50": 9,
+    "p95": 90,
+    "max": 548,
+    "mean": 29
+   },
+   "shared": {
+    "calls": 13,
+    "errors": 0,
+    "p50": 2,
+    "p95": 83,
+    "max": 84,
+    "mean": 21
+   }
+  },
+  "hot-qlever": {
+   "distinct": {
+    "calls": 87,
+    "errors": 1,
+    "p50": 5,
+    "p95": 14,
+    "max": 31,
+    "mean": 6
+   },
+   "shared": {
+    "calls": 13,
+    "errors": 3,
+    "p50": 28,
+    "p95": 284,
+    "max": 286,
+    "mean": 64
+   }
+  }
+ },
+ "warmup": [
+  {
+   "load": "warm",
+   "store": "fuseki",
+   "clients": 2,
+   "seconds": 30.72,
+   "calls": 1030,
+   "errors": 0,
+   "callsPerSecond": 33.53,
+   "p50": 9,
+   "p95": 260,
+   "p99": 711,
+   "freshP50": 13,
+   "freshP95": 278,
+   "sessionsStarted": 10,
+   "sessionsFinished": 10,
+   "next": 10,
+   "exhausted": true
+  },
+  {
+   "load": "throughput",
+   "store": "fuseki",
+   "clients": 2,
+   "seconds": 31.049,
+   "calls": 1030,
+   "errors": 0,
+   "callsPerSecond": 33.17,
+   "p50": 9,
+   "p95": 262,
+   "p99": 718,
+   "freshP50": 12,
+   "freshP95": 276,
+   "sessionsStarted": 10,
+   "sessionsFinished": 10,
+   "next": 10,
+   "exhausted": true
+  },
+  {
+   "load": "warm",
+   "store": "qlever",
+   "clients": 2,
+   "seconds": 399.07,
+   "calls": 1000,
+   "errors": 30,
+   "callsPerSecond": 2.51,
+   "p50": 22,
+   "p95": 3154,
+   "p99": 10989,
+   "freshP50": 26,
+   "freshP95": 3249,
+   "sessionsStarted": 10,
+   "sessionsFinished": 10,
+   "next": 10,
+   "exhausted": true
+  },
+  {
+   "load": "throughput",
+   "store": "qlever",
+   "clients": 2,
+   "seconds": 402.17,
+   "calls": 999,
+   "errors": 31,
+   "callsPerSecond": 2.48,
+   "p50": 23,
+   "p95": 3176,
+   "p99": 10968,
+   "freshP50": 29,
+   "freshP95": 3255,
+   "sessionsStarted": 10,
+   "sessionsFinished": 10,
+   "next": 10,
+   "exhausted": true
+  }
+ ],
+ "throughput": [
+  {
+   "store": "fuseki",
+   "clients": 1,
+   "seconds": 60.036,
+   "calls": 2190,
+   "errors": 0,
+   "callsPerSecond": 36.48,
+   "p50": 4,
+   "p95": 129,
+   "p99": 534,
+   "freshP50": 7,
+   "freshP95": 149,
+   "sessionsStarted": 22,
+   "sessionsFinished": 21,
+   "next": 36,
+   "exhausted": false
+  },
+  {
+   "store": "fuseki",
+   "clients": 4,
+   "seconds": 60.097,
+   "calls": 3851,
+   "errors": 0,
+   "callsPerSecond": 64.08,
+   "p50": 6,
+   "p95": 284,
+   "p99": 1128,
+   "freshP50": 11,
+   "freshP95": 316,
+   "sessionsStarted": 40,
+   "sessionsFinished": 36,
+   "next": 76,
+   "exhausted": false
+  },
+  {
+   "store": "fuseki",
+   "clients": 16,
+   "seconds": 60.541,
+   "calls": 2468,
+   "errors": 0,
+   "callsPerSecond": 40.77,
+   "p50": 88,
+   "p95": 1585,
+   "p99": 6000,
+   "freshP50": 103,
+   "freshP95": 1997,
+   "sessionsStarted": 33,
+   "sessionsFinished": 17,
+   "next": 109,
+   "exhausted": false
+  },
+  {
+   "store": "qlever",
+   "clients": 1,
+   "seconds": 63.101,
+   "calls": 62,
+   "errors": 3,
+   "callsPerSecond": 0.98,
+   "p50": 28,
+   "p95": 2509,
+   "p99": 13546,
+   "freshP50": 30,
+   "freshP95": 2509,
+   "sessionsStarted": 1,
+   "sessionsFinished": 0,
+   "next": 15,
+   "exhausted": false
+  },
+  {
+   "store": "qlever",
+   "clients": 4,
+   "seconds": 88.89,
+   "calls": 81,
+   "errors": 4,
+   "callsPerSecond": 0.91,
+   "p50": 69,
+   "p95": 15073,
+   "p99": 27670,
+   "freshP50": 4053,
+   "freshP95": 23809,
+   "sessionsStarted": 4,
+   "sessionsFinished": 0,
+   "next": 19,
+   "exhausted": false
+  },
+  {
+   "store": "qlever",
+   "clients": 16,
+   "seconds": 90.971,
+   "calls": 191,
+   "errors": 0,
+   "callsPerSecond": 2.1,
+   "p50": 40,
+   "p95": 65973,
+   "p99": 66316,
+   "freshP50": 21629,
+   "freshP95": 65977,
+   "sessionsStarted": 16,
+   "sessionsFinished": 0,
+   "next": 35,
+   "exhausted": false
+  }
+ ]
+}
