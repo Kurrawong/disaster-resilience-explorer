@@ -1,0 +1,460 @@
+{
+ "b-sep|regions|canberra-city": {
+  "n": 72,
+  "listP50": 9,
+  "listP95": 12,
+  "mapP50": 9,
+  "mapP95": 12,
+  "calls": 7
+ },
+ "b-sep|regions|act": {
+  "n": 72,
+  "listP50": 15,
+  "listP95": 39,
+  "mapP50": 15,
+  "mapP95": 39,
+  "calls": 7.2
+ },
+ "b-sep|regions|brisbane-cbd": {
+  "n": 72,
+  "listP50": 10,
+  "listP95": 29,
+  "mapP50": 10,
+  "mapP95": 29,
+  "calls": 6.8
+ },
+ "b-sep|regions|se-qld": {
+  "n": 72,
+  "listP50": 23,
+  "listP95": 114,
+  "mapP50": 23,
+  "mapP95": 114,
+  "calls": 8.3
+ },
+ "b-sep|regions|australia": {
+  "n": 72,
+  "listP50": 40,
+  "listP95": 165,
+  "mapP50": 40,
+  "mapP95": 165,
+  "calls": 6.4
+ },
+ "b-sep|regions|everywhere-brisbane": {
+  "n": 72,
+  "listP50": 8,
+  "listP95": 148,
+  "mapP50": 8,
+  "mapP95": 148,
+  "calls": 6.3
+ },
+ "b-sep|regions|all": {
+  "n": 432,
+  "listP50": 13,
+  "listP95": 50,
+  "mapP50": 13,
+  "mapP95": 50,
+  "calls": 7.0
+ },
+ "b-sep|articles|canberra-city": {
+  "n": 72,
+  "listP50": 13,
+  "listP95": 30,
+  "mapP50": 13,
+  "mapP95": 30,
+  "calls": 10
+ },
+ "b-sep|articles|act": {
+  "n": 72,
+  "listP50": 20,
+  "listP95": 41,
+  "mapP50": 20,
+  "mapP95": 41,
+  "calls": 10.2
+ },
+ "b-sep|articles|brisbane-cbd": {
+  "n": 72,
+  "listP50": 14,
+  "listP95": 31,
+  "mapP50": 14,
+  "mapP95": 31,
+  "calls": 9.8
+ },
+ "b-sep|articles|se-qld": {
+  "n": 72,
+  "listP50": 28,
+  "listP95": 115,
+  "mapP50": 28,
+  "mapP95": 115,
+  "calls": 11.3
+ },
+ "b-sep|articles|australia": {
+  "n": 72,
+  "listP50": 41,
+  "listP95": 160,
+  "mapP50": 41,
+  "mapP95": 160,
+  "calls": 9.4
+ },
+ "b-sep|articles|everywhere-brisbane": {
+  "n": 72,
+  "listP50": 11,
+  "listP95": 141,
+  "mapP50": 11,
+  "mapP95": 141,
+  "calls": 9.3
+ },
+ "b-sep|articles|all": {
+  "n": 432,
+  "listP50": 20,
+  "listP95": 54,
+  "mapP50": 20,
+  "mapP95": 54,
+  "calls": 10
+ },
+ "b|regions|canberra-city": {
+  "n": 72,
+  "listP50": 10,
+  "listP95": 15,
+  "mapP50": 10,
+  "mapP95": 15,
+  "calls": 6.2
+ },
+ "b|regions|act": {
+  "n": 72,
+  "listP50": 16,
+  "listP95": 48,
+  "mapP50": 16,
+  "mapP95": 48,
+  "calls": 6.3
+ },
+ "b|regions|brisbane-cbd": {
+  "n": 72,
+  "listP50": 11,
+  "listP95": 32,
+  "mapP50": 11,
+  "mapP95": 32,
+  "calls": 6
+ },
+ "b|regions|se-qld": {
+  "n": 72,
+  "listP50": 26,
+  "listP95": 130,
+  "mapP50": 26,
+  "mapP95": 130,
+  "calls": 7.5
+ },
+ "b|regions|australia": {
+  "n": 72,
+  "listP50": 39,
+  "listP95": 161,
+  "mapP50": 39,
+  "mapP95": 161,
+  "calls": 5.6
+ },
+ "b|regions|everywhere-brisbane": {
+  "n": 72,
+  "listP50": 7,
+  "listP95": 141,
+  "mapP50": 7,
+  "mapP95": 141,
+  "calls": 5.5
+ },
+ "b|regions|all": {
+  "n": 432,
+  "listP50": 15,
+  "listP95": 50,
+  "mapP50": 15,
+  "mapP95": 50,
+  "calls": 6.2
+ },
+ "b|articles|canberra-city": {
+  "n": 72,
+  "listP50": 12,
+  "listP95": 30,
+  "mapP50": 12,
+  "mapP95": 30,
+  "calls": 9.2
+ },
+ "b|articles|act": {
+  "n": 72,
+  "listP50": 20,
+  "listP95": 50,
+  "mapP50": 20,
+  "mapP95": 50,
+  "calls": 9.3
+ },
+ "b|articles|brisbane-cbd": {
+  "n": 72,
+  "listP50": 13,
+  "listP95": 34,
+  "mapP50": 13,
+  "mapP95": 34,
+  "calls": 8.9
+ },
+ "b|articles|se-qld": {
+  "n": 72,
+  "listP50": 29,
+  "listP95": 140,
+  "mapP50": 29,
+  "mapP95": 140,
+  "calls": 10.5
+ },
+ "b|articles|australia": {
+  "n": 72,
+  "listP50": 40,
+  "listP95": 168,
+  "mapP50": 40,
+  "mapP95": 168,
+  "calls": 8.6
+ },
+ "b|articles|everywhere-brisbane": {
+  "n": 72,
+  "listP50": 11,
+  "listP95": 147,
+  "mapP50": 11,
+  "mapP95": 147,
+  "calls": 8.5
+ },
+ "b|articles|all": {
+  "n": 432,
+  "listP50": 20,
+  "listP95": 51,
+  "mapP50": 20,
+  "mapP95": 51,
+  "calls": 9.2
+ },
+ "c|regions|canberra-city": {
+  "n": 72,
+  "listP50": 10,
+  "listP95": 22,
+  "mapP50": 10,
+  "mapP95": 22,
+  "calls": 7
+ },
+ "c|regions|act": {
+  "n": 72,
+  "listP50": 15,
+  "listP95": 37,
+  "mapP50": 15,
+  "mapP95": 37,
+  "calls": 7.2
+ },
+ "c|regions|brisbane-cbd": {
+  "n": 72,
+  "listP50": 11,
+  "listP95": 27,
+  "mapP50": 11,
+  "mapP95": 27,
+  "calls": 6.8
+ },
+ "c|regions|se-qld": {
+  "n": 72,
+  "listP50": 23,
+  "listP95": 91,
+  "mapP50": 23,
+  "mapP95": 91,
+  "calls": 8.3
+ },
+ "c|regions|australia": {
+  "n": 72,
+  "listP50": 41,
+  "listP95": 123,
+  "mapP50": 41,
+  "mapP95": 123,
+  "calls": 6.4
+ },
+ "c|regions|everywhere-brisbane": {
+  "n": 72,
+  "listP50": 9,
+  "listP95": 116,
+  "mapP50": 9,
+  "mapP95": 116,
+  "calls": 6.3
+ },
+ "c|regions|all": {
+  "n": 432,
+  "listP50": 15,
+  "listP95": 53,
+  "mapP50": 15,
+  "mapP95": 53,
+  "calls": 7.0
+ },
+ "c|articles|canberra-city": {
+  "n": 72,
+  "listP50": 12,
+  "listP95": 42,
+  "mapP50": 12,
+  "mapP95": 42,
+  "calls": 10
+ },
+ "c|articles|act": {
+  "n": 72,
+  "listP50": 21,
+  "listP95": 53,
+  "mapP50": 21,
+  "mapP95": 53,
+  "calls": 10.2
+ },
+ "c|articles|brisbane-cbd": {
+  "n": 72,
+  "listP50": 14,
+  "listP95": 45,
+  "mapP50": 14,
+  "mapP95": 45,
+  "calls": 9.8
+ },
+ "c|articles|se-qld": {
+  "n": 72,
+  "listP50": 27,
+  "listP95": 93,
+  "mapP50": 27,
+  "mapP95": 93,
+  "calls": 11.3
+ },
+ "c|articles|australia": {
+  "n": 72,
+  "listP50": 42,
+  "listP95": 129,
+  "mapP50": 42,
+  "mapP95": 129,
+  "calls": 9.4
+ },
+ "c|articles|everywhere-brisbane": {
+  "n": 72,
+  "listP50": 11,
+  "listP95": 123,
+  "mapP50": 11,
+  "mapP95": 123,
+  "calls": 9.3
+ },
+ "c|articles|all": {
+  "n": 432,
+  "listP50": 20,
+  "listP95": 57,
+  "mapP50": 20,
+  "mapP95": 57,
+  "calls": 10
+ },
+ "perCall": {
+  "b-sep|b-addresses-query": {
+   "n": 864,
+   "p50": 9.3,
+   "p95": 38.9
+  },
+  "b-sep|b-documents-facet": {
+   "n": 1296,
+   "p50": 3.5,
+   "p95": 6.3
+  },
+  "b-sep|b-documents-query": {
+   "n": 432,
+   "p50": 5.9,
+   "p95": 24.3
+  },
+  "b-sep|b-documents-query-ref": {
+   "n": 720,
+   "p50": 4.5,
+   "p95": 6.6
+  },
+  "b-sep|b-features-facet": {
+   "n": 864,
+   "p50": 6.3,
+   "p95": 23.6
+  },
+  "b-sep|b-features-fids": {
+   "n": 48,
+   "p50": 5.5,
+   "p95": 12.1
+  },
+  "b-sep|b-features-query": {
+   "n": 2376,
+   "p50": 7.1,
+   "p95": 20.9
+  },
+  "b-sep|b-labels": {
+   "n": 750,
+   "p50": 2.3,
+   "p95": 3.4
+  },
+  "b|b-addresses-query": {
+   "n": 144,
+   "p50": 9.8,
+   "p95": 162.8
+  },
+  "b|b-documents-facet": {
+   "n": 1296,
+   "p50": 4.7,
+   "p95": 11.5
+  },
+  "b|b-documents-query": {
+   "n": 432,
+   "p50": 5.9,
+   "p95": 24.5
+  },
+  "b|b-documents-query-ref": {
+   "n": 720,
+   "p50": 4.0,
+   "p95": 5.5
+  },
+  "b|b-features-facet": {
+   "n": 864,
+   "p50": 5.6,
+   "p95": 23.3
+  },
+  "b|b-features-fids": {
+   "n": 48,
+   "p50": 5.1,
+   "p95": 12.1
+  },
+  "b|b-features-query": {
+   "n": 2376,
+   "p50": 6.6,
+   "p95": 19.5
+  },
+  "b|b-labels": {
+   "n": 750,
+   "p50": 2.3,
+   "p95": 3.5
+  },
+  "c|c-addresses-query": {
+   "n": 864,
+   "p50": 9.6,
+   "p95": 37.5
+  },
+  "c|c-documents-facet": {
+   "n": 1296,
+   "p50": 4.0,
+   "p95": 22.7
+  },
+  "c|c-documents-query": {
+   "n": 432,
+   "p50": 6.2,
+   "p95": 37.1
+  },
+  "c|c-documents-query-ref": {
+   "n": 720,
+   "p50": 4.7,
+   "p95": 6.8
+  },
+  "c|c-features-facet": {
+   "n": 864,
+   "p50": 6.3,
+   "p95": 24.7
+  },
+  "c|c-features-fids": {
+   "n": 48,
+   "p50": 5.8,
+   "p95": 13.3
+  },
+  "c|c-features-query": {
+   "n": 2376,
+   "p50": 7.0,
+   "p95": 20.5
+  },
+  "c|c-labels": {
+   "n": 750,
+   "p50": 2.4,
+   "p95": 3.6
+  }
+ }
+}

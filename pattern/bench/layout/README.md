@@ -76,3 +76,23 @@ The run writes to `results/slice-c/` (`export RESULTS=results/slice-c`), so its 
 3. For B and C: `./fuseki.sh start b`, `python3 run.py check b`; the same with `c`; then `python3 run.py compare b c`
 4. Time B and C interleaved, with `./fuseki.sh start` before each: `time b 1`, `time c 1`, `time b 2`, `time c 2`
 5. `python3 run.py report`, then `./fuseki.sh stop`
+
+### Results, 15 December 2026
+
+Run on monstera with the limits in `fuseki.sh`, two rounds per layout, interleaved. Time to the list, in ms, p50/p95 over 6 runs of each case. `results/slice-c/` holds this run. The list and map times are equal in every row.
+
+| View | regions `b-sep` | regions `c` | articles `b-sep` | articles `c` |
+| --- | --- | --- | --- | --- |
+| Canberra city | 9/12 | 10/22 | 13/30 | 12/42 |
+| ACT | 15/39 | 15/37 | 20/41 | 21/53 |
+| Brisbane CBD | 10/29 | 11/27 | 14/31 | 14/45 |
+| South-east Queensland | 23/114 | 23/91 | 28/115 | 27/93 |
+| Australia | 40/165 | 41/123 | 41/160 | 42/129 |
+| Everywhere, Brisbane CBD | 8/148 | 9/116 | 11/141 | 11/123 |
+| All cases | 13/50 | 15/53 | 20/54 | 20/57 |
+
+Per call, p50/p95 in ms (`summary.json`, `perCall`), `b-sep` against `c`: `documents-facet` 3.5/6.3 against 4.0/22.7, `documents-query` 5.9/24.3 against 6.2/37.1, `addresses-query` 9.3/38.9 against 9.6/37.5.
+
+The indexer built layout C's three indexes in 1978 s: `reference` 457,672 entities, `text` 17,299 and `addresses` 3,354,648. On disk, `Lucene-c-reference` is 1003 MB, `Lucene-c-text` 53 MB and `Lucene-c-addresses` 565 MB; `Taxonomy-c-reference` is 7.7 MB.
+
+Answers (`results/slice-c/differences-b-c.json`): every case passes `check` in both layouts. 16 of 144 cases differ, all in the article list. Each has the same total in both layouts; in 13 of them, 1 to 6 of the 40 articles on the first page differ, and in 3 the page holds the same articles in another order.
