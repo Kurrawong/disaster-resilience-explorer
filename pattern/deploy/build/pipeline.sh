@@ -50,7 +50,13 @@ log() { echo "pipeline $(date -u +%T): $*"; }
 # An upload that fails stops the pipeline. Run 49430894988 (2026-12-15) built for 3.5 hours while
 # every upload failed, because `put … && rm` let the failures pass, and lost its KG at the end.
 put() { azcopy copy "$@" --overwrite=true --log-level=ERROR --output-level=essential || { log "upload failed: $*"; exit 1; }; }
-exists() { azcopy list "$1" --output-type=text 2>/dev/null | grep -q 'Content Length'; } # a blob lists with its length
+# Whether a blob exists: it lists with its length. azcopy failing stops the pipeline; run 49430894988
+# read its failures as "not cached" and built every stage again although the cache had them.
+exists() {
+  local out
+  out=$(azcopy list "$1" --output-type=text 2>&1) || { log "azcopy list failed for $1: ${out:0:300}"; exit 1; }
+  grep -q 'Content Length' <<< "$out"
+}
 
 # ---- measurement: a sampler writes one line every 5 s (memory used, CPU busy, disk used).
 sampler() {
