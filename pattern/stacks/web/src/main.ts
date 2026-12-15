@@ -1045,8 +1045,9 @@ async function refreshHits(): Promise<void> {
   try {
     const n = await kg.count(f);
     if (my !== hitSeq) return;
-    // A level the advanced conditions pin down is drawn as that level's boundaries.
-    const pinned = layer !== lvBase && layer === pinnedLayer(S.adv) && (BOUNDARY_LEVELS as string[]).includes(layer);
+    // A level the type filter or the advanced conditions pin down is drawn as that level's
+    // boundaries, whatever level Auto would draw at this zoom.
+    const pinned = layer !== lvBase && (BOUNDARY_LEVELS as string[]).includes(layer) && (S.types.size === 1 || layer === pinnedLayer(S.adv));
     const drawable = (BOUNDARY_LEVELS as string[]).includes(layer) && detailDrawn(stacksManifest, layer, v.zoom) && (layer === lvBase || pinned);
     cnt.hidden = false;
     const shade = S.overview === "areas" && S.stack.engine === "maplibre" && (layer === "mb" || layer === "sa1" || layer === "sa2");

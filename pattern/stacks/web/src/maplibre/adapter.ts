@@ -188,6 +188,9 @@ export class MaplibreAdapter implements MapAdapter {
       const s = this.sourceFor(lv);
       const src = { source: s.source };
       layers.push({ id: `${lv}-scope`, type: "line", ...src, paint: { "line-color": c.accent, "line-width": 2.2, "line-dasharray": [3, 2], "line-opacity": ["case", ["boolean", ["feature-state", "scope"], false], 1, 0] } } as LayerSpecification);
+      // A faint fill shows what the selection covers, so a hole (an enclave such as the Grafton SA2
+      // inside Grafton Surrounds) reads as outside it rather than as a second shape.
+      layers.push({ id: `${lv}-selfill`, type: "fill", ...src, paint: { "fill-color": c.accent, "fill-opacity": ["case", ["boolean", ["feature-state", "sel"], false], 0.1, 0] } } as LayerSpecification);
       layers.push({ id: `${lv}-selhalo`, type: "line", ...src, paint: { "line-color": c.surface, "line-width": 4.5, "line-opacity": ["case", ["boolean", ["feature-state", "sel"], false], 1, 0] } } as LayerSpecification);
       layers.push({ id: `${lv}-sel`, type: "line", ...src, paint: { "line-color": c.accent, "line-width": 2.4, "line-opacity": ["case", ["boolean", ["feature-state", "sel"], false], 1, 0] } } as LayerSpecification);
     }
