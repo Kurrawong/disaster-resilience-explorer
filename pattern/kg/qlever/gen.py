@@ -56,25 +56,41 @@ FEATURE_BOX = "  FILTER (?maxX >= ?x0 && ?minX <= ?x1 && ?maxY >= ?y0 && ?minY <
 
 # Fuseki's luc:facet counts sideways: the counts for a field ignore the filter on that field, so
 # the layer facet lists every layer the other conditions allow. The facet queries do the same for
-# layer and ancSte, the two faceted fields a filter can name.
-FEATURE_FACET_VIEW = (FEATURE_VIEW.replace("view:column-layer ?layer", "view:column-layer ?flayer")
-                      + "  FILTER (!BOUND(?layer) || ?field = pat:layer || ?flayer = ?layer)\n")
-FACET = "  SERVICE view:mv-feature-facet { [ view:column-iri ?iri ; view:column-field ?field ; view:column-value ?value ] }\n"
+# layer and ancSte, the two faceted fields a filter can name, with one UNION branch per kind of field.
+# A branch that keeps a filter has that filter's parameter inside it, under a name of its own
+# (?layer, ?layer2; ?anc, ?anc2), because sqlib fills only the first VALUES slot of a variable. A
+# layer list outside the branches joined no column in the layer branch, so QLever crossed every
+# feature with each of the 9 layers before it filtered (2.2 to 2.7 s nationally with no words).
+FACET = "SERVICE view:mv-feature-facet { [ view:column-iri ?iri ; view:column-field ?field ; view:column-value ?value ] }"
 
 
-def features(n: int, box: bool, facet: bool = False, anc: bool = False) -> str:
+def features_facet(n: int, box: bool, anc: bool) -> str:
+    p = word_params(n) + "  VALUES ?fid { UNDEF }\n"
+    if box:
+        p += "  VALUES (?x0 ?y0 ?x1 ?y1) { (UNDEF UNDEF UNDEF UNDEF) }\n"
+    # The box and the words apply to every branch, so they stay outside; a filter inside a branch
+    # would not see VALUES outside it.
+    view = FEATURE_VIEW.replace("view:column-layer ?layer", "view:column-layer ?flayer") + (FEATURE_BOX if box else "")
+    layer = lambda v: f"VALUES ?{v} {{ UNDEF }}\n    SERVICE view:mv-feature {{ [ view:column-iri ?iri ; view:column-layer ?{v} ] }}\n    "
+    ancf = lambda v: f"VALUES ?{v} {{ UNDEF }}\n    " + ANC.strip().replace("?anc ", f"?{v} ") + "\n    "
+    branches = [
+        # The layer counts: every layer, under the ancestor filter.
+        (ancf("anc2") if anc else "") + FACET + "\n    FILTER (?field = pat:layer)",
+        # Every other field: under the layer filter and the ancestor filter.
+        layer("layer") + (ancf("anc") if anc else "") + FACET
+        + "\n    FILTER (?field != pat:layer" + (" && ?field != skos:broaderTransitive" if anc else "") + ")",
+    ]
+    if anc:
+        # The ancSte counts: every ancestor, under the layer filter.
+        branches.append(layer("layer2") + FACET + "\n    FILTER (?field = skos:broaderTransitive)")
+    return p + text("_feature_", n) + view + "  {\n    " + "\n  }\n  UNION\n  {\n    ".join(branches) + "\n  }\n"
+
+
+def features(n: int, box: bool, anc: bool = False) -> str:
     p = word_params(n) + "  VALUES ?layer { UNDEF }\n  VALUES ?fid { UNDEF }\n" + ("  VALUES ?anc { UNDEF }\n" if anc else "")
     if box:
         p += "  VALUES (?x0 ?y0 ?x1 ?y1) { (UNDEF UNDEF UNDEF UNDEF) }\n"
-    body = text("_feature_", n) + (FEATURE_FACET_VIEW if facet else FEATURE_VIEW) + (FEATURE_BOX if box else "")
-    if not facet:
-        return p + body + (ANC if anc else "")
-    if not anc:
-        return p + body + FACET
-    # Sideways: the ancSte counts ignore the ancSte filter, every other field's counts keep it.
-    return (p + body + "  {\n    " + ANC.strip() + "\n    " + FACET.strip()
-            + "\n    FILTER (?field != skos:broaderTransitive)\n  }\n  UNION\n  {\n    "
-            + FACET.strip() + "\n    FILTER (?field = skos:broaderTransitive)\n  }\n")
+    return p + text("_feature_", n) + FEATURE_VIEW + (FEATURE_BOX if box else "") + (ANC if anc else "")
 
 
 ADDRESS_VIEW = ("  SERVICE view:mv-address { [ view:column-iri ?iri ; view:column-fid ?fid ; view:column-ste ?ste ; "
@@ -169,7 +185,7 @@ def main() -> None:
             write(f"features-count-{sfx}", f"features-query's total, {w}{where}.", "SELECT (COUNT(DISTINCT ?iri) AS ?total)", b, "")
             write(f"features-facet-{sfx}", f"features-facet, {w}{where}: features per value of layer (pat:layer), entityType\n"
                   "# (rdf:type), changeLabel (asgs:changeLabel) and ancSte (skos:broaderTransitive).",
-                  "SELECT ?field ?value (COUNT(DISTINCT ?iri) AS ?count)", features(n, box, facet=True, anc=anc),
+                  "SELECT ?field ?value (COUNT(DISTINCT ?iri) AS ?count)", features_facet(n, box, anc),
                   " GROUP BY ?field ?value")
           sfx = f"{n}-box" if box else f"{n}"
           where = ", in a box" if box else ""

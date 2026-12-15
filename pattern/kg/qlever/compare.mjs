@@ -69,11 +69,14 @@ async function run(store, query) {
 
 /** The search words of a Lucene query string as QLever words. Field names (`docAll:`) and boosts
  *  (`^4`) go; fuzzy terms (`belconnen~1`) have no QLever counterpart and go too. A word given
- *  both plain and as a prefix (`10^4 OR 10*`) is kept as the prefix. At most two words. */
+ *  both plain and as a prefix (`10^4 OR 10*`) is kept as the prefix. A match-all `*` gives no word.
+ *  At most two words. */
 function words(q) {
   if (!q || q === '*') return [];
   const terms = q.replace(/\b\w+:/g, ' ').replace(/[()]/g, ' ').split(/\s+/)
-    .filter((t) => t && t !== 'AND' && t !== 'OR' && !/~\d+$/.test(t)).map((t) => t.replace(/\^\d+$/, '').toLowerCase()).filter(Boolean);
+    .filter((t) => t && t !== 'AND' && t !== 'OR' && !/~\d+$/.test(t)).map((t) => t.replace(/\^\d+$/, '').toLowerCase())
+    // A match-all term (`*`, or `docAll:*` once its field is gone) is no search word: the call takes the 0-word query.
+    .filter((t) => t && t !== '*');
   const out = new Map();
   for (const t of terms) {
     const stem = t.replace(/\*$/, '');
@@ -112,7 +115,8 @@ function translate(name, params) {
     const args = [...wordArgs, ...fbox, ...one('layer', p.layer, lit), ...one('fid', p.fid, int), ...one('anc', p.ancSte, iri)];
     const sfx = `${n}${bbox ? '-box' : ''}${p.ancSte ? '-anc' : ''}`;
     if (name === 'features-query') return [{ file: `features-query-${sfx}`, args, limits: [{ name: '1', value: Number(get('limit') ?? 50) }] }, { file: `features-count-${sfx}`, args, total: true }];
-    if (name === 'features-facet') return [{ file: `features-facet-${sfx}`, args }];
+    // The facet's branches take the layer and ancestor lists again, under names of their own (gen.py).
+    if (name === 'features-facet') return [{ file: `features-facet-${sfx}`, args: [...args, ...(p.ancSte ? [...one('layer2', p.layer, lit), ...one('anc2', p.ancSte, iri)] : [])] }];
     if (name === 'features-fids') return [{ file: 'features-fids', args, limits: [{ name: '1', value: Number(get('limit') ?? 200000) }] }];
   }
   if (name === 'addresses-query') {

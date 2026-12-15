@@ -15,7 +15,7 @@ docker rm -f drx-qlever >/dev/null 2>&1 || true
 # shellcheck disable=SC2086
 docker run -d --name drx-qlever --restart unless-stopped --user "$(id -u):$(id -g)" -v "$dir:/index" -w /index \
   -p "127.0.0.1:$port:7001" --memory "${QLEVER_MEMORY:-12g}" --cpus "${QLEVER_CPUS:-4}" --entrypoint qlever-server "$image" \
-  -i index -p 7001 -j "${QLEVER_CPUS:-4}" -m "${QLEVER_QUERY_MEMORY:-8G}" "${cache[@]}" -s 120s \
+  -i index -p 7001 -j "${QLEVER_CPUS:-4}" -m "${QLEVER_QUERY_MEMORY:-8G}" "${cache[@]}" -s "${QLEVER_TIMEOUT:-60s}" \
   -a "${QLEVER_TOKEN:-drx_local}" -t --preload-materialized-views $views >/dev/null
 for _ in $(seq 1 120); do
   curl -sf -m 2 "http://127.0.0.1:$port/?query=ASK%7B%7D" >/dev/null && { echo "QLever on 127.0.0.1:$port"; exit 0; }

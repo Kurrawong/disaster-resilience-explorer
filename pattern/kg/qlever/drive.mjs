@@ -13,12 +13,15 @@
 //
 // stream plays whole sessions, from the first session numbered START (default 0) or more, each
 // client taking the next session not yet started and sending its calls in order, until SECONDS
-// pass (0: no limit) or no session is left. It prints one JSON line: calls per second, latency over all calls and over the calls no
-// other session asks for, the sessions started, `next` (the first session not started, for the
+// pass (0: no limit) or no session is left. It prints one JSON line: calls per second (the calls that
+// finished inside the SECONDS window, divided by SECONDS), latency over all calls and over the calls no
+// other session asks for (a failed call counts at TIMEOUT_MS), the sessions started, `next` (the first session not started, for the
 // next stream's START) and `exhausted` when the sessions ran out first. bench.sh uses it for the
 // warm-up (set A) and for throughput (set C).
 //
 // Environment: FUSEKI, QLEVER, KEEPALIVE_FUSEKI (1), KEEPALIVE_QLEVER (0) as in compare.mjs.
+// TIMEOUT_MS (60000) is both stores' query timeout (config.ttl's arq:queryTimeout, serve.sh -s); the
+// client gives up 10 s after it.
 import { readFileSync, writeFileSync } from 'node:fs';
 import http from 'node:http';
 
@@ -26,12 +29,13 @@ const [mode, dumpFile, store, ...rest] = process.argv.slice(2);
 const url = store === 'fuseki' ? (process.env.FUSEKI ?? 'http://127.0.0.1:3331/pattern/sparql') : (process.env.QLEVER ?? 'http://127.0.0.1:7401/');
 const keep = (store === 'fuseki' ? process.env.KEEPALIVE_FUSEKI ?? '1' : process.env.KEEPALIVE_QLEVER ?? '0') === '1';
 const agent = new http.Agent({ keepAlive: keep, maxSockets: 64 });
+const TIMEOUT = Number(process.env.TIMEOUT_MS ?? 60000);
 const calls = JSON.parse(readFileSync(dumpFile, 'utf8')).map((c) => ({ ...c, queries: store === 'fuseki' ? [c.fuseki] : c.qlever }));
 
 function post(query) {
   const graph = /^\s*(PREFIX[^\n]*\n\s*)*CONSTRUCT/i.test(query);
   return new Promise((resolve, reject) => {
-    const req = http.request(url, { method: 'POST', agent, timeout: 130000, headers: { 'content-type': 'application/x-www-form-urlencoded', accept: graph ? 'application/n-triples' : 'application/sparql-results+json' } }, (res) => {
+    const req = http.request(url, { method: 'POST', agent, timeout: TIMEOUT + 10000, headers: { 'content-type': 'application/x-www-form-urlencoded', accept: graph ? 'application/n-triples' : 'application/sparql-results+json' } }, (res) => {
       const chunks = [];
       res.on('data', (c) => chunks.push(c));
       res.on('end', () => (res.statusCode === 200 ? resolve() : reject(new Error(`${res.statusCode} ${Buffer.concat(chunks).toString().slice(0, 200)}`))));
@@ -70,8 +74,9 @@ async function measure(out) {
     results.push(r);
   }
   writeFileSync(out, JSON.stringify(results));
-  const ok = results.filter((r) => !r.error).flatMap((r) => r.ms);
-  console.log(JSON.stringify({ store, calls: results.length, errors: results.filter((r) => r.error).length, p50: pct(ok, 0.5), p95: pct(ok, 0.95) }));
+  // A failed call counts at the timeout.
+  const all = results.flatMap((r) => (r.error ? [TIMEOUT] : r.ms));
+  console.log(JSON.stringify({ store, calls: results.length, errors: results.filter((r) => r.error).length, p50: pct(all, 0.5), p95: pct(all, 0.95) }));
 }
 
 async function stream(clients, seconds) {
@@ -81,13 +86,16 @@ async function stream(clients, seconds) {
   const first = next;
   const end = seconds > 0 ? Date.now() + seconds * 1000 : Infinity;
   const all = [], fresh = [];
-  let errors = 0, done = 0;
+  let errors = 0, done = 0, inWindow = 0;
   async function client() {
     while (Date.now() < end && next < sessions.length) {
       const s = sessions[next++];
       for (const c of calls.filter((x) => x.session === s)) {
         if (Date.now() >= end) return;
-        try { const ms = await time(c); all.push(ms); if (!c.repeat) fresh.push(ms); } catch { errors++; }
+        let ms;
+        try { ms = await time(c); } catch { errors++; ms = TIMEOUT; }
+        all.push(ms); if (!c.repeat) fresh.push(ms);
+        if (Date.now() <= end) inWindow++;
       }
       done++;
     }
@@ -96,7 +104,8 @@ async function stream(clients, seconds) {
   await Promise.all(Array.from({ length: clients }, client));
   const secs = (Date.now() - t0) / 1000;
   console.log(JSON.stringify({
-    store, clients, seconds: secs, calls: all.length, errors, callsPerSecond: +(all.length / secs).toFixed(2),
+    store, clients, window: seconds, seconds: secs, calls: all.length, callsInWindow: inWindow, errors,
+    callsPerSecond: +(inWindow / (seconds > 0 ? seconds : secs)).toFixed(2),
     p50: pct(all, 0.5), p95: pct(all, 0.95), p99: pct(all, 0.99), freshP50: pct(fresh, 0.5), freshP95: pct(fresh, 0.95),
     sessionsStarted: next - first, sessionsFinished: done, next: sessions[next] ?? sessions[sessions.length - 1] + 1, exhausted: next >= sessions.length && Date.now() < end,
   }));
