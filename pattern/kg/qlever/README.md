@@ -11,6 +11,7 @@ two stores can be compared on the same data and the same calls. The app itself r
 | `build.sh DIR QUADS…` | Builds the index with its views and text index, and writes `DIR/build.json`: times, triples per second, peak memory, view rows and size on disk. |
 | `serve.sh DIR [PORT]` | Serves the index on 127.0.0.1 (port 7401), with the views kept in memory. |
 | `gen.py` | Writes `queries/`, the parameterised QLever queries that answer the app's search, facet and SEIFA calls. |
+| `capture.cjs` | Drives the app in headless Chromium through one visitor session and writes each request it makes to its API as `calls.json`. |
 | `compare.mjs CALLS.json [REPS]` | Runs a recorded app session against both stores through sqlib's `/substitute`, and writes the answers' agreement and the times. With `DRY=1 DUMP=FILE` it only writes each call's query text for each store. |
 | `pool.py CALLS.json OUT A B C QUADS…` | Writes visitor sessions with distinct arguments for `bench.sh`: the recorded session with its regions, words, fids and map boxes moved elsewhere in the KG, in three sets that share no call. |
 | `drive.mjs measure\|stream DUMP.json STORE …` | Sends dumped calls to one store: each call once from one client, or whole sessions from several clients for a time. |
