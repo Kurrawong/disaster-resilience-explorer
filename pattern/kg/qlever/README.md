@@ -206,6 +206,18 @@ against 34 to 87 ms), and is slower on every search and facet call: `features-fa
 on memory: `study-area-of-source` asked for 625 MB with 97 MB of the 12 GB left, the rest held by
 its result cache, which keeps its default size here.
 
+The calls themselves are in the same folder:
+
+| File | What it holds |
+| --- | --- |
+| `measured.json.gz` | The 364 measured calls in the order they ran (shuffle seed 1): the app's request to sqlib, the Fuseki query text and QLever's query texts with every argument filled in, and the times of each call in each load |
+| `sessions/recorded.calls.json.gz` | The session `capture.cjs` recorded from the app, without its one `area-weights` call (the store it was recorded against had no result for it) |
+| `sessions/A.calls.json.gz`, `sessions/B.calls.json.gz` | The warm-up and measured sessions from `pool.py` |
+
+Set C, the throughput traffic (4 MB compressed), and set B's filled query texts are in
+`kg-store/build-runs/49473444746/fair-bench/sessions/`. `pool.py` rewrites the same sessions from
+the recorded session and the run's KG inputs.
+
 ## Connections
 
 QLever answers about 40 ms later on a reused HTTP connection (`compare.mjs` with
