@@ -5,6 +5,16 @@
 #
 #   pattern/deploy/build/pipeline.sh            every stage, then publish
 #   STAGES="pattern text" pattern/deploy/build/pipeline.sh   only the stages named, no publish
+#   STAGES=smoke pattern/deploy/build/pipeline.sh           the end-to-end check, below
+#
+# STAGES=smoke runs every step after the data stages on the ACT slice of the inputs in
+# kg-store/inputs/ (pattern/kg/qlever/slice.sh's filter, about 9 million quads): load and index
+# Fuseki, upload the snapshot, publish the catalogue, the site VM's files and one map file, all under
+# kg-store/smoke/<run>/ and data/smoke/<run>/, which it deletes at the end. It takes about 30 minutes
+# and touches nothing the site uses, so it checks a commit before a national build of several hours.
+#
+# Every upload that fails stops the pipeline. Before any work it uploads, lists and deletes a probe
+# blob in both containers, so a missing permission fails in the first minute.
 #
 # Each stage's outputs are cached in the kg-store container under build-cache/<stage>/<key>.tar.zst.
 # The key is a hash of the git trees of the stage's code, the keys of the stages it reads, and the
@@ -37,7 +47,9 @@ mkdir -p "$W"
 cd "$repo" # the root justfile, which has the pattern module
 
 log() { echo "pipeline $(date -u +%T): $*"; }
-put() { azcopy copy "$@" --overwrite=true --log-level=ERROR --output-level=essential; }
+# An upload that fails stops the pipeline. Run 49430894988 (2026-12-15) built for 3.5 hours while
+# every upload failed, because `put … && rm` let the failures pass, and lost its KG at the end.
+put() { azcopy copy "$@" --overwrite=true --log-level=ERROR --output-level=essential || { log "upload failed: $*"; exit 1; }; }
 exists() { azcopy list "$1" --output-type=text 2>/dev/null | grep -q 'Content Length'; } # a blob lists with its length
 
 # ---- measurement: a sampler writes one line every 5 s (memory used, CPU busy, disk used).
@@ -56,6 +68,19 @@ sampler() {
 }
 sampler > "$W/samples" &
 SAMPLER=$!
+
+# ---- preflight: write, list and delete a probe blob in each container as this user.
+echo "$RUN" > "$W/probe.txt"
+for c in "$KG" "$DATA"; do
+  put "$W/probe.txt" "$c/build-runs-probe/$RUN.txt"
+  exists "$c/build-runs-probe/$RUN.txt" || { log "preflight: $c/build-runs-probe/$RUN.txt was not listed after upload"; exit 1; }
+  azcopy rm "$c/build-runs-probe/$RUN.txt" --log-level=ERROR --output-level=essential || { log "preflight: cannot delete in $c"; exit 1; }
+done
+log "preflight: uploads to kg-store and data work"
+SMOKE=$([[ ${STAGES:-} == smoke ]] && echo 1 || echo 0)
+# Where the KG's snapshot and the published files go: under smoke/<run>/ for STAGES=smoke.
+SNAPS=$KG/snapshots PUB=$KG PUBDATA=$DATA
+(( SMOKE )) && SNAPS=$KG/smoke/$RUN/snapshots PUB=$KG/smoke/$RUN PUBDATA=$DATA/smoke/$RUN
 trap 'kill $SAMPLER 2>/dev/null || true' EXIT
 
 record() { # <stage> <key> <cached> <start> <end> <outputs...>
@@ -124,6 +149,7 @@ travel() {
 
 t0=$(date +%s); log "setup"; setup 2>&1 | sed -u 's/^/[setup] /'; record setup - false "$t0" "$(date +%s)"
 mkdir -p "$HOME/pattern-data/stacks/$REL"
+if (( ! SMOKE )); then
 stage pattern "pattern/build pattern/vocab" "" "pattern-data/release pattern-data/sources" -- just pattern::build
 stage text    "pattern/text" "" "text-data/release" -- just pattern::text sources setup p1 extract wiki prov rdf verify
 stage places  "pattern/text" "pattern" "places-data/release" -- just pattern::places sources setup jobs prov rdf verify
@@ -135,26 +161,40 @@ stage studies "pattern/study" "pattern stats gnaf" "pattern-data/study" -- studi
 stage travel  "pattern/travel" "pattern stats" "pattern-data/stacks/$REL/travel" -- travel
 stage stacks  "pattern/stacks/build" "pattern stats gnaf travel" \
   "pattern-data/stacks/$REL/tiles pattern-data/stacks/$REL/stacks.json" -- just pattern::stacks::build
+fi
 
-[[ -n ${STAGES:-} ]] && { log "stages done; not publishing"; exit 0; }
+[[ -n ${STAGES:-} ]] && (( ! SMOKE )) && { log "stages done; not publishing"; exit 0; }
 
 # ---- the KG: load Fuseki from the inputs in kg-inputs.txt, then publish the sqlib catalogue.
 mkdir -p "$W/in"; : > "$W/SHA256SUMS"
+if (( SMOKE )); then
+  # The last published inputs, cut to the ACT slice with slice.sh's filter.
+  log "smoke: the ACT slice of $KG/inputs/"
+  mkdir -p "$W/src"
+  azcopy copy "$KG/inputs/*" "$W/src/" --include-pattern '*.nq.gz' --log-level=ERROR --output-level=essential
+  for f in "$W"/src/*.nq.gz; do
+    name=$(basename "$f")
+    zcat "$f" | grep -avE '^<[^>]*/(mb|sa1|sa2|sa3|sa4|gccsa|sal|lga)/[1-79][^>]*>|^<[^>]*/address/GA(NSW|VIC|QLD|SA|WA|TAS|NT|OT)' | gzip -1 > "$W/in/$name" || true
+    (cd "$W/in" && sha256sum "$name") >> "$W/SHA256SUMS"
+  done
+  rm -rf "$W/src"
+else
 while read -r f; do
   [[ -z $f || $f == \#* ]] && continue
   f=${f/#\~/$HOME}; name="$(basename "$(dirname "$f")")-$(basename "$f")"
   ln -sf "$f" "$W/in/$name"
   (cd "$W/in" && sha256sum "$name") >> "$W/SHA256SUMS"
 done < "$repo/pattern/deploy/kg-inputs.txt"
+fi
 cp "$W/SHA256SUMS" "$W/in/SHA256SUMS"
 snap=$(cat "$W/SHA256SUMS" "$repo/pattern/kg/config.ttl" "$repo/pattern/kg/load.sh" <(echo "$FUSEKI_IMAGE") | sha256sum | cut -c1-16)
 t0=$(date +%s)
-if exists "$KG/snapshots/$snap/state.json"; then
+if (( ! SMOKE )) && exists "$SNAPS/$snap/state.json"; then
   # The catalogue below is published against the KG, so restore it into the volume.
   log "kg: snapshot $snap exists; restoring it"
   docker volume create kg-fuseki >/dev/null
   docker run --rm -v kg-fuseki:/data alpine:3.22 sh -c 'rm -rf /data/* && chmod 777 /data'
-  azcopy copy "$KG/snapshots/$snap/fuseki/*" "$W/fuseki/" --recursive --log-level=ERROR --output-level=essential
+  azcopy copy "$SNAPS/$snap/fuseki/*" "$W/fuseki/" --recursive --log-level=ERROR --output-level=essential
   docker run --rm -v kg-fuseki:/data -v "$W/fuseki:/in:ro" alpine:3.22 sh -c 'cp -a /in/. /data/'
   rm -rf "$W/fuseki"
   record kg "$snap" true "$t0" "$(date +%s)"
@@ -176,11 +216,11 @@ else
   (cd "$repo/pattern/kg" && docker compose stop fuseki)
   # The volume belongs to root: copy it out through a container, then upload the copy.
   docker run --rm -v kg-fuseki:/data:ro -v "$W:/o" alpine:3.22 sh -c "cp -a /data /o/fuseki && chown -R $(id -u):$(id -g) /o/fuseki"
-  put "$W/fuseki/*" "$KG/snapshots/$snap/fuseki/" --recursive
+  put "$W/fuseki/*" "$SNAPS/$snap/fuseki/" --recursive
   printf '{\n  "key": "%s",\n  "at": "%s",\n  "fusekiImage": "%s",\n  "bytes": %s,\n  "load": %s,\n  "inputs": %s\n}\n' \
     "$snap" "$(date -u +%FT%TZ)" "$FUSEKI_IMAGE" "$(du -sb "$W/fuseki" | cut -f1)" \
     "$(cat "$repo/pattern/kg/measurements/load.json")" "$(jq -Rs 'split("\n") | map(select(length > 0))' "$W/SHA256SUMS")" > "$W/state.json"
-  put "$W/state.json" "$KG/snapshots/$snap/state.json"
+  put "$W/state.json" "$SNAPS/$snap/state.json"
   rm -rf "$W/fuseki"
   record kg "$snap" false "$t0" "$(date +%s)"
   cp "$repo/pattern/kg/measurements/load.json" "$W/load.json"
@@ -200,19 +240,23 @@ record catalogue - false "$t0" "$(date +%s)"
 # ---- publish: inputs, catalogue, the site VM's files (start.sh last), and the map files.
 t0=$(date +%s)
 log "publish"
-azcopy rm "$KG/inputs" --recursive --log-level=ERROR --output-level=essential 2>/dev/null || true
-put "$W/in/*" "$KG/inputs/" --follow-symlinks
-put "$W/catalogue.sqlite" "$KG/sqlib/library.sqlite"
+azcopy rm "$PUB/inputs" --recursive --log-level=ERROR --output-level=essential 2>/dev/null || true
+put "$W/in/*" "$PUB/inputs/" --follow-symlinks
+put "$W/catalogue.sqlite" "$PUB/sqlib/library.sqlite"
 echo "SITE_ADDRESS=${SITE_ADDRESS:?SITE_ADDRESS names the API host}" > "$W/site.env"
-put "$W/site.env" "$KG/vm/site.env"
+put "$W/site.env" "$PUB/vm/site.env"
 for f in pattern/kg/compose.yaml pattern/kg/config.ttl pattern/kg/Caddyfile pattern/kg/load.sh pattern/deploy/vm/compose.azure.yaml; do
-  put "$repo/$f" "$KG/vm/$(basename "$f")"
+  put "$repo/$f" "$PUB/vm/$(basename "$f")"
 done
-put "$repo/pattern/deploy/vm/start.sh" "$KG/vm/start.sh"
+put "$repo/pattern/deploy/vm/start.sh" "$PUB/vm/start.sh"
 cc='public, max-age=300'
+if (( SMOKE )); then
+  put "$W/SHA256SUMS" "$PUBDATA/$REL/stacks/SHA256SUMS" --cache-control "$cc"
+else
 put "$HOME/pattern-data/release/$REL/*" "$DATA/$REL/data/" --include-pattern '*.sop.parquet;manifest.json;prov.json' --cache-control "$cc"
 put "$HOME/pattern-data/stacks/$REL/stacks.json" "$DATA/$REL/stacks/stacks.json" --cache-control "$cc"
 for d in gnaf stats tiles travel; do put "$HOME/pattern-data/stacks/$REL/$d" "$DATA/$REL/stacks/" --recursive --cache-control "$cc"; done
+fi
 record publish - false "$t0" "$(date +%s)"
 
 jq -s --arg run "$RUN" --arg commit "$(git -C "$repo" rev-parse HEAD)" --arg sqlib "$SQLIB_COMMIT" --arg snap "$snap" \
@@ -221,4 +265,13 @@ jq -s --arg run "$RUN" --arg commit "$(git -C "$repo" rev-parse HEAD)" --arg sql
   '{run: $run, commit: $commit, sqlibCommit: $sqlib, snapshot: $snap, cpus: $cpus, memoryBytes: $mem, load: $load[0], stages: .}' \
   "$STATS" > "$W/stats.json"
 put "$W/stats.json" "$KG/build-runs/$RUN/stats.json"
+if (( SMOKE )); then
+  # Everything published was found where it was put; the smoke files go.
+  for b in "$SNAPS/$snap/state.json" "$PUB/sqlib/library.sqlite" "$PUB/vm/start.sh" "$PUBDATA/$REL/stacks/SHA256SUMS"; do
+    exists "$b" || { log "smoke: $b is missing after the upload"; exit 1; }
+  done
+  azcopy rm "$PUB" --recursive --log-level=ERROR --output-level=essential
+  azcopy rm "$PUBDATA" --recursive --log-level=ERROR --output-level=essential
+  log "smoke: passed"
+fi
 log "done: $KG/build-runs/$RUN/stats.json"

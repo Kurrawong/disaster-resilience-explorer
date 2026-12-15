@@ -1,7 +1,9 @@
 # Build the data and the KG in Azure: start a build VM for this commit (pattern/deploy/build.bicep),
 # which builds every release that changed, loads the KG, publishes, restarts the site VM and
-# deletes itself. Runs on a push to main that changes the pipeline, or by hand with stages to limit
-# the run or to build again for new source data.
+# deletes itself. A push to main that changes the pipeline runs only the end-to-end check on the ACT
+# slice (stages "smoke", about 30 minutes, publishes nothing). The national build runs by hand, with
+# empty stages, once the check has passed; stages can also limit the run or build again for new
+# source data.
 #
 # Needs the repository variables AZURE_CLIENT_ID, AZURE_TENANT_ID and AZURE_SUBSCRIPTION_ID (the
 # user-assigned identity dr-explorer-github, with a federated credential for this repository's main
@@ -36,7 +38,7 @@ on:
   workflow_dispatch:
     inputs:
       stages:
-        description: 'Only these stages, space-separated, without publishing (empty: all, then publish)'
+        description: 'Only these stages, space-separated, without publishing; "smoke" for the ACT slice check (empty: all, then publish)'
         default: ''
       refresh:
         description: 'Stages to build again for new source data, such as "stats gnaf"'
@@ -68,7 +70,7 @@ jobs:
         env:
           DR_SUBSCRIPTION: ${{ vars.AZURE_SUBSCRIPTION_ID }}
           COMMIT: ${{ github.sha }}
-          STAGES: ${{ inputs.stages }}
+          STAGES: ${{ github.event_name == 'push' && 'smoke' || inputs.stages }}
           REFRESH: ${{ inputs.refresh }}
           KEEP: ${{ inputs.keep || '0' }}
           SSH_KEY: ${{ vars.DR_SSH_PUBLIC_KEY }}

@@ -31,6 +31,7 @@ default subscription. It also needs jq and the GitHub CLI signed in as an admin 
 ```sh
 pattern/deploy/deploy.sh what-if   # what main.bicep would change in resource group dr-explorer
 pattern/deploy/deploy.sh infra     # creates or updates the resources; writes pattern/deploy/.outputs.json
+STAGES=smoke pattern/deploy/deploy.sh build   # the end-to-end check on the ACT slice first: about 30 min, publishes nothing
 pattern/deploy/deploy.sh build     # a build VM for origin/main: data, KG, publish, then the site VM restarts
 pattern/deploy/deploy.sh status    # the build runs in kg-store/build-runs/ and any build VM still running
 pattern/deploy/deploy.sh site      # sets DR_DATA, DR_STACKS and DR_API on the repository and runs the Pages workflow
@@ -55,6 +56,12 @@ ssh <sshTarget> journalctl -fu kg-start
 ```
 
 ## Build
+
+Run `STAGES=smoke` first and start the national build only after `kg-store/build-runs/<run>/done.json`
+shows status 0: the smoke run loads, indexes, uploads and publishes the ACT slice under
+`kg-store/smoke/<run>/` and `data/smoke/<run>/`, then deletes them. A push to `main` that changes the
+pipeline runs only the smoke check. Every failed upload stops the pipeline, and a probe upload to both
+containers runs before any work.
 
 `deploy.sh build`, or the workflow `build.yml`, deploys `build.bicep` for one commit. The build VM
 runs `build/pipeline.sh`, which does the stages below in order with the `just pattern::*` recipes,
