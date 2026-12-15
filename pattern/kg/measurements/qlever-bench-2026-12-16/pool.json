@@ -1,0 +1,57 @@
+{
+ "recordedCalls": 103,
+ "sessions": {
+  "A": 10,
+  "B": 4,
+  "C": 150
+ },
+ "callsPerSet": {
+  "A": 1030,
+  "B": 412,
+  "C": 15450
+ },
+ "quadsRead": 169223565,
+ "poolSizes": {
+  "ed4/mb": 374917,
+  "ed4/sa4": 108,
+  "ed4/sa3": 367,
+  "ed4/sa2": 2571,
+  "ed4/sa1": 63485,
+  "ed3/mb": 368286,
+  "ed3/sa1": 61845,
+  "ed3/sa2": 2473,
+  "ed3/sa3": 359,
+  "ed3/sa4": 108,
+  "ed4/sal": 15377,
+  "ed4/lga": 567,
+  "ed3/sal": 15353,
+  "ed3/lga": 566,
+  "fid aus": 2,
+  "fid ste": 10,
+  "fid gccsa": 35,
+  "fid sa4": 108,
+  "fid sa3": 367,
+  "fid sa2": 2571,
+  "fid sa1": 63485,
+  "fid mb": 374917,
+  "words": 125543,
+  "points": 302665
+ },
+ "distinctCalls": 12479,
+ "allCalls": 16892,
+ "repeatsWithinASession": {
+  "features-query": 7,
+  "features-facet": 1,
+  "reference-documents-query": 1,
+  "addresses-query": 2,
+  "documents-facet": 1
+ },
+ "sharedWithOtherSessionsByKind": {
+  "stats-catalogue": 1,
+  "reference-documents-query": 1,
+  "labels": 8,
+  "documents-facet": 1,
+  "places-points": 2,
+  "study-area-of-source": 2
+ }
+}

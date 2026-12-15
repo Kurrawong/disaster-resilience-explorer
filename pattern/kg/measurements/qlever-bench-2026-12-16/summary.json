@@ -1,0 +1,947 @@
+{
+ "pool": {
+  "recordedCalls": 103,
+  "sessions": {
+   "A": 10,
+   "B": 4,
+   "C": 150
+  },
+  "callsPerSet": {
+   "A": 1030,
+   "B": 412,
+   "C": 15450
+  },
+  "quadsRead": 169223565,
+  "poolSizes": {
+   "ed4/mb": 374917,
+   "ed4/sa4": 108,
+   "ed4/sa3": 367,
+   "ed4/sa2": 2571,
+   "ed4/sa1": 63485,
+   "ed3/mb": 368286,
+   "ed3/sa1": 61845,
+   "ed3/sa2": 2473,
+   "ed3/sa3": 359,
+   "ed3/sa4": 108,
+   "ed4/sal": 15377,
+   "ed4/lga": 567,
+   "ed3/sal": 15353,
+   "ed3/lga": 566,
+   "fid aus": 2,
+   "fid ste": 10,
+   "fid gccsa": 35,
+   "fid sa4": 108,
+   "fid sa3": 367,
+   "fid sa2": 2571,
+   "fid sa1": 63485,
+   "fid mb": 374917,
+   "words": 125543,
+   "points": 302665
+  },
+  "distinctCalls": 12479,
+  "allCalls": 16892,
+  "repeatsWithinASession": {
+   "features-query": 7,
+   "features-facet": 1,
+   "reference-documents-query": 1,
+   "addresses-query": 2,
+   "documents-facet": 1
+  },
+  "sharedWithOtherSessionsByKind": {
+   "stats-catalogue": 1,
+   "reference-documents-query": 1,
+   "labels": 8,
+   "documents-facet": 1,
+   "places-points": 2,
+   "study-area-of-source": 2
+  }
+ },
+ "loads": {
+  "cold-fuseki": {
+   "distinct": {
+    "calls": 304,
+    "errors": 0,
+    "p50": 14,
+    "p95": 293,
+    "max": 1410,
+    "mean": 63
+   },
+   "shared": {
+    "calls": 60,
+    "errors": 0,
+    "p50": 4,
+    "p95": 473,
+    "max": 2018,
+    "mean": 65
+   }
+  },
+  "cold-qlever": {
+   "distinct": {
+    "calls": 304,
+    "errors": 0,
+    "p50": 16,
+    "p95": 125,
+    "max": 3138,
+    "mean": 67
+   },
+   "shared": {
+    "calls": 60,
+    "errors": 0,
+    "p50": 4,
+    "p95": 36,
+    "max": 37,
+    "mean": 11
+   }
+  },
+  "warm-fuseki": {
+   "distinct": {
+    "calls": 304,
+    "errors": 0,
+    "p50": 10,
+    "p95": 156,
+    "max": 576,
+    "mean": 39
+   },
+   "shared": {
+    "calls": 60,
+    "errors": 0,
+    "p50": 3,
+    "p95": 87,
+    "max": 89,
+    "mean": 10
+   }
+  },
+  "warm-qlever": {
+   "distinct": {
+    "calls": 304,
+    "errors": 0,
+    "p50": 15,
+    "p95": 126,
+    "max": 3194,
+    "mean": 65
+   },
+   "shared": {
+    "calls": 60,
+    "errors": 0,
+    "p50": 4,
+    "p95": 35,
+    "max": 36,
+    "mean": 10
+   }
+  },
+  "hot-fuseki": {
+   "distinct": {
+    "calls": 87,
+    "errors": 0,
+    "p50": 8,
+    "p95": 96,
+    "max": 598,
+    "mean": 31
+   },
+   "shared": {
+    "calls": 13,
+    "errors": 0,
+    "p50": 3,
+    "p95": 84,
+    "max": 86,
+    "mean": 21
+   }
+  },
+  "hot-qlever": {
+   "distinct": {
+    "calls": 87,
+    "errors": 0,
+    "p50": 4,
+    "p95": 13,
+    "max": 482,
+    "mean": 11
+   },
+   "shared": {
+    "calls": 13,
+    "errors": 0,
+    "p50": 2,
+    "p95": 30,
+    "max": 34,
+    "mean": 8
+   }
+  }
+ },
+ "byKind": {
+  "addresses-query": {
+   "fuseki": {
+    "calls": 44,
+    "errors": 0,
+    "p50": 12,
+    "p95": 567,
+    "max": 576,
+    "mean": 68
+   },
+   "qlever": {
+    "calls": 44,
+    "errors": 0,
+    "p50": 10,
+    "p95": 1491,
+    "max": 3194,
+    "mean": 303
+   }
+  },
+  "area-age-bands": {
+   "fuseki": {
+    "calls": 20,
+    "errors": 0,
+    "p50": 45,
+    "p95": 158,
+    "max": 158,
+    "mean": 51
+   },
+   "qlever": {
+    "calls": 20,
+    "errors": 0,
+    "p50": 20,
+    "p95": 30,
+    "max": 30,
+    "mean": 20
+   }
+  },
+  "area-counts": {
+   "fuseki": {
+    "calls": 28,
+    "errors": 0,
+    "p50": 76,
+    "p95": 195,
+    "max": 225,
+    "mean": 84
+   },
+   "qlever": {
+    "calls": 28,
+    "errors": 0,
+    "p50": 33,
+    "p95": 45,
+    "max": 45,
+    "mean": 34
+   }
+  },
+  "area-health-conditions": {
+   "fuseki": {
+    "calls": 20,
+    "errors": 0,
+    "p50": 66,
+    "p95": 271,
+    "max": 271,
+    "mean": 82
+   },
+   "qlever": {
+    "calls": 20,
+    "errors": 0,
+    "p50": 24,
+    "p95": 34,
+    "max": 34,
+    "mean": 23
+   }
+  },
+  "area-priority-facts": {
+   "fuseki": {
+    "calls": 4,
+    "errors": 0,
+    "p50": 27,
+    "p95": 36,
+    "max": 36,
+    "mean": 28
+   },
+   "qlever": {
+    "calls": 4,
+    "errors": 0,
+    "p50": 58,
+    "p95": 64,
+    "max": 64,
+    "mean": 52
+   }
+  },
+  "area-sa1-centroids": {
+   "fuseki": {
+    "calls": 4,
+    "errors": 0,
+    "p50": 65,
+    "p95": 104,
+    "max": 104,
+    "mean": 69
+   },
+   "qlever": {
+    "calls": 4,
+    "errors": 0,
+    "p50": 22,
+    "p95": 33,
+    "max": 33,
+    "mean": 24
+   }
+  },
+  "area-seifa-deciles": {
+   "fuseki": {
+    "calls": 16,
+    "errors": 0,
+    "p50": 93,
+    "p95": 184,
+    "max": 184,
+    "mean": 87
+   },
+   "qlever": {
+    "calls": 16,
+    "errors": 0,
+    "p50": 17,
+    "p95": 22,
+    "max": 22,
+    "mean": 16
+   }
+  },
+  "documents-facet": {
+   "fuseki": {
+    "calls": 12,
+    "errors": 0,
+    "p50": 3,
+    "p95": 12,
+    "max": 12,
+    "mean": 4
+   },
+   "qlever": {
+    "calls": 12,
+    "errors": 0,
+    "p50": 28,
+    "p95": 106,
+    "max": 106,
+    "mean": 49
+   }
+  },
+  "features-facet": {
+   "fuseki": {
+    "calls": 16,
+    "errors": 0,
+    "p50": 22,
+    "p95": 159,
+    "max": 159,
+    "mean": 48
+   },
+   "qlever": {
+    "calls": 16,
+    "errors": 0,
+    "p50": 108,
+    "p95": 220,
+    "max": 220,
+    "mean": 88
+   }
+  },
+  "features-fids": {
+   "fuseki": {
+    "calls": 8,
+    "errors": 0,
+    "p50": 6,
+    "p95": 7,
+    "max": 7,
+    "mean": 6
+   },
+   "qlever": {
+    "calls": 8,
+    "errors": 0,
+    "p50": 3,
+    "p95": 4,
+    "max": 4,
+    "mean": 3
+   }
+  },
+  "features-query": {
+   "fuseki": {
+    "calls": 72,
+    "errors": 0,
+    "p50": 4,
+    "p95": 88,
+    "max": 114,
+    "mean": 13
+   },
+   "qlever": {
+    "calls": 72,
+    "errors": 0,
+    "p50": 8,
+    "p95": 94,
+    "max": 149,
+    "mean": 15
+   }
+  },
+  "labels": {
+   "fuseki": {
+    "calls": 24,
+    "errors": 0,
+    "p50": 2,
+    "p95": 4,
+    "max": 4,
+    "mean": 3
+   },
+   "qlever": {
+    "calls": 24,
+    "errors": 0,
+    "p50": 6,
+    "p95": 7,
+    "max": 7,
+    "mean": 6
+   }
+  },
+  "mesh-block-persons": {
+   "fuseki": {
+    "calls": 4,
+    "errors": 0,
+    "p50": 10,
+    "p95": 19,
+    "max": 19,
+    "mean": 12
+   },
+   "qlever": {
+    "calls": 4,
+    "errors": 0,
+    "p50": 96,
+    "p95": 106,
+    "max": 106,
+    "mean": 79
+   }
+  },
+  "pattern-export-rdf": {
+   "fuseki": {
+    "calls": 24,
+    "errors": 0,
+    "p50": 9,
+    "p95": 12,
+    "max": 12,
+    "mean": 8
+   },
+   "qlever": {
+    "calls": 24,
+    "errors": 0,
+    "p50": 16,
+    "p95": 17,
+    "max": 17,
+    "mean": 15
+   }
+  },
+  "places-points": {
+   "fuseki": {
+    "calls": 0,
+    "errors": 0,
+    "p50": null,
+    "p95": null,
+    "max": null,
+    "mean": null
+   },
+   "qlever": {
+    "calls": 0,
+    "errors": 0,
+    "p50": null,
+    "p95": null,
+    "max": null,
+    "mean": null
+   }
+  },
+  "reference-documents-query": {
+   "fuseki": {
+    "calls": 8,
+    "errors": 0,
+    "p50": 2,
+    "p95": 3,
+    "max": 3,
+    "mean": 2
+   },
+   "qlever": {
+    "calls": 8,
+    "errors": 0,
+    "p50": 19,
+    "p95": 22,
+    "max": 22,
+    "mean": 14
+   }
+  },
+  "stats-catalogue": {
+   "fuseki": {
+    "calls": 0,
+    "errors": 0,
+    "p50": null,
+    "p95": null,
+    "max": null,
+    "mean": null
+   },
+   "qlever": {
+    "calls": 0,
+    "errors": 0,
+    "p50": null,
+    "p95": null,
+    "max": null,
+    "mean": null
+   }
+  },
+  "study-area-of-source": {
+   "fuseki": {
+    "calls": 0,
+    "errors": 0,
+    "p50": null,
+    "p95": null,
+    "max": null,
+    "mean": null
+   },
+   "qlever": {
+    "calls": 0,
+    "errors": 0,
+    "p50": null,
+    "p95": null,
+    "max": null,
+    "mean": null
+   }
+  }
+ },
+ "warmup": [
+  {
+   "load": "warm",
+   "store": "fuseki",
+   "clients": 2,
+   "window": 0,
+   "seconds": 30.952,
+   "calls": 1030,
+   "callsInWindow": 1030,
+   "errors": 0,
+   "callsPerSecond": 33.28,
+   "p50": 9,
+   "p95": 265,
+   "p99": 729,
+   "freshP50": 13,
+   "freshP95": 299,
+   "sessionsStarted": 10,
+   "sessionsFinished": 10,
+   "next": 10,
+   "exhausted": true
+  },
+  {
+   "load": "throughput",
+   "store": "fuseki",
+   "clients": 2,
+   "window": 0,
+   "seconds": 30.888,
+   "calls": 1030,
+   "callsInWindow": 1030,
+   "errors": 0,
+   "callsPerSecond": 33.35,
+   "p50": 9,
+   "p95": 261,
+   "p99": 749,
+   "freshP50": 13,
+   "freshP95": 289,
+   "sessionsStarted": 10,
+   "sessionsFinished": 10,
+   "next": 10,
+   "exhausted": true
+  },
+  {
+   "load": "warm",
+   "store": "qlever",
+   "clients": 2,
+   "window": 0,
+   "seconds": 42.229,
+   "calls": 1030,
+   "callsInWindow": 1030,
+   "errors": 0,
+   "callsPerSecond": 24.39,
+   "p50": 15,
+   "p95": 153,
+   "p99": 2162,
+   "freshP50": 18,
+   "freshP95": 190,
+   "sessionsStarted": 10,
+   "sessionsFinished": 10,
+   "next": 10,
+   "exhausted": true
+  },
+  {
+   "load": "throughput",
+   "store": "qlever",
+   "clients": 2,
+   "window": 0,
+   "seconds": 41.748,
+   "calls": 1030,
+   "callsInWindow": 1030,
+   "errors": 0,
+   "callsPerSecond": 24.67,
+   "p50": 15,
+   "p95": 151,
+   "p99": 2187,
+   "freshP50": 17,
+   "freshP95": 197,
+   "sessionsStarted": 10,
+   "sessionsFinished": 10,
+   "next": 10,
+   "exhausted": true
+  }
+ ],
+ "throughput": [
+  {
+   "store": "fuseki",
+   "clients": 1,
+   "window": 60,
+   "seconds": 60.028,
+   "calls": 2104,
+   "callsInWindow": 2103,
+   "errors": 0,
+   "callsPerSecond": 35.05,
+   "p50": 4,
+   "p95": 138,
+   "p99": 326,
+   "freshP50": 7,
+   "freshP95": 155,
+   "sessionsStarted": 21,
+   "sessionsFinished": 20,
+   "next": 35,
+   "exhausted": false
+  },
+  {
+   "store": "fuseki",
+   "clients": 4,
+   "window": 60,
+   "seconds": 60.184,
+   "calls": 3802,
+   "callsInWindow": 3798,
+   "errors": 0,
+   "callsPerSecond": 63.3,
+   "p50": 6,
+   "p95": 281,
+   "p99": 1204,
+   "freshP50": 11,
+   "freshP95": 325,
+   "sessionsStarted": 40,
+   "sessionsFinished": 36,
+   "next": 75,
+   "exhausted": false
+  },
+  {
+   "store": "fuseki",
+   "clients": 16,
+   "window": 60,
+   "seconds": 60.199,
+   "calls": 2285,
+   "callsInWindow": 2269,
+   "errors": 0,
+   "callsPerSecond": 37.82,
+   "p50": 90,
+   "p95": 1764,
+   "p99": 6693,
+   "freshP50": 105,
+   "freshP95": 2203,
+   "sessionsStarted": 32,
+   "sessionsFinished": 16,
+   "next": 107,
+   "exhausted": false
+  },
+  {
+   "store": "qlever",
+   "clients": 1,
+   "window": 60,
+   "seconds": 60,
+   "calls": 1291,
+   "callsInWindow": 1291,
+   "errors": 0,
+   "callsPerSecond": 21.52,
+   "p50": 9,
+   "p95": 103,
+   "p99": 1485,
+   "freshP50": 15,
+   "freshP95": 122,
+   "sessionsStarted": 13,
+   "sessionsFinished": 12,
+   "next": 27,
+   "exhausted": false
+  },
+  {
+   "store": "qlever",
+   "clients": 4,
+   "window": 60,
+   "seconds": 60.053,
+   "calls": 1603,
+   "callsInWindow": 1599,
+   "errors": 0,
+   "callsPerSecond": 26.65,
+   "p50": 43,
+   "p95": 428,
+   "p99": 2349,
+   "freshP50": 56,
+   "freshP95": 704,
+   "sessionsStarted": 18,
+   "sessionsFinished": 14,
+   "next": 45,
+   "exhausted": false
+  },
+  {
+   "store": "qlever",
+   "clients": 16,
+   "window": 60,
+   "seconds": 64.941,
+   "calls": 1821,
+   "callsInWindow": 1805,
+   "errors": 0,
+   "callsPerSecond": 30.08,
+   "p50": 160,
+   "p95": 1412,
+   "p99": 13107,
+   "freshP50": 190,
+   "freshP95": 1935,
+   "sessionsStarted": 32,
+   "sessionsFinished": 16,
+   "next": 77,
+   "exhausted": false
+  }
+ ],
+ "answers": {
+  "stats-catalogue": {
+   "calls": 4,
+   "errors": 0,
+   "sameRows": 4,
+   "rowsChecked": 4,
+   "sameTotal": 0,
+   "totalsChecked": 0,
+   "sameFacet": 0,
+   "facetsChecked": 0,
+   "pageOverlap": [
+    0,
+    0
+   ]
+  },
+  "reference-documents-query": {
+   "calls": 16,
+   "errors": 0,
+   "sameRows": 0,
+   "rowsChecked": 0,
+   "sameTotal": 8,
+   "totalsChecked": 8,
+   "sameFacet": 0,
+   "facetsChecked": 0,
+   "pageOverlap": [
+    1094,
+    1094
+   ]
+  },
+  "labels": {
+   "calls": 56,
+   "errors": 0,
+   "sameRows": 56,
+   "rowsChecked": 56,
+   "sameTotal": 0,
+   "totalsChecked": 0,
+   "sameFacet": 0,
+   "facetsChecked": 0,
+   "pageOverlap": [
+    0,
+    0
+   ]
+  },
+  "features-facet": {
+   "calls": 20,
+   "errors": 0,
+   "sameRows": 0,
+   "rowsChecked": 0,
+   "sameTotal": 0,
+   "totalsChecked": 0,
+   "sameFacet": 16,
+   "facetsChecked": 20,
+   "pageOverlap": [
+    0,
+    0
+   ]
+  },
+  "features-query": {
+   "calls": 100,
+   "errors": 0,
+   "sameRows": 0,
+   "rowsChecked": 0,
+   "sameTotal": 28,
+   "totalsChecked": 45,
+   "sameFacet": 0,
+   "facetsChecked": 0,
+   "pageOverlap": [
+    2210,
+    2240
+   ]
+  },
+  "addresses-query": {
+   "calls": 52,
+   "errors": 0,
+   "sameRows": 0,
+   "rowsChecked": 0,
+   "sameTotal": 8,
+   "totalsChecked": 29,
+   "sameFacet": 0,
+   "facetsChecked": 0,
+   "pageOverlap": [
+    24,
+    61
+   ]
+  },
+  "documents-facet": {
+   "calls": 20,
+   "errors": 0,
+   "sameRows": 0,
+   "rowsChecked": 0,
+   "sameTotal": 0,
+   "totalsChecked": 0,
+   "sameFacet": 20,
+   "facetsChecked": 20,
+   "pageOverlap": [
+    0,
+    0
+   ]
+  },
+  "places-points": {
+   "calls": 8,
+   "errors": 0,
+   "sameRows": 8,
+   "rowsChecked": 8,
+   "sameTotal": 0,
+   "totalsChecked": 0,
+   "sameFacet": 0,
+   "facetsChecked": 0,
+   "pageOverlap": [
+    0,
+    0
+   ]
+  },
+  "study-area-of-source": {
+   "calls": 8,
+   "errors": 0,
+   "sameRows": 8,
+   "rowsChecked": 8,
+   "sameTotal": 0,
+   "totalsChecked": 0,
+   "sameFacet": 0,
+   "facetsChecked": 0,
+   "pageOverlap": [
+    0,
+    0
+   ]
+  },
+  "area-counts": {
+   "calls": 28,
+   "errors": 0,
+   "sameRows": 28,
+   "rowsChecked": 28,
+   "sameTotal": 28,
+   "totalsChecked": 28,
+   "sameFacet": 0,
+   "facetsChecked": 0,
+   "pageOverlap": [
+    0,
+    0
+   ]
+  },
+  "area-age-bands": {
+   "calls": 20,
+   "errors": 0,
+   "sameRows": 20,
+   "rowsChecked": 20,
+   "sameTotal": 0,
+   "totalsChecked": 0,
+   "sameFacet": 0,
+   "facetsChecked": 0,
+   "pageOverlap": [
+    0,
+    0
+   ]
+  },
+  "area-health-conditions": {
+   "calls": 20,
+   "errors": 0,
+   "sameRows": 20,
+   "rowsChecked": 20,
+   "sameTotal": 20,
+   "totalsChecked": 20,
+   "sameFacet": 0,
+   "facetsChecked": 0,
+   "pageOverlap": [
+    0,
+    0
+   ]
+  },
+  "area-seifa-deciles": {
+   "calls": 16,
+   "errors": 0,
+   "sameRows": 16,
+   "rowsChecked": 16,
+   "sameTotal": 0,
+   "totalsChecked": 0,
+   "sameFacet": 0,
+   "facetsChecked": 0,
+   "pageOverlap": [
+    0,
+    0
+   ]
+  },
+  "area-priority-facts": {
+   "calls": 4,
+   "errors": 0,
+   "sameRows": 4,
+   "rowsChecked": 4,
+   "sameTotal": 0,
+   "totalsChecked": 0,
+   "sameFacet": 0,
+   "facetsChecked": 0,
+   "pageOverlap": [
+    0,
+    0
+   ]
+  },
+  "pattern-export-rdf": {
+   "calls": 24,
+   "errors": 0,
+   "sameRows": 24,
+   "rowsChecked": 24,
+   "sameTotal": 0,
+   "totalsChecked": 0,
+   "sameFacet": 0,
+   "facetsChecked": 0,
+   "pageOverlap": [
+    0,
+    0
+   ]
+  },
+  "mesh-block-persons": {
+   "calls": 4,
+   "errors": 0,
+   "sameRows": 4,
+   "rowsChecked": 4,
+   "sameTotal": 0,
+   "totalsChecked": 0,
+   "sameFacet": 0,
+   "facetsChecked": 0,
+   "pageOverlap": [
+    0,
+    0
+   ]
+  },
+  "area-sa1-centroids": {
+   "calls": 4,
+   "errors": 0,
+   "sameRows": 0,
+   "rowsChecked": 4,
+   "sameTotal": 0,
+   "totalsChecked": 0,
+   "sameFacet": 0,
+   "facetsChecked": 0,
+   "pageOverlap": [
+    0,
+    0
+   ]
+  },
+  "features-fids": {
+   "calls": 8,
+   "errors": 0,
+   "sameRows": 0,
+   "rowsChecked": 0,
+   "sameTotal": 0,
+   "totalsChecked": 0,
+   "sameFacet": 0,
+   "facetsChecked": 0,
+   "pageOverlap": [
+    329,
+    329
+   ]
+  }
+ }
+}

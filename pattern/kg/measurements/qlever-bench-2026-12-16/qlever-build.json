@@ -1,0 +1,4 @@
+{"image": "adfreiburg/qlever@sha256:55466d7b71a426f2ec284b34e35d1c183fcd9aafba79e408b8775ae274e5c3f1", "cpus": 8, "memory": "56g", "triples": 247175740,
+ "extrasSeconds": 597.7, "indexAndViewsSeconds": 345.6, "textIndexSeconds": 379.0,
+ "triplesPerSecond": 715207, "peakIndexRssBytes": 9006002176,
+ "viewRows": {"mv-address": 15133268,"mv-doc": 36935,"mv-doc-area": 30017764,"mv-feature": 457401,"mv-feature-anc": 3228843,"mv-feature-facet": 2290086,"mv-sa1-seifa": 246780,"mv-study-area": 2424}, "bytesOnDisk": 18874957800}

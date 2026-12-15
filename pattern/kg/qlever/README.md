@@ -204,8 +204,10 @@ QLever answers the area statistics two to four times sooner than Fuseki (warm p5
 against 34 to 87 ms), and is slower on every search and facet call: `features-facet` 2.2 s against
 20 ms, `addresses-query` p95 9.3 s against 0.5 s, `documents-facet` up to 13 s. Its own
 `pattern-export-rdf` takes 1 s nationally against Fuseki's 9 ms. Twelve QLever calls failed, all
-on memory: `study-area-of-source` asked for 625 MB with 97 MB of the 12 GB left, the rest held by
-its result cache, which keeps its default size here.
+on memory. A fairness review of this run found that two translation bugs and three query shapes
+caused most of QLever's time and all 12 failures; the run of 2026-12-16 below has them fixed. The
+`study-area-of-source` failures came from QLever scanning and sorting every quad by graph (247
+million), not from its result cache.
 
 The calls themselves are in the same folder:
 
@@ -218,6 +220,124 @@ The calls themselves are in the same folder:
 Set C, the throughput traffic (4 MB compressed), and set B's filled query texts are in
 `kg-store/build-runs/49473444746/fair-bench/sessions/`. `pool.py` rewrites the same sessions from
 the recorded session and the run's KG inputs.
+
+## National benchmark of 2026-12-16
+
+This run repeats the run of 2026-12-15 with the fixes from a fairness review of that run, on the
+same national KG (snapshot `f0a27655dfdbc210`, 169 million quads), the same method and the same
+recorded session. The build pipeline's stage `bench` ran it on a build VM
+(`Standard_E8ads_v7`, run 49645837452). It ran the ACT slice first, with answers checked, and the
+national KG after that run passed. Each store was held to 2 CPUs and 16 GB. Results are in
+`pattern/kg/measurements/qlever-bench-2026-12-16/`.
+
+This is one app's workload, recorded from an app that was built on Fuseki and its Lucene indexes.
+The table per kind of call below is the main result. The mixed percentiles after it hide the
+differences between kinds.
+
+What changed for QLever:
+
+| Finding | Change |
+| --- | --- |
+| A match-all `docAll:*` became the search word `*` | It takes the query with no words |
+| `features-facet` crossed every feature with the layer list | The sideways counts are UNION branches, each with its own parameters |
+| `study-area-of-source` scanned every quad by graph | It reads the view `mv-study-area`; sqlib cannot fill a constant graph name |
+| A wordless page sorted 15 million addresses to return one page | A page with no words has no order; the address total counts rows |
+| Each text search also asked for a marker word | The view join keeps to one kind of entity, so the marker is gone |
+| `pattern-export-rdf` computed the geometry OPTIONAL for every feature | It is two queries: the subjects' triples, then their geometries' triples |
+| `mv-doc` mixed Fuseki's two indexes | The view keeps each document's class, and each query passes its index's classes |
+| QLever stopped a query at 120 s and Fuseki at 60 s | Both stop at 60 s |
+| The result cache had QLever's default size | 2 GB |
+| Failed calls were left out of the percentiles | A failed call counts at 60 s |
+| Throughput divided by the run's whole time | It counts the calls that finished in the 60 s window |
+| The answers were not compared nationally | Each call of set B runs on both stores and the answers are compared |
+
+### Times per kind of call
+
+Warm load, distinct calls, in milliseconds. Neither store had a failed call in any load.
+
+| Call | Calls | Fuseki p50 | Fuseki p95 | QLever p50 | QLever p95 |
+| --- | --- | --- | --- | --- | --- |
+| `addresses-query` | 44 | 12 | 567 | 10 | 1,491 |
+| `features-query` | 72 | 4 | 88 | 8 | 94 |
+| `features-facet` | 16 | 22 | 159 | 108 | 220 |
+| `features-fids` | 8 | 6 | 7 | 3 | 4 |
+| `documents-facet` | 12 | 3 | 12 | 28 | 106 |
+| `reference-documents-query` | 8 | 2 | 3 | 19 | 22 |
+| `labels` | 24 | 2 | 4 | 6 | 7 |
+| `pattern-export-rdf` | 24 | 9 | 12 | 16 | 17 |
+| `area-counts` | 28 | 76 | 195 | 33 | 45 |
+| `area-age-bands` | 20 | 45 | 158 | 20 | 30 |
+| `area-health-conditions` | 20 | 66 | 271 | 24 | 34 |
+| `area-seifa-deciles` | 16 | 93 | 184 | 17 | 22 |
+| `area-sa1-centroids` | 4 | 65 | 104 | 22 | 33 |
+| `area-priority-facts` | 4 | 27 | 36 | 58 | 64 |
+| `mesh-block-persons` | 4 | 10 | 19 | 96 | 106 |
+
+QLever answers the area statistics two to five times sooner. Fuseki answers the searches, facets
+and documents sooner. QLever's slowest calls are address searches with no words over a large map
+view: a count over millions of addresses, which Lucene counts from its index and QLever counts row
+by row.
+
+### All calls
+
+| Load, distinct calls | Fuseki p50 | Fuseki p95 | QLever p50 | QLever p95 |
+| --- | --- | --- | --- | --- |
+| cold | 14 ms | 293 ms | 16 ms | 125 ms |
+| warm | 10 ms | 156 ms | 15 ms | 126 ms |
+| repeated call (hot): QLever's result cache on, Fuseki has none | 8 ms | 96 ms | 4 ms | 13 ms |
+
+| Throughput, calls/s in 60 s | 1 client | 4 clients | 16 clients |
+| --- | --- | --- | --- |
+| Fuseki | 35 | 63 | 38 |
+| QLever | 22 | 27 | 30 |
+
+On 2026-12-15 QLever had a warm p95 of 2,196 ms, 12 failed calls and 1 to 2 calls/s.
+
+### Answers
+
+Each of the 412 calls of set B ran once on each store. The comparison takes numbers by value and
+WKT coordinates to 6 decimal places, because QLever writes an `xsd:integer` as `xsd:int` and stores
+points in its own form.
+
+| Kind of call | Agree |
+| --- | --- |
+| 11 kinds compared row by row, including the area statistics, the export and `study-area-of-source` | every call |
+| `reference-documents-query` totals and pages, `features-fids` | every call |
+| `documents-facet` | 20 of 20 facets |
+| `features-facet` | 16 of 20 facets |
+| `features-query` totals | 28 of 45 |
+| `addresses-query` totals | 8 of 29 |
+| `area-sa1-centroids` | 0 of 4 |
+
+Each disagreement has one of three causes:
+
+- **Fuzzy terms:** the app sends Fuseki fuzzy terms such as `grigson~1`, which QLever's text search
+  has no counterpart for. Fuseki then finds more: 21 address totals and 6 feature totals.
+- **Bounding boxes:** QLever tests a map box against each feature's bounding box, and Fuseki tests
+  the exact polygon. With no search words over a box QLever finds more: 11 feature totals and 4
+  facets. This favours QLever's times.
+- **Centroids:** this QLever build leaves `geof:centroid` unbound, so its `area-sa1-centroids`
+  answers have no centroids.
+
+### Setup to disclose
+
+- **Fuseki** is Kurrawong's fork of Apache Jena (Fuseki 6.4.0-SNAPSHOT), image
+  `ghcr.io/kurrawong/fuseki-lucene-shacl:sha-ff15690`, with SHACL-driven Lucene indexes, CQL2
+  filters, facets and totals in one call, tuned for this app over months (`config.ttl`). QLever is
+  the stock build `adfreiburg/qlever@sha256:55466d7b…` (commit 56c68c1, a development build of
+  2026-12-10), with 71 queries and 8 views written by the same team in a few days. The
+  QLever queries have not yet been reviewed by QLever's developers.
+- **Data:** both stores hold the same 169 million quads. QLever also holds the bounding-box triples
+  and BM25 text records that `extras.py` writes (247 million triples in all). QLever's index is 18.9
+  GB on disk, and Fuseki's TDB2 and Lucene indexes are 44.4 GB.
+- **Memory:** QLever has 12 GB of query memory with a 2 GB result cache, and loads its views before
+  it reports ready, so its cold load starts with the views in memory. Fuseki has a 6 GB heap and
+  opens its Lucene indexes on first use. The rest of each 16 GB is page cache. QLever runs 2 queries
+  at once (`-j 2`).
+- **Text search:** QLever uses its own BM25 text index through `ts:` (no `FILTER CONTAINS` or
+  regex). `extras.py` writes each word once per record, so ranking differs from Lucene's; the
+  speed does not depend on it.
+- **Connections:** Fuseki reuses HTTP connections and QLever gets a new one per request (below).
 
 ## Connections
 
