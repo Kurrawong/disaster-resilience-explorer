@@ -1,9 +1,9 @@
-"""The index-layout benchmark: the Area Brief's refresh, on three Lucene indexes or on two.
+"""The index-layout benchmark: the Area Brief's refresh on three layouts of the Lucene indexes.
 
-    python3 run.py sync              save the stored queries in sqlib library asgs-layout-bench
-    python3 run.py check a|b         run every case once and write results/answers-<layout>.json
-    python3 run.py compare           compare the answers of the two layouts
-    python3 run.py time a|b ROUND    time every case and plan, warm; write results/times-<layout>-<round>.json
+    python3 run.py sync               save the stored queries in sqlib library asgs-layout-bench
+    python3 run.py check a|b|c        run every case once and write results/answers-<layout>.json
+    python3 run.py compare [X Y]      compare the answers of two layouts (default a and b)
+    python3 run.py time a|b|c ROUND   time every case and plan, warm; write results/times-<layout>-<round>.json
     python3 run.py report            print the table of results/summary.json
 
 README.md in this directory describes the layouts and the plans. The calls copy what
@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import os
 import random
 import re
 import statistics
@@ -28,7 +29,8 @@ import sqlib as sq  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 QUERIES = HERE.parent.parent / "kg" / "queries"
-RESULTS = HERE / "results"
+# RESULTS=results/<run> keeps a later run apart from the 14 December one.
+RESULTS = Path(os.environ["RESULTS"]).resolve() if os.environ.get("RESULTS") else HERE / "results"
 LIBRARY = "asgs-layout-bench"
 BACKEND = "idx-bench"
 ENDPOINT = "http://idx-bench-fuseki:3030/pattern/sparql"
@@ -43,11 +45,20 @@ RESULT_LAYERS = ["aus", "ste", "gccsa", "sa4", "sa3", "sa2", "sa1", "sal", "lga"
 PAGE, BUDGET = 40, 20000
 AUSTRALIA = (112, -44.5, 154.5, -9.5)
 
-# Each tool and the index it reads in each layout. The text queries read "documents" in layout A;
-# in layout B text items are in "instance" and classification items in "reference".
+# Each tool and the index it reads in each layout, by the tool's family (the first word of its name).
+# In layout A text and classification items share "documents"; in layouts B and C classification
+# items are in "reference", which documents-query-ref reads. pattern/kg/queries holds layout B since
+# 14 December 2026, so each layout's texts are made from those files by index name.
 TOOLS = ["features-facet", "features-query", "features-fids", "features-facet-drilldown",
          "documents-facet", "documents-query", "addresses-query", "labels"]
-B_INDEX = {"features": "reference", "documents": "instance", "addresses": "instance"}
+INDEX = {
+    "a": {"features": "features", "documents": "documents", "addresses": "addresses"},
+    "b": {"features": "reference", "documents": "instance", "addresses": "instance"},
+    "c": {"features": "reference", "documents": "text", "addresses": "addresses"},
+}
+DESCRIBE = {"a": "three indexes, features, documents and addresses",
+            "b": "two indexes, reference and instance",
+            "c": "three indexes, reference (with classification items), text and addresses"}
 
 
 # ------------------------------------------------------------------ sqlib
@@ -68,17 +79,20 @@ class Lib(sq.Sqlib):
         return self._library
 
 
+def with_index(text: str, index: str) -> str:
+    return re.sub(r'(luc:(?:query|facet) \(")\w+"', lambda m: m.group(1) + index + '"', text)
+
+
 def query_texts() -> dict[str, tuple[str, str]]:
     out = {}
-    for tool in TOOLS:
-        text = (QUERIES / f"{tool}.rq").read_text()
-        out[f"a-{tool}"] = (text, f"{tool}, layout A: a copy of pattern/kg/queries/{tool}.rq.")
-        b = re.sub(r'(luc:(?:query|facet) \(")(features|documents|addresses)"',
-                   lambda m: m.group(1) + B_INDEX[m.group(2)] + '"', text)
-        out[f"b-{tool}"] = (b, f"{tool}, layout B: index names features to reference, documents and addresses to instance.")
-        if tool == "documents-query":
-            r = text.replace('luc:query ("documents"', 'luc:query ("reference"')
-            out["b-documents-query-ref"] = (r, "documents-query, layout B, on the reference index: classification items.")
+    for layout, names in INDEX.items():
+        L = layout.upper()
+        for tool in TOOLS:
+            text = with_index((QUERIES / f"{tool}.rq").read_text(), names.get(tool.split("-")[0], ""))
+            out[f"{layout}-{tool}"] = (text, f"{tool}, layout {L} ({DESCRIBE[layout]}): pattern/kg/queries/{tool}.rq on its index.")
+        if layout != "a":
+            text = with_index((QUERIES / "documents-query.rq").read_text(), "reference")
+            out[f"{layout}-documents-query-ref"] = (text, f"documents-query, layout {L}, on the reference index: classification items.")
     return out
 
 
@@ -256,7 +270,7 @@ def refresh(r: Runner, case: dict, plan: str) -> dict:
     """
     global EMPTY_DOC
     EMPTY_DOC = "*" if plan == "a-now" else "docAll:*"
-    L = "b" if plan.startswith("b") else "a"
+    L = plan[0]
     n = lambda tool: f"{L}-{tool}"  # noqa: E731
     text, view, z, lst = case["text"], case["bbox"], case["zoom"], case["list"]
     box = None if case["scope"] == "all" else view
@@ -306,7 +320,7 @@ def refresh(r: Runner, case: dict, plan: str) -> dict:
     def matching():
         if not text.strip() or not re.search(r"[^\d\s]", text):
             return
-        tool = "b-documents-query-ref" if L == "b" else "a-documents-query"
+        tool = f"{L}-documents-query-ref" if L != "a" else "a-documents-query"
         rows = r.call(tool, doc_params(text, None, CLASSIFICATION, True, L, limit="40"))
         out["matching"] = sorted(x["iri"] for x in rows if x.get("iri"))
 
@@ -414,7 +428,7 @@ def cases():
     return out
 
 
-PLANS = {"a": ["a-now", "a-fix"], "b": ["b-sep", "b"]}
+PLANS = {"a": ["a-now", "a-fix"], "b": ["b-sep", "b"], "c": ["c"]}
 
 
 def answers(layout: str):
@@ -433,17 +447,17 @@ def answers(layout: str):
     print(f"{layout}: {sum('error' in v for v in res.values())} errors of {len(res)}")
 
 
-def compare():
+def compare(x: str = "a", y: str = "b"):
     def load(layout):
         plain, packed = RESULTS / f"answers-{layout}.json", RESULTS / f"answers-{layout}.json.gz"
         return json.loads(plain.read_text() if plain.exists() else gzip.decompress(packed.read_bytes()))
-    a, b = load("a"), load("b")
+    a, b = load(x), load(y)
     diff = {}
     for k in a:
         d = {f: [a[k].get(f), b[k].get(f)] for f in set(a[k]) | set(b[k]) if a[k].get(f) != b[k].get(f)}
         if d:
             diff[k] = d
-    (RESULTS / "differences.json").write_text(json.dumps(diff, indent=1, sort_keys=True))
+    (RESULTS / ("differences.json" if (x, y) == ("a", "b") else f"differences-{x}-{y}.json")).write_text(json.dumps(diff, indent=1, sort_keys=True))
     fields = {}
     for d in diff.values():
         for f in d:
@@ -483,7 +497,7 @@ def report():
     for f in sorted(RESULTS.glob("times-*.json*")):
         rows += json.loads(gzip.decompress(f.read_bytes()) if f.suffix == ".gz" else f.read_text())
     summary = {}
-    for plan in ["a-now", "a-fix", "b-sep", "b"]:
+    for plan in ["a-now", "a-fix", "b-sep", "b", "c"]:
         for lst in ["regions", "articles"]:
             for view in [v[0] for v in VIEWS] + ["all"]:
                 sel = [x for x in rows if x["plan"] == plan and x["list"] == lst and (view == "all" or x["view"] == view)]
@@ -519,7 +533,7 @@ if __name__ == "__main__":
     elif cmd == "check":
         answers(sys.argv[2])
     elif cmd == "compare":
-        compare()
+        compare(*sys.argv[2:4])
     elif cmd == "time":
         timing(sys.argv[2], sys.argv[3])
     elif cmd == "report":

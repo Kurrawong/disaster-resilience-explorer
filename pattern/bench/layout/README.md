@@ -6,6 +6,7 @@ This benchmark times the Area Brief's refresh on two layouts of the KG's Lucene 
 | --- | --- | --- |
 | A | `features` (regions, suburbs and councils), `documents` (text items, places, events, classification items), `addresses` (G-NAF) | `config-a.ttl`, a copy of `pattern/kg/config.ttl` |
 | B | `reference` (regions, suburbs and councils, classification items), `instance` (text items, places, events, addresses) | `config-b.ttl` |
+| C | `reference` (as in B), `text` (text items, places, events), `addresses` (G-NAF) | `config-c.ttl` |
 
 Every field and shape is the same in both layouts. Layout B also indexes an address's `rdf:type` as `docType`, so one facet call on `instance` counts every text type and the addresses.
 
@@ -19,6 +20,7 @@ A refresh is what `refresh()` and `refreshHits()` in `pattern/stacks/web/src/mai
 | `a-fix` | A | with three order fixes that need no new layout: the SA2 scope step reads no labels, the State counts run beside the type counts, and the map hits start with the list |
 | `b-sep` | B | the calls of `a-fix`, each on the index that now holds its items |
 | `b` | B | as `b-sep`, with one facet call on `instance` in place of the type counts and the address count |
+| `c` | C | the calls of `a-fix`, each on the index that now holds its items |
 
 `a-fix` against `b-sep` isolates the layout, and `b-sep` against `b` the merged count. `a-now` against `a-fix` measures the order fixes alone.
 
@@ -61,4 +63,16 @@ Run on monstera, Fuseki limited to 6 CPUs and a 6 GB heap, two rounds per layout
 
 Answers (`results/differences.json`): every count, region page, State count, classification match and map hit agrees. In 8 of 144 cases, all searches of two words, the article page has the same total but a different order from the fifth to the 34th hit. The likely cause, not tested, is that the `docAll` field's BM25 statistics change when the classification items leave the index.
 
-Not measured: cold caches, deep paging, and a layout with three indexes where the classification items move to `reference` and addresses keep their own index.
+Not measured in this run: cold caches, deep paging, and layout C.
+
+## Layout C on the slice
+
+Layout C moves the classification items to `reference` and keeps addresses in their own index. Its Lucene directories carry the prefix `c-`, so the volume keeps those of A and B. Since 14 December 2026 `pattern/kg/queries` holds layout B, and `run.py` makes each layout's query texts from those files by index name.
+
+The run writes to `results/slice-c/` (`export RESULTS=results/slice-c`), so its B times come from the same session as C. The 14 December times stay as they are.
+
+1. `./fuseki.sh index c`
+2. `python3 run.py sync`
+3. For B and C: `./fuseki.sh start b`, `python3 run.py check b`; the same with `c`; then `python3 run.py compare b c`
+4. Time B and C interleaved, with `./fuseki.sh start` before each: `time b 1`, `time c 1`, `time b 2`, `time c 2`
+5. `python3 run.py report`, then `./fuseki.sh stop`
