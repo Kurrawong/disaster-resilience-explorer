@@ -33,7 +33,7 @@ idx=$(cd "$1" && pwd); vol=$2; sets=$(cd "$3" && pwd); out=$(mkdir -p "$4" && cd
 cpus=${BENCH_CPUS:-2} mem=${BENCH_MEMORY:-16g}
 warm_s=${WARMUP_SECONDS:-0} warm_c=${WARMUP_CLIENTS:-$cpus} stream_s=${STREAM_SECONDS:-60} hot_n=${HOT_CALLS:-100}
 fuseki_image=${FUSEKI_IMAGE:-ghcr.io/kurrawong/fuseki-lucene-shacl:sha-ff15690}
-sqlib_image=${SQLIB_BENCH_IMAGE:-ghcr.io/recalcitrantsupplant/sqlib:sha-f9d30542a076}
+sqlib_image=${SQLIB_BENCH_IMAGE:-ghcr.io/recalcitrantsupplant/sqlib:sha-e1045605e569}
 node() { docker run --rm --network host -e OUT -e DUMP -e DRY -e START -e REPS -e WARMUP_RUNS -e LIMIT -e SHUFFLE \
   -v "$here/..:/kg:ro" -v "$sets:/sets:ro" -v "$out:/out" -w /kg/qlever node:22-alpine node "$@"; }
 
