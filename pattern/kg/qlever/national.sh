@@ -7,7 +7,8 @@
 # It copies the KG inputs and the Fuseki snapshot from kg-store, builds the QLever index from the
 # same inputs, writes the visitor sessions with pool.py (A, B and C sessions: POOL, default
 # "10 4 150"), runs bench.sh, and uploads the results without the query dumps to
-# kg-store/build-runs/RUN/fair-bench/. CALLS.json is the session that capture.cjs recorded.
+# kg-store/build-runs/RUN/fair-bench/, also when bench.sh fails. The VM's local NVMe is wiped when
+# the VM is deallocated (an auto-shutdown does that), so results not uploaded are lost. CALLS.json is the session that capture.cjs recorded.
 # Work goes to W (default ~/national), on the VM's local NVMe.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
@@ -34,9 +35,11 @@ log "writing the sessions"
 python3 "$here/pool.py" "$calls" "$W/sets" ${POOL:-10 4 150} "$W"/in/*.nq.gz > "$W/pool.log"
 
 log "running the benchmark"
-"$here/bench.sh" "$W/qlever" "$W/fuseki" "$W/sets" "$W/out" > "$W/bench.log" 2>&1
+status=0
+"$here/bench.sh" "$W/qlever" "$W/fuseki" "$W/sets" "$W/out" > "$W/bench.log" 2>&1 || status=$?
 
 log "uploading the results"
 cp "$W/qlever-build.json" "$W/sets/pool.json" "$W/bench.log" "$W/out/"
 get "$W/out/*" "$KG/build-runs/$RUN/fair-bench/" --exclude-pattern '*.dump.json' --overwrite=true
-log "done"
+log "done, bench.sh status $status"
+exit "$status"

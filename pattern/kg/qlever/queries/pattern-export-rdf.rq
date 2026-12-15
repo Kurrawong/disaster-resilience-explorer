@@ -1,0 +1,11 @@
+# QLever's version of pattern/kg/queries/pattern-export-rdf.rq, with the same parameter and answer.
+# The original copies its subjects with BIND and joins them to a UNION; QLever does not push the
+# subjects into the UNION, so it scans and sorts every triple (10 million on the ACT slice, 318 ms;
+# about 25 s nationally). Here the subjects restrict the first pattern and the geometry is OPTIONAL:
+# 47,000 triples read and 30 ms on the ACT slice, with the same triples returned.
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+CONSTRUCT { ?iris ?p ?o . ?g ?gp ?go . } WHERE {
+  VALUES ?iris { UNDEF }
+  ?iris ?p ?o .
+  OPTIONAL { ?iris geo:hasGeometry|geo:hasDefaultGeometry ?g . ?g ?gp ?go . }
+}

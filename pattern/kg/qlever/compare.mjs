@@ -122,10 +122,12 @@ function translate(name, params) {
     const sfx = `${n}${bbox ? '-box' : ''}`;
     return [{ file: `addresses-query-${sfx}`, args, limits: [{ name: '1', value: Number(get('limit') ?? 50) }] }, { file: `addresses-count-${sfx}`, args, total: true }];
   }
-  if (name.startsWith('documents-')) {
+  if (name.startsWith('documents-') || name === 'reference-documents-query') {
+    // Fuseki's reference index holds the classification items: QLever finds them by their type.
+    if (name.startsWith('reference-')) p.docType ??= ['https://example.org/asgs/stat/def#ClassificationItem'];
     const args = [...wordArgs, ...one('type', p.docType, iri), ...one('area', p.docSa2, iri)];
     const sfx = `${n}${p.docSa2 ? '-area' : ''}`;
-    if (name === 'documents-query') return [{ file: `documents-query-${sfx}`, args, limits: [{ name: '1', value: Number(get('limit') ?? 50) }] }, { file: `documents-count-${sfx}`, args, total: true }];
+    if (name.endsWith('documents-query')) return [{ file: `documents-query-${sfx}`, args, limits: [{ name: '1', value: Number(get('limit') ?? 50) }] }, { file: `documents-count-${sfx}`, args, total: true }];
     return [{ file: `documents-facet-${sfx}`, args }];
   }
   return null; // runs unchanged (queries/<name>.rq)
@@ -188,10 +190,11 @@ async function main() {
     if (!m && !ex) continue;
     const name = m ? m[1] : ex.targetId.split(':').pop();
     const jena = readFileSync(join(here, '../queries', `${name}.rq`), 'utf8');
-    const fq = await substitute(jena, ex ? ex.arguments ?? [] : await jenaArgs(jena, u.searchParams), ex?.limits ?? []);
-    // A stored query with a QLever version of its own in queries/ runs that, with the same arguments.
-    const own = ex && existsSync(join(here, 'queries', `${name}.rq`)) ? [{ file: name, args: ex.arguments ?? [], same: false, rows: true }] : null;
-    const plan = own ?? (ex ? null : translate(name, u.searchParams)) ?? [{ file: null, same: true }];
+    const jargs = ex ? ex.arguments ?? [] : await jenaArgs(jena, u.searchParams);
+    const fq = await substitute(jena, jargs, ex?.limits ?? []);
+    // A query with a QLever version of its own in queries/ (same name) runs that, with the same arguments.
+    const own = existsSync(join(here, 'queries', `${name}.rq`)) ? [{ file: name, args: jargs, same: false, rows: true }] : null;
+    const plan = (ex ? own : translate(name, u.searchParams) ?? own) ?? [{ file: null, same: true }];
     const qq = [];
     for (const s of plan) {
       const text = s.same ? jena : readFileSync(join(here, 'queries', `${s.file}.rq`), 'utf8');
