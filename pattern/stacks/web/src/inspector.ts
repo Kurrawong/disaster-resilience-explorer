@@ -27,6 +27,14 @@ export function withValues(text: string, params: Record<string, string>): string
   });
 }
 
+/** A read-only SPARQL editor in host, with the inspector's highlighting; destroy() removes it. */
+export function mountSparql(host: HTMLElement, doc: string): EditorView {
+  return new EditorView({
+    parent: host,
+    state: EditorState.create({ doc, extensions: [basicSetup, StreamLanguage.define(sparql), EditorState.readOnly.of(true), EditorView.lineWrapping] }),
+  });
+}
+
 export class Inspector {
   private view: EditorView | null = null;
   private text = "";
@@ -88,10 +96,7 @@ export class Inspector {
     const doc = this.mode === "values" ? withValues(this.text, this.params) : this.text;
     const host = this.root.querySelector(".icode") as HTMLElement;
     this.view?.destroy();
-    this.view = new EditorView({
-      parent: host,
-      state: EditorState.create({ doc, extensions: [basicSetup, StreamLanguage.define(sparql), EditorState.readOnly.of(true), EditorView.lineWrapping] }),
-    });
+    this.view = mountSparql(host, doc);
   }
 
   private async run() {

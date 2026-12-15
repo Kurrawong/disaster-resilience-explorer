@@ -35,6 +35,7 @@ import { StudyPanel, type TraceStep, fromHazard, fromPoint, fromShape, fromWkt, 
 import { AREAS_FETCH, COLOUR_BY, DAMAGE, PLACE_KINDS, csv, forgetStudy, inside, keepStudy, loadStudies, pointOf, studyId, type HazardArea, type PlaceKind, type PlacePoint, type SavedStudy } from "./studyui.ts";
 import { STATES, at, cqlFor, newAdvanced, newCond, parentOf, parseAdvanced, pinnedLayer, renderAdvanced, stateIri, type Advanced, type Cond, type Group, type Op } from "./advanced.ts";
 import { startCounting } from "./metrics.ts";
+import { queryLink, toolArguments } from "./sqlibui.ts";
 import { ENGINES, loadOrigins, stackLabel, type Origin, type Stack } from "./stacks.ts";
 import { Catalogue, SEQ, StatsData, STAT_LEVELS, TOO_FEW, classOf, classesFor, drawn, modesFor, sampleDots, smoothShares, type Mode, type RegionValue, type Series, type Source as StatSource, type StatLevel } from "./stats.ts";
 import { BINS, HIST_W, LEVEL_NAME, histogram, profile, profileOf, shortTitle, statsBar, statsGroup, type ProfileBlock, type StatRow } from "./statsui.ts";
@@ -1269,13 +1270,14 @@ async function showBlockSource(ds: string): Promise<void> {
   let iri: string | undefined;
   if (b.src.kind === "kg") {
     const params = { region: x.iri };
-    // The text as stored, with the argument this call passed shown in its VALUES row.
     const text = await kg.queryText("region-statistics").catch(() => "");
-    const shown = text.replace(/VALUES \?region \{ UNDEF \}/, `VALUES ?region { <${x.iri}> }`);
+    // The sqlib UI opens the stored query with this call's arguments carried in the link itself.
+    const sqlib = text ? await queryLink("urn:asgs-pattern:query:region-statistics", { backend: "urn:asgs-pattern:backend:fuseki", arguments: toolArguments(text, params) }) : undefined;
     const obs = b.src.obs;
     step = {
-      title: "region-statistics", sub: "Stored SPARQL query", kind: "calculated", code: shown || undefined,
+      title: "region-statistics", sub: "Stored SPARQL query", kind: "calculated", query: text ? { text, params } : undefined,
       record: record([
+        ["Open in sqlib", sqlib],
         ["Results", kg.toolUrl("region-statistics", { ...params, f: "json" })],
         [obs.length ? "Observations, RDF" : "Dataset, RDF", kg.exportRdfUrl(obs.length ? obs.slice(0, 200) : [ds])],
         ["Region", x.iri],
