@@ -5,9 +5,10 @@ PREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>
 PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
 # documents-facet, no search words, in an SA2: documents per type.
 SELECT ?value (COUNT(DISTINCT ?iri) AS ?count) WHERE {
+  VALUES ?class { UNDEF }
   VALUES ?type { UNDEF }
   VALUES ?area { UNDEF }
   BIND (0 AS ?score)
-  SERVICE view:mv-doc { [ view:column-iri ?iri ; view:column-type ?value ] }
+  SERVICE view:mv-doc { [ view:column-iri ?iri ; view:column-type ?value ; view:column-class ?class ] }
   SERVICE view:mv-doc-area { [ view:column-area ?area ; view:column-iri ?iri ] }
 } GROUP BY ?value

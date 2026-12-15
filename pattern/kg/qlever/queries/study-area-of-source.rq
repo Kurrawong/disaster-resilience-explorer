@@ -1,0 +1,10 @@
+# QLever's version of pattern/kg/queries/study-area-of-source.rq, with the same parameter and answer.
+# The original reads GRAPH ?area { ?s ?p ?o } with ?area found by a join. QLever scans and sorts every
+# quad by graph for that (8.8 million on the ACT slice; it ran out of memory on the national KG's 247
+# million in every load of 2026-12-15). Only a constant graph name avoids the scan, and sqlib cannot
+# fill one there, so the view mv-study-area holds each study area's quads by the source it came from.
+PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
+CONSTRUCT { ?s ?p ?o } WHERE {
+  VALUES ?source { UNDEF }
+  SERVICE view:mv-study-area { [ view:column-source ?source ; view:column-s ?s ; view:column-p ?p ; view:column-o ?o ] }
+}

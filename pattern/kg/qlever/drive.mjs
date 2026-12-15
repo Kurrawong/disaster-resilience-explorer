@@ -14,7 +14,7 @@
 // stream plays whole sessions, from the first session numbered START (default 0) or more, each
 // client taking the next session not yet started and sending its calls in order, until SECONDS
 // pass (0: no limit) or no session is left. It prints one JSON line: calls per second (the calls that
-// finished inside the SECONDS window, divided by SECONDS), latency over all calls and over the calls no
+// finished inside the SECONDS window, divided by SECONDS, or by the time taken if the sessions ran out first), latency over all calls and over the calls no
 // other session asks for (a failed call counts at TIMEOUT_MS), the sessions started, `next` (the first session not started, for the
 // next stream's START) and `exhausted` when the sessions ran out first. bench.sh uses it for the
 // warm-up (set A) and for throughput (set C).
@@ -105,7 +105,8 @@ async function stream(clients, seconds) {
   const secs = (Date.now() - t0) / 1000;
   console.log(JSON.stringify({
     store, clients, window: seconds, seconds: secs, calls: all.length, callsInWindow: inWindow, errors,
-    callsPerSecond: +(inWindow / (seconds > 0 ? seconds : secs)).toFixed(2),
+    // Over the window, or over the time taken when the sessions ran out before it ended.
+    callsPerSecond: +(inWindow / (seconds > 0 ? Math.min(seconds, secs) : secs)).toFixed(2),
     p50: pct(all, 0.5), p95: pct(all, 0.95), p99: pct(all, 0.99), freshP50: pct(fresh, 0.5), freshP95: pct(fresh, 0.95),
     sessionsStarted: next - first, sessionsFinished: done, next: sessions[next] ?? sessions[sessions.length - 1] + 1, exhausted: next >= sessions.length && Date.now() < end,
   }));

@@ -45,6 +45,7 @@ function post(url, body, type, accept, store) {
   });
 }
 
+const PARTS = { 'pattern-export-rdf': ['pattern-export-rdf', 'pattern-export-rdf-geometry'] };
 const lit = (v) => ({ type: 'literal', value: String(v) });
 const iri = (v) => ({ type: 'uri', value: v });
 const rows = (vars, list) => ({ head: { vars }, results: { bindings: list.map((r) => Object.fromEntries(vars.map((v, i) => [v, r[i]]).filter(([, x]) => x !== undefined))) } });
@@ -127,9 +128,12 @@ function translate(name, params) {
     return [{ file: `addresses-query-${sfx}`, args, limits: [{ name: '1', value: Number(get('limit') ?? 50) }] }, { file: `addresses-count-${sfx}`, args, total: true }];
   }
   if (name.startsWith('documents-') || name === 'reference-documents-query') {
+    // The classes of the documents in Fuseki's reference and instance indexes (config.ttl).
+    const REFERENCE = ['https://example.org/asgs/stat/def#ClassificationItem'];
+    const INSTANCE = ['https://example.org/asgs/text/def#WikipediaArticle', 'https://example.org/asgs/places/def#HeritagePlace', 'https://example.org/asgs/places/def#DisasterEvent'];
     // Fuseki's reference index holds the classification items: QLever finds them by their type.
     if (name.startsWith('reference-')) p.docType ??= ['https://example.org/asgs/stat/def#ClassificationItem'];
-    const args = [...wordArgs, ...one('type', p.docType, iri), ...one('area', p.docSa2, iri)];
+    const args = [...wordArgs, ...one('class', name.startsWith('reference-') ? REFERENCE : INSTANCE, iri), ...one('type', p.docType, iri), ...one('area', p.docSa2, iri)];
     const sfx = `${n}${p.docSa2 ? '-area' : ''}`;
     if (name.endsWith('documents-query')) return [{ file: `documents-query-${sfx}`, args, limits: [{ name: '1', value: Number(get('limit') ?? 50) }] }, { file: `documents-count-${sfx}`, args, total: true }];
     return [{ file: `documents-facet-${sfx}`, args }];
@@ -155,7 +159,18 @@ async function jenaArgs(text, params) {
 
 // ------------------------------------------------------------- compare --
 
-const key = (b) => JSON.stringify(Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v.value]).sort()));
+// Numbers compare by value: QLever returns an xsd:integer as xsd:int, and writes decimals and doubles
+// in its own form. Each numeric literal becomes its number, rounded to 9 significant digits.
+const XSD = 'http://www.w3.org/2001/XMLSchema#';
+const NUMERIC = new Set(['int', 'integer', 'long', 'short', 'byte', 'decimal', 'double', 'float', 'nonNegativeInteger', 'positiveInteger']);
+const num = (v, dt) => (dt?.startsWith(XSD) && NUMERIC.has(dt.slice(XSD.length)) && Number.isFinite(Number(v)) ? `n:${Number(Number(v).toPrecision(9))}` : null);
+// A WKT literal's coordinates are rounded to 6 decimal places (about 0.1 m): QLever stores points in
+// its own form and writes 145.227127 where Fuseki writes 145.227126999999.
+const WKT = 'http://www.opengis.net/ont/geosparql#wktLiteral';
+const wkt = (v, dt) => (dt === WKT ? `w:${v.replace(/-?\d+\.\d+/g, (x) => String(Number(Number(x).toFixed(6))))}` : null);
+const norm = (v) => num(v.value, v.datatype) ?? wkt(v.value ?? '', v.datatype)
+  ?? (v.value ?? '').replace(/"([^"]*)"\^\^<([^>]+)>/g, (m, x, dt) => num(x, dt) ?? wkt(x, dt) ?? m);
+const key = (b) => JSON.stringify(Object.fromEntries(Object.entries(b).map(([k, v]) => [k, norm(v)]).sort()));
 
 const OTHER = { fire: 'flood', belconnen: 'gungahlin', northbourne: 'ainslie', 10: '12' };
 /** A similar call: other search words, and every box moved 0.013° east and north. */
@@ -197,7 +212,9 @@ async function main() {
     const jargs = ex ? ex.arguments ?? [] : await jenaArgs(jena, u.searchParams);
     const fq = await substitute(jena, jargs, ex?.limits ?? []);
     // A query with a QLever version of its own in queries/ (same name) runs that, with the same arguments.
-    const own = existsSync(join(here, 'queries', `${name}.rq`)) ? [{ file: name, args: jargs, same: false, rows: true }] : null;
+    // pattern-export-rdf's QLever version is two queries (gen.py); their answers together are the call's.
+    const own = existsSync(join(here, 'queries', `${name}.rq`))
+      ? (PARTS[name] ?? [name]).map((file) => ({ file, args: jargs, same: false, rows: true })) : null;
     const plan = (ex ? own : translate(name, u.searchParams) ?? own) ?? [{ file: null, same: true }];
     const qq = [];
     for (const s of plan) {
@@ -219,11 +236,14 @@ async function main() {
       }
       if (!fz || !ql) { results.push(r); continue; }
       r.fusekiRows = fz.bindings.length;
-      r.qleverRows = ql[0].bindings.length;
+      r.qleverRows = ql.reduce((n, x) => n + x.bindings.length, 0);
       const fTotal = fz.bindings[0]?.total?.value;
       const qTotal = ql.find((_, i) => qq[i].total)?.bindings[0]?.total?.value;
       if (fTotal !== undefined) r.total = { fuseki: Number(fTotal), qlever: Number(qTotal) };
-      if (plan[0].same || plan[0].rows) r.sameRows = new Set(fz.bindings.map(key)).size === new Set(ql[0].bindings.map(key)).size && fz.bindings.every((b) => ql[0].bindings.some((x) => key(x) === key(b)));
+      if (plan[0].same || plan[0].rows) {
+        const fk = new Set(fz.bindings.map(key)), qk = new Set(ql.flatMap((x) => x.bindings.map(key)));
+        r.sameRows = fk.size === qk.size && [...fk].every((k) => qk.has(k));
+      }
       else if (name.endsWith('-facet')) {
         const fc = Object.fromEntries(fz.bindings.map((b) => [b.value?.value, Number(b.count?.value)]));
         const qc = Object.fromEntries(ql[0].bindings.map((b) => [b.value?.value ?? b.type?.value, Number(b.count?.value)]));

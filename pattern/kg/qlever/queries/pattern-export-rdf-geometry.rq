@@ -1,0 +1,7 @@
+# pattern-export-rdf for QLever, part 2 of 2: the triples of the subjects' geometries.
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+CONSTRUCT { ?g ?gp ?go . } WHERE {
+  VALUES ?iris { UNDEF }
+  ?iris geo:hasGeometry|geo:hasDefaultGeometry ?g .
+  ?g ?gp ?go .
+}

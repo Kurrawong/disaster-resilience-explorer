@@ -4,9 +4,9 @@ PREFIX qlv: <https://example.org/qlever#>
 PREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>
 PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
 # addresses-query, 1 search words: a page of G-NAF addresses, best score first.
-SELECT DISTINCT ?iri ?fid ?score WHERE {
+SELECT ?iri ?fid ?score WHERE {
   VALUES ?000w1 { UNDEF }
   VALUES ?ste { UNDEF }
-  SERVICE ts: { ?t ts:contains [ ts:word "_address_" ] ; ts:contains [ ts:word ?000w1 ] ; ts:contains [ ts:entity ?iri ; ts:score ?score ] }
+  SERVICE ts: { ?t ts:contains [ ts:word ?000w1 ] ; ts:contains [ ts:entity ?iri ; ts:score ?score ] }
   SERVICE view:mv-address { [ view:column-iri ?iri ; view:column-fid ?fid ; view:column-ste ?ste ; view:column-lon ?lon ; view:column-lat ?lat ] }
 } ORDER BY DESC(?score) ?iri LIMIT 0001

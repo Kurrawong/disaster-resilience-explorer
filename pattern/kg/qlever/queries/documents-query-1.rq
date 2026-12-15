@@ -6,7 +6,8 @@ PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
 # documents-query, 1 search words: a page of documents, best score first.
 SELECT ?iri (SUM(?score) AS ?rank) WHERE {
   VALUES ?000w1 { UNDEF }
+  VALUES ?class { UNDEF }
   VALUES ?type { UNDEF }
-  SERVICE ts: { ?t ts:contains [ ts:word "_doc_" ] ; ts:contains [ ts:word ?000w1 ] ; ts:contains [ ts:entity ?iri ; ts:score ?score ] }
-  SERVICE view:mv-doc { [ view:column-iri ?iri ; view:column-type ?type ] }
+  SERVICE ts: { ?t ts:contains [ ts:word ?000w1 ] ; ts:contains [ ts:entity ?iri ; ts:score ?score ] }
+  SERVICE view:mv-doc { [ view:column-iri ?iri ; view:column-type ?type ; view:column-class ?class ] }
 } GROUP BY ?iri ORDER BY DESC(?rank) ?iri LIMIT 0001
