@@ -41,6 +41,11 @@ DATA=https://$ACCOUNT.blob.core.windows.net/data
 W=${WORK:-$HOME/build-work}
 STATS=$W/stats.jsonl
 export AZCOPY_AUTO_LOGIN_TYPE=${AZCOPY_AUTO_LOGIN_TYPE:-MSI}
+# azcopy's logs and job plans go in folders this user owns. The defaults (~/.azcopy, and the
+# /var/log/azcopy that vm-build.sh exports to root and builder alike) refused builder twice:
+# run 49430894988 (logs) and the smoke run 49466715572 (mkdir ~/.azcopy/plans: permission denied).
+export AZCOPY_LOG_LOCATION=$W/azcopy/logs AZCOPY_JOB_PLAN_LOCATION=$W/azcopy/plans
+mkdir -p "$AZCOPY_LOG_LOCATION" "$AZCOPY_JOB_PLAN_LOCATION"
 export GNAF_SLICE=$HOME/gnaf-data/release/ed4-gnaf-1
 mkdir -p "$W"
 : > "$STATS"
@@ -49,7 +54,10 @@ cd "$repo" # the root justfile, which has the pattern module
 log() { echo "pipeline $(date -u +%T): $*"; }
 # An upload that fails stops the pipeline. Run 49430894988 (2026-12-15) built for 3.5 hours while
 # every upload failed, because `put … && rm` let the failures pass, and lost its KG at the end.
-put() { azcopy copy "$@" --overwrite=true --log-level=ERROR --output-level=essential || { log "upload failed: $*"; exit 1; }; }
+put() {
+  azcopy copy "$@" --overwrite=true --log-level=ERROR --output-level=essential && return
+  log "upload failed: $*"; id; ls -ld "$HOME" "$HOME/.azcopy" "$AZCOPY_LOG_LOCATION" "$AZCOPY_JOB_PLAN_LOCATION" 2>&1; exit 1
+}
 # Whether a blob exists: it lists with its length. azcopy failing for any reason but a missing blob
 # stops the pipeline; run 49430894988
 # read its failures as "not cached" and built every stage again although the cache had them.
