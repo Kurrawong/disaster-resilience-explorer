@@ -38,7 +38,7 @@ on:
   workflow_dispatch:
     inputs:
       stages:
-        description: 'Only these stages, space-separated, without publishing; "smoke" for the ACT slice check (empty: all, then publish)'
+        description: 'Only these stages, space-separated, without publishing; "smoke" for the ACT slice check; "bench" for the Fuseki and QLever benchmark (empty: all, then publish)'
         default: ''
       refresh:
         description: 'Stages to build again for new source data, such as "stats gnaf"'

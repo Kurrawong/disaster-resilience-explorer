@@ -7,6 +7,7 @@
 #   STAGES="pattern text" pattern/deploy/build/pipeline.sh   only the stages named, no publish
 #   STAGES=smoke pattern/deploy/build/pipeline.sh           the end-to-end check, below
 #
+# STAGES=bench runs the Fuseki and QLever benchmark on the ACT slice, then on the national KG (below).
 # STAGES=smoke runs every step after the data stages on the ACT slice of the inputs in
 # kg-store/inputs/ (pattern/kg/qlever/slice.sh's filter, about 9 million quads): load and index
 # Fuseki, upload the snapshot, publish the catalogue, the site VM's files and one map file, all under
@@ -96,6 +97,33 @@ for c in "$KG" "$DATA"; do
   azcopy rm "$c/build-runs-probe/$RUN.txt" --log-level=ERROR --output-level=essential || { log "preflight: cannot delete in $c"; exit 1; }
 done
 log "preflight: uploads to kg-store and data work"
+
+# ---- STAGES=bench: the Fuseki and QLever benchmark (pattern/kg/qlever/national.sh). It runs first on
+# the ACT slice, and only if that passed (answers checked) on the national KG: the published inputs
+# and their Fuseki snapshot. STAGES=bench-slice stops after the slice. Each run uploads its results to
+# kg-store/build-runs/<run>/ (fair-bench-slice/, fair-bench/) as soon as it ends, passed or not.
+if [[ ${STAGES:-} == bench || ${STAGES:-} == bench-slice ]]; then
+  trap 'kill $SAMPLER 2>/dev/null || true' EXIT
+  gzip -dc "$repo/pattern/kg/measurements/qlever-bench-2026-12-15/sessions/recorded.calls.json.gz" > "$W/calls.json"
+  azcopy copy "$KG/inputs/SHA256SUMS" "$W/SHA256SUMS" --log-level=ERROR --output-level=essential
+  # The snapshot key as the KG stage below computes it, from the published inputs.
+  snap=$(cat "$W/SHA256SUMS" "$repo/pattern/kg/config.ttl" "$repo/pattern/kg/load.sh" <(echo "$FUSEKI_IMAGE") | sha256sum | cut -c1-16)
+  exists "$KG/snapshots/$snap/state.json" || { log "bench: no snapshot $snap in $KG/snapshots"; exit 1; }
+  bench() {
+    env ACCOUNT="$ACCOUNT" CLIENT_ID="$AZCOPY_MSI_CLIENT_ID" SNAPSHOT="$snap" RUN="$RUN" "$@" \
+      bash "$repo/pattern/kg/qlever/national.sh" "$W/calls.json"
+  }
+  log "bench: the ACT slice"
+  bench SLICE=1 W="$W/bench-slice" 2>&1 | sed -u 's/^/[bench-slice] /' \
+    || { log "bench: the slice run failed; results in $KG/build-runs/$RUN/fair-bench-slice/"; exit 1; }
+  [[ $STAGES == bench-slice ]] && { log "bench: the slice run passed"; exit 0; }
+  rm -rf "$W/bench-slice"; docker volume rm drx-bench-slice >/dev/null 2>&1 || true
+  log "bench: the national KG, snapshot $snap"
+  bench W="$W/bench" 2>&1 | sed -u 's/^/[bench] /' \
+    || { log "bench: the national run failed; results in $KG/build-runs/$RUN/fair-bench/"; exit 1; }
+  log "bench: done; results in $KG/build-runs/$RUN/fair-bench/"
+  exit 0
+fi
 SMOKE=$([[ ${STAGES:-} == smoke ]] && echo 1 || echo 0)
 # Where the KG's snapshot and the published files go: under smoke/<run>/ for STAGES=smoke.
 SNAPS=$KG/snapshots PUB=$KG PUBDATA=$DATA
