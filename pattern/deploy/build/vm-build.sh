@@ -20,6 +20,9 @@ REFRESH=__REFRESH__
 KEEP=__KEEP__
 KG=https://$ACCOUNT.blob.core.windows.net/kg-store
 export AZCOPY_AUTO_LOGIN_TYPE=MSI AZCOPY_MSI_CLIENT_ID=$CLIENT_ID AZCOPY_LOG_LOCATION=/var/log/azcopy
+# root and the user builder both run azcopy, and the pipeline runs as builder: a log folder that
+# root made first refused builder (run 49430894988 lost its uploads), so every user may write it.
+mkdir -p /var/log/azcopy && chmod 1777 /var/log/azcopy
 
 finish() {
   local status=$1
