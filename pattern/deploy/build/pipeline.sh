@@ -57,7 +57,7 @@ exists() {
   local out
   out=$(azcopy list "$1" --output-type=text 2>&1) && { grep -q 'Content Length' <<< "$out"; return; }
   # A missing blob also fails (404); a local, sign-in or permission failure stops the pipeline.
-  if grep -qiE 'problem making|permission denied|authenticat|authoriz|403|login' <<< "$out"; then
+  if grep -qE 'Problem making|permission denied|AuthorizationPermissionMismatch|AuthorizationFailure|AuthenticationFailed|RESPONSE 403|Please run' <<< "$out"; then
     log "azcopy list failed for $1: ${out:0:300}"; exit 1
   fi
   return 1
