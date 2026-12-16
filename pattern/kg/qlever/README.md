@@ -339,6 +339,59 @@ Each disagreement has one of three causes:
   speed does not depend on it.
 - **Connections:** Fuseki reuses HTTP connections and QLever gets a new one per request (below).
 
+## National benchmark of 2026-12-16, after the query merge
+
+This run repeats the run of 2026-12-16 above after a change to Fuseki's stored queries only: the
+search and facet queries take the Lucene index as a VALUES argument (pm decision
+`search-queries-by-profile`). `facet` replaces `features-facet` and `documents-facet`, and
+`documents-query` with `index=reference` replaces `reference-documents-query`. The search queries
+stay three (`features-query`, `addresses-query`, `documents-query`) because each joins different
+properties to its hits. QLever's queries did not change.
+
+The session is the 2026-12-15 recording with its 14 calls of the three replaced queries renamed to
+the new names, with the index argument added. That is the only change in the calls the app sends.
+A fresh recording was not possible: headless Chromium on the recording machine froze on the map's
+WebGL, with the app before the change too. Run 49688409385 used the same snapshot, VM size, limits
+and method as run 49645837452. Results are in
+`pattern/kg/measurements/qlever-bench-2026-12-16-profiles/`.
+
+The results match the earlier run within run-to-run variation, with 0 failures on both stores:
+
+| Measure | Fuseki, before | Fuseki, after | QLever, before | QLever, after |
+| --- | --- | --- | --- | --- |
+| Warm p50 / p95, distinct calls (ms) | 10 / 156 | 10 / 161 | 15 / 126 | 16 / 132 |
+| Throughput at 1, 4, 16 clients (calls/s) | 35, 63, 38 | 35, 63, 39 | 22, 27, 30 | 21, 25, 30 |
+| Kinds whose answers agree on every call | 14 of 18 | 14 of 18 | | |
+
+The merged kinds kept their times. Warm p50 / p95 in ms:
+
+| Kind, before → after | Fuseki, before | Fuseki, after | QLever, before | QLever, after |
+| --- | --- | --- | --- | --- |
+| `features-facet` → `facet reference` | 22 / 159 | 22 / 164 | 108 / 220 | 120 / 230 |
+| `documents-facet` → `facet instance` | 3 / 12 | 4 / 4 | 28 / 106 | 34 / 120 |
+| `reference-documents-query` → `documents-query reference` | 2 / 3 | 2 / 3 | 19 / 22 | 21 / 24 |
+
+The four kinds that disagree are the same as before, for the same causes: the bounding-box
+difference in `facet reference` and `features-query` totals, fuzzy terms in `addresses-query`
+totals, and the missing centroid in `area-sa1-centroids`.
+
+### Query texts each store needs for this workload
+
+The workload calls 17 stored queries. Nine run the same text on both stores. For the other eight,
+the counts are:
+
+| | Fuseki with Lucene | QLever |
+| --- | --- | --- |
+| Query texts | 8 stored queries: `features-query`, `addresses-query`, `documents-query`, `facet`, `features-fids`, `area-seifa-deciles`, `pattern-export-rdf`, `study-area-of-source` | 71 files: 67 written by `gen.py`, 4 by hand |
+| Choosing the text for a call | none: the app names the stored query and passes values | `translate()` in `compare.mjs`, 45 lines, picks one of the 71 files from the call's arguments |
+| Index-time additions | the SHACL Lucene index configuration in `config.ttl` | `extras.py` (152 lines) and 8 materialised views in `views.json` |
+
+QLever needs one text per combination of the number of search words, the filter shape and the index, because its text
+search and its filters are written into the query. A client that runs these queries therefore needs
+a component that chooses the text for each call. Fuseki's `luc:query` and `luc:facet` take the
+words, the filter and the index as values, so each Fuseki query is one sqlib parameterised query
+for every call of its kind.
+
 ## Connections
 
 QLever answers about 40 ms later on a reused HTTP connection (`compare.mjs` with
