@@ -104,7 +104,7 @@ const S = {
   list: (DOCS.some((d) => d.k === params.get("list")) || params.get("list") === "addresses" ? params.get("list") : "regions") as "regions" | "addresses" | DocKind,
   art: params.get("art") as string | null,
   addr: params.get("addr") as string | null,
-  level: (params.get("level") as Level | "auto") || "sa2",
+  level: (params.get("level") as Level | "auto") || "auto",
   tool: null as Tool,
   prov: false,
   dl: false,
