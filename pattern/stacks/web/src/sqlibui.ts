@@ -1,8 +1,10 @@
 // Links into the sqlib UI: a stored query or rule set opened there, with the arguments a call used,
 // as a share link (/queries/<id>?version=<n>&backend=<id>#share=v1.<deflated JSON>).
 const params = new URLSearchParams(location.search);
-/** The sqlib UI: ?sqlibUi=<url>, else the one beside the demo on monstera. */
-export const SQLIB_UI = (params.get("sqlibUi") ?? "http://127.0.0.1:3036").replace(/\/$/, "");
+/** The sqlib UI: ?sqlibUi=<url>; on a local host, the one beside the demo on monstera; else the
+ *  web app the Pages build puts at <site>/sqlib/. */
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+export const SQLIB_UI = (params.get("sqlibUi") ?? (LOCAL ? "http://127.0.0.1:3036" : new URL("sqlib", new URL(".", location.href)).href)).replace(/\/$/, "");
 
 export type Term = { type: "uri" | "literal"; value: string; datatype?: string; "xml:lang"?: string };
 export type Arg = { head: { vars: string[] }; results: { bindings: Record<string, Term>[] } };

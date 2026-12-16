@@ -49,6 +49,34 @@ jobs:
           DR_DATA: ${{ vars.DR_DATA }}
           DR_STACKS: ${{ vars.DR_STACKS }}
           DR_API: ${{ vars.DR_API }}
+      # sqlib's web app at <site>/sqlib/, on the Azure API, for the "Open in sqlib" links. It is a
+      # page of its own, so it loads only when a link is opened. It is built from the sqlib commit
+      # of the server image in main.bicep: a web app from another commit rejects the API's
+      # responses. GitHub Pages serves 404.html for any path it has no file for, which is how a
+      # link such as sqlib/queries/<id> reaches the web app's router (decision sqlib-ui-on-pages).
+      - name: sqlib web app
+        working-directory: .
+        run: |
+          sha=$(sed -n "s/.*sqlibImage string = '.*:sha-\([0-9a-f]*\)'.*/\1/p" pattern/deploy/main.bicep)
+          test -n "$sha"
+          git clone -q https://github.com/recalcitrantsupplant/sqlib.git "$RUNNER_TEMP/sqlib"
+          cd "$RUNNER_TEMP/sqlib"
+          git checkout -q "$sha"
+          corepack enable
+          pnpm install --frozen-lockfile --filter "@sparql-query-lib/web..."
+          cd packages/web
+          FEATURE_QUERIES=true FEATURE_BACKENDS=true FEATURE_ARGUMENT_SETS=true FEATURE_DATA_GRAPHS=false \
+          FEATURE_QUERY_GROUPS=false FEATURE_RULES_SUITE=false FEATURE_BENCHMARKS=false FEATURE_TESTS=false \
+          FEATURE_TUPLE_SETS=false FEATURE_NOTEBOOK=false FEATURE_ETL=false FEATURE_SETTINGS=false \
+          FEATURE_ASSISTANT=false FEATURE_OGC=false FEATURE_BUILD=false \
+          NUXT_APP_BASE_URL="/${{ github.event.repository.name }}/sqlib/" NUXT_PUBLIC_API_BASE_URL="$DR_API" \
+            pnpm exec nuxt generate
+          out="$GITHUB_WORKSPACE/pattern/stacks/web/dist"
+          cp -a .output/public "$out/sqlib"
+          jq -n --arg api "$DR_API" '{apiBaseUrl: $api}' > "$out/sqlib/config.json"
+          cp "$out/sqlib/404.html" "$out/404.html"
+        env:
+          DR_API: ${{ vars.DR_API }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: pattern/stacks/web/dist
