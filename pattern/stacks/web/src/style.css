@@ -59,6 +59,8 @@ button{cursor:pointer}
 .sec h2{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;display:flex;align-items:center;gap:6px}
 .sec h2 .sub{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:400}
 .scope{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.scope .mapfilter{flex:1 1 auto}
+.moved{margin-top:8px;padding:8px 10px;border-radius:4px;background:var(--accent-soft);color:var(--fg);font-size:13px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--accent);border-radius:3px;padding:3px 4px 3px 8px;font-weight:500;max-width:100%}
 .chip.plain{background:var(--canvas);color:var(--fg);padding-right:8px;border:1px solid var(--border)}
 .chip button{border:0;background:none;color:inherit;padding:0 4px;font-size:15px;line-height:1}

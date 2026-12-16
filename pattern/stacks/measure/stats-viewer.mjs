@@ -136,7 +136,6 @@ await step('14-punjabi-lq', async () => {
 await page.click('#statbar button[data-a="stat-off"]');
 await settle();
 await step('15-council', async () => {
-  await page.click('button[data-a="scope"][data-v="all"]');
   await page.fill('#q', 'ballarat');
   await page.waitForSelector('.rows button[data-named^="lga:"]', { timeout: 60000 });
   await page.locator('.rows button[data-named^="lga:"]').first().click();

@@ -95,7 +95,8 @@ type AreaScope = { kind: "view" } | { kind: "all" } | { kind: "area"; ref: Featu
 
 const S = {
   q: params.get("q") ?? "",
-  scope: (params.get("scope") === "all" ? { kind: "all" } : { kind: "view" }) as AreaScope,
+  // "Filter to map area" is off by default: the search covers all of Australia (scope=view turns it on).
+  scope: (params.get("scope") === "view" ? { kind: "view" } : { kind: "all" }) as AreaScope,
   types: new Set((params.get("types") ?? "").split(",").filter(Boolean)),
   change: new Set((params.get("change") ?? "").split("|").filter(Boolean)),
   states: new Set((params.get("states") ?? "").split(",").filter((c) => STATES.some(([k]) => k === c))),
@@ -347,8 +348,9 @@ async function main() {
   adapter.on("view", () => {
     syncUrl();
     scheduleAddressPoints();
-    if (S.scope.kind === "view") scheduleRefresh();
-    else scheduleHits();
+    // With "Filter to map area" on, a move does not search again: "Search this area" does.
+    if (S.scope.kind === "view") markMoved();
+    scheduleHits();
   });
   adapter.on("click", (f) => {
     if (S.tool) return;
@@ -439,7 +441,7 @@ function syncUrl() {
   if (S.size != null) p.set("size", String(S.size));
   if (S.scope.kind === "area") p.set("area", `${S.scope.ref.layer}:${S.scope.ref.fid}`);
   if (studyStem && study?.isOpen) p.set("study", studyStem);
-  if (S.scope.kind === "all") p.set("scope", "all");
+  if (S.scope.kind === "view") p.set("scope", "view");
   if (S.sel) p.set("sel", `${S.sel.layer}:${S.sel.fid}`);
   if (S.list !== "regions") p.set("list", S.list);
   if (S.art) p.set("art", S.art);
@@ -502,10 +504,25 @@ function setBusy(d: number) {
   $("#busy").hidden = busy <= 0;
 }
 
+/** The map box the list, totals and facets last searched, while "Filter to map area" is on. */
+let searchedBox = "";
+let moved = false;
+const boxKey = (b: BBox) => [b.xmin, b.ymin, b.xmax, b.ymax].map((v) => v.toFixed(4)).join(",");
+function markMoved() {
+  const was = moved;
+  moved = app.ready && boxKey(adapter.view().bbox) !== searchedBox;
+  if (moved !== was) renderLeft();
+}
+
 /** Counts, facets and the first page of the list, then the map's hits. */
 async function refresh(): Promise<void> {
   if (!app.ready) return;
   const my = ++seq;
+  searchedBox = boxKey(adapter.view().bbox);
+  if (moved) {
+    moved = false;
+    renderLeft();
+  }
   syncUrl();
   kg.docFilter = cqlFor(S.adv, "documents");
   kg.docStates = [...S.states].map(stateIri);
@@ -1866,9 +1883,9 @@ function unscope(to: "all" | "view" = "all") {
 function renderScope() {
   const sc = S.scope;
   const b = $("#qscope");
-  b.textContent = sc.kind === "view" ? "Map view" : sc.kind === "all" ? "Everywhere" : sc.kind === "area" ? sc.label : "Drawn area";
+  b.textContent = sc.kind === "view" ? "Map area" : sc.kind === "all" ? "Everywhere" : sc.kind === "area" ? sc.label : "Drawn area";
   b.dataset.kind = sc.kind;
-  b.title = sc.kind === "all" ? "Search the map view only" : "Search everywhere";
+  b.title = sc.kind === "all" ? "Filter to map area" : "Search everywhere";
   // A drawn area shows as the chip beside the search box (decision drawn-area-scope-chip).
   const chip = $("#areachip");
   chip.hidden = sc.kind !== "drawn";
@@ -2075,10 +2092,11 @@ function renderLeft() {
   if (S.mode === "new") return renderNewStudy();
   const sc = S.scope;
   let h = `${leftTabs()}<div class="sec"><h2>Area</h2><div class="scope">${
-    sc.kind === "view" || sc.kind === "all" ? `<div class="seg" role="group" aria-label="Search in"><button data-a="scope" data-v="view" aria-pressed="${sc.kind === "view"}">Map view</button><button data-a="scope" data-v="all" aria-pressed="${sc.kind === "all"}">Everywhere</button></div>` :
+    sc.kind === "view" || sc.kind === "all" ? `<label class="frow mapfilter"><input type="checkbox" data-f="mapfilter" ${sc.kind === "view" ? "checked" : ""}><span>Filter to map area</span></label>` :
     `<span class="chip">${sc.kind === "area" ? `${esc(sc.label)} ${pill(sc.ref.layer)}` :
       sc.name ? esc(sc.name) : sc.shape.kind === "radius" ? `Drawn radius, ${sc.shape.radiusKm.toFixed(1)} km` : sc.shape.kind === "poly" ? "Drawn polygon" : "Drawn box"}<button data-a="unscope" aria-label="Clear area" title="Clear area">×</button></span>`}${
-      sc.kind === "drawn" ? ` <button class="btn" data-a="study" title="Run the study-area workbook on this area">Study</button>` : ""}</div></div>`;
+      sc.kind === "drawn" ? ` <button class="btn" data-a="study" title="Run the study-area workbook on this area">Study</button>` : ""}</div>${
+      sc.kind === "view" && moved ? `<div class="moved" role="status">Map area has moved. <button class="btn primary" data-a="search-area">Search this area</button></div>` : ""}</div>`;
   if (S.adv) {
     const n = JSON.stringify(S.adv).split('"field"').length - 1;
     h += `<div class="sec"><h2>Advanced</h2><span class="chip">${n} ${n === 1 ? "condition" : "conditions"}<button data-a="adv-edit" title="Edit the conditions">Edit</button><button data-a="adv-off" aria-label="Remove the conditions" title="Remove the conditions">×</button></span></div>`;
@@ -2086,7 +2104,7 @@ function renderLeft() {
   if (errorText) h += `<div class="err">${esc(errorText.slice(0, 160))}<button class="btn" data-a="retry">Retry</button></div>`;
   const tc = new Map((facets.layer ?? []).map((v) => [v.value, v.count]));
   const tMax = Math.max(1, ...tc.values());
-  const where = sc.kind === "all" ? "Everywhere" : sc.kind === "view" ? "In map view" : "In this area";
+  const where = sc.kind === "all" ? "Everywhere" : sc.kind === "view" ? "In map area" : "In this area";
   h += `<div class="sec"><h2>Results<span class="sub">${where}</span></h2><div class="fgrp">Names</div>`;
   for (const t of TYPES) {
     const n = tc.get(t.k) ?? 0;
@@ -2686,6 +2704,10 @@ function wire() {
       renderAdvancedPanel();
       return;
     }
+    if (t.dataset.f === "mapfilter") {
+      unscope(t.checked ? "view" : "all");
+      return;
+    }
     if (t.dataset.a === "stat-measure") {
       setStat(t.value);
       return;
@@ -2902,7 +2924,7 @@ function wire() {
     else if (a === "start-address") void startAddress();
     else if (a === "start-close") hideStart();
     else if (a === "study-region") void studyRegion(b.dataset.region!, b.dataset.v ?? "");
-    else if (a === "scope") unscope(b.dataset.v === "view" ? "view" : "all");
+    else if (a === "search-area") scheduleRefresh(0);
     else if (a === "retry") scheduleRefresh(0);
     else if (a === "size") {
       S.size = b.dataset.v === "" || S.size === Number(b.dataset.v) ? null : Number(b.dataset.v);
