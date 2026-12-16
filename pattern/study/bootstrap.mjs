@@ -43,12 +43,17 @@ const at = encodeURIComponent;
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
   const report = { library: 'unchanged', queries: {} };
-  if (!(await call('GET', `/libraries/${at(LIBRARY)}`))) {
-    await call('POST', '/libraries', {
-      id: LIBRARY, name: 'ASGS study areas',
-      description: 'Writes and reads of study areas, their workbook steps and results, on a store the caller owns: the Area Brief runs them on Oxigraph in the page.',
-    });
+  const library = {
+    name: 'Disaster Resilience Explorer: study areas',
+    description: 'Writes and reads of study areas, their workbook steps and results, on a store the caller owns: the Area Brief runs them on Oxigraph in the page.',
+  };
+  const stored = await call('GET', `/libraries/${at(LIBRARY)}`);
+  if (!stored) {
+    await call('POST', '/libraries', { id: LIBRARY, ...library });
     report.library = 'created';
+  } else if (stored.name !== library.name || stored.description !== library.description) {
+    await call('PUT', `/libraries/${at(LIBRARY)}`, library);
+    report.library = 'renamed';
   }
   const lib = await call('GET', `/libraries/${at(LIBRARY)}`);
   if (lib.slug !== SLUG) await call('PUT', `/libraries/${at(LIBRARY)}`, { slug: SLUG });

@@ -230,16 +230,25 @@ async function ensure(path, body) {
   await call('POST', path, body);
   return 'created';
 }
+/** Create the item, or bring an existing one's name and description up to date (sent as the whole body). */
+async function ensureNamed(path, body) {
+  const stored = await call('GET', `${path}/${at(body.id)}`);
+  if (!stored) { await call('POST', path, body); return 'created'; }
+  if (stored.name === body.name && stored.description === body.description) return 'unchanged';
+  const { id: _id, ...rest } = body;
+  await call('PUT', `${path}/${at(body.id)}`, rest);
+  return 'renamed';
+}
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
   const report = {};
-  report.backend = await ensure('/backends', {
-    id: BACKEND, name: 'ASGS pattern (Fuseki with Lucene)', backendType: 'http',
+  report.backend = await ensureNamed('/backends', {
+    id: BACKEND, name: 'Disaster Resilience Explorer KG (Fuseki with Lucene)', backendType: 'http',
     endpoint: FUSEKI, queryMethod: 'post',
-    description: 'Jena Fuseki (Kurrawong fork) with the ASGS pattern release and its SHACL Lucene indexes "reference" and "instance".',
+    description: 'Jena Fuseki (Kurrawong fork) with the Disaster Resilience Explorer KG and its SHACL Lucene indexes "reference" and "instance".',
   });
-  report.library = await ensure('/libraries', {
-    id: LIBRARY, name: 'ASGS spatial KG pattern',
+  report.library = await ensureNamed('/libraries', {
+    id: LIBRARY, name: 'Disaster Resilience Explorer: KG queries',
     description: 'Search, facets, viewport fids, counts by cell and by area, feature detail and RDF export for the spatial KG pattern.',
     defaultBackend: BACKEND,
   });

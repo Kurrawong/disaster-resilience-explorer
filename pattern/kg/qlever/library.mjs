@@ -32,6 +32,15 @@ async function ensure(path, body) {
   await call('POST', path, body);
   return 'created';
 }
+/** Create the item, or bring an existing one's name and description up to date (sent as the whole body). */
+async function ensureNamed(path, body) {
+  const stored = await call('GET', `${path}/${at(body.id)}`);
+  if (!stored) { await call('POST', path, body); return 'created'; }
+  if (stored.name === body.name && stored.description === body.description) return 'unchanged';
+  const { id: _id, ...rest } = body;
+  await call('PUT', `${path}/${at(body.id)}`, rest);
+  return 'renamed';
+}
 
 /** Each queries/*.rq: its name, text and description (queries/descriptions.json, which gen.py writes). */
 const descriptions = JSON.parse(readFileSync(join(here, 'queries', 'descriptions.json'), 'utf8'));
@@ -41,14 +50,14 @@ const texts = new Map(readdirSync(join(here, 'queries')).filter((f) => f.endsWit
 }));
 
 const report = {
-  backend: await ensure('/backends', {
-    id: BACKEND, name: 'ASGS pattern (QLever)', backendType: 'http',
+  backend: await ensureNamed('/backends', {
+    id: BACKEND, name: 'Disaster Resilience Explorer KG (QLever)', backendType: 'http',
     endpoint: process.env.QLEVER_QUERY_URL ?? 'http://qlever:7001/', queryMethod: 'post',
-    description: 'QLever with the national ASGS pattern KG, its materialised views (pattern/kg/qlever/views.json) and a BM25 text index, '
+    description: 'QLever with the national Disaster Resilience Explorer KG, its materialised views (pattern/kg/qlever/views.json) and a BM25 text index, '
       + 'built for the benchmark of 2026-12-11 and then deleted: no server answers at this endpoint.',
   }),
-  library: await ensure('/libraries', {
-    id: LIBRARY, name: 'ASGS pattern: QLever benchmark queries',
+  library: await ensureNamed('/libraries', {
+    id: LIBRARY, name: 'Disaster Resilience Explorer: QLever benchmark queries',
     description: 'The QLever queries that answered the app\'s calls in the Fuseki and QLever benchmark of 2026-12-11 '
       + '(pattern/kg/qlever/README.md; results in pattern/kg/measurements/qlever-bench/). Written by pattern/kg/qlever/gen.py: '
       + 'one query per call shape, word count and optional filter, because QLever\'s text search takes its words as constants. '
