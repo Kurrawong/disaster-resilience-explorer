@@ -1,0 +1,16 @@
+PREFIX pat: <https://example.org/pattern#>
+PREFIX qlv: <https://example.org/qlever#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX qlss: <https://qlever.cs.uni-freiburg.de/spatialSearch/>
+PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
+SELECT DISTINCT ?iri ?layer ?fid ?code ?score WHERE {
+  VALUES ?layer { UNDEF }
+  VALUES ?fid { UNDEF }
+  VALUES ?000box { UNDEF }
+  BIND (0 AS ?score)
+  SERVICE view:mv-feature { [ view:column-iri ?iri ; view:column-layer ?layer ; view:column-fid ?fid ; view:column-code ?code ] }
+  ?iri qlv:geom ?g .
+  ?g qlv:wkt ?wkt .
+  FILTER (geof:sfIntersects(?wkt, ?000box))
+} LIMIT 0001

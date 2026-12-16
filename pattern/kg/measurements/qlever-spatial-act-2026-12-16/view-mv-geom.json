@@ -1,0 +1,3 @@
+{
+ "mv-geom": "PREFIX qlv: <https://example.org/qlever#> PREFIX ql: <http://qlever.cs.uni-freiburg.de/builtin-functions/> SELECT ?iri ?g ?wkt ?ll ?ur WHERE { ?iri qlv:geom ?g . ?g qlv:wkt ?wkt . BIND (ql:envelopeLowerLeft(?wkt) AS ?ll) BIND (ql:envelopeUpperRight(?wkt) AS ?ur) }"
+}

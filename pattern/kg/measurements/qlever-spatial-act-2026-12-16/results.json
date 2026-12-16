@@ -1,0 +1,5089 @@
+{
+ "fuseki": [
+  {
+   "box": [
+    106.758325,
+    -44.70554,
+    159.222579,
+    -9.70554
+   ],
+   "layers": [
+    "aus",
+    "ste",
+    "gccsa",
+    "sa4",
+    "sa3",
+    "sa2",
+    "sa1",
+    "sal",
+    "lga"
+   ],
+   "fuseki": 1559,
+   "A": 1559,
+   "B": 1559,
+   "C": 1559
+  },
+  {
+   "box": [
+    139.710752,
+    -21.721916,
+    161.485762,
+    -12.812056
+   ],
+   "layers": [
+    "aus",
+    "ste",
+    "gccsa",
+    "sa4",
+    "sa3",
+    "sa2",
+    "sa1",
+    "sal",
+    "lga"
+   ],
+   "fuseki": 2,
+   "A": 3,
+   "B": 2,
+   "C": 2
+  },
+  {
+   "box": [
+    148.802596,
+    -35.513953,
+    149.337836,
+    -34.911593
+   ],
+   "layers": [
+    "sa2"
+   ],
+   "fuseki": 134,
+   "A": 134,
+   "B": 134,
+   "C": 134
+  },
+  {
+   "box": [
+    149.244146,
+    -35.15285,
+    149.244346,
+    -35.15265
+   ],
+   "layers": [
+    "ste"
+   ],
+   "fuseki": 1,
+   "A": 4,
+   "B": 1,
+   "C": 1
+  },
+  {
+   "box": [
+    107.316117,
+    -44.750929,
+    159.780371,
+    -9.750929
+   ],
+   "layers": [
+    "aus",
+    "ste",
+    "gccsa",
+    "sa4",
+    "sa3",
+    "sa2",
+    "sa1",
+    "sal",
+    "lga"
+   ],
+   "fuseki": 1559,
+   "A": 1559,
+   "B": 1559,
+   "C": 1559
+  },
+  {
+   "box": [
+    139.557726,
+    -21.663692,
+    161.332736,
+    -12.753832
+   ],
+   "layers": [
+    "aus",
+    "ste",
+    "gccsa",
+    "sa4",
+    "sa3",
+    "sa2",
+    "sa1",
+    "sal",
+    "lga"
+   ],
+   "fuseki": 2,
+   "A": 3,
+   "B": 2,
+   "C": 2
+  },
+  {
+   "box": [
+    148.771167,
+    -35.491506,
+    149.306407,
+    -34.889146
+   ],
+   "layers": [
+    "sa2"
+   ],
+   "fuseki": 134,
+   "A": 134,
+   "B": 134,
+   "C": 134
+  },
+  {
+   "box": [
+    149.212717,
+    -35.130403,
+    149.212917,
+    -35.130203
+   ],
+   "layers": [
+    "ste"
+   ],
+   "fuseki": 1,
+   "A": 4,
+   "B": 1,
+   "C": 1
+  }
+ ],
+ "warm": [
+  {
+   "box": "session-tiny",
+   "file": "features-count-A.rq",
+   "ms": 6.6,
+   "rows": 1,
+   "count": 19,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-tiny",
+   "file": "features-count-B.rq",
+   "ms": 6417.4,
+   "rows": 1,
+   "count": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6407,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8353,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 22,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 22,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6356,
+     "time-for-spatialjoin-sweep": 39
+    }
+   }
+  },
+  {
+   "box": "session-tiny",
+   "file": "features-count-C.rq",
+   "ms": 6364.8,
+   "rows": 1,
+   "count": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6354,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8353,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 22,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 22,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6305,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "session-tiny",
+   "file": "features-query-A.rq",
+   "ms": 8.4,
+   "rows": 19,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-tiny",
+   "file": "features-query-B.rq",
+   "ms": 6373.8,
+   "rows": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6364,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8353,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 22,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 22,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6313,
+     "time-for-spatialjoin-sweep": 41
+    }
+   }
+  },
+  {
+   "box": "session-tiny",
+   "file": "features-query-C.rq",
+   "ms": 6373.2,
+   "rows": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6360,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8353,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 22,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 22,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6311,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "session-tiny",
+   "file": "addresses-count-A.rq",
+   "ms": 14.9,
+   "rows": 1,
+   "count": 0,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-tiny",
+   "file": "addresses-count-B.rq",
+   "ms": 6411.3,
+   "rows": 1,
+   "count": 0,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6403,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 255343,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 22,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 22,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6348,
+     "time-for-spatialjoin-sweep": 44
+    }
+   }
+  },
+  {
+   "box": "session-tiny",
+   "file": "addresses-count-C.rq",
+   "ms": 6442.4,
+   "rows": 1,
+   "count": 0,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6431,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 255343,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 22,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 22,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6376,
+     "time-for-spatialjoin-sweep": 43
+    }
+   }
+  },
+  {
+   "box": "session-0.30",
+   "file": "features-count-A.rq",
+   "ms": 6.3,
+   "rows": 1,
+   "count": 654,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-0.30",
+   "file": "features-count-B.rq",
+   "ms": 6489.0,
+   "rows": 1,
+   "count": 653,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6475,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5027,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 3348,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 3348,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6413,
+     "time-for-spatialjoin-sweep": 52
+    }
+   }
+  },
+  {
+   "box": "session-0.30",
+   "file": "features-count-C.rq",
+   "ms": 6499.6,
+   "rows": 1,
+   "count": 653,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6489,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5027,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 3348,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 3348,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6420,
+     "time-for-spatialjoin-sweep": 55
+    }
+   }
+  },
+  {
+   "box": "session-0.30",
+   "file": "features-query-A.rq",
+   "ms": 11.0,
+   "rows": 40,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-0.30",
+   "file": "features-query-B.rq",
+   "ms": 6500.5,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6488,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5027,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 3348,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 3348,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6420,
+     "time-for-spatialjoin-sweep": 54
+    }
+   }
+  },
+  {
+   "box": "session-0.30",
+   "file": "features-query-C.rq",
+   "ms": 6504.9,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6494,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5027,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 3348,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 3348,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6427,
+     "time-for-spatialjoin-sweep": 54
+    }
+   }
+  },
+  {
+   "box": "session-0.30",
+   "file": "addresses-count-A.rq",
+   "ms": 66.9,
+   "rows": 1,
+   "count": 89314,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-0.30",
+   "file": "addresses-count-B.rq",
+   "ms": 6567.0,
+   "rows": 1,
+   "count": 89314,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6548,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 162703,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 92662,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 92662,
+     "time-for-collecting-results-from-threads": 3,
+     "time-for-reading-geometries": 6452,
+     "time-for-spatialjoin-sweep": 80
+    }
+   }
+  },
+  {
+   "box": "session-0.30",
+   "file": "addresses-count-C.rq",
+   "ms": 6581.7,
+   "rows": 1,
+   "count": 89314,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6559,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 162703,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 92662,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 92662,
+     "time-for-collecting-results-from-threads": 4,
+     "time-for-reading-geometries": 6457,
+     "time-for-spatialjoin-sweep": 83
+    }
+   }
+  },
+  {
+   "box": "session-0.54",
+   "file": "features-count-A.rq",
+   "ms": 6.8,
+   "rows": 1,
+   "count": 1159,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-0.54",
+   "file": "features-count-B.rq",
+   "ms": 6595.6,
+   "rows": 1,
+   "count": 1155,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6584,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 2252,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 6123,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 6123,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6509,
+     "time-for-spatialjoin-sweep": 64
+    }
+   }
+  },
+  {
+   "box": "session-0.54",
+   "file": "features-count-C.rq",
+   "ms": 6572.1,
+   "rows": 1,
+   "count": 1155,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6560,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 2252,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 6123,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 6123,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6484,
+     "time-for-spatialjoin-sweep": 64
+    }
+   }
+  },
+  {
+   "box": "session-0.54",
+   "file": "features-query-A.rq",
+   "ms": 7.3,
+   "rows": 40,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-0.54",
+   "file": "features-query-B.rq",
+   "ms": 6633.5,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6622,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 2252,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 6123,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 6123,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6546,
+     "time-for-spatialjoin-sweep": 65
+    }
+   }
+  },
+  {
+   "box": "session-0.54",
+   "file": "features-query-C.rq",
+   "ms": 6619.6,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6607,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 2252,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 6123,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 6123,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6530,
+     "time-for-spatialjoin-sweep": 66
+    }
+   }
+  },
+  {
+   "box": "session-0.54",
+   "file": "addresses-count-A.rq",
+   "ms": 67.4,
+   "rows": 1,
+   "count": 158710,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-0.54",
+   "file": "addresses-count-B.rq",
+   "ms": 6714.9,
+   "rows": 1,
+   "count": 158710,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6687,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 90532,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 164833,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 164833,
+     "time-for-collecting-results-from-threads": 6,
+     "time-for-reading-geometries": 6554,
+     "time-for-spatialjoin-sweep": 115
+    }
+   }
+  },
+  {
+   "box": "session-0.54",
+   "file": "addresses-count-C.rq",
+   "ms": 6705.9,
+   "rows": 1,
+   "count": 158710,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6675,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 90532,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 164833,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 164833,
+     "time-for-collecting-results-from-threads": 6,
+     "time-for-reading-geometries": 6541,
+     "time-for-spatialjoin-sweep": 116
+    }
+   }
+  },
+  {
+   "box": "session-australia",
+   "file": "features-count-A.rq",
+   "ms": 6.2,
+   "rows": 1,
+   "count": 1559,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-australia",
+   "file": "features-count-B.rq",
+   "ms": 9702.1,
+   "rows": 1,
+   "count": 1559,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 9687,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 0,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8375,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8375,
+     "time-for-collecting-results-from-threads": 2,
+     "time-for-reading-geometries": 9487,
+     "time-for-spatialjoin-sweep": 181
+    }
+   }
+  },
+  {
+   "box": "session-australia",
+   "file": "features-count-C.rq",
+   "ms": 9713.8,
+   "rows": 1,
+   "count": 1559,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 9698,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 0,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8375,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8375,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 9499,
+     "time-for-spatialjoin-sweep": 179
+    }
+   }
+  },
+  {
+   "box": "session-australia",
+   "file": "features-query-A.rq",
+   "ms": 7.3,
+   "rows": 40,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-australia",
+   "file": "features-query-B.rq",
+   "ms": 9749.7,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 9732,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 0,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8375,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8375,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 9530,
+     "time-for-spatialjoin-sweep": 185
+    }
+   }
+  },
+  {
+   "box": "session-australia",
+   "file": "features-query-C.rq",
+   "ms": 9796.2,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 9779,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 0,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8375,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8375,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 9581,
+     "time-for-spatialjoin-sweep": 182
+    }
+   }
+  },
+  {
+   "box": "session-australia",
+   "file": "addresses-count-A.rq",
+   "ms": 69.1,
+   "rows": 1,
+   "count": 246990,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-australia",
+   "file": "addresses-count-B.rq",
+   "ms": 10031.5,
+   "rows": 1,
+   "count": 246990,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 9996,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 0,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 255365,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 255365,
+     "time-for-collecting-results-from-threads": 13,
+     "time-for-reading-geometries": 9689,
+     "time-for-spatialjoin-sweep": 275
+    }
+   }
+  },
+  {
+   "box": "session-australia",
+   "file": "addresses-count-C.rq",
+   "ms": 9993.0,
+   "rows": 1,
+   "count": 246990,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 9967,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 0,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 255365,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 255365,
+     "time-for-collecting-results-from-threads": 14,
+     "time-for-reading-geometries": 9666,
+     "time-for-spatialjoin-sweep": 268
+    }
+   }
+  },
+  {
+   "box": "session-9.9-moved",
+   "file": "features-count-A.rq",
+   "ms": 6.7,
+   "rows": 1,
+   "count": 1554,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-9.9-moved",
+   "file": "features-count-B.rq",
+   "ms": 6665.6,
+   "rows": 1,
+   "count": 1554,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6654,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8370,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8370,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6561,
+     "time-for-spatialjoin-sweep": 78
+    }
+   }
+  },
+  {
+   "box": "session-9.9-moved",
+   "file": "features-count-C.rq",
+   "ms": 6680.6,
+   "rows": 1,
+   "count": 1554,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6669,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8370,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8370,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6577,
+     "time-for-spatialjoin-sweep": 79
+    }
+   }
+  },
+  {
+   "box": "session-9.9-moved",
+   "file": "features-query-A.rq",
+   "ms": 7.2,
+   "rows": 40,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-9.9-moved",
+   "file": "features-query-B.rq",
+   "ms": 6665.0,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6650,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8370,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8370,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6559,
+     "time-for-spatialjoin-sweep": 79
+    }
+   }
+  },
+  {
+   "box": "session-9.9-moved",
+   "file": "features-query-C.rq",
+   "ms": 6676.1,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6663,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8370,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8370,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6575,
+     "time-for-spatialjoin-sweep": 75
+    }
+   }
+  },
+  {
+   "box": "session-9.9-moved",
+   "file": "addresses-count-A.rq",
+   "ms": 68.8,
+   "rows": 1,
+   "count": 246990,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-9.9-moved",
+   "file": "addresses-count-B.rq",
+   "ms": 6883.1,
+   "rows": 1,
+   "count": 246990,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6845,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 255360,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 255360,
+     "time-for-collecting-results-from-threads": 8,
+     "time-for-reading-geometries": 6663,
+     "time-for-spatialjoin-sweep": 157
+    }
+   }
+  },
+  {
+   "box": "session-9.9-moved",
+   "file": "addresses-count-C.rq",
+   "ms": 6945.1,
+   "rows": 1,
+   "count": 246990,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6905,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 255360,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 255360,
+     "time-for-collecting-results-from-threads": 10,
+     "time-for-reading-geometries": 6719,
+     "time-for-spatialjoin-sweep": 158
+    }
+   }
+  },
+  {
+   "box": "session-21.8-moved",
+   "file": "features-count-A.rq",
+   "ms": 6.3,
+   "rows": 1,
+   "count": 1556,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-21.8-moved",
+   "file": "features-count-B.rq",
+   "ms": 8318.8,
+   "rows": 1,
+   "count": 1556,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 8306,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 3,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8372,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8372,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 8198,
+     "time-for-spatialjoin-sweep": 88
+    }
+   }
+  },
+  {
+   "box": "session-21.8-moved",
+   "file": "features-count-C.rq",
+   "ms": 8305.4,
+   "rows": 1,
+   "count": 1556,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 8293,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 3,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8372,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8372,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 8187,
+     "time-for-spatialjoin-sweep": 90
+    }
+   }
+  },
+  {
+   "box": "session-21.8-moved",
+   "file": "features-query-A.rq",
+   "ms": 7.4,
+   "rows": 40,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-21.8-moved",
+   "file": "features-query-B.rq",
+   "ms": 8314.2,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 8301,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 3,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8372,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8372,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 8196,
+     "time-for-spatialjoin-sweep": 88
+    }
+   }
+  },
+  {
+   "box": "session-21.8-moved",
+   "file": "features-query-C.rq",
+   "ms": 8323.5,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 8311,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 3,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8372,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8372,
+     "time-for-collecting-results-from-threads": 1,
+     "time-for-reading-geometries": 8207,
+     "time-for-spatialjoin-sweep": 88
+    }
+   }
+  },
+  {
+   "box": "session-21.8-moved",
+   "file": "addresses-count-A.rq",
+   "ms": 69.6,
+   "rows": 1,
+   "count": 246990,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-21.8-moved",
+   "file": "addresses-count-B.rq",
+   "ms": 8534.9,
+   "rows": 1,
+   "count": 246990,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 8495,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 3,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 255362,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 255362,
+     "time-for-collecting-results-from-threads": 10,
+     "time-for-reading-geometries": 8296,
+     "time-for-spatialjoin-sweep": 171
+    }
+   }
+  },
+  {
+   "box": "session-21.8-moved",
+   "file": "addresses-count-C.rq",
+   "ms": 8548.8,
+   "rows": 1,
+   "count": 246990,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 8511,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 3,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 255362,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 255362,
+     "time-for-collecting-results-from-threads": 9,
+     "time-for-reading-geometries": 8320,
+     "time-for-spatialjoin-sweep": 166
+    }
+   }
+  },
+  {
+   "box": "act-01-0.0002",
+   "file": "features-count-A.rq",
+   "ms": 6.5,
+   "rows": 1,
+   "count": 21,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-01-0.0002",
+   "file": "features-count-B.rq",
+   "ms": 6441.7,
+   "rows": 1,
+   "count": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6431,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8350,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 25,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 25,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6382,
+     "time-for-spatialjoin-sweep": 39
+    }
+   }
+  },
+  {
+   "box": "act-01-0.0002",
+   "file": "features-count-C.rq",
+   "ms": 6403.1,
+   "rows": 1,
+   "count": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6392,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8350,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 25,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 25,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6343,
+     "time-for-spatialjoin-sweep": 39
+    }
+   }
+  },
+  {
+   "box": "act-01-0.0002",
+   "file": "features-query-A.rq",
+   "ms": 6.8,
+   "rows": 21,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-01-0.0002",
+   "file": "features-query-B.rq",
+   "ms": 6378.6,
+   "rows": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6369,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8350,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 25,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 25,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6319,
+     "time-for-spatialjoin-sweep": 39
+    }
+   }
+  },
+  {
+   "box": "act-01-0.0002",
+   "file": "features-query-C.rq",
+   "ms": 6354.9,
+   "rows": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6345,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8350,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 25,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 25,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6293,
+     "time-for-spatialjoin-sweep": 42
+    }
+   }
+  },
+  {
+   "box": "act-01-0.0002",
+   "file": "addresses-count-A.rq",
+   "ms": 16.4,
+   "rows": 1,
+   "count": 1,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-01-0.0002",
+   "file": "addresses-count-B.rq",
+   "ms": 6358.3,
+   "rows": 1,
+   "count": 2,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6346,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 255338,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 27,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 27,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6296,
+     "time-for-spatialjoin-sweep": 39
+    }
+   }
+  },
+  {
+   "box": "act-01-0.0002",
+   "file": "addresses-count-C.rq",
+   "ms": 6404.3,
+   "rows": 1,
+   "count": 2,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6391,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 255338,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 27,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 27,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6336,
+     "time-for-spatialjoin-sweep": 42
+    }
+   }
+  },
+  {
+   "box": "act-02-0.003",
+   "file": "features-count-A.rq",
+   "ms": 7.2,
+   "rows": 1,
+   "count": 22,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-02-0.003",
+   "file": "features-count-B.rq",
+   "ms": 6414.0,
+   "rows": 1,
+   "count": 16,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6403,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8341,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 34,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 34,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6351,
+     "time-for-spatialjoin-sweep": 43
+    }
+   }
+  },
+  {
+   "box": "act-02-0.003",
+   "file": "features-count-C.rq",
+   "ms": 6370.8,
+   "rows": 1,
+   "count": 16,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6359,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8341,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 34,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 34,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6310,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "act-02-0.003",
+   "file": "features-query-A.rq",
+   "ms": 6.8,
+   "rows": 22,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-02-0.003",
+   "file": "features-query-B.rq",
+   "ms": 6393.6,
+   "rows": 16,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6384,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8341,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 34,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 34,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6334,
+     "time-for-spatialjoin-sweep": 39
+    }
+   }
+  },
+  {
+   "box": "act-02-0.003",
+   "file": "features-query-C.rq",
+   "ms": 6390.4,
+   "rows": 16,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6380,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8341,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 34,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 34,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6330,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "act-02-0.003",
+   "file": "addresses-count-A.rq",
+   "ms": 18.5,
+   "rows": 1,
+   "count": 59,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-02-0.003",
+   "file": "addresses-count-B.rq",
+   "ms": 6410.9,
+   "rows": 1,
+   "count": 59,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6402,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 255272,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 93,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 93,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6354,
+     "time-for-spatialjoin-sweep": 39
+    }
+   }
+  },
+  {
+   "box": "act-02-0.003",
+   "file": "addresses-count-C.rq",
+   "ms": 6393.7,
+   "rows": 1,
+   "count": 59,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6384,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 255272,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 93,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 93,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6331,
+     "time-for-spatialjoin-sweep": 42
+    }
+   }
+  },
+  {
+   "box": "act-03-0.01",
+   "file": "features-count-A.rq",
+   "ms": 8.3,
+   "rows": 1,
+   "count": 34,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-03-0.01",
+   "file": "features-count-B.rq",
+   "ms": 6369.9,
+   "rows": 1,
+   "count": 31,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6357,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8293,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 82,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 82,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6305,
+     "time-for-spatialjoin-sweep": 42
+    }
+   }
+  },
+  {
+   "box": "act-03-0.01",
+   "file": "features-count-C.rq",
+   "ms": 6368.5,
+   "rows": 1,
+   "count": 31,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6359,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8293,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 82,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 82,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6306,
+     "time-for-spatialjoin-sweep": 42
+    }
+   }
+  },
+  {
+   "box": "act-03-0.01",
+   "file": "features-query-A.rq",
+   "ms": 7.7,
+   "rows": 34,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-03-0.01",
+   "file": "features-query-B.rq",
+   "ms": 6393.8,
+   "rows": 31,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6382,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8293,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 82,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 82,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6331,
+     "time-for-spatialjoin-sweep": 42
+    }
+   }
+  },
+  {
+   "box": "act-03-0.01",
+   "file": "features-query-C.rq",
+   "ms": 6366.7,
+   "rows": 31,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6356,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8293,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 82,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 82,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6308,
+     "time-for-spatialjoin-sweep": 39
+    }
+   }
+  },
+  {
+   "box": "act-03-0.01",
+   "file": "addresses-count-A.rq",
+   "ms": 18.8,
+   "rows": 1,
+   "count": 3750,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-03-0.01",
+   "file": "addresses-count-B.rq",
+   "ms": 6392.2,
+   "rows": 1,
+   "count": 3750,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6382,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 251533,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 3832,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 3832,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6331,
+     "time-for-spatialjoin-sweep": 41
+    }
+   }
+  },
+  {
+   "box": "act-03-0.01",
+   "file": "addresses-count-C.rq",
+   "ms": 6404.8,
+   "rows": 1,
+   "count": 3750,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6392,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 251533,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 3832,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 3832,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6338,
+     "time-for-spatialjoin-sweep": 43
+    }
+   }
+  },
+  {
+   "box": "act-04-0.03",
+   "file": "features-count-A.rq",
+   "ms": 6.6,
+   "rows": 1,
+   "count": 44,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-04-0.03",
+   "file": "features-count-B.rq",
+   "ms": 6381.6,
+   "rows": 1,
+   "count": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6372,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8238,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 137,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 137,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6320,
+     "time-for-spatialjoin-sweep": 42
+    }
+   }
+  },
+  {
+   "box": "act-04-0.03",
+   "file": "features-count-C.rq",
+   "ms": 6393.4,
+   "rows": 1,
+   "count": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6384,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8238,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 137,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 137,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6331,
+     "time-for-spatialjoin-sweep": 41
+    }
+   }
+  },
+  {
+   "box": "act-04-0.03",
+   "file": "features-query-A.rq",
+   "ms": 8.9,
+   "rows": 40,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-04-0.03",
+   "file": "features-query-B.rq",
+   "ms": 6403.4,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6394,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8238,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 137,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 137,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6341,
+     "time-for-spatialjoin-sweep": 41
+    }
+   }
+  },
+  {
+   "box": "act-04-0.03",
+   "file": "features-query-C.rq",
+   "ms": 6395.4,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6385,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8238,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 137,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 137,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6333,
+     "time-for-spatialjoin-sweep": 42
+    }
+   }
+  },
+  {
+   "box": "act-04-0.03",
+   "file": "addresses-count-A.rq",
+   "ms": 18.5,
+   "rows": 1,
+   "count": 3142,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-04-0.03",
+   "file": "addresses-count-B.rq",
+   "ms": 6442.2,
+   "rows": 1,
+   "count": 3142,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6433,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 252086,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 3279,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 3279,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6378,
+     "time-for-spatialjoin-sweep": 42
+    }
+   }
+  },
+  {
+   "box": "act-04-0.03",
+   "file": "addresses-count-C.rq",
+   "ms": 6384.8,
+   "rows": 1,
+   "count": 3142,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6373,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 252086,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 3279,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 3279,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6319,
+     "time-for-spatialjoin-sweep": 42
+    }
+   }
+  },
+  {
+   "box": "act-05-0.1",
+   "file": "features-count-A.rq",
+   "ms": 6.4,
+   "rows": 1,
+   "count": 292,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-05-0.1",
+   "file": "features-count-B.rq",
+   "ms": 6428.4,
+   "rows": 1,
+   "count": 286,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6417,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 6904,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 1471,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 1471,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6359,
+     "time-for-spatialjoin-sweep": 45
+    }
+   }
+  },
+  {
+   "box": "act-05-0.1",
+   "file": "features-count-C.rq",
+   "ms": 6449.3,
+   "rows": 1,
+   "count": 286,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6438,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 6904,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 1471,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 1471,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6381,
+     "time-for-spatialjoin-sweep": 46
+    }
+   }
+  },
+  {
+   "box": "act-05-0.1",
+   "file": "features-query-A.rq",
+   "ms": 7.1,
+   "rows": 40,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-05-0.1",
+   "file": "features-query-B.rq",
+   "ms": 6459.8,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6449,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 6904,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 1471,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 1471,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6393,
+     "time-for-spatialjoin-sweep": 47
+    }
+   }
+  },
+  {
+   "box": "act-05-0.1",
+   "file": "features-query-C.rq",
+   "ms": 6436.2,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6425,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 6904,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 1471,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 1471,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6367,
+     "time-for-spatialjoin-sweep": 48
+    }
+   }
+  },
+  {
+   "box": "act-05-0.1",
+   "file": "addresses-count-A.rq",
+   "ms": 88.7,
+   "rows": 1,
+   "count": 42407,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-05-0.1",
+   "file": "addresses-count-B.rq",
+   "ms": 6533.7,
+   "rows": 1,
+   "count": 42406,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6517,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 211488,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 43877,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 43877,
+     "time-for-collecting-results-from-threads": 2,
+     "time-for-reading-geometries": 6442,
+     "time-for-spatialjoin-sweep": 61
+    }
+   }
+  },
+  {
+   "box": "act-05-0.1",
+   "file": "addresses-count-C.rq",
+   "ms": 6480.9,
+   "rows": 1,
+   "count": 42406,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6466,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 211488,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 43877,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 43877,
+     "time-for-collecting-results-from-threads": 2,
+     "time-for-reading-geometries": 6394,
+     "time-for-spatialjoin-sweep": 61
+    }
+   }
+  },
+  {
+   "box": "act-06-0.303",
+   "file": "features-count-A.rq",
+   "ms": 6.4,
+   "rows": 1,
+   "count": 1141,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-06-0.303",
+   "file": "features-count-B.rq",
+   "ms": 6576.8,
+   "rows": 1,
+   "count": 1137,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6564,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 2379,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 5996,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 5996,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6491,
+     "time-for-spatialjoin-sweep": 62
+    }
+   }
+  },
+  {
+   "box": "act-06-0.303",
+   "file": "features-count-C.rq",
+   "ms": 6569.6,
+   "rows": 1,
+   "count": 1137,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6556,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 2379,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 5996,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 5996,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6484,
+     "time-for-spatialjoin-sweep": 59
+    }
+   }
+  },
+  {
+   "box": "act-06-0.303",
+   "file": "features-query-A.rq",
+   "ms": 7.4,
+   "rows": 40,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-06-0.303",
+   "file": "features-query-B.rq",
+   "ms": 6598.3,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6584,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 2379,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 5996,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 5996,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6510,
+     "time-for-spatialjoin-sweep": 62
+    }
+   }
+  },
+  {
+   "box": "act-06-0.303",
+   "file": "features-query-C.rq",
+   "ms": 6563.8,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6551,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 2379,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 5996,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 5996,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6480,
+     "time-for-spatialjoin-sweep": 59
+    }
+   }
+  },
+  {
+   "box": "act-06-0.303",
+   "file": "addresses-count-A.rq",
+   "ms": 68.3,
+   "rows": 1,
+   "count": 183738,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-06-0.303",
+   "file": "addresses-count-B.rq",
+   "ms": 6753.7,
+   "rows": 1,
+   "count": 183735,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6723,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 65634,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 189731,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 189731,
+     "time-for-collecting-results-from-threads": 7,
+     "time-for-reading-geometries": 6586,
+     "time-for-spatialjoin-sweep": 117
+    }
+   }
+  },
+  {
+   "box": "act-06-0.303",
+   "file": "addresses-count-C.rq",
+   "ms": 6758.7,
+   "rows": 1,
+   "count": 183735,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6728,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 65634,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 189731,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 189731,
+     "time-for-collecting-results-from-threads": 9,
+     "time-for-reading-geometries": 6587,
+     "time-for-spatialjoin-sweep": 120
+    }
+   }
+  },
+  {
+   "box": "act-07-0.535",
+   "file": "features-count-A.rq",
+   "ms": 6.3,
+   "rows": 1,
+   "count": 1554,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-07-0.535",
+   "file": "features-count-B.rq",
+   "ms": 6661.8,
+   "rows": 1,
+   "count": 1552,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6651,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8367,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8367,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6568,
+     "time-for-spatialjoin-sweep": 67
+    }
+   }
+  },
+  {
+   "box": "act-07-0.535",
+   "file": "features-count-C.rq",
+   "ms": 6660.1,
+   "rows": 1,
+   "count": 1552,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6648,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8367,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8367,
+     "time-for-collecting-results-from-threads": 1,
+     "time-for-reading-geometries": 6563,
+     "time-for-spatialjoin-sweep": 70
+    }
+   }
+  },
+  {
+   "box": "act-07-0.535",
+   "file": "features-query-A.rq",
+   "ms": 7.4,
+   "rows": 40,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-07-0.535",
+   "file": "features-query-B.rq",
+   "ms": 6679.7,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6665,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8367,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8367,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6578,
+     "time-for-spatialjoin-sweep": 72
+    }
+   }
+  },
+  {
+   "box": "act-07-0.535",
+   "file": "features-query-C.rq",
+   "ms": 6666.4,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6653,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8367,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8367,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6574,
+     "time-for-spatialjoin-sweep": 67
+    }
+   }
+  },
+  {
+   "box": "act-07-0.535",
+   "file": "addresses-count-A.rq",
+   "ms": 67.9,
+   "rows": 1,
+   "count": 246986,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-07-0.535",
+   "file": "addresses-count-B.rq",
+   "ms": 6888.8,
+   "rows": 1,
+   "count": 246986,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6849,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 12,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 255353,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 255353,
+     "time-for-collecting-results-from-threads": 9,
+     "time-for-reading-geometries": 6676,
+     "time-for-spatialjoin-sweep": 146
+    }
+   }
+  },
+  {
+   "box": "act-07-0.535",
+   "file": "addresses-count-C.rq",
+   "ms": 6917.3,
+   "rows": 1,
+   "count": 246986,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6881,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 12,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 255353,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 255353,
+     "time-for-collecting-results-from-threads": 10,
+     "time-for-reading-geometries": 6705,
+     "time-for-spatialjoin-sweep": 150
+    }
+   }
+  },
+  {
+   "box": "act-08-0.0002",
+   "file": "features-count-A.rq",
+   "ms": 6.2,
+   "rows": 1,
+   "count": 17,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-08-0.0002",
+   "file": "features-count-B.rq",
+   "ms": 6395.6,
+   "rows": 1,
+   "count": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6386,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8354,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 21,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 21,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6335,
+     "time-for-spatialjoin-sweep": 41
+    }
+   }
+  },
+  {
+   "box": "act-08-0.0002",
+   "file": "features-count-C.rq",
+   "ms": 6403.0,
+   "rows": 1,
+   "count": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6392,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8354,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 21,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 21,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6342,
+     "time-for-spatialjoin-sweep": 41
+    }
+   }
+  },
+  {
+   "box": "act-08-0.0002",
+   "file": "features-query-A.rq",
+   "ms": 6.6,
+   "rows": 17,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-08-0.0002",
+   "file": "features-query-B.rq",
+   "ms": 6391.3,
+   "rows": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6382,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8354,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 21,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 21,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6332,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "act-08-0.0002",
+   "file": "features-query-C.rq",
+   "ms": 6403.2,
+   "rows": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6392,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8354,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 21,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 21,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6342,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "act-08-0.0002",
+   "file": "addresses-count-A.rq",
+   "ms": 18.3,
+   "rows": 1,
+   "count": 1,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-08-0.0002",
+   "file": "addresses-count-B.rq",
+   "ms": 6396.9,
+   "rows": 1,
+   "count": 1,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6386,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 255343,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 22,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 22,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6330,
+     "time-for-spatialjoin-sweep": 41
+    }
+   }
+  },
+  {
+   "box": "act-08-0.0002",
+   "file": "addresses-count-C.rq",
+   "ms": 6410.5,
+   "rows": 1,
+   "count": 1,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6399,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 255343,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 22,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 22,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6348,
+     "time-for-spatialjoin-sweep": 39
+    }
+   }
+  },
+  {
+   "box": "act-09-0.003",
+   "file": "features-count-A.rq",
+   "ms": 6.4,
+   "rows": 1,
+   "count": 21,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-09-0.003",
+   "file": "features-count-B.rq",
+   "ms": 6402.3,
+   "rows": 1,
+   "count": 13,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6391,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8343,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 32,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 32,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6344,
+     "time-for-spatialjoin-sweep": 38
+    }
+   }
+  },
+  {
+   "box": "act-09-0.003",
+   "file": "features-count-C.rq",
+   "ms": 6382.1,
+   "rows": 1,
+   "count": 13,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6372,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8343,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 32,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 32,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6323,
+     "time-for-spatialjoin-sweep": 38
+    }
+   }
+  },
+  {
+   "box": "act-09-0.003",
+   "file": "features-query-A.rq",
+   "ms": 7.0,
+   "rows": 21,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-09-0.003",
+   "file": "features-query-B.rq",
+   "ms": 6377.3,
+   "rows": 13,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6367,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8343,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 32,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 32,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6315,
+     "time-for-spatialjoin-sweep": 41
+    }
+   }
+  },
+  {
+   "box": "act-09-0.003",
+   "file": "features-query-C.rq",
+   "ms": 6403.9,
+   "rows": 13,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6394,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8343,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 32,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 32,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6343,
+     "time-for-spatialjoin-sweep": 39
+    }
+   }
+  },
+  {
+   "box": "act-09-0.003",
+   "file": "addresses-count-A.rq",
+   "ms": 16.7,
+   "rows": 1,
+   "count": 374,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-09-0.003",
+   "file": "addresses-count-B.rq",
+   "ms": 6427.0,
+   "rows": 1,
+   "count": 374,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6418,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 254959,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 406,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 406,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6365,
+     "time-for-spatialjoin-sweep": 41
+    }
+   }
+  },
+  {
+   "box": "act-09-0.003",
+   "file": "addresses-count-C.rq",
+   "ms": 6428.2,
+   "rows": 1,
+   "count": 374,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6418,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 254959,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 406,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 406,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6365,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "act-10-0.01",
+   "file": "features-count-A.rq",
+   "ms": 9.2,
+   "rows": 1,
+   "count": 41,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-10-0.01",
+   "file": "features-count-B.rq",
+   "ms": 6396.0,
+   "rows": 1,
+   "count": 27,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6383,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8295,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 80,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 80,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6329,
+     "time-for-spatialjoin-sweep": 44
+    }
+   }
+  },
+  {
+   "box": "act-10-0.01",
+   "file": "features-count-C.rq",
+   "ms": 6429.2,
+   "rows": 1,
+   "count": 27,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6419,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8295,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 80,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 80,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6365,
+     "time-for-spatialjoin-sweep": 45
+    }
+   }
+  },
+  {
+   "box": "act-10-0.01",
+   "file": "features-query-A.rq",
+   "ms": 7.6,
+   "rows": 40,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-10-0.01",
+   "file": "features-query-B.rq",
+   "ms": 6422.1,
+   "rows": 27,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6412,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8295,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 80,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 80,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6356,
+     "time-for-spatialjoin-sweep": 45
+    }
+   }
+  },
+  {
+   "box": "act-10-0.01",
+   "file": "features-query-C.rq",
+   "ms": 6436.0,
+   "rows": 27,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6425,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8295,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 80,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 80,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6368,
+     "time-for-spatialjoin-sweep": 47
+    }
+   }
+  },
+  {
+   "box": "act-10-0.01",
+   "file": "addresses-count-A.rq",
+   "ms": 18.6,
+   "rows": 1,
+   "count": 1663,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-10-0.01",
+   "file": "addresses-count-B.rq",
+   "ms": 6442.0,
+   "rows": 1,
+   "count": 1663,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6433,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 253622,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 1743,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 1743,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6373,
+     "time-for-spatialjoin-sweep": 47
+    }
+   }
+  },
+  {
+   "box": "act-10-0.01",
+   "file": "addresses-count-C.rq",
+   "ms": 6419.7,
+   "rows": 1,
+   "count": 1663,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6405,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 253622,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 1743,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 1743,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6353,
+     "time-for-spatialjoin-sweep": 44
+    }
+   }
+  },
+  {
+   "box": "act-11-0.03",
+   "file": "features-count-A.rq",
+   "ms": 7.9,
+   "rows": 1,
+   "count": 55,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-11-0.03",
+   "file": "features-count-B.rq",
+   "ms": 6451.4,
+   "rows": 1,
+   "count": 44,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6442,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8191,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 184,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 184,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6382,
+     "time-for-spatialjoin-sweep": 45
+    }
+   }
+  },
+  {
+   "box": "act-11-0.03",
+   "file": "features-count-C.rq",
+   "ms": 6616.4,
+   "rows": 1,
+   "count": 44,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6606,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8191,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 184,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 184,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6545,
+     "time-for-spatialjoin-sweep": 50
+    }
+   }
+  },
+  {
+   "box": "act-11-0.03",
+   "file": "features-query-A.rq",
+   "ms": 9.0,
+   "rows": 40,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-11-0.03",
+   "file": "features-query-B.rq",
+   "ms": 6560.6,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6549,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8191,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 184,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 184,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6485,
+     "time-for-spatialjoin-sweep": 53
+    }
+   }
+  },
+  {
+   "box": "act-11-0.03",
+   "file": "features-query-C.rq",
+   "ms": 6473.9,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6461,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8191,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 184,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 184,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6408,
+     "time-for-spatialjoin-sweep": 44
+    }
+   }
+  },
+  {
+   "box": "act-11-0.03",
+   "file": "addresses-count-A.rq",
+   "ms": 20.1,
+   "rows": 1,
+   "count": 3149,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-11-0.03",
+   "file": "addresses-count-B.rq",
+   "ms": 6480.9,
+   "rows": 1,
+   "count": 3148,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6469,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 252033,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 3332,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 3332,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6414,
+     "time-for-spatialjoin-sweep": 44
+    }
+   }
+  },
+  {
+   "box": "act-11-0.03",
+   "file": "addresses-count-C.rq",
+   "ms": 6617.6,
+   "rows": 1,
+   "count": 3148,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6606,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 252033,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 3332,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 3332,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6550,
+     "time-for-spatialjoin-sweep": 45
+    }
+   }
+  },
+  {
+   "box": "act-12-0.1",
+   "file": "features-count-A.rq",
+   "ms": 6.2,
+   "rows": 1,
+   "count": 259,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-12-0.1",
+   "file": "features-count-B.rq",
+   "ms": 6479.2,
+   "rows": 1,
+   "count": 250,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6469,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 7109,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 1266,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 1266,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6415,
+     "time-for-spatialjoin-sweep": 44
+    }
+   }
+  },
+  {
+   "box": "act-12-0.1",
+   "file": "features-count-C.rq",
+   "ms": 6464.1,
+   "rows": 1,
+   "count": 250,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6454,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 7109,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 1266,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 1266,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6395,
+     "time-for-spatialjoin-sweep": 46
+    }
+   }
+  },
+  {
+   "box": "act-12-0.1",
+   "file": "features-query-A.rq",
+   "ms": 7.8,
+   "rows": 40,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-12-0.1",
+   "file": "features-query-B.rq",
+   "ms": 6496.4,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6485,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 7109,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 1266,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 1266,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6429,
+     "time-for-spatialjoin-sweep": 44
+    }
+   }
+  },
+  {
+   "box": "act-12-0.1",
+   "file": "features-query-C.rq",
+   "ms": 6447.7,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6436,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 7109,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 1266,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 1266,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6383,
+     "time-for-spatialjoin-sweep": 43
+    }
+   }
+  },
+  {
+   "box": "act-12-0.1",
+   "file": "addresses-count-A.rq",
+   "ms": 67.6,
+   "rows": 1,
+   "count": 44344,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-12-0.1",
+   "file": "addresses-count-B.rq",
+   "ms": 6455.7,
+   "rows": 1,
+   "count": 44344,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6440,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 209754,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 45611,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 45611,
+     "time-for-collecting-results-from-threads": 2,
+     "time-for-reading-geometries": 6370,
+     "time-for-spatialjoin-sweep": 57
+    }
+   }
+  },
+  {
+   "box": "act-12-0.1",
+   "file": "addresses-count-C.rq",
+   "ms": 6492.2,
+   "rows": 1,
+   "count": 44344,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6478,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 209754,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 45611,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 45611,
+     "time-for-collecting-results-from-threads": 2,
+     "time-for-reading-geometries": 6404,
+     "time-for-spatialjoin-sweep": 60
+    }
+   }
+  },
+  {
+   "box": "act-13-0.303",
+   "file": "features-count-A.rq",
+   "ms": 6.6,
+   "rows": 1,
+   "count": 872,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-13-0.303",
+   "file": "features-count-B.rq",
+   "ms": 6561.2,
+   "rows": 1,
+   "count": 867,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6550,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 3842,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 4533,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 4533,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6476,
+     "time-for-spatialjoin-sweep": 60
+    }
+   }
+  },
+  {
+   "box": "act-13-0.303",
+   "file": "features-count-C.rq",
+   "ms": 6599.7,
+   "rows": 1,
+   "count": 867,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6588,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 3842,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 4533,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 4533,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6519,
+     "time-for-spatialjoin-sweep": 54
+    }
+   }
+  },
+  {
+   "box": "act-13-0.303",
+   "file": "features-query-A.rq",
+   "ms": 7.9,
+   "rows": 40,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-13-0.303",
+   "file": "features-query-B.rq",
+   "ms": 6598.6,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6586,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 3842,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 4533,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 4533,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6521,
+     "time-for-spatialjoin-sweep": 54
+    }
+   }
+  },
+  {
+   "box": "act-13-0.303",
+   "file": "features-query-C.rq",
+   "ms": 6765.2,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6754,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 3842,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 4533,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 4533,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6682,
+     "time-for-spatialjoin-sweep": 59
+    }
+   }
+  },
+  {
+   "box": "act-13-0.303",
+   "file": "addresses-count-A.rq",
+   "ms": 71.7,
+   "rows": 1,
+   "count": 134504,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-13-0.303",
+   "file": "addresses-count-B.rq",
+   "ms": 6869.0,
+   "rows": 1,
+   "count": 134504,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6843,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 116328,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 139037,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 139037,
+     "time-for-collecting-results-from-threads": 5,
+     "time-for-reading-geometries": 6724,
+     "time-for-spatialjoin-sweep": 102
+    }
+   }
+  },
+  {
+   "box": "act-13-0.303",
+   "file": "addresses-count-C.rq",
+   "ms": 6866.3,
+   "rows": 1,
+   "count": 134504,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6840,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 116328,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 139037,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 139037,
+     "time-for-collecting-results-from-threads": 6,
+     "time-for-reading-geometries": 6719,
+     "time-for-spatialjoin-sweep": 103
+    }
+   }
+  },
+  {
+   "box": "act-14-0.535",
+   "file": "features-count-A.rq",
+   "ms": 6.2,
+   "rows": 1,
+   "count": 1554,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-14-0.535",
+   "file": "features-count-B.rq",
+   "ms": 6830.9,
+   "rows": 1,
+   "count": 1552,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6820,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8370,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8370,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6741,
+     "time-for-spatialjoin-sweep": 68
+    }
+   }
+  },
+  {
+   "box": "act-14-0.535",
+   "file": "features-count-C.rq",
+   "ms": 6760.4,
+   "rows": 1,
+   "count": 1552,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6749,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8370,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8370,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6661,
+     "time-for-spatialjoin-sweep": 71
+    }
+   }
+  },
+  {
+   "box": "act-14-0.535",
+   "file": "features-query-A.rq",
+   "ms": 8.0,
+   "rows": 40,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-14-0.535",
+   "file": "features-query-B.rq",
+   "ms": 6850.6,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6837,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8370,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8370,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6750,
+     "time-for-spatialjoin-sweep": 73
+    }
+   }
+  },
+  {
+   "box": "act-14-0.535",
+   "file": "features-query-C.rq",
+   "ms": 6847.5,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6833,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8370,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8370,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6741,
+     "time-for-spatialjoin-sweep": 75
+    }
+   }
+  },
+  {
+   "box": "act-14-0.535",
+   "file": "addresses-count-A.rq",
+   "ms": 71.0,
+   "rows": 1,
+   "count": 246979,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-14-0.535",
+   "file": "addresses-count-B.rq",
+   "ms": 6991.4,
+   "rows": 1,
+   "count": 246979,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6949,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 16,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 255349,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 255349,
+     "time-for-collecting-results-from-threads": 13,
+     "time-for-reading-geometries": 6768,
+     "time-for-spatialjoin-sweep": 152
+    }
+   }
+  },
+  {
+   "box": "act-14-0.535",
+   "file": "addresses-count-C.rq",
+   "ms": 7035.3,
+   "rows": 1,
+   "count": 246979,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6996,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 16,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 255349,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 255349,
+     "time-for-collecting-results-from-threads": 11,
+     "time-for-reading-geometries": 6810,
+     "time-for-spatialjoin-sweep": 159
+    }
+   }
+  },
+  {
+   "box": "act-15-0.0002",
+   "file": "features-count-A.rq",
+   "ms": 7.3,
+   "rows": 1,
+   "count": 15,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-15-0.0002",
+   "file": "features-count-B.rq",
+   "ms": 6451.9,
+   "rows": 1,
+   "count": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6439,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8357,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 18,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 18,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6387,
+     "time-for-spatialjoin-sweep": 42
+    }
+   }
+  },
+  {
+   "box": "act-15-0.0002",
+   "file": "features-count-C.rq",
+   "ms": 6469.7,
+   "rows": 1,
+   "count": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6460,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8357,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 18,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 18,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6405,
+     "time-for-spatialjoin-sweep": 45
+    }
+   }
+  },
+  {
+   "box": "act-15-0.0002",
+   "file": "features-query-A.rq",
+   "ms": 7.4,
+   "rows": 15,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-15-0.0002",
+   "file": "features-query-B.rq",
+   "ms": 6445.9,
+   "rows": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6431,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8357,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 18,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 18,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6380,
+     "time-for-spatialjoin-sweep": 41
+    }
+   }
+  },
+  {
+   "box": "act-15-0.0002",
+   "file": "features-query-C.rq",
+   "ms": 6423.1,
+   "rows": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6413,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8357,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 18,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 18,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6360,
+     "time-for-spatialjoin-sweep": 43
+    }
+   }
+  },
+  {
+   "box": "act-15-0.0002",
+   "file": "addresses-count-A.rq",
+   "ms": 16.8,
+   "rows": 1,
+   "count": 68,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-15-0.0002",
+   "file": "addresses-count-B.rq",
+   "ms": 6435.0,
+   "rows": 1,
+   "count": 68,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6426,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 255279,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 86,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 86,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6376,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "act-15-0.0002",
+   "file": "addresses-count-C.rq",
+   "ms": 6418.9,
+   "rows": 1,
+   "count": 68,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6409,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 255279,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 86,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 86,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6360,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "act-16-0.003",
+   "file": "features-count-A.rq",
+   "ms": 7.7,
+   "rows": 1,
+   "count": 17,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-16-0.003",
+   "file": "features-count-B.rq",
+   "ms": 6460.6,
+   "rows": 1,
+   "count": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6446,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8350,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 25,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 25,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6398,
+     "time-for-spatialjoin-sweep": 39
+    }
+   }
+  },
+  {
+   "box": "act-16-0.003",
+   "file": "features-count-C.rq",
+   "ms": 6452.3,
+   "rows": 1,
+   "count": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6441,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8350,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 25,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 25,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6388,
+     "time-for-spatialjoin-sweep": 42
+    }
+   }
+  },
+  {
+   "box": "act-16-0.003",
+   "file": "features-query-A.rq",
+   "ms": 8.1,
+   "rows": 17,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-16-0.003",
+   "file": "features-query-B.rq",
+   "ms": 6450.4,
+   "rows": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6436,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8350,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 25,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 25,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6379,
+     "time-for-spatialjoin-sweep": 44
+    }
+   }
+  },
+  {
+   "box": "act-16-0.003",
+   "file": "features-query-C.rq",
+   "ms": 6629.8,
+   "rows": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6619,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8350,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 25,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 25,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6566,
+     "time-for-spatialjoin-sweep": 41
+    }
+   }
+  },
+  {
+   "box": "act-16-0.003",
+   "file": "addresses-count-A.rq",
+   "ms": 18.2,
+   "rows": 1,
+   "count": 70,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-16-0.003",
+   "file": "addresses-count-B.rq",
+   "ms": 6447.5,
+   "rows": 1,
+   "count": 70,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6438,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 255270,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 95,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 95,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6387,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "act-16-0.003",
+   "file": "addresses-count-C.rq",
+   "ms": 6400.3,
+   "rows": 1,
+   "count": 70,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6389,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 255270,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 95,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 95,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6337,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "act-17-0.01",
+   "file": "features-count-A.rq",
+   "ms": 8.2,
+   "rows": 1,
+   "count": 23,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-17-0.01",
+   "file": "features-count-B.rq",
+   "ms": 6401.8,
+   "rows": 1,
+   "count": 17,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6391,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8325,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 50,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 50,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6338,
+     "time-for-spatialjoin-sweep": 43
+    }
+   }
+  },
+  {
+   "box": "act-17-0.01",
+   "file": "features-count-C.rq",
+   "ms": 6463.2,
+   "rows": 1,
+   "count": 17,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6454,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8325,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 50,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 50,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6403,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "act-17-0.01",
+   "file": "features-query-A.rq",
+   "ms": 6.7,
+   "rows": 23,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-17-0.01",
+   "file": "features-query-B.rq",
+   "ms": 6430.2,
+   "rows": 17,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6418,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8325,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 50,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 50,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6365,
+     "time-for-spatialjoin-sweep": 43
+    }
+   }
+  },
+  {
+   "box": "act-17-0.01",
+   "file": "features-query-C.rq",
+   "ms": 6431.3,
+   "rows": 17,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6420,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8325,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 50,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 50,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6371,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "act-17-0.01",
+   "file": "addresses-count-A.rq",
+   "ms": 17.2,
+   "rows": 1,
+   "count": 376,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-17-0.01",
+   "file": "addresses-count-B.rq",
+   "ms": 6447.1,
+   "rows": 1,
+   "count": 375,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6436,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 254940,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 425,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 425,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6387,
+     "time-for-spatialjoin-sweep": 41
+    }
+   }
+  },
+  {
+   "box": "act-17-0.01",
+   "file": "addresses-count-C.rq",
+   "ms": 6443.0,
+   "rows": 1,
+   "count": 375,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6431,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 254940,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 425,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 425,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6383,
+     "time-for-spatialjoin-sweep": 39
+    }
+   }
+  },
+  {
+   "box": "act-18-0.03",
+   "file": "features-count-A.rq",
+   "ms": 8.7,
+   "rows": 1,
+   "count": 65,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-18-0.03",
+   "file": "features-count-B.rq",
+   "ms": 6464.3,
+   "rows": 1,
+   "count": 55,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6451,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8167,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 208,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 208,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6402,
+     "time-for-spatialjoin-sweep": 41
+    }
+   }
+  },
+  {
+   "box": "act-18-0.03",
+   "file": "features-count-C.rq",
+   "ms": 6461.4,
+   "rows": 1,
+   "count": 55,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6450,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8167,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 208,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 208,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6401,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "act-18-0.03",
+   "file": "features-query-A.rq",
+   "ms": 7.1,
+   "rows": 40,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-18-0.03",
+   "file": "features-query-B.rq",
+   "ms": 6469.3,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6459,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8167,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 208,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 208,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6410,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "act-18-0.03",
+   "file": "features-query-C.rq",
+   "ms": 6457.4,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6446,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8167,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 208,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 208,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6397,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "act-18-0.03",
+   "file": "addresses-count-A.rq",
+   "ms": 20.7,
+   "rows": 1,
+   "count": 5267,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-18-0.03",
+   "file": "addresses-count-B.rq",
+   "ms": 6496.6,
+   "rows": 1,
+   "count": 5267,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6486,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 249890,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 5475,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 5475,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6433,
+     "time-for-spatialjoin-sweep": 44
+    }
+   }
+  },
+  {
+   "box": "act-18-0.03",
+   "file": "addresses-count-C.rq",
+   "ms": 6479.5,
+   "rows": 1,
+   "count": 5267,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6468,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 249890,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 5475,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 5475,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6417,
+     "time-for-spatialjoin-sweep": 42
+    }
+   }
+  },
+  {
+   "box": "act-19-0.1",
+   "file": "features-count-A.rq",
+   "ms": 6.2,
+   "rows": 1,
+   "count": 124,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-19-0.1",
+   "file": "features-count-B.rq",
+   "ms": 6480.4,
+   "rows": 1,
+   "count": 121,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6471,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 7819,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 556,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 556,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6418,
+     "time-for-spatialjoin-sweep": 43
+    }
+   }
+  },
+  {
+   "box": "act-19-0.1",
+   "file": "features-count-C.rq",
+   "ms": 6487.1,
+   "rows": 1,
+   "count": 121,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6475,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 7819,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 556,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 556,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6419,
+     "time-for-spatialjoin-sweep": 45
+    }
+   }
+  },
+  {
+   "box": "act-19-0.1",
+   "file": "features-query-A.rq",
+   "ms": 7.9,
+   "rows": 40,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-19-0.1",
+   "file": "features-query-B.rq",
+   "ms": 6480.2,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6468,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 7819,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 556,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 556,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6417,
+     "time-for-spatialjoin-sweep": 42
+    }
+   }
+  },
+  {
+   "box": "act-19-0.1",
+   "file": "features-query-C.rq",
+   "ms": 6492.4,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6481,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 7819,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 556,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 556,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6431,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "act-19-0.1",
+   "file": "addresses-count-A.rq",
+   "ms": 21.4,
+   "rows": 1,
+   "count": 11459,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-19-0.1",
+   "file": "addresses-count-B.rq",
+   "ms": 6487.8,
+   "rows": 1,
+   "count": 11459,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6474,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 243350,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 12015,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 12015,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6416,
+     "time-for-spatialjoin-sweep": 49
+    }
+   }
+  },
+  {
+   "box": "act-19-0.1",
+   "file": "addresses-count-C.rq",
+   "ms": 6493.0,
+   "rows": 1,
+   "count": 11459,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6481,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 243350,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 12015,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 12015,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6416,
+     "time-for-spatialjoin-sweep": 52
+    }
+   }
+  },
+  {
+   "box": "act-20-0.303",
+   "file": "features-count-A.rq",
+   "ms": 6.4,
+   "rows": 1,
+   "count": 1378,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-20-0.303",
+   "file": "features-count-B.rq",
+   "ms": 6650.5,
+   "rows": 1,
+   "count": 1376,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6639,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 1001,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 7374,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 7374,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6562,
+     "time-for-spatialjoin-sweep": 65
+    }
+   }
+  },
+  {
+   "box": "act-20-0.303",
+   "file": "features-count-C.rq",
+   "ms": 6642.0,
+   "rows": 1,
+   "count": 1376,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6629,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 1001,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 7374,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 7374,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6553,
+     "time-for-spatialjoin-sweep": 64
+    }
+   }
+  },
+  {
+   "box": "act-20-0.303",
+   "file": "features-query-A.rq",
+   "ms": 7.9,
+   "rows": 40,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-20-0.303",
+   "file": "features-query-B.rq",
+   "ms": 6640.4,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6628,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 1001,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 7374,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 7374,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6553,
+     "time-for-spatialjoin-sweep": 64
+    }
+   }
+  },
+  {
+   "box": "act-20-0.303",
+   "file": "features-query-C.rq",
+   "ms": 6649.9,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6636,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 1001,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 7374,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 7374,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6559,
+     "time-for-spatialjoin-sweep": 65
+    }
+   }
+  },
+  {
+   "box": "act-20-0.303",
+   "file": "addresses-count-A.rq",
+   "ms": 70.7,
+   "rows": 1,
+   "count": 218860,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-20-0.303",
+   "file": "addresses-count-B.rq",
+   "ms": 6847.2,
+   "rows": 1,
+   "count": 218860,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6815,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 29131,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 226234,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 226234,
+     "time-for-collecting-results-from-threads": 7,
+     "time-for-reading-geometries": 6656,
+     "time-for-spatialjoin-sweep": 137
+    }
+   }
+  },
+  {
+   "box": "act-20-0.303",
+   "file": "addresses-count-C.rq",
+   "ms": 6855.9,
+   "rows": 1,
+   "count": 218860,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6820,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 29131,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 226234,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 226234,
+     "time-for-collecting-results-from-threads": 8,
+     "time-for-reading-geometries": 6660,
+     "time-for-spatialjoin-sweep": 136
+    }
+   }
+  },
+  {
+   "box": "act-21-0.535",
+   "file": "features-count-A.rq",
+   "ms": 6.2,
+   "rows": 1,
+   "count": 1554,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-21-0.535",
+   "file": "features-count-B.rq",
+   "ms": 6724.8,
+   "rows": 1,
+   "count": 1552,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6712,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8370,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8370,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6633,
+     "time-for-spatialjoin-sweep": 67
+    }
+   }
+  },
+  {
+   "box": "act-21-0.535",
+   "file": "features-count-C.rq",
+   "ms": 6704.5,
+   "rows": 1,
+   "count": 1552,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6690,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8370,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8370,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6611,
+     "time-for-spatialjoin-sweep": 67
+    }
+   }
+  },
+  {
+   "box": "act-21-0.535",
+   "file": "features-query-A.rq",
+   "ms": 8.0,
+   "rows": 40,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-21-0.535",
+   "file": "features-query-B.rq",
+   "ms": 6725.0,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6712,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8370,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8370,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6635,
+     "time-for-spatialjoin-sweep": 66
+    }
+   }
+  },
+  {
+   "box": "act-21-0.535",
+   "file": "features-query-C.rq",
+   "ms": 6714.9,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6699,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8370,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8370,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6618,
+     "time-for-spatialjoin-sweep": 68
+    }
+   }
+  },
+  {
+   "box": "act-21-0.535",
+   "file": "addresses-count-A.rq",
+   "ms": 69.9,
+   "rows": 1,
+   "count": 246961,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-21-0.535",
+   "file": "addresses-count-B.rq",
+   "ms": 6962.5,
+   "rows": 1,
+   "count": 246961,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6923,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 34,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 255331,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 255331,
+     "time-for-collecting-results-from-threads": 9,
+     "time-for-reading-geometries": 6750,
+     "time-for-spatialjoin-sweep": 148
+    }
+   }
+  },
+  {
+   "box": "act-21-0.535",
+   "file": "addresses-count-C.rq",
+   "ms": 7028.2,
+   "rows": 1,
+   "count": 246961,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6983,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 34,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 255331,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 255331,
+     "time-for-collecting-results-from-threads": 9,
+     "time-for-reading-geometries": 6811,
+     "time-for-spatialjoin-sweep": 150
+    }
+   }
+  },
+  {
+   "box": "act-22-0.0002",
+   "file": "features-count-A.rq",
+   "ms": 8.3,
+   "rows": 1,
+   "count": 15,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-22-0.0002",
+   "file": "features-count-B.rq",
+   "ms": 6502.5,
+   "rows": 1,
+   "count": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6492,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8356,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 19,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 19,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6443,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "act-22-0.0002",
+   "file": "features-count-C.rq",
+   "ms": 6562.1,
+   "rows": 1,
+   "count": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6552,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8356,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 19,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 19,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6501,
+     "time-for-spatialjoin-sweep": 41
+    }
+   }
+  },
+  {
+   "box": "act-22-0.0002",
+   "file": "features-query-A.rq",
+   "ms": 7.5,
+   "rows": 15,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-22-0.0002",
+   "file": "features-query-B.rq",
+   "ms": 6463.0,
+   "rows": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6452,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8356,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 19,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 19,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6403,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "act-22-0.0002",
+   "file": "features-query-C.rq",
+   "ms": 6516.8,
+   "rows": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6507,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8356,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 19,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 19,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6457,
+     "time-for-spatialjoin-sweep": 39
+    }
+   }
+  },
+  {
+   "box": "act-22-0.0002",
+   "file": "addresses-count-A.rq",
+   "ms": 15.6,
+   "rows": 1,
+   "count": 1,
+   "spatialJoin": null
+  },
+  {
+   "box": "act-22-0.0002",
+   "file": "addresses-count-B.rq",
+   "ms": 6491.4,
+   "rows": 1,
+   "count": 1,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6481,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 255345,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 20,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 20,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6432,
+     "time-for-spatialjoin-sweep": 39
+    }
+   }
+  },
+  {
+   "box": "act-22-0.0002",
+   "file": "addresses-count-C.rq",
+   "ms": 6497.1,
+   "rows": 1,
+   "count": 1,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6487,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 255345,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 20,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 20,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6438,
+     "time-for-spatialjoin-sweep": 39
+    }
+   }
+  }
+ ],
+ "cold": [
+  {
+   "box": "session-tiny",
+   "file": "features-count-A.rq",
+   "ms": 24.2,
+   "rows": 1,
+   "count": 19,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-tiny",
+   "file": "features-count-B.rq",
+   "ms": 6516.3,
+   "rows": 1,
+   "count": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6492,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8353,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 22,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 22,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6439,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "session-tiny",
+   "file": "features-count-C.rq",
+   "ms": 6647.9,
+   "rows": 1,
+   "count": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6623,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8353,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 22,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 22,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6574,
+     "time-for-spatialjoin-sweep": 38
+    }
+   }
+  },
+  {
+   "box": "session-tiny",
+   "file": "features-query-A.rq",
+   "ms": 18.9,
+   "rows": 19,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-tiny",
+   "file": "features-query-B.rq",
+   "ms": 6512.7,
+   "rows": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6485,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8353,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 22,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 22,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6432,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "session-tiny",
+   "file": "features-query-C.rq",
+   "ms": 6491.1,
+   "rows": 9,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6465,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 8353,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 22,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 22,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6411,
+     "time-for-spatialjoin-sweep": 40
+    }
+   }
+  },
+  {
+   "box": "session-tiny",
+   "file": "addresses-count-A.rq",
+   "ms": 27.2,
+   "rows": 1,
+   "count": 0,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-tiny",
+   "file": "addresses-count-B.rq",
+   "ms": 6548.0,
+   "rows": 1,
+   "count": 0,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6528,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 255343,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 22,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 22,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6473,
+     "time-for-spatialjoin-sweep": 45
+    }
+   }
+  },
+  {
+   "box": "session-tiny",
+   "file": "addresses-count-C.rq",
+   "ms": 6687.6,
+   "rows": 1,
+   "count": 0,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6667,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 255343,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 22,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 22,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6616,
+     "time-for-spatialjoin-sweep": 41
+    }
+   }
+  },
+  {
+   "box": "session-0.30",
+   "file": "features-count-A.rq",
+   "ms": 14.8,
+   "rows": 1,
+   "count": 654,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-0.30",
+   "file": "features-count-B.rq",
+   "ms": 6675.8,
+   "rows": 1,
+   "count": 653,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6651,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5027,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 3348,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 3348,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6583,
+     "time-for-spatialjoin-sweep": 53
+    }
+   }
+  },
+  {
+   "box": "session-0.30",
+   "file": "features-count-C.rq",
+   "ms": 6658.3,
+   "rows": 1,
+   "count": 653,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6633,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5027,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 3348,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 3348,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6570,
+     "time-for-spatialjoin-sweep": 51
+    }
+   }
+  },
+  {
+   "box": "session-0.30",
+   "file": "features-query-A.rq",
+   "ms": 17.1,
+   "rows": 40,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-0.30",
+   "file": "features-query-B.rq",
+   "ms": 6806.7,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6779,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5027,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 3348,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 3348,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6716,
+     "time-for-spatialjoin-sweep": 51
+    }
+   }
+  },
+  {
+   "box": "session-0.30",
+   "file": "features-query-C.rq",
+   "ms": 6644.7,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6618,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 5027,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 3348,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 3348,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 6554,
+     "time-for-spatialjoin-sweep": 53
+    }
+   }
+  },
+  {
+   "box": "session-0.30",
+   "file": "addresses-count-A.rq",
+   "ms": 86.7,
+   "rows": 1,
+   "count": 89314,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-0.30",
+   "file": "addresses-count-B.rq",
+   "ms": 6735.3,
+   "rows": 1,
+   "count": 89314,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 6705,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 162703,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 92662,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 92662,
+     "time-for-collecting-results-from-threads": 4,
+     "time-for-reading-geometries": 6606,
+     "time-for-spatialjoin-sweep": 83
+    }
+   }
+  },
+  {
+   "box": "session-0.30",
+   "file": "addresses-count-C.rq",
+   "ms": 6690.3,
+   "rows": 1,
+   "count": 89314,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 6663,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 162703,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 92662,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 92662,
+     "time-for-collecting-results-from-threads": 4,
+     "time-for-reading-geometries": 6563,
+     "time-for-spatialjoin-sweep": 83
+    }
+   }
+  },
+  {
+   "box": "session-australia",
+   "file": "features-count-A.rq",
+   "ms": 14.7,
+   "rows": 1,
+   "count": 1559,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-australia",
+   "file": "features-count-B.rq",
+   "ms": 9978.8,
+   "rows": 1,
+   "count": 1559,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 9949,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 0,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8375,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8375,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 9743,
+     "time-for-spatialjoin-sweep": 185
+    }
+   }
+  },
+  {
+   "box": "session-australia",
+   "file": "features-count-C.rq",
+   "ms": 9953.8,
+   "rows": 1,
+   "count": 1559,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 9926,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 0,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8375,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8375,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 9718,
+     "time-for-spatialjoin-sweep": 188
+    }
+   }
+  },
+  {
+   "box": "session-australia",
+   "file": "features-query-A.rq",
+   "ms": 16.4,
+   "rows": 40,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-australia",
+   "file": "features-query-B.rq",
+   "ms": 9987.5,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 9954,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 0,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8375,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8375,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 9749,
+     "time-for-spatialjoin-sweep": 184
+    }
+   }
+  },
+  {
+   "box": "session-australia",
+   "file": "features-query-C.rq",
+   "ms": 10148.7,
+   "rows": 40,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 10116,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 0,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 8375,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 8375,
+     "time-for-collecting-results-from-threads": 0,
+     "time-for-reading-geometries": 9914,
+     "time-for-spatialjoin-sweep": 182
+    }
+   }
+  },
+  {
+   "box": "session-australia",
+   "file": "addresses-count-A.rq",
+   "ms": 78.8,
+   "rows": 1,
+   "count": 246990,
+   "spatialJoin": null
+  },
+  {
+   "box": "session-australia",
+   "file": "addresses-count-B.rq",
+   "ms": 10197.0,
+   "rows": 1,
+   "count": 246990,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?_QLever_internal_variable_qp_1 using intersects",
+    "ms": 10162,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 0,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 255365,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 255365,
+     "time-for-collecting-results-from-threads": 12,
+     "time-for-reading-geometries": 9862,
+     "time-for-spatialjoin-sweep": 268
+    }
+   }
+  },
+  {
+   "box": "session-australia",
+   "file": "addresses-count-C.rq",
+   "ms": 10226.8,
+   "rows": 1,
+   "count": 246990,
+   "spatialJoin": {
+    "description": "Spatial Join of ?wkt and ?box using intersects",
+    "ms": 10191,
+    "details": {
+     "num-geoms-dropped-by-prefilter": 0,
+     "num-geoms-invalid": 0,
+     "num-geoms-parsed": 255365,
+     "num-parser-threads-larger-side": 1,
+     "num-parser-threads-smaller-side": 1,
+     "num-sweeper-threads": 1,
+     "num-valid-geoms-parsed": 255365,
+     "time-for-collecting-results-from-threads": 12,
+     "time-for-reading-geometries": 9886,
+     "time-for-spatialjoin-sweep": 270
+    }
+   }
+  }
+ ]
+}

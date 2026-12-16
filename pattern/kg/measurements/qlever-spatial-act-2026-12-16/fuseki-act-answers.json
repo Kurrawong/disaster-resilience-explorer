@@ -1,0 +1,200 @@
+[
+ {
+  "call": "features-query",
+  "box": [
+   106.758325,
+   -44.70554,
+   159.222579,
+   -9.70554
+  ],
+  "layers": [
+   "aus",
+   "ste",
+   "gccsa",
+   "sa4",
+   "sa3",
+   "sa2",
+   "sa1",
+   "sal",
+   "lga"
+  ],
+  "other": [],
+  "fusekiTotal": 1559,
+  "qleverATotal": 1559
+ },
+ {
+  "call": "addresses-query",
+  "box": [
+   106.820337,
+   -44.614776,
+   159.284591,
+   -9.614776
+  ],
+  "layers": null,
+  "other": [
+   {
+    "op": "=",
+    "args": [
+     {
+      "property": "urn:jena:lucene:field#docType"
+     },
+     "https://example.org/asgs/gnaf/def#Address"
+    ]
+   }
+  ],
+  "fusekiTotal": 246990,
+  "qleverATotal": 246990
+ },
+ {
+  "call": "features-query",
+  "box": [
+   139.710752,
+   -21.721916,
+   161.485762,
+   -12.812056
+  ],
+  "layers": [
+   "aus",
+   "ste",
+   "gccsa",
+   "sa4",
+   "sa3",
+   "sa2",
+   "sa1",
+   "sal",
+   "lga"
+  ],
+  "other": [],
+  "fusekiTotal": 2,
+  "qleverATotal": 3
+ },
+ {
+  "call": "features-query",
+  "box": [
+   148.802596,
+   -35.513953,
+   149.337836,
+   -34.911593
+  ],
+  "layers": [
+   "sa2"
+  ],
+  "other": [],
+  "fusekiTotal": 134,
+  "qleverATotal": 134
+ },
+ {
+  "call": "features-query",
+  "box": [
+   149.244146,
+   -35.15285,
+   149.244346,
+   -35.15265
+  ],
+  "layers": [
+   "ste"
+  ],
+  "other": [],
+  "fusekiTotal": 1,
+  "qleverATotal": 4
+ },
+ {
+  "call": "features-query",
+  "box": [
+   107.316117,
+   -44.750929,
+   159.780371,
+   -9.750929
+  ],
+  "layers": [
+   "aus",
+   "ste",
+   "gccsa",
+   "sa4",
+   "sa3",
+   "sa2",
+   "sa1",
+   "sal",
+   "lga"
+  ],
+  "other": [],
+  "fusekiTotal": 1559,
+  "qleverATotal": 1559
+ },
+ {
+  "call": "addresses-query",
+  "box": [
+   107.075989,
+   -44.787031,
+   159.540243,
+   -9.787031
+  ],
+  "layers": null,
+  "other": [
+   {
+    "op": "=",
+    "args": [
+     {
+      "property": "urn:jena:lucene:field#docType"
+     },
+     "https://example.org/asgs/gnaf/def#Address"
+    ]
+   }
+  ],
+  "fusekiTotal": 246990,
+  "qleverATotal": 246990
+ },
+ {
+  "call": "features-query",
+  "box": [
+   139.557726,
+   -21.663692,
+   161.332736,
+   -12.753832
+  ],
+  "layers": [
+   "aus",
+   "ste",
+   "gccsa",
+   "sa4",
+   "sa3",
+   "sa2",
+   "sa1",
+   "sal",
+   "lga"
+  ],
+  "other": [],
+  "fusekiTotal": 2,
+  "qleverATotal": 3
+ },
+ {
+  "call": "features-query",
+  "box": [
+   148.771167,
+   -35.491506,
+   149.306407,
+   -34.889146
+  ],
+  "layers": [
+   "sa2"
+  ],
+  "other": [],
+  "fusekiTotal": 134,
+  "qleverATotal": 134
+ },
+ {
+  "call": "features-query",
+  "box": [
+   149.212717,
+   -35.130403,
+   149.212917,
+   -35.130203
+  ],
+  "layers": [
+   "ste"
+  ],
+  "other": [],
+  "fusekiTotal": 1,
+  "qleverATotal": 4
+ }
+]

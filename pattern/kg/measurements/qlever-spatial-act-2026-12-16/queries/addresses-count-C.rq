@@ -1,0 +1,14 @@
+PREFIX pat: <https://example.org/pattern#>
+PREFIX qlv: <https://example.org/qlever#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX qlss: <https://qlever.cs.uni-freiburg.de/spatialSearch/>
+PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
+SELECT (COUNT(*) AS ?total) WHERE {
+  VALUES ?ste { UNDEF }
+  BIND (0 AS ?score)
+  ?iri qlv:geom ?g .
+  ?g qlv:wkt ?wkt .
+  SERVICE view:mv-address { [ view:column-iri ?iri ; view:column-fid ?fid ; view:column-ste ?ste ] }
+  SERVICE qlss: { _:config qlss:algorithm qlss:libspatialjoin ; qlss:left ?wkt ; qlss:right ?box ; qlss:joinType qlss:intersects . { VALUES ?box { UNDEF } } }
+}
