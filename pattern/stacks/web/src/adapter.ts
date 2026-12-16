@@ -137,6 +137,9 @@ export interface MapAdapter {
   setAddresses?(points: GeoJSON.Feature[] | null, selected: number | null): void;
   /** Place points (GeoJSON points with properties iri and color); null for none. */
   setPlaces?(points: GeoJSON.Feature[] | null): void;
+  /** A drawn scope as the panel in focus (filled: the land outside it shaded, a solid edge) or behind a
+   *  region in focus (dashed edge, lighter shade). */
+  setScopeFocus?(on: boolean): void;
   /** Outlines of areas to offer, such as the hazard areas on the start card; null for none. */
   setOutlines?(areas: GeoJSON.Feature[] | null): void;
   /** Priority SA1 polygons, and a numbered marker per cluster at a point; null for none. */

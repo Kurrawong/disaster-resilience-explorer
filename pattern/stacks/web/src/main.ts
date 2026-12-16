@@ -32,7 +32,7 @@ import { IdSet } from "../../../web/src/id-set.ts";
 import type { Inspector } from "./inspector.ts";
 import { ProvenancePanel } from "./provenance.ts";
 import { StudyPanel, type TraceStep, fromHazard, fromPoint, fromShape, fromWkt, shapeName, type Cluster, type SituationMap, type StudyInput } from "./study.ts";
-import { apportion, areaShare, polysOf, shapePolys, type Apportioned } from "./whatshere.ts";
+import { apportion, areaShare, insideTag, polysOf, shapePolys, type Apportioned } from "./whatshere.ts";
 import { AREAS_FETCH, COLOUR_BY, DAMAGE, PLACE_KINDS, csv, forgetStudy, inside, keepStudy, loadStudies, pointOf, studyId, type HazardArea, type PlaceKind, type PlacePoint, type SavedStudy } from "./studyui.ts";
 import { STATES, at, cqlFor, newAdvanced, newCond, parentOf, parseAdvanced, pinnedLayer, renderAdvanced, stateIri, type Advanced, type Cond, type Group, type Op } from "./advanced.ts";
 import { startCounting } from "./metrics.ts";
@@ -2042,6 +2042,18 @@ function renderHere(d: HTMLElement) {
   d.innerHTML = h;
 }
 
+/** Above a region's header while a drawn area is active: the link back, and the region's place against the area. */
+function areaBackHtml(iri: string | undefined): { back: string; tag: string } {
+  if (!drawnShape() || !iri) return { back: "", tag: "" };
+  const v = shareKnown(iri);
+  if (v === undefined) void shareOf(iri).then(() => { if ((detail?.iri ?? namedHit?.iri) === iri) renderDetail(); });
+  const t = insideTag(v);
+  return {
+    back: `<button class="aback" data-a="area-open">← Drawn area</button>`,
+    tag: v === undefined ? `<span class="atag pend" title="Computing">···</span>` : t ? `<span class="atag${v && v >= 0.995 ? " in" : v && v > 0.005 ? " part" : ""}">${esc(t)}</span>` : "",
+  };
+}
+
 // ------------------------------------------------------------------ rendering
 
 function renderLeft() {
@@ -2332,6 +2344,7 @@ function renderArticle(d: HTMLElement) {
 }
 
 function renderDetail() {
+  adapter?.setScopeFocus?.(!(drawnShape() && (S.sel || S.named)));
   renderDetailBody();
   const row = hereRow();
   if (row) $("#detail").insertAdjacentHTML("afterbegin", row);
@@ -2359,8 +2372,9 @@ function renderDetailBody() {
     $("#app").classList.add("has-detail");
     const n = namedHit, x = n.detail;
     const crumbs = (x?.ancestors ?? []).filter((a) => a.level !== "aus").map((a) => `<button data-iri="${esc(a.iri)}" data-lv="${a.level}">${esc(a.label || a.code)}</button>`).join(" › ");
-    let h = `<div class="dhead"><div class="dtitle">Map selection</div><div class="line">${pill(n.layer)}<span class="mono">${esc(n.code)}</span><button class="x" data-a="close" aria-label="Close" title="Close">×</button></div>
-      <h2>${esc(n.label)}</h2>${crumbs ? `<div class="crumbs">${crumbs}</div>` : ""}
+    const ab = areaBackHtml(n.iri);
+    let h = `<div class="dhead">${ab.back}<div class="dtitle">Map selection</div><div class="line">${pill(n.layer)}<span class="mono">${esc(n.code)}</span><button class="x" data-a="close" aria-label="Close" title="Close">×</button></div>
+      <h2>${esc(n.label)}</h2>${ab.tag}${crumbs ? `<div class="crumbs">${crumbs}</div>` : ""}
       <div class="acts"><button class="btn" data-a="zoomto" ${x?.bbox ? "" : "disabled"}>Zoom to</button><button class="btn" data-a="study-region" data-region="${esc(n.iri)}" data-v="${esc(n.label)}" title="Study area: this ${esc(label(n.layer).toLowerCase())}">Study</button><button class="btn" data-a="copy" title="${esc(n.iri)}">Copy IRI</button></div></div>`;
     const area = x?.areaKm2;
     h += `<div class="sec"><div class="stats">${area != null ? `<div class="stat"><b class="num">${area >= 100 ? fmt(Math.round(area)) : area.toFixed(1)}</b><span>km²</span></div>` : ""}${n.mbs ? `<div class="stat"><b class="num">${fmt(n.mbs.size)}</b><span>Mesh Blocks</span></div>` : ""}</div></div>`;
@@ -2379,8 +2393,9 @@ function renderDetailBody() {
   const crumbs = x.ancestors.filter((a) => a.level !== "aus").map((a) => `<button data-iri="${esc(a.iri)}" data-lv="${a.level}">${esc(a.label || a.code)}</button>`).join(" › ");
   const below = kidTypes();
   const kc = new Map((detailKids.layer ?? []).map((v) => [v.value, v.count]));
-  let h = `<div class="dhead"><div class="dtitle">Map selection</div><div class="line">${pill(x.layer)}${x.code ? `<span class="mono">${esc(x.code)}</span>` : ""}<button class="x" data-a="close" aria-label="Close" title="Close">×</button></div>
-    <h2 class="${named(x.label) ? "" : "mono"}">${esc(x.label || x.code)}</h2>${crumbs ? `<div class="crumbs">${crumbs}</div>` : ""}
+  const ab = areaBackHtml(x.iri);
+  let h = `<div class="dhead">${ab.back}<div class="dtitle">Map selection</div><div class="line">${pill(x.layer)}${x.code ? `<span class="mono">${esc(x.code)}</span>` : ""}<button class="x" data-a="close" aria-label="Close" title="Close">×</button></div>
+    <h2 class="${named(x.label) ? "" : "mono"}">${esc(x.label || x.code)}</h2>${ab.tag}${crumbs ? `<div class="crumbs">${crumbs}</div>` : ""}
     <div class="acts">${below.length ? `<button class="btn primary" data-a="inside">Look inside</button>` : ""}<button class="btn" data-a="zoomto" ${x.bbox ? "" : "disabled"}>Zoom to</button><button class="btn" data-a="study-region" data-region="${esc(x.iri)}" data-v="${esc(x.label || x.code)}" title="Study area: this region">Study</button><button class="btn" data-a="copy" title="${esc(x.iri)}">Copy IRI</button></div></div>`;
   const area = x.areaKm2;
   if (area != null || below.length) {

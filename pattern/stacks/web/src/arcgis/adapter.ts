@@ -165,6 +165,14 @@ export class ArcgisAdapter implements MapAdapter {
     this.applyHighlights();
   }
 
+  private scopeFocus = true;
+
+  setScopeFocus(on: boolean): void {
+    if (on === this.scopeFocus) return;
+    this.scopeFocus = on;
+    this.setScope(this.scope);
+  }
+
   setScope(s: Scope): void {
     this.scope = s;
     this.graphics.removeAll();
@@ -172,7 +180,7 @@ export class ArcgisAdapter implements MapAdapter {
       const ring = shapeRing(s);
       this.graphics.add(new Graphic({
         geometry: new Polygon({ rings: [ring], spatialReference: { wkid: 4326 } }),
-        symbol: { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: this.accent, width: 2 } } as never,
+        symbol: { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: this.accent, width: 2, style: this.scopeFocus ? "solid" : "dash" } } as never,
       }));
     }
     this.applyHighlights();

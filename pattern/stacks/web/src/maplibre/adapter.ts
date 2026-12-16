@@ -56,6 +56,7 @@ export class MaplibreAdapter implements MapAdapter {
   private cellsOn = false;
   private sel: FeatureRef | null = null;
   private scope: Scope = null;
+  private scopeFocus = true;
   private tool: Tool = null;
   private readSeq = 0;
   private readAbort: AbortController | null = null;
@@ -182,8 +183,8 @@ export class MaplibreAdapter implements MapAdapter {
     const rest = layers.filter((l) => !l.id.startsWith("ov-"));
     const land = rest.findIndex((l) => l.id === "ste-land");
     layers.splice(0, layers.length, ...rest.slice(0, land + 1), ...ovs, ...rest.slice(land + 1));
-    layers.push({ id: "scope-mask", type: "fill", source: "scopeShape", filter: ["==", ["get", "role"], "mask"], paint: { "fill-color": c.landOut, "fill-opacity": 0.72 } });
-    layers.push({ id: "scope-shape", type: "line", source: "scopeShape", filter: ["==", ["get", "role"], "edge"], paint: { "line-color": c.accent, "line-width": 2 } });
+    layers.push({ id: "scope-mask", type: "fill", source: "scopeShape", filter: ["==", ["get", "role"], "mask"], paint: { "fill-color": c.landOut, "fill-opacity": this.scopeFocus ? 0.72 : 0.35 } });
+    layers.push({ id: "scope-shape", type: "line", source: "scopeShape", filter: ["==", ["get", "role"], "edge"], paint: { "line-color": c.accent, "line-width": 2, ...(this.scopeFocus ? {} : { "line-dasharray": [3, 2] }) } });
     for (const lv of LEVELS) {
       const s = this.sourceFor(lv);
       const src = { source: s.source };
@@ -567,6 +568,14 @@ export class MaplibreAdapter implements MapAdapter {
       ] });
     } else src.setData({ type: "FeatureCollection", features: [] });
     if (isFeatureRef(s) && s.layer !== prev?.layer) void this.refreshReaders();
+  }
+
+  setScopeFocus(on: boolean): void {
+    if (on === this.scopeFocus) return;
+    this.scopeFocus = on;
+    if (!this.map?.getLayer("scope-shape")) return;
+    this.map.setPaintProperty("scope-mask", "fill-opacity", on ? 0.72 : 0.35);
+    this.map.setPaintProperty("scope-shape", "line-dasharray", on ? undefined : [3, 2]);
   }
 
   // ------------------------------------------------------------ click and drawing
