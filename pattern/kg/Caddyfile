@@ -26,10 +26,18 @@
 		method POST OPTIONS
 		path /execute /rule-sets/*/execute
 	}
-	# What the page reads to link a figure to its version and to load the study library.
+	# What the page reads to link a figure to its version and to load the study library, and what
+	# sqlib's web app at <site>/sqlib/ reads to show the catalogue. sqlib runs read-only, so these
+	# routes cannot change it (decision sqlib-ui-on-pages).
 	@read {
-		method GET HEAD
-		path /health /queries/* /rule-sets /rule-sets/* /libraries/*/export-bundle /environments /environments/*
+		method GET HEAD OPTIONS
+		path /health /queries /queries/* /rule-sets /rule-sets/* /libraries /libraries/* /environments /environments/*
+		path /backends /backends/* /argument-sets /argument-sets/* /tags /tags/* /tests /events
+	}
+	# The web app's editor checks the text it shows. These parse the text and never run it.
+	@check {
+		method POST OPTIONS
+		path /validate /detect-inputs /detect-outputs
 	}
 
 	handle @tools {
@@ -39,6 +47,9 @@
 		reverse_proxy sqlib:3000
 	}
 	handle @read {
+		reverse_proxy sqlib:3000
+	}
+	handle @check {
 		reverse_proxy sqlib:3000
 	}
 	handle {
