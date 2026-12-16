@@ -1800,7 +1800,18 @@ async function select(f: FeatureRef | null, move = false) {
     if (S.sel !== f) return;
     detail = d;
     if (d?.bbox) adapter.setSelection({ ...f, bbox: d.bbox });
-    if (move && d?.bbox) adapter.goTo(d.bbox);
+    if (move && d?.bbox) {
+      adapter.goTo(d.bbox);
+      // A fixed level that is not drawn at the new zoom shows only its cell overview: draw by zoom instead.
+      if (S.level !== "auto" && !detailDrawn(stacksManifest, S.level, adapter.view().zoom)) setLevel("auto");
+    }
+    // The map has no boundaries of this level: draw the selection from its WKT.
+    if (d && f.layer !== "ste" && !(BOUNDARY_LEVELS as string[]).includes(f.layer) && adapter.setSelectionShape) {
+      void kg.featureWkt(d.iri).then((wkt) => {
+        const g = wkt ? fromWkt("", wkt)?.geometry : null;
+        if (g && S.sel === f) adapter.setSelectionShape!(f, { type: "Feature", properties: {}, geometry: g });
+      }).catch((e) => app.errors.push(`selection outline: ${(e as Error).message}`));
+    }
     renderDetail();
     if (d) void loadRegionStats(f, d).catch((e) => app.errors.push(`region statistics: ${(e as Error).message}`));
     if (statView) void refreshStats();

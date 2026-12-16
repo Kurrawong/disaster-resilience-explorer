@@ -109,6 +109,7 @@ export class MaplibreAdapter implements MapAdapter {
       outlines: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
       damage: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
       scopeShape: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
+      selShape: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
     };
     for (const lv of LEVELS) sources[`v-${lv}`] = { type: "geojson", data: { type: "FeatureCollection", features: [] }, buffer: 64, tolerance: 0.2 } as never;
     const layers: LayerSpecification[] = [{ id: "bg", type: "background", paint: { "background-color": c.landOut } }];
@@ -195,6 +196,10 @@ export class MaplibreAdapter implements MapAdapter {
       layers.push({ id: `${lv}-selhalo`, type: "line", ...src, paint: { "line-color": c.surface, "line-width": 4.5, "line-opacity": ["case", ["boolean", ["feature-state", "sel"], false], 1, 0] } } as LayerSpecification);
       layers.push({ id: `${lv}-sel`, type: "line", ...src, paint: { "line-color": c.accent, "line-width": 2.4, "line-opacity": ["case", ["boolean", ["feature-state", "sel"], false], 1, 0] } } as LayerSpecification);
     }
+    // The selection of a level with no boundaries here (a Capital city area), drawn from its own WKT.
+    layers.push({ id: "selshape-fill", type: "fill", source: "selShape", paint: { "fill-color": c.accent, "fill-opacity": 0.1 } });
+    layers.push({ id: "selshape-halo", type: "line", source: "selShape", paint: { "line-color": c.surface, "line-width": 4.5 } });
+    layers.push({ id: "selshape", type: "line", source: "selShape", paint: { "line-color": c.accent, "line-width": 2.4 } });
     layers.push({ id: "dots", type: "circle", source: "dots", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 1, 14, 2.4], "circle-color": c.fg, "circle-opacity": 0.75 } });
     layers.push({ id: "addresses", type: "circle", source: "addresses", paint: {
       // MapLibre accepts ["zoom"] only in a top-level interpolate or step.
@@ -328,7 +333,8 @@ export class MaplibreAdapter implements MapAdapter {
     const v = this.view();
     const need = new Set<string>(["ste"]);
     const m = this.ctx.stacksManifest;
-    const ok = (lv: string) => v.zoom >= (m.layers[lv]?.minzoom ?? 0);
+    // Only the levels with a boundary file and a source here: a Capital city area has neither.
+    const ok = (lv: string) => (LEVELS as string[]).includes(lv) && v.zoom >= (m.layers[lv]?.minzoom ?? 0);
     if (ok(this.level)) need.add(this.level);
     if (this.sel && ok(this.sel.layer)) need.add(this.sel.layer);
     if (isFeatureRef(this.scope) && ok(this.scope.layer)) need.add(this.scope.layer);
@@ -543,13 +549,27 @@ export class MaplibreAdapter implements MapAdapter {
   }
 
   private setState(ref: FeatureRef | null, key: "sel" | "scope", prev: FeatureRef | null) {
-    if (prev) this.map.setFeatureState({ ...this.sourceFor(prev.layer), id: prev.fid }, { [key]: false });
-    if (ref) this.map.setFeatureState({ ...this.sourceFor(ref.layer), id: ref.fid }, { [key]: true });
+    const has = (r: FeatureRef) => !!this.map.getSource(this.sourceFor(r.layer).source);
+    if (prev && has(prev)) this.map.setFeatureState({ ...this.sourceFor(prev.layer), id: prev.fid }, { [key]: false });
+    if (ref && has(ref)) this.map.setFeatureState({ ...this.sourceFor(ref.layer), id: ref.fid }, { [key]: true });
+  }
+
+  private selShapeOf: FeatureRef | null = null;
+
+  setSelectionShape(ref: FeatureRef, shape: GeoJSON.Feature): void {
+    if (!this.sel || this.sel.layer !== ref.layer || this.sel.fid !== ref.fid) return;
+    this.selShapeOf = ref;
+    (this.map.getSource("selShape") as maplibregl.GeoJSONSource | undefined)?.setData({ type: "FeatureCollection", features: [shape] });
   }
 
   setSelection(s: FeatureRef | null): void {
     const prev = this.sel;
     this.sel = s;
+    const had = this.selShapeOf;
+    if (had && (!s || s.layer !== had.layer || s.fid !== had.fid)) {
+      this.selShapeOf = null;
+      (this.map.getSource("selShape") as maplibregl.GeoJSONSource | undefined)?.setData({ type: "FeatureCollection", features: [] });
+    }
     this.setState(s, "sel", prev);
     if (s && s.layer !== prev?.layer) void this.refreshReaders();
   }
