@@ -9,9 +9,10 @@ and the features' bounding boxes are tested against four numbers (x0 y0 x1 y1); 
 with a box are separate files (-box), so a query without one has no box filter to skip. Fuseki's answer carries the total; a
 QLever query cannot return a page and its total, so each page query has a count query beside it.
 
-Run: python3 gen.py   (writes queries/*.rq)
+Run: python3 gen.py   (writes queries/*.rq and queries/descriptions.json, each query's sqlib description)
 """
 
+import json
 from pathlib import Path
 
 OUT = Path(__file__).parent / "queries"
@@ -40,8 +41,7 @@ def text(marker: str, n: int, any_word: bool = False) -> str:
                       + " ; ".join(f"ts:contains [ ts:word ?000w{i} ]" for i in ws)
                       + " ; ts:contains [ ts:entity ?iri ; ts:score ?score ] }")
     if any_word and n == 2:
-        return ("  # Lucene's default operator is OR: a document matches either word, and scores the sum.\n"
-                f"  {{ {one([1])} }}\n  UNION\n  {{ {one([2])} }}\n")
+        return f"  {{ {one([1])} }}\n  UNION\n  {{ {one([2])} }}\n"
     return f"  {one(range(1, n + 1))}\n"
 
 
@@ -138,7 +138,6 @@ def documents(n: int, facet: bool = False, area: bool = False) -> str:
 SEIFA = """PREFIX qb: <http://purl.org/linked-data/cube#>
 PREFIX stat: <https://example.org/asgs/stat/def#>
 PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
-# area-seifa-deciles, with each SA1's SEIFA deciles (those of its SA2) from the view mv-sa1-seifa.
 SELECT ?index ?decile ?estimate ?low ?high ?regions WHERE {
   {
     SELECT ?index ?decile (SUM(?v * ?share) AS ?estimate) (SUM(?v * ?lo) AS ?low) (SUM(?v * ?hi) AS ?high)
@@ -163,14 +162,12 @@ ORDER BY ?index ?decile
 # query the geometry was an OPTIONAL, which QLever computed for every feature before it joined the
 # subjects (301,000 rows on the ACT slice, about 1 s nationally for any 15 IRIs); on its own the
 # geometry part joins the subjects first. ACT slice, 15 SA1s: 37 ms, now 4 ms and 16 ms.
-EXPORT = """# pattern-export-rdf for QLever, part 1 of 2: the subjects' own triples.
-CONSTRUCT { ?iris ?p ?o . } WHERE {
+EXPORT = """CONSTRUCT { ?iris ?p ?o . } WHERE {
   VALUES ?iris { UNDEF }
   ?iris ?p ?o .
 }
 """
-EXPORT_GEOMETRY = """# pattern-export-rdf for QLever, part 2 of 2: the triples of the subjects' geometries.
-PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+EXPORT_GEOMETRY = """PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 CONSTRUCT { ?g ?gp ?go . } WHERE {
   VALUES ?iris { UNDEF }
   ?iris geo:hasGeometry|geo:hasDefaultGeometry ?g .
@@ -179,12 +176,7 @@ CONSTRUCT { ?g ?gp ?go . } WHERE {
 """
 
 
-STUDY_AREA = """# QLever's version of pattern/kg/queries/study-area-of-source.rq, with the same parameter and answer.
-# The original reads GRAPH ?area { ?s ?p ?o } with ?area found by a join. QLever scans and sorts every
-# quad by graph for that (8.8 million on the ACT slice; it ran out of memory on the national KG's 247
-# million in every load of 2026-12-15). Only a constant graph name avoids the scan, and sqlib cannot
-# fill one there, so the view mv-study-area holds each study area's quads by the source it came from.
-PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
+STUDY_AREA = """PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
 CONSTRUCT { ?s ?p ?o } WHERE {
   VALUES ?source { UNDEF }
   SERVICE view:mv-study-area { [ view:column-source ?source ; view:column-s ?s ; view:column-p ?p ; view:column-o ?o ] }
@@ -198,8 +190,22 @@ CONSTRUCT { ?s ?p ?o } WHERE {
 ORDER = {True: " ORDER BY DESC(?score) ?iri", False: ""}
 
 
-def write(name: str, comment: str, select: str, body: str, tail: str) -> None:
-    (OUT / f"{name}.rq").write_text(f"{HEAD}# {comment}\n{select} WHERE {{\n{body}}}{tail}\n")
+# Each query's sqlib description, which library.mjs stores; the query texts carry no comments.
+DESCRIPTIONS = {
+    "area-seifa-deciles": "area-seifa-deciles, with each SA1's SEIFA deciles (those of its SA2) from the view mv-sa1-seifa.",
+    "pattern-export-rdf": "pattern-export-rdf for QLever, part 1 of 2: the subjects' own triples.",
+    "pattern-export-rdf-geometry": "pattern-export-rdf for QLever, part 2 of 2: the triples of the subjects' geometries.",
+    "study-area-of-source": "QLever's version of pattern/kg/queries/study-area-of-source.rq, with the same parameter and answer. "
+    "The original reads GRAPH ?area { ?s ?p ?o } with ?area found by a join. QLever scans and sorts every quad by graph for "
+    "that (8.8 million on the ACT slice; it ran out of memory on the national KG's 247 million in every load of 2026-12-15). "
+    "Only a constant graph name avoids the scan, and sqlib cannot fill one there, so the view mv-study-area holds each "
+    "study area's quads by the source it came from.",
+}
+
+
+def write(name: str, description: str, select: str, body: str, tail: str) -> None:
+    DESCRIPTIONS[name] = description
+    (OUT / f"{name}.rq").write_text(f"{HEAD}{select} WHERE {{\n{body}}}{tail}\n")
 
 
 def main() -> None:
@@ -207,7 +213,7 @@ def main() -> None:
     for f in OUT.glob("*.rq"):
         f.unlink()
     for n in (0, 1, 2):
-        w = f"{WORDS[n]} search words"
+        w = f"{WORDS[n]} search word" + ("" if n == 1 else "s")
         for box in (False, True):
           for anc in (False, True):
             sfx = f"{n}" + ("-box" if box else "") + ("-anc" if anc else "")
@@ -216,8 +222,8 @@ def main() -> None:
             write(f"features-query-{sfx}", f"features-query, {w}{where}: a page of features" + (", best score first." if n else "."),
                   "SELECT DISTINCT ?iri ?layer ?fid ?code ?score", b, ORDER[bool(n)] + " LIMIT 0001")
             write(f"features-count-{sfx}", f"features-query's total, {w}{where}.", "SELECT (COUNT(DISTINCT ?iri) AS ?total)", b, "")
-            write(f"features-facet-{sfx}", f"features-facet, {w}{where}: features per value of layer (pat:layer), entityType\n"
-                  "# (rdf:type), changeLabel (asgs:changeLabel) and ancSte (skos:broaderTransitive).",
+            write(f"features-facet-{sfx}", f"features-facet, {w}{where}: features per value of layer (pat:layer), entityType "
+                  "(rdf:type), changeLabel (asgs:changeLabel) and ancSte (skos:broaderTransitive).",
                   "SELECT ?field ?value (COUNT(DISTINCT ?iri) AS ?count)", features_facet(n, box, anc),
                   " GROUP BY ?field ?value")
           sfx = f"{n}-box" if box else f"{n}"
@@ -232,10 +238,11 @@ def main() -> None:
           sfx = f"{n}-area" if area else f"{n}"
           where = ", in an SA2" if area else ""
           b = documents(n, area=area)
-          write(f"documents-query-{sfx}", f"documents-query, {w}{where}: a page of documents, best score first.",
+          either = " Either word matches, as with Lucene's default operator OR, and a document scores the sum." if n == 2 else ""
+          write(f"documents-query-{sfx}", f"documents-query, {w}{where}: a page of documents, best score first.{either}",
                 "SELECT ?iri (SUM(?score) AS ?rank)", b, " GROUP BY ?iri ORDER BY DESC(?rank) ?iri LIMIT 0001")
-          write(f"documents-count-{sfx}", f"documents-query's total, {w}{where}.", "SELECT (COUNT(DISTINCT ?iri) AS ?total)", b, "")
-          write(f"documents-facet-{sfx}", f"documents-facet, {w}{where}: documents per type.",
+          write(f"documents-count-{sfx}", f"documents-query's total, {w}{where}.{either}", "SELECT (COUNT(DISTINCT ?iri) AS ?total)", b, "")
+          write(f"documents-facet-{sfx}", f"documents-facet, {w}{where}: documents per type.{either}",
                 "SELECT ?value (COUNT(DISTINCT ?iri) AS ?count)", documents(n, facet=True, area=area), " GROUP BY ?value")
     (OUT / "area-seifa-deciles.rq").write_text(SEIFA)
     (OUT / "pattern-export-rdf.rq").write_text(EXPORT)
@@ -243,6 +250,7 @@ def main() -> None:
     (OUT / "study-area-of-source.rq").write_text(STUDY_AREA)
     b = features(0, True)
     write("features-fids", "features-fids: the fids of the features in a box.", "SELECT DISTINCT ?fid", b, " LIMIT 0001")
+    (OUT / "descriptions.json").write_text(json.dumps(dict(sorted(DESCRIPTIONS.items())), indent=1, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

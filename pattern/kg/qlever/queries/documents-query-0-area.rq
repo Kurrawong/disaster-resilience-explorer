@@ -3,7 +3,6 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX qlv: <https://example.org/qlever#>
 PREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>
 PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
-# documents-query, no search words, in an SA2: a page of documents, best score first.
 SELECT ?iri (SUM(?score) AS ?rank) WHERE {
   VALUES ?class { UNDEF }
   VALUES ?type { UNDEF }

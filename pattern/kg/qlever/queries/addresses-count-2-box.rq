@@ -3,7 +3,6 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX qlv: <https://example.org/qlever#>
 PREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>
 PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
-# addresses-query's total, 2 search words, in a box.
 SELECT (COUNT(*) AS ?total) WHERE {
   VALUES ?000w1 { UNDEF }
   VALUES ?000w2 { UNDEF }

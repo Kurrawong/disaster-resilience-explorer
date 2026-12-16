@@ -3,7 +3,6 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX qlv: <https://example.org/qlever#>
 PREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>
 PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
-# features-query's total, no search words, in a box, under an ancestor.
 SELECT (COUNT(DISTINCT ?iri) AS ?total) WHERE {
   VALUES ?layer { UNDEF }
   VALUES ?fid { UNDEF }

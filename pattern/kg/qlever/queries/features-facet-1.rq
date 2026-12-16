@@ -3,8 +3,6 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX qlv: <https://example.org/qlever#>
 PREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>
 PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
-# features-facet, 1 search words: features per value of layer (pat:layer), entityType
-# (rdf:type), changeLabel (asgs:changeLabel) and ancSte (skos:broaderTransitive).
 SELECT ?field ?value (COUNT(DISTINCT ?iri) AS ?count) WHERE {
   VALUES ?000w1 { UNDEF }
   VALUES ?fid { UNDEF }

@@ -3,7 +3,6 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX qlv: <https://example.org/qlever#>
 PREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>
 PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
-# features-query, 2 search words, in a box: a page of features, best score first.
 SELECT DISTINCT ?iri ?layer ?fid ?code ?score WHERE {
   VALUES ?000w1 { UNDEF }
   VALUES ?000w2 { UNDEF }

@@ -1,7 +1,6 @@
 PREFIX qb: <http://purl.org/linked-data/cube#>
 PREFIX stat: <https://example.org/asgs/stat/def#>
 PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
-# area-seifa-deciles, with each SA1's SEIFA deciles (those of its SA2) from the view mv-sa1-seifa.
 SELECT ?index ?decile ?estimate ?low ?high ?regions WHERE {
   {
     SELECT ?index ?decile (SUM(?v * ?share) AS ?estimate) (SUM(?v * ?lo) AS ?low) (SUM(?v * ?hi) AS ?high)

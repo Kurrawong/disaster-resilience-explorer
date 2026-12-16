@@ -3,7 +3,6 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX qlv: <https://example.org/qlever#>
 PREFIX ts: <https://qlever.cs.uni-freiburg.de/textSearch/>
 PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
-# addresses-query, no search words: a page of G-NAF addresses.
 SELECT ?iri ?fid ?score WHERE {
   VALUES ?ste { UNDEF }
   BIND (0 AS ?score)

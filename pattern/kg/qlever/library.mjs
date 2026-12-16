@@ -3,7 +3,7 @@
 // library `urn:asgs-pattern:library:qlever-bench`, and each queries/*.rq as a query of it. The
 // Fuseki side of the benchmark ran the stored queries of the library `urn:asgs-pattern:library:kg`
 // (pattern/kg/bootstrap.mjs). Idempotent: running it again adds a version only where a text changed,
-// and deletes a query whose file is gone.
+// updates a description that changed, and deletes a query whose file is gone.
 //
 //   SQLIB_URL=http://127.0.0.1:3035 node pattern/kg/qlever/library.mjs
 import { readFileSync, readdirSync } from 'node:fs';
@@ -33,10 +33,11 @@ async function ensure(path, body) {
   return 'created';
 }
 
-/** Each queries/*.rq: its name, text and description (its first comment line). */
+/** Each queries/*.rq: its name, text and description (queries/descriptions.json, which gen.py writes). */
+const descriptions = JSON.parse(readFileSync(join(here, 'queries', 'descriptions.json'), 'utf8'));
 const texts = new Map(readdirSync(join(here, 'queries')).filter((f) => f.endsWith('.rq')).sort().map((f) => {
-  const text = readFileSync(join(here, 'queries', f), 'utf8');
-  return [f.slice(0, -3), { text, description: text.match(/^# (.*)$/m)?.[1] ?? '' }];
+  const name = f.slice(0, -3);
+  return [name, { text: readFileSync(join(here, 'queries', f), 'utf8'), description: descriptions[name] ?? '' }];
 }));
 
 const report = {
@@ -59,6 +60,10 @@ const report = {
 for (const [name, { text, description }] of texts) {
   const id = queryId(name);
   let outcome = await ensure('/queries', { id, name, description, isPartOf: [LIBRARY], defaultBackend: BACKEND });
+  if (outcome === 'unchanged' && (await call('GET', `/queries/${at(id)}`))?.description !== description) {
+    await call('PUT', `/queries/${at(id)}`, { description });
+    outcome = 'described';
+  }
   const versions = (await call('GET', `/queries/${at(id)}/versions`)) ?? [];
   if (versions.at(-1)?.queryString !== text) {
     await call('POST', `/queries/${at(id)}/versions`, { queryVersion: { queryString: text, comment: 'pattern/kg/qlever/library.mjs' } });
