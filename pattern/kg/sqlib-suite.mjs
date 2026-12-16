@@ -21,9 +21,10 @@ const query = name => `urn:asgs-pattern:query:${name}`;
 const F = 'urn:jena:lucene:field#';
 
 /** name, query, arguments (one VALUES variable each), budget in ms, golden comparison or smoke. */
-const FT = ['fields', 'query', 'filter', 'sort', 'limit', 'offset', 'after'];
-const FF = ['fields', 'query', 'facets', 'filter', 'maxValues'];
-const DQ = ['fields', 'query', 'filter', 'sort', 'limit', 'offset'];
+const FT = ['index', 'fields', 'query', 'filter', 'sort', 'limit', 'offset', 'after'];
+const FF = ['index', 'fields', 'query', 'facets', 'filter', 'maxValues'];
+const FD = ['fields', 'query', 'facets', 'filter', 'maxValues'];
+const DQ = ['index', 'fields', 'query', 'filter', 'sort', 'limit', 'offset'];
 const FIDS = ['fields', 'query', 'filter', 'limit'];
 const NAME_FIELDS = JSON.stringify([F + 'label', F + 'labelPrefix', F + 'codePrefix']);
 const eq = (field, v) => ({ op: '=', args: [{ property: F + field }, v] });
@@ -31,9 +32,9 @@ const cql = (...xs) => JSON.stringify(xs.length === 1 ? xs[0] : { op: 'and', arg
 
 /** name, query, arguments (tuple: the query's one VALUES row), budget in ms, golden comparison or smoke. */
 const CASES = [
-  { name: 'gold-rush-types', query: 'documents-facet', tuple: FF, args: { query: '"gold rush"', facets: JSON.stringify([F + 'docType']) }, budget: 500, golden: true,
+  { name: 'gold-rush-types', query: 'facet', tuple: FF, args: { index: 'instance', query: '"gold rush"', facets: JSON.stringify([F + 'docType']) }, budget: 500, golden: true,
     description: 'The phrase "gold rush" matches 265 Wikipedia articles and 238 heritage places (5 of them Queensland).' },
-  { name: 'all-types', query: 'documents-facet', tuple: FF, args: { query: '*', facets: JSON.stringify([F + 'docType']) }, budget: 500, golden: true,
+  { name: 'all-types', query: 'facet', tuple: FF, args: { index: 'instance', query: '*', facets: JSON.stringify([F + 'docType']) }, budget: 500, golden: true,
     description: '12,400 articles, 4,226 heritage places (1,797 Queensland), 673 disaster events and 260 classification items in the documents index.' },
   { name: 'canadian-article', query: 'documents-item', args: { item: 'https://example.org/asgs/text/wikipedia/Q5029628' }, budget: 300, golden: true,
     description: 'The article on Canadian, Victoria: its attributes, suburb and SA2.' },
@@ -51,7 +52,7 @@ const CASES = [
   { name: 'sydney-mesh-block-fids', query: 'features-fids', tuple: FIDS,
     args: { filter: cql(eq('layer', 'mb'), { op: 's_intersects', args: [{ property: F + 'location' }, { bbox: [150.6, -34.1, 151.4, -33.6] }] }) }, budget: 2000,
     description: 'Every Mesh Block fid in the Sydney region box (about 54,000), from the fidKey doc value.' },
-  { name: 'mesh-blocks-per-sa3', query: 'features-facet-drilldown', tuple: FF, args: { filter: cql(eq('layer', 'mb')), facets: JSON.stringify([F + 'ancSa3']) }, budget: 2000,
+  { name: 'mesh-blocks-per-sa3', query: 'features-facet-drilldown', tuple: FD, args: { filter: cql(eq('layer', 'mb')), facets: JSON.stringify([F + 'ancSa3']) }, budget: 2000,
     description: 'Mesh Blocks per SA3 for all of Australia, the area-shading overview.' },
   { name: 'canadian-text', query: 'documents-text', args: { item: 'https://example.org/asgs/text/wikipedia/Q5029628' }, budget: 300,
     description: 'The full text of one item, as the item panel fetches it.' },

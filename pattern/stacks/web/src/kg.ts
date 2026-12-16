@@ -234,7 +234,7 @@ export class Kg {
   async facets(f: BriefFilter, ancestorLevel = "sa4", signal?: AbortSignal): Promise<Record<string, FacetValue[]>> {
     const anc = `anc${ancestorLevel[0].toUpperCase()}${ancestorLevel.slice(1)}`;
     const facets = JSON.stringify(["layer", "entityType", "changeLabel", anc].map((x) => F + x));
-    const rows = await this.rows("features-facet", this.params(f, { facets }), signal);
+    const rows = await this.rows("facet", this.params(f, { index: "reference", facets }), signal);
     const out: Record<string, FacetValue[]> = {};
     for (const r of rows) {
       const name = r.field.replace(/^.*#/, "");
@@ -315,13 +315,13 @@ export class Kg {
       const totals = await Promise.all(types.map((type) => this.articles(text, scope, 1, type, signal).then((r) => r.total)));
       return Object.fromEntries(types.map((type, i) => [type, totals[i]]));
     }
-    const rows = await this.rows("documents-facet", { ...this.docParams(text, scope), facets: JSON.stringify([`${F}docType`]) }, signal);
+    const rows = await this.rows("facet", { ...this.docParams(text, scope), index: "instance", facets: JSON.stringify([`${F}docType`]) }, signal);
     return Object.fromEntries(rows.filter((r) => r.field.endsWith("docType")).map((r) => [r.value, Number(r.count)]));
   }
 
   /** Matching items of one type per state, sideways (the State facet of a text list). */
   async textStateCounts(text: string, scope: ArticleScope | null, type: string, signal?: AbortSignal): Promise<Record<string, number>> {
-    const rows = await this.rows("documents-facet", { ...this.docParams(text, scope, type), facets: JSON.stringify([`${F}docSte`]) }, signal);
+    const rows = await this.rows("facet", { ...this.docParams(text, scope, type), index: "instance", facets: JSON.stringify([`${F}docSte`]) }, signal);
     return Object.fromEntries(rows.filter((r) => r.field.endsWith("docSte")).map((r) => [r.value, Number(r.count)]));
   }
 
@@ -459,14 +459,14 @@ export class Kg {
   /** Every classification item with its title, from the reference index. */
   async classificationItems(): Promise<[string, string][]> {
     const filter = and([eqOrIn("docType", [CLASSIFICATION_ITEM])]);
-    const rows = (await this.rows("reference-documents-query", { filter, limit: "1000" })).filter((r) => r.iri);
+    const rows = (await this.rows("documents-query", { index: "reference", filter, limit: "1000" })).filter((r) => r.iri);
     const names = await this.names.many(rows.map((r) => r.iri));
     return rows.map((r) => [r.iri, names.get(r.iri) || r.iri]);
   }
 
   /** Classification items whose text matches, ranked (the Statistics group of the Results facet). */
   async matchingItems(text: string, signal?: AbortSignal): Promise<string[]> {
-    const rows = await this.rows("reference-documents-query", { ...this.docParams(text, null, CLASSIFICATION_ITEM, true), limit: "40" }, signal);
+    const rows = await this.rows("documents-query", { ...this.docParams(text, null, CLASSIFICATION_ITEM, true), index: "reference", limit: "40" }, signal);
     return rows.filter((r) => r.iri).map((r) => r.iri);
   }
 

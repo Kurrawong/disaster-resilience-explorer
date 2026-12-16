@@ -85,7 +85,7 @@ function mapped(name, p) {
   const base = { fields: FEATURE_FIELDS, query: p.q ?? '*', filter: cqlOf(p) };
   switch (name) {
     case 'pattern-search': return ['features-query', { ...base, limit: p.pageSize ?? 50, after: p.after ?? '*' }, null];
-    case 'pattern-facets': return ['features-facet', { ...base, facets: JSON.stringify([F + 'layer', F + 'entityType', F + 'changeLabel', anc(p.ancestorLevel ?? 'sa4'),
+    case 'pattern-facets': return ['facet', { ...base, index: 'reference', facets: JSON.stringify([F + 'layer', F + 'entityType', F + 'changeLabel', anc(p.ancestorLevel ?? 'sa4'),
       { field: F + 'area', ranges: [null, 0.01, 0.1, 1, 10, 100, 1000, 10000, null] }]) }, null];
     case 'pattern-cell-counts': return ['features-facet-drilldown', { ...base, facets: JSON.stringify([F + `cell${p.res ?? 6}`]) }, 'cell'];
     case 'pattern-area-counts': return ['features-facet-drilldown', { ...base, facets: JSON.stringify([anc(p.level ?? 'sa2')]) }, 'area'];

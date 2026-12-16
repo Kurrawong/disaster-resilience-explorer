@@ -26,21 +26,22 @@ const QUERY = s('Lucene query string over the fields (analysed text, phrases in 
 const FIELDS = idx => s(`The fields the query searches: a JSON list of field IRIs, or "default". The page uses ${idx}.`);
 const CQL = idx => s(`CQL2-JSON filter over the ${idx} index fields (field IRIs ${F}<name>), built by the caller: and, or, not, =, in, <, <=, >, >=, s_intersects with a bbox. Default none.`);
 const FEATURE_FIELDS = `["${F}label","${F}labelPrefix","${F}codePrefix"] (name, name prefixes, code prefixes)`;
+const INDEX = d => s(`The Lucene index: "reference" (features, search regions, classification items) or "instance" (text items, G-NAF addresses). Default ${d}.`);
 const DOC_FIELDS = `["${F}docTitle","${F}docAbstract","${F}docBody"]`;
 
 /** The tool object of each query: name = file name, its own parameters. */
 export const TOOLS = {
   'features-query': {
-    description: 'Features by a Lucene query, every luc:query argument as one VALUES row: fields, query, filter, sort, limit, offset, after. Returns the total and one page of (iri, layer, fid, code); fid is empty for suburbs and councils (layers sal and lga), which have none. Names come from the label cache, or the labels query. Page by cursor: after "*" for the first page, then the last row\'s cursor. Defaults: fields "default", query "*", no filter, no sort, limit 50, offset 0.',
-    params: { fields: FIELDS(FEATURE_FIELDS), query: QUERY, filter: CQL('reference'),
+    description: 'Features by a Lucene query, every luc:query argument as one VALUES row: index, fields, query, filter, sort, limit, offset, after. Returns the total and one page of (iri, layer, fid, code); fid is empty for suburbs and councils (layers sal and lga), which have none. Names come from the label cache, or the labels query. Page by cursor: after "*" for the first page, then the last row\'s cursor. Defaults: fields "default", query "*", no filter, no sort, limit 50, offset 0.',
+    params: { index: INDEX('"reference"'), fields: FIELDS(FEATURE_FIELDS), query: QUERY, filter: CQL('reference'),
       sort: s('Sort spec, as luc:query takes it. Default by score.'), limit: int('Rows, default 50.'),
       offset: int('Rows to skip, default 0.'), after: s('Cursor from the last row of the previous page, or "*".') },
   },
-  'features-facet': {
-    description: 'Facet counts over the reference index, every luc:facet argument as one VALUES row: fields, query, facets, filter, maxValues. Sideways: a field the filter selects on is counted without its own selection, as a filter panel wants; features-facet-drilldown counts under the whole filter. Defaults: facets the layer field, maxValues 0 (all).',
-    params: { fields: FIELDS(FEATURE_FIELDS), query: QUERY,
-      facets: s(`JSON list of the fields to count, or range objects, such as ["${F}layer",{"field":"${F}area","ranges":[null,1,10,null]}].`),
-      filter: CQL('reference'), maxValues: int('Most values per facet, default 0 (all).') },
+  'facet': {
+    description: 'Facet counts over one Lucene index, every luc:facet argument as one VALUES row: index, fields, query, facets, filter, maxValues. Sideways: a field the filter selects on is counted without its own selection, as a filter panel wants; features-facet-drilldown counts under the whole filter. A field the index does not hold gives no rows. Defaults: index "reference", facets the layer field, maxValues 0 (all).',
+    params: { index: INDEX('"reference"'), fields: s('The fields the query searches: a JSON list of field IRIs, or "default".'), query: QUERY,
+      facets: s(`JSON list of the fields to count, or range objects, such as ["${F}layer",{"field":"${F}area","ranges":[null,1,10,null]}] or ["${F}docType","${F}docSte"].`),
+      filter: s(`CQL2-JSON filter over the index's fields (field IRIs ${F}<name>), built by the caller. Default none.`), maxValues: int('Most values per facet, default 0 (all).') },
   },
   'features-facet-drilldown': {
     description: 'Facet counts over the reference index under the whole filter (drill-down), every luc:facet argument as one VALUES row: fields, query, facets, filter, maxValues. Counts per area (an ancestor field such as ancSa3) or per cell (cell5 to cell8) for the map. luc:facet takes the count mode only as a constant, hence its own query.',
@@ -56,20 +57,9 @@ export const TOOLS = {
     params: { filter: { ...CQL('reference'), required: true } },
   },
   'documents-query': {
-    description: 'Text items (articles, heritage places, disaster events) in the instance index by a Lucene query, every luc:query argument as one VALUES row: fields, query, filter, sort, limit, offset. The instance index also holds G-NAF addresses, so a caller that wants text items only filters docType to the text types. Returns the total and one page of (iri, url, score, chars), ranked by BM25. Titles come from the label cache, or the labels query. Defaults: fields "default" (title, abstract and body), query "*", no filter, limit 50, offset 0.',
-    params: { fields: FIELDS(DOC_FIELDS), query: QUERY, filter: CQL('instance'),
+    description: 'Documents by a Lucene query over their text fields, every luc:query argument as one VALUES row: index, fields, query, filter, sort, limit, offset. Index "instance" holds the text items (articles, heritage places, disaster events) and G-NAF addresses, so a caller that wants text items only filters docType to the text types; index "reference" holds the classification items (filter docType = https://example.org/asgs/stat/def#ClassificationItem). Returns the total and one page of (iri, url, score, chars), ranked by BM25. Titles come from the label cache, or the labels query. Defaults: index "instance", fields "default" (title, abstract and body), query "*", no filter, limit 50, offset 0.',
+    params: { index: INDEX('"instance"'), fields: FIELDS(DOC_FIELDS), query: QUERY, filter: CQL('instance'),
       sort: s('Sort spec, as luc:query takes it. Default by score.'), limit: int('Rows, default 50.'), offset: int('Rows to skip, default 0.') },
-  },
-  'reference-documents-query': {
-    description: 'Classification items (stat:ClassificationItem, the items of the statistics datasets) in the reference index by a Lucene query over their text fields, every luc:query argument as one VALUES row: fields, query, filter, sort, limit, offset. The same query as documents-query, on the index that also holds the regions, so filter docType = https://example.org/asgs/stat/def#ClassificationItem. Returns the total and one page of (iri, url, score, chars), ranked by BM25. Titles come from the label cache, or the labels query. Defaults: fields "default", query "*", no filter, limit 50, offset 0.',
-    params: { fields: FIELDS(DOC_FIELDS), query: QUERY, filter: CQL('reference'),
-      sort: s('Sort spec, as luc:query takes it. Default by score.'), limit: int('Rows, default 50.'), offset: int('Rows to skip, default 0.') },
-  },
-  'documents-facet': {
-    description: 'Facet counts over the instance index, every luc:facet argument as one VALUES row: fields, query, facets, filter, maxValues. An item counts once in each area its region touches. The index also holds G-NAF addresses (docType https://example.org/asgs/gnaf/def#Address): filter docType to the text types to count text items only. Sideways. Defaults: facets the docType field, maxValues 0 (all).',
-    params: { fields: FIELDS(DOC_FIELDS), query: QUERY,
-      facets: s(`JSON list of the fields to count, such as ["${F}docType","${F}docSte"].`),
-      filter: CQL('instance'), maxValues: int('Most values per facet, default 0 (all).') },
   },
   'documents-item': {
     description: 'One text item by IRI (article, heritage place or disaster event), as rows of (p, value, class, fid, measure): its type, title, url, revision, license, modified, abstract, chars, source and matchedBy by predicate; notes, vhrNumber, address, status, registeredOn, theme, category, architect and municipality for places; eventType, startDate, endDate and linkedBy for events; the suburb, council, Mesh Block or state it links to (dcterms:spatial, with class); the SA2s it touches (p empty, value the SA2, fid its fid); impacts (plc:impact, measure and amount). Names of linked regions come from the label cache. No body text.',
@@ -103,8 +93,8 @@ export const TOOLS = {
     params: { region: { kind: 'iri', description: 'The region IRI, such as https://example.org/asgs/ed4/sal/20001.', required: true } },
   },
   'addresses-query': {
-    description: 'G-NAF principal addresses by a Lucene query over the instance index (label and alias labels), which also holds text items, so filter docType = https://example.org/asgs/gnaf/def#Address; every luc:query argument as one VALUES row: fields, query, filter, sort, limit, offset, after. Returns the total and one page of (iri, fid, label, mb), the page read from the KG by IRI. The filter can use addrMb, addrSa1 to addrSte, addrSal, addrLga and s_intersects on addrLocation with a bbox. Defaults: fields "default", query "*", no filter, limit 20.',
-    params: { fields: FIELDS(`["${F}addrLabel"]`), query: QUERY, filter: CQL('instance'),
+    description: 'G-NAF principal addresses by a Lucene query over the instance index (label and alias labels), which also holds text items, so filter docType = https://example.org/asgs/gnaf/def#Address; every luc:query argument as one VALUES row: index, fields, query, filter, sort, limit, offset, after. Returns the total and one page of (iri, fid, label, mb), the page read from the KG by IRI. The filter can use addrMb, addrSa1 to addrSte, addrSal, addrLga and s_intersects on addrLocation with a bbox. Defaults: fields "default", query "*", no filter, limit 20.',
+    params: { index: INDEX('"instance"'), fields: FIELDS(`["${F}addrLabel"]`), query: QUERY, filter: CQL('instance'),
       sort: s('Sort spec, as luc:query takes it. Default by score.'), limit: int('Rows, default 20.'),
       offset: int('Rows to skip, default 0.'), after: s('Cursor from the last row of the previous page, or "*".') },
   },
@@ -285,8 +275,14 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
   const all = (await call('GET', `/queries/?library=${at(LIBRARY)}&limit=500`)) ?? [];
   for (const q of all.items ?? all) {
     if (q.id?.startsWith(queryId('')) && !names.has(q.name)) {
-      await call('DELETE', `/queries/${at(q.id)}`);
-      report.queries[q.name] = 'deleted';
+      // An environment that pins one of its versions keeps the query: sqlib refuses the delete (409).
+      try {
+        await call('DELETE', `/queries/${at(q.id)}`);
+        report.queries[q.name] = 'deleted';
+      } catch (e) {
+        if (!/→ 409:/.test(e.message)) throw e;
+        report.queries[q.name] = 'kept: an environment pins it';
+      }
     }
   }
   console.log(JSON.stringify(report, null, 2));

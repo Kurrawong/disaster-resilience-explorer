@@ -4,7 +4,8 @@ PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX luc: <urn:jena:lucene:index#>
 SELECT ?total ?rank ?cursor ?iri ?fid ?label ?mb WHERE {
-  VALUES (?fields ?query ?filter ?sort ?limit ?offset ?after) { (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF) }
+  VALUES (?index ?fields ?query ?filter ?sort ?limit ?offset ?after) { (UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF UNDEF) }
+  BIND (COALESCE(STR(?index), "instance") AS ?ix)
   BIND (COALESCE(STR(?fields), "default") AS ?f)
   BIND (IF(BOUND(?query) && STR(?query) != "", STR(?query), "*") AS ?q)
   BIND (COALESCE(STR(?filter), "") AS ?c)
@@ -12,7 +13,7 @@ SELECT ?total ?rank ?cursor ?iri ?fid ?label ?mb WHERE {
   BIND (COALESCE(xsd:integer(?limit), 20) AS ?n)
   BIND (COALESCE(xsd:integer(?offset), 0) AS ?o)
   BIND (IF(BOUND(?after) && STR(?after) != "", STR(?after), "*") AS ?cur)
-  (?hit ?iri ?score ?total ?rank ?cursor) luc:query ("instance" ?f ?q ?c ?s ?n ?o ?cur) .
+  (?hit ?iri ?score ?total ?rank ?cursor) luc:query (?ix ?f ?q ?c ?s ?n ?o ?cur) .
   ?iri rdfs:label ?label ; pat:fid ?fid .
   OPTIONAL { ?iri dcterms:spatial ?mb }
 } ORDER BY ?rank

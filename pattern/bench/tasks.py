@@ -95,9 +95,10 @@ def doc_query_text(form: dict) -> str:
     return f" {op.upper()} ".join(w)
 
 
-SEARCH = ["fields", "query", "filter", "sort", "limit", "offset", "after"]
-FACET = ["fields", "query", "facets", "filter", "maxValues"]
-DOCQ = ["fields", "query", "filter", "sort", "limit", "offset"]
+SEARCH = ["index", "fields", "query", "filter", "sort", "limit", "offset", "after"]
+FACET = ["index", "fields", "query", "facets", "filter", "maxValues"]
+DRILLDOWN = ["fields", "query", "facets", "filter", "maxValues"]
+DOCQ = ["index", "fields", "query", "filter", "sort", "limit", "offset"]
 
 
 def fuseki_steps(task: str, form: dict) -> list[Step]:
@@ -107,14 +108,14 @@ def fuseki_steps(task: str, form: dict) -> list[Step]:
             "fields": FEATURE_FIELDS, "query": fuseki_query_text(form), "filter": cql(form),
             "sort": json.dumps({"field": F + "code"}), "limit": PAGE})])]
     if t in ("K2", "K6"):
-        return [Step(KG + "features-facet", [fuseki_values(FACET, {
-            "fields": FEATURE_FIELDS, "query": fuseki_query_text(form), "filter": cql(form),
+        return [Step(KG + "facet", [fuseki_values(FACET, {
+            "index": "reference", "fields": FEATURE_FIELDS, "query": fuseki_query_text(form), "filter": cql(form),
             "facets": json.dumps([F + x for x in form.get("facets", K2_FACETS)])})], role="facets")]
     if t == "K3":
         return [Step(KG + "features-fids", [fuseki_values(["fields", "query", "filter", "limit"], {
             "fields": FEATURE_FIELDS, "query": "*", "filter": cql(form), "limit": form["budget"]})], role="fids")]
     if t in ("K4", "K5"):
-        return [Step(KG + "features-facet-drilldown", [fuseki_values(FACET, {
+        return [Step(KG + "features-facet-drilldown", [fuseki_values(DRILLDOWN, {
             "fields": FEATURE_FIELDS, "query": fuseki_query_text(form), "filter": cql(form),
             "facets": json.dumps([F + form["count"]])})], role="counts")]
     if t == "K7":
@@ -132,8 +133,8 @@ def fuseki_steps(task: str, form: dict) -> list[Step]:
         return [Step(KG + "documents-query", [fuseki_values(DOCQ, {
             "fields": DOC_FIELDS, "query": doc_query_text(form), "filter": filt, "limit": DOC_PAGE})])]
     if t == "W2":
-        return [Step(KG + "documents-facet", [fuseki_values(FACET, {
-            "fields": DOC_FIELDS, "query": doc_query_text(form),
+        return [Step(KG + "facet", [fuseki_values(FACET, {
+            "index": "instance", "fields": DOC_FIELDS, "query": doc_query_text(form),
             "facets": json.dumps([F + x for x in W2_FACETS])})], role="facets")]
     if t == "W4":
         return [Step(KG + "documents-item-fids", [slot(["item"], [[iri(form["item"])]])], role="fids")]

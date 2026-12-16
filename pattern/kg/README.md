@@ -80,8 +80,8 @@ three indexes before it (`features`, `documents`, `addresses`); their fields and
 
 | Index | Holds | Stored queries |
 | --- | --- | --- |
-| `reference` | regions, suburbs and councils (`features` before); classification items | `features-*`, `pattern-feature`, `item-values`, `reference-documents-query` |
-| `instance` | text items, places and events (`documents` before); G-NAF addresses (`addresses` before) | `documents-query`, `documents-facet`, `addresses-query`, `addresses-fids` |
+| `reference` | regions, suburbs and councils (`features` before); classification items | `features-query`, `features-facet-drilldown`, `features-fids`, `pattern-feature`, `item-values`; `documents-query` and `facet` with `index=reference` |
+| `instance` | text items, places and events (`documents` before); G-NAF addresses (`addresses` before) | `addresses-query`, `addresses-fids`; `documents-query` and `facet` with `index=instance` |
 
 An address also indexes its `rdf:type` as `docType`. A caller filters `docType` to the text types
 for a text search, and to `gnaf:Address` for an address search. The benchmark in
@@ -139,7 +139,7 @@ One Lucene document per `geo:Feature`. Every field below is in `config.ttl`.
   over a filter, which the flat field gives in one call. A hierarchy level is
   also never counted sideways (fork docs, "Which fields are counted
   sideways").
-- **Sideways counts are the fork default.** `features-facet` uses them; with
+- **Sideways counts are the fork default.** `facet` uses them; with
   `layer=sa2` the layer facet still shows the other layers. Cell and area
   counts use `"drilldown"`, so they equal a `GROUP BY` over the result set.
 - **The ancestor at one level is a field of its own.** A value constraint
@@ -282,8 +282,8 @@ of article text apart from the region names in `features`.
 | `docSte` | keyword, facetable, multi | `( dcterms:spatial geo:sfWithin )`, `/ste/` | count and filter by state |
 | `docSa4`, `docSa3`, `docSa2` | keyword, facetable, multi | `( dcterms:spatial asgs:overlaps )`, `/<level>/` | count and filter by area; an article counts in each area its region overlaps |
 
-Two stored queries use it: `documents-query` (BM25 page with total) and
-`documents-facet` (counts by type, state, SA4 and SA2). Both take the fields,
+Two stored queries use it with `index=instance`: `documents-query` (BM25 page with total) and
+`facet` (counts by type, state, SA4 and SA2). Both take the fields,
 the Lucene query string and a CQL2-JSON filter as values ([API.md](API.md)). `documents-item` gives one item's attributes, the region
 it links to and the SA2s it touches, with a heritage place's terms and an event's
 impacts; `documents-item-fids` gives the Mesh Block fids of that region. The Area
@@ -324,5 +324,5 @@ gave the same 265 articles and the same top three
   per-field weight.
 - `luc:query` has no highlighting yet (`?snippet` is reserved), so the page
   shows no snippets.
-- `documents-facet` counts an article once in each SA4 and SA2 that its SAL
+- `facet` on the instance index counts an article once in each SA4 and SA2 that its SAL
   or LGA overlaps, so SA counts sum to more than the total.
