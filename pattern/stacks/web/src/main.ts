@@ -31,7 +31,8 @@ import { GnafFiles, columnLabel, type GnafRecord } from "./addresses.ts";
 import { IdSet } from "../../../web/src/id-set.ts";
 import type { Inspector } from "./inspector.ts";
 import { ProvenancePanel } from "./provenance.ts";
-import { StudyPanel, type TraceStep, fromHazard, fromPoint, fromShape, fromWkt, type Cluster, type SituationMap, type StudyInput } from "./study.ts";
+import { StudyPanel, type TraceStep, fromHazard, fromPoint, fromShape, fromWkt, shapeName, type Cluster, type SituationMap, type StudyInput } from "./study.ts";
+import { apportion, areaShare, polysOf, shapePolys, type Apportioned } from "./whatshere.ts";
 import { AREAS_FETCH, COLOUR_BY, DAMAGE, PLACE_KINDS, csv, forgetStudy, inside, keepStudy, loadStudies, pointOf, studyId, type HazardArea, type PlaceKind, type PlacePoint, type SavedStudy } from "./studyui.ts";
 import { STATES, at, cqlFor, newAdvanced, newCond, parentOf, parseAdvanced, pinnedLayer, renderAdvanced, stateIri, type Advanced, type Cond, type Group, type Op } from "./advanced.ts";
 import { startCounting } from "./metrics.ts";
@@ -223,6 +224,28 @@ const placeCard = document.getElementById("placecard")!;
 const card = { open: null as PlaceKind | null, folded: false, counts: new Map<PlaceKind, PlacePoint[]>(), names: new Map<string, string>() };
 let namedHit: { layer: string; code: string; iri: string; label: string; detail: (FeatureDetail & { areaKm2?: number | null }) | null; mbs: IdSet | null } | null = null;
 
+/** What's here for the drawn area (decision drawn-area-whats-here-async-share): whether its panel is
+ *  wanted, the level listed, the regions whose box meets the area, and each region's share inside. */
+type HereLevel = "lga" | "sa2" | "sa1";
+const WH_LEVELS: HereLevel[] = ["lga", "sa2", "sa1"];
+const HERE_SIZE = 200;
+const wh = {
+  open: false,
+  level: "sa2" as HereLevel,
+  /** The shape and level the rows are for, as JSON. */
+  key: "",
+  rows: null as BriefHit[] | null,
+  total: 0,
+  error: null as string | null,
+  places: null as Map<PlaceKind, number> | null,
+  apportion: null as null | { state: "run" } | { state: "done"; r: Apportioned; names: Map<string, string> } | { state: "fail"; error: string },
+};
+/** Region shares inside the drawn area, by the shape's JSON and the region's IRI; null when its geometry could not be read. */
+const shares = new Map<string, Promise<number | null>>();
+const shareNow = new Map<string, number | null>();
+/** sqlib's API base, for the stored queries run through /execute. */
+let kgApi = "";
+
 // ------------------------------------------------------------------ boot
 
 async function main() {
@@ -237,6 +260,7 @@ async function main() {
     fetch(stacks + "stacks.json").then((r) => r.json() as Promise<StacksManifest>),
   ]);
   stacksManifest = sm;
+  kgApi = api;
   kg = app.kg = new Kg(api, data + (manifest.provenance?.json ?? "prov.json"));
   prov = new ProvenancePanel($("#prov"), kg, () => study.clearPick(), (iri) => study.describe(iri));
   // The place card and the legend keep above the provenance panel, open, collapsed or hidden.
@@ -346,6 +370,7 @@ async function main() {
     adapter.setScope(shape);
     renderTools();
     scheduleRefresh();
+    openHere();
     if (study.isOpen) { studyStem = null; const inp = fromShape(shape); study.open(inp, false, studyId(inp, null)); }
   });
   adapter.on("menu", (at, px) => openMenu(at, px));
@@ -1833,6 +1858,188 @@ function renderScope() {
   b.textContent = sc.kind === "view" ? "Map view" : sc.kind === "all" ? "Everywhere" : sc.kind === "area" ? sc.label : "Drawn area";
   b.dataset.kind = sc.kind;
   b.title = sc.kind === "all" ? "Search the map view only" : "Search everywhere";
+  // A drawn area shows as the chip beside the search box (decision drawn-area-scope-chip).
+  const chip = $("#areachip");
+  chip.hidden = sc.kind !== "drawn";
+  b.hidden = sc.kind === "drawn";
+  if (sc.kind === "drawn") {
+    const n = `Area: ${sc.name || "Drawn area"}`;
+    $("#areachip-open").textContent = n;
+    $("#areachip-open").title = n;
+  }
+}
+
+// ------------------------------------------------------------------ what's here (whatshere.ts)
+
+const drawnShape = () => (S.scope.kind === "drawn" ? S.scope.shape : null);
+const shapeKey = () => JSON.stringify(drawnShape());
+
+/** The drawn area's panel shows: wanted, and no region, article or address open over it. */
+const hereShown = () => wh.open && !!drawnShape() && !S.sel && !S.named && !S.art && !S.addr;
+
+/** Open What's here for the drawn area, over any region, article or address open in the detail panel. */
+function openHere() {
+  if (!drawnShape()) return;
+  wh.open = true;
+  if (S.addr) clearAddress();
+  if (S.art) { S.art = null; article = null; articleMbs = null; scheduleHits(0); }
+  if (S.named) { S.named = null; namedHit = null; scheduleHits(0); }
+  if (S.sel) { S.sel = null; detail = null; adapter.setSelection(null); }
+  syncUrl();
+  renderDetail();
+  renderLeft();
+  void loadHere();
+}
+
+/** Clear the drawn area: the page goes back to the map view, with no area (the chip's ×). */
+function clearDrawn() {
+  wh.open = false;
+  wh.key = "";
+  wh.rows = null;
+  wh.places = null;
+  wh.apportion = null;
+  unscope("view");
+  renderDetail();
+  renderLeft();
+}
+
+/** A region's share of area inside the drawn area: its WKT from the KG, then scanlines in the browser. */
+function shareOf(iri: string): Promise<number | null> {
+  const shape = drawnShape();
+  if (!shape) return Promise.resolve(null);
+  const k = `${shapeKey()}|${iri}`;
+  let p = shares.get(k);
+  if (!p) {
+    p = kg.featureWkt(iri).then((wkt) => {
+      const g = wkt ? fromWkt("", wkt)?.geometry : null;
+      return g ? areaShare(polysOf(g), shapePolys(shape)) : null;
+    }).catch(() => null).then((v) => (shareNow.set(k, v), v));
+    shares.set(k, p);
+  }
+  return p;
+}
+const shareKnown = (iri: string): number | null | undefined => shareNow.get(`${shapeKey()}|${iri}`);
+
+/** The regions of the chosen level whose box meets the drawn area, then their shares, six at a time. */
+async function loadHere() {
+  const shape = drawnShape();
+  if (!shape) return;
+  const key = JSON.stringify([shape, wh.level]);
+  if (wh.key === key) return;
+  // Another shape: its places and statistics are for the old one.
+  if (!wh.key.startsWith(`[${JSON.stringify(shape)},`)) { wh.places = null; wh.apportion = null; }
+  wh.key = key;
+  wh.rows = null;
+  wh.error = null;
+  renderDetail();
+  void countHerePlaces(shape);
+  try {
+    const r = await kg.search({ text: "", layers: [wh.level], changeLabel: [], area: null, ancestor: [], bbox: shape.bbox }, HERE_SIZE);
+    if (wh.key !== key) return;
+    wh.rows = r.hits;
+    wh.total = r.total;
+    renderDetail();
+    let i = 0;
+    const next = async (): Promise<void> => {
+      while (i < r.hits.length && wh.key === key) {
+        const h = r.hits[i++];
+        await shareOf(h.iri);
+        if (wh.key === key && hereShown()) renderHereRow(h.iri);
+      }
+    };
+    await Promise.all(Array.from({ length: 6 }, next));
+    if (wh.key !== key) return;
+    // Once every share is in, the regions most inside the area come first.
+    const v = (h: BriefHit) => shareKnown(h.iri) ?? -1;
+    wh.rows = r.hits.slice().sort((a, b) => v(b) - v(a));
+    renderDetail();
+  } catch (e) {
+    if (wh.key !== key) return;
+    wh.error = (e as Error).message;
+    renderDetail();
+  }
+}
+
+/** Aged care services and schools inside the drawn area: the place points tested against the shape. */
+async function countHerePlaces(shape: Shape) {
+  const g = fromShape(shape).geometry;
+  const sets = await Promise.all(PLACE_KINDS.map((x) => places(x.k).catch(() => [] as PlacePoint[])));
+  if (drawnShape() !== shape) return;
+  wh.places = new Map(PLACE_KINDS.map((x, i) => [x.k, sets[i].filter((pt) => inside(pt.xy, g)).length]));
+  if (hereShown()) renderDetail();
+}
+
+async function runApportion() {
+  const sc = S.scope;
+  if (sc.kind !== "drawn" || wh.apportion?.state === "run") return;
+  const key = shapeKey();
+  wh.apportion = { state: "run" };
+  renderDetail();
+  try {
+    const r = await apportion(kgApi, fromShape(sc.shape, sc.name || shapeName(sc.shape)));
+    const names = await kg.names.many(r.regions.map((x) => x.sa2));
+    if (shapeKey() !== key) return;
+    wh.apportion = { state: "done", r, names };
+  } catch (e) {
+    if (shapeKey() !== key) return;
+    wh.apportion = { state: "fail", error: (e as Error).message };
+  }
+  renderDetail();
+}
+
+const pctText = (v: number) => (v >= 0.995 ? "100%" : v > 0 && v < 0.01 ? "<1%" : `${Math.round(v * 100)}%`);
+
+/** A region row's share cell: a pending mark until its geometry is read. */
+function pctCell(iri: string): string {
+  const v = shareKnown(iri);
+  return v === undefined ? `<span class="pct pend" title="Computing">···</span>` : v === null ? `<span class="pct" title="No geometry">–</span>` : `<span class="pct num">${pctText(v)}</span>`;
+}
+
+function renderHereRow(iri: string) {
+  const el = document.querySelector<HTMLElement>(`#detail [data-hiri="${CSS.escape(iri)}"] .pct`);
+  if (el) el.outerHTML = pctCell(iri);
+  else renderDetail();
+}
+
+function renderHere(d: HTMLElement) {
+  const sc = S.scope;
+  if (sc.kind !== "drawn") return;
+  const name = sc.name || shapeName(sc.shape);
+  let h = `<div class="dhead"><div class="dtitle">What's here</div><div class="line"><span class="pill" style="color:var(--accent)">Drawn area</span><button class="x" data-a="here-close" aria-label="Close" title="Close">×</button></div>
+    <h2>${esc(name)}</h2><div class="acts"><button class="btn" data-a="area-zoom">Zoom to</button><button class="btn" data-a="study" title="Run the study-area workbook on this area">Study</button></div></div>`;
+  h += `<div class="sec"><h2>Regions<span class="sub">Area inside</span></h2><div class="seg here-lv" role="group" aria-label="Level">${WH_LEVELS.map((l) =>
+    `<button data-a="here-level" data-v="${l}" aria-pressed="${wh.level === l}">${esc(label(l))}</button>`).join("")}</div>`;
+  if (wh.error) h += `<div class="err">${esc(wh.error.slice(0, 160))}<button class="btn" data-a="here-retry">Retry</button></div>`;
+  else if (!wh.rows) h += `<div class="crumbs here-wait">Loading</div>`;
+  else {
+    // Rows whose share came back 0 touch the area's box only.
+    const rows = wh.rows.filter((f) => shareKnown(f.iri) !== 0);
+    h += rows.length ? `<ul class="rows here">${rows.map((f) => `<li data-hiri="${esc(f.iri)}"><button ${f.fid < 0 ? `data-named="${f.layer}:${esc(f.code)}"` : `data-ref="${f.layer}:${f.fid}"`}><span class="nm ${named(f.label) ? "" : "mono"}">${esc(f.label || f.code)}</span>${pctCell(f.iri)}</button></li>`).join("")}</ul>`
+      : `<div class="empty">None</div>`;
+    if (wh.total > wh.rows.length) h += `<div class="crumbs">First ${fmt(wh.rows.length)} of ${fmt(wh.total)}</div>`;
+  }
+  h += `</div>`;
+  if (wh.places) {
+    h += `<div class="sec"><h2>Inside the area</h2><div class="stats">${PLACE_KINDS.map((x) => `<div class="stat"><b class="num">${fmt(wh.places!.get(x.k) ?? 0)}</b><span>${esc(x.plural)}</span></div>`).join("")}</div></div>`;
+  }
+  const ap = wh.apportion;
+  h += `<div class="sec apportion"><h2>Statistics</h2>`;
+  if (!ap) h += `<button class="btn primary" data-a="apportion" title="Census 2021 counts for this area, apportioned from SA1s by Mesh Block persons">Apportion stats</button>`;
+  else if (ap.state === "run") h += `<button class="btn" disabled aria-busy="true"><span class="spin"></span>Apportioning</button>`;
+  else if (ap.state === "fail") h += `<div class="err">${esc(ap.error.slice(0, 160))}<button class="btn" data-a="apportion">Retry</button></div>`;
+  else {
+    const r = ap.r;
+    if (!r.figures.length) h += `<div class="empty">No persons in this area</div>`;
+    else {
+      h += `<div class="stats">${r.figures.map((f) => `<div class="stat" title="${esc(`${f.label}: ${fmt(Math.round(f.low))} to ${fmt(Math.round(f.high))}, Mesh Blocks wholly inside to every Mesh Block the area touches`)}"><b class="num">${fmt(Math.round(f.est))}</b><span>${esc(f.label)}</span></div>`).join("")}</div>`;
+      h += `<p class="method">Census 2021, weighted by Mesh Block persons · ${fmt(r.sa1s)} SA1s · ${(r.ms / 1000).toFixed(1)} s</p>`;
+      const line = (x: Apportioned["regions"][number]) => `<div class="aline" title="${esc(`${fmt(Math.round(x.inside))} of ${fmt(Math.round(x.persons))} Mesh Block persons`)}"><span>${pctText(x.inside / (x.persons || 1))} of ${esc(ap.names.get(x.sa2) || x.sa2.replace(/^.*\//, ""))}</span><span class="num">${fmt(Math.round(x.inside))}</span></div>`;
+      const top = r.regions.slice(0, 6), rest = r.regions.slice(6);
+      h += `<div class="alines" title="ASGS Edition 3 SA2s, as Census 2021 counts are">${top.map(line).join("")}${rest.length ? `<details><summary>${fmt(rest.length)} more</summary>${rest.map(line).join("")}</details>` : ""}</div>`;
+    }
+  }
+  h += `</div>`;
+  d.innerHTML = h;
 }
 
 // ------------------------------------------------------------------ rendering
@@ -2132,6 +2339,11 @@ function renderDetail() {
 
 function renderDetailBody() {
   const d = $("#detail");
+  if (hereShown()) {
+    d.hidden = false;
+    $("#app").classList.add("has-detail");
+    return renderHere(d);
+  }
   if (S.addr) {
     d.hidden = false;
     $("#app").classList.add("has-detail");
@@ -2673,7 +2885,14 @@ function wire() {
     else if (a === "dl") {
       S.dl = !S.dl;
       renderLeft();
-    } else if (a === "close") closeDetail();
+    } else if (a === "area-open") openHere();
+    else if (a === "area-clear") clearDrawn();
+    else if (a === "here-close") { wh.open = false; renderDetail(); }
+    else if (a === "here-level") { wh.level = b.dataset.v as HereLevel; renderDetail(); void loadHere(); }
+    else if (a === "here-retry") { wh.key = ""; void loadHere(); }
+    else if (a === "area-zoom" && drawnShape()) adapter.goTo(drawnShape()!.bbox);
+    else if (a === "apportion") void runApportion();
+    else if (a === "close") closeDetail();
     else if (a === "here") void hereSelect(b.dataset.v!);
     else if (a === "inside" && S.sel) void scopeToArea(S.sel);
     else if (a === "zoomto" && S.named && namedHit?.detail?.bbox) adapter.goTo(namedHit.detail.bbox);
