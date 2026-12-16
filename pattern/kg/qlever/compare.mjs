@@ -102,6 +102,11 @@ function filters(f, p = {}) {
 /** The QLever queries and arguments for one tool call: [{ file, args, limits, total? }]. */
 function translate(name, params) {
   const get = (k) => params.get(k);
+  // facet and documents-query name their Lucene index: the reference index holds the features and
+  // the classification items, the instance index the text items and the addresses.
+  const ref = (get('index') ?? (name === 'facet' ? 'reference' : 'instance')) === 'reference';
+  if (name === 'facet') name = ref ? 'features-facet' : 'documents-facet';
+  else if (name === 'documents-query' && ref) name = 'reference-documents-query';
   const w = words(get('query'));
   const p = filters(get('filter') ? JSON.parse(get('filter')) : null);
   const wordArgs = w.map((x, i) => rows([`000w${i + 1}`], [[lit(x)]]));
@@ -208,6 +213,9 @@ async function main() {
     const ex = u.pathname.endsWith('/api/execute') && c.body ? JSON.parse(c.body) : null;
     if (!m && !ex) continue;
     const name = m ? m[1] : ex.targetId.split(':').pop();
+    // A call that names its Lucene index is reported per index ("facet reference"), as the two
+    // indexes answer different kinds of call.
+    const label = m && u.searchParams.get('index') ? `${name} ${u.searchParams.get('index')}` : name;
     const jena = readFileSync(join(here, '../queries', `${name}.rq`), 'utf8');
     const jargs = ex ? ex.arguments ?? [] : await jenaArgs(jena, u.searchParams);
     const fq = await substitute(jena, jargs, ex?.limits ?? []);
@@ -221,9 +229,9 @@ async function main() {
       const text = s.same ? jena : readFileSync(join(here, 'queries', `${s.file}.rq`), 'utf8');
       qq.push({ ...s, query: s.same ? fq : await substitute(text, s.args, s.limits ?? []) });
     }
-    dump.push({ name, session: c.session, repeat: c.repeat, fuseki: fq, qlever: qq.map((q) => q.query) });
+    dump.push({ name: label, session: c.session, repeat: c.repeat, fuseki: fq, qlever: qq.map((q) => q.query) });
     if (process.env.DRY === '1') continue;
-    const r = { name, call: ex ? JSON.stringify(ex.arguments ?? []).slice(0, 160) : decodeURIComponent(u.search).slice(0, 160), qlever: plan.map((s) => s.file ?? name), fusekiMs: [], qleverMs: [] };
+    const r = { name: label, call: ex ? JSON.stringify(ex.arguments ?? []).slice(0, 160) : decodeURIComponent(u.search).slice(0, 160), qlever: plan.map((s) => s.file ?? name), fusekiMs: [], qleverMs: [] };
     try {
       let fz, ql;
       for (let i = 0; i < warmups + reps; i++) {
@@ -244,7 +252,7 @@ async function main() {
         const fk = new Set(fz.bindings.map(key)), qk = new Set(ql.flatMap((x) => x.bindings.map(key)));
         r.sameRows = fk.size === qk.size && [...fk].every((k) => qk.has(k));
       }
-      else if (name.endsWith('-facet')) {
+      else if (name === 'facet' || name.endsWith('-facet')) {
         const fc = Object.fromEntries(fz.bindings.map((b) => [b.value?.value, Number(b.count?.value)]));
         const qc = Object.fromEntries(ql[0].bindings.map((b) => [b.value?.value ?? b.type?.value, Number(b.count?.value)]));
         r.facet = { fuseki: fc, qlever: qc };

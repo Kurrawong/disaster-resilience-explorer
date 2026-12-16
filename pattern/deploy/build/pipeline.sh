@@ -104,7 +104,7 @@ log "preflight: uploads to kg-store and data work"
 # kg-store/build-runs/<run>/ (fair-bench-slice/, fair-bench/) as soon as it ends, passed or not.
 if [[ ${STAGES:-} == bench || ${STAGES:-} == bench-slice ]]; then
   trap 'kill $SAMPLER 2>/dev/null || true' EXIT
-  gzip -dc "$repo/pattern/kg/measurements/qlever-bench-2026-12-15/sessions/recorded.calls.json.gz" > "$W/calls.json"
+  gzip -dc "$repo/pattern/kg/measurements/qlever-bench-2026-12-16-profiles/sessions/recorded.calls.json.gz" > "$W/calls.json"
   azcopy copy "$KG/inputs/SHA256SUMS" "$W/SHA256SUMS" --log-level=ERROR --output-level=essential
   # The snapshot key as the KG stage below computes it, from the published inputs.
   snap=$(cat "$W/SHA256SUMS" "$repo/pattern/kg/config.ttl" "$repo/pattern/kg/load.sh" <(echo "$FUSEKI_IMAGE") | sha256sum | cut -c1-16)
