@@ -38,7 +38,7 @@ interface OxStore {
 }
 
 const XSD = "http://www.w3.org/2001/XMLSchema#";
-const DS = "https://example.org/asgs/stat/dataset/";
+export const DS = "https://example.org/asgs/stat/dataset/";
 const STUDY_LIBRARY = "urn:asgs-pattern:library:study";
 /** The sqlib environment the page runs the study library in: ?env=<name>, else the build's
  *  SQLIB_ENV ("prod" for the deployed demo), else each entity's current version. The server
@@ -53,7 +53,7 @@ const WEIGHTS = "area-weights";
 const JOB = "pattern/study/jobs/area-weights.json";
 const REPO = "https://github.com/Kurrawong/disaster-resilience-explorer";
 const IRSD = "https://example.org/asgs/class/seifa/IRSD";
-const ASSIST_ALL = "https://example.org/asgs/class/assistance/all";
+export const ASSIST_ALL = "https://example.org/asgs/class/assistance/all";
 const CLS_HEALTH = "https://example.org/asgs/class/health/";
 /** The KG datasets each profile query reads, for the provenance panel. */
 const TOOL_KG: Record<string, string[]> = {
@@ -82,12 +82,27 @@ export interface SituationMap {
   isolated: string[];
 }
 
-const iri = (value: string): Term => ({ type: "uri", value });
-const lit = (value: string | number, type?: string): Term => ({ type: "literal", value: String(value), ...(type ? { datatype: XSD + type } : {}) });
-const table = (vars: string[], rows: (Term | undefined)[][]) => ({
+export const iri = (value: string): Term => ({ type: "uri", value });
+export const lit = (value: string | number, type?: string): Term => ({ type: "literal", value: String(value), ...(type ? { datatype: XSD + type } : {}) });
+export const table = (vars: string[], rows: (Term | undefined)[][]) => ({
   head: { vars },
   results: { bindings: rows.map((r) => Object.fromEntries(vars.map((v, i) => [v, r[i]]).filter(([, t]) => t))) },
 });
+/** Run a stored query of library asgs-pattern on the KG through sqlib's /api/execute: the response, and
+ *  the query version sqlib resolved (x-resolved-target). */
+export async function executeKg(api: string, tool: string, args: unknown[], accept: string): Promise<{ res: Response; text: string; target: string }> {
+  const res = await fetch(`${api}/execute`, {
+    method: "POST",
+    headers: { "content-type": "application/json", accept },
+    body: JSON.stringify({ targetId: KG_QUERY(tool), backendId: KG_BACKEND, arguments: args }),
+  });
+  const text = await res.text();
+  return { res, text, target: res.headers.get("x-resolved-target") ?? KG_QUERY(tool) };
+}
+
+/** The argument of the stored query area-weights: the polygon as WKT, and the area's name. */
+export const weightsArgs = (g: StudyInput["geometry"], name: string) => [table(["wkt", "name"], [[lit(toWkt(g)), lit(name)]])];
+
 const plain = (r: Binding): Row => Object.fromEntries(Object.entries(r).map(([k, t]) => [k, t.value]));
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 const fmt = (n: number) => Math.round(n).toLocaleString("en-AU");
@@ -484,15 +499,11 @@ export class StudyPanel {
       let nt: string, plan = "", planHash: string | undefined;
       if (stored) nt = stored.nt;
       else {
-        const args = [table(["wkt", "name"], [[lit(toWkt(this.input.geometry)), lit(this.name)]])];
-        const wres = await fetch(`${this.api}/execute`, {
-          method: "POST",
-          headers: { "content-type": "application/json", accept: "application/n-triples" },
-          body: JSON.stringify({ targetId: KG_QUERY(WEIGHTS), backendId: KG_BACKEND, arguments: args }),
-        });
-        nt = await wres.text();
-        if (!wres.ok) throw Object.assign(new Error(`${WEIGHTS}: ${wres.status} ${nt.slice(0, 160)}`), { step: "weights" });
-        plan = wres.headers.get("x-resolved-target") ?? KG_QUERY(WEIGHTS);
+        const args = weightsArgs(this.input.geometry, this.name);
+        const w = await executeKg(this.api, WEIGHTS, args, "application/n-triples");
+        nt = w.text;
+        if (!w.res.ok) throw Object.assign(new Error(`${WEIGHTS}: ${w.res.status} ${nt.slice(0, 160)}`), { step: "weights" });
+        plan = w.target;
         const version = await this.version(plan, KG_QUERY(WEIGHTS));
         this.links.set("weights", { query: await queryLink(KG_QUERY(WEIGHTS), { version: version.number, backend: KG_BACKEND, arguments: args as Arg[] }) });
       }
