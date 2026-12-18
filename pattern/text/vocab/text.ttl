@@ -3,6 +3,9 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix schema: <http://schema.org/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
 @prefix asgs: <https://example.org/asgs/def#> .
 @prefix txt: <https://example.org/asgs/text/def#> .
 
@@ -10,7 +13,10 @@
 asgs:SuburbAndLocality a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "Suburb and Locality (SAL)" .
 asgs:LocalGovernmentArea a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "Local Government Area (LGA)" .
 asgs:UrbanCentreAndLocality a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "Urban Centre and Locality (UCL)" .
-asgs:Edition3 a asgs:Edition ; rdfs:label "ASGS Edition 3, July 2021 to June 2026" .
+asgs:Edition3 a dcterms:Standard ; rdfs:label "ASGS Edition 3, July 2021 to June 2026" ;
+  dcterms:isVersionOf asgs:ASGS ; bibo:edition "3" ;
+  dcterms:temporal [ a dcterms:PeriodOfTime ; dcat:startDate "2021-07"^^xsd:gYearMonth ; dcat:endDate "2026-06"^^xsd:gYearMonth ] ;
+  rdfs:seeAlso <https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs-edition-3/jul2021-jun2026> .
 asgs:meshBlockCount a owl:DatatypeProperty ; rdfs:label "number of Mesh Blocks" ; rdfs:range xsd:integer .
 
 # Overlaps from shared Mesh Blocks (dec-text-overlap-from-mb).
